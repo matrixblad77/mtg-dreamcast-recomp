@@ -39,3 +39,7 @@ Draft target **24 trophies** across normal progression, approachable challenges,
 | Completion | Dreamcast Planeswalker | Earn the other 23 base trophies. |
 
 Use ordinary game progress for most unlocks. Challenges must be retryable. A missed scene, cut-off quest, inaccessible opponent, or one-time reward must have a reachable path before its trophy can go into the base set. Avoid rare drop grinds, online requirements and forced repeat playthroughs. Where the launcher has no completion tier, the completion event can still be represented as a normal achievement after both implementations are verified.
+
+## In-game trophy notification
+
+When **Practice Pays Off** is earned, briefly show an original badge and trophy name in a screen corner that clears life totals, card text and menus. Play a short original chime at a comfortable level. Let the player mute the chime or hide popups independently. Use the same verified result for the optional launcher award, and check that using both systems only produces one notice.
