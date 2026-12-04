@@ -77,3 +77,7 @@
 
 - The Yeluk campaign duel against Harkoon reached a loss and the rewards screen in an accelerated, muted run.
 - The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks used imported data with the original disc files locked and ended with zero guest traps and zero save writes.
+
+## Uninterrupted Windows Sandbox verification
+
+- One fresh Windows 10 Sandbox installed its tools, imported and verified six tracks, built the game, and booted from the imported copy while all seven source files were locked. Dreamcomp opened with the verified import and reopened with the GDI after the locks were released. The 300-frame boot reported zero guest traps and zero save writes.

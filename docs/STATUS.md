@@ -23,11 +23,12 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | In progress | The experimental imported-data build booted, played the automatic demo, created and reloaded a new save and reached interactive Training with the originals unavailable. A fresh Windows rebuild from the verified package also passed. |
 | Verified in development | The combined Windows setup passed a blank-folder test. It created the local copy, built the game, and reopened it with the originals unavailable. The GDI fallback passed separately. |
 | Verified in a clean Windows Sandbox | Fresh tools and dependencies, six-track import and clean build, opening the imported package and a 300-frame startup with the disc files locked, and the GDI fallback. The runtime checks resumed after the build in the same guest. |
+| Verified in one uninterrupted Windows Sandbox run | A fresh guest installed the tools, imported six tracks and built the game. It booted from the imported copy and opened Dreamcomp while the source files were locked. GDI fallback passed after releasing the locks. |
 | Verified on one Windows PC | The imported-data build completed a full Training duel at normal speed with Windows audio active and the original files locked. It showed the post-duel rewards with zero guest traps. Audio recorded zero underruns and ten dropped blocks. |
 | Verified on one Windows PC | An audio-traced replay completed the same Training match at normal speed with the disc files locked. It recorded zero drops and zero underruns. Timing for the earlier drops remains unknown. |
 | Verified on one Windows PC | The imported-data build completed the Yeluk campaign duel against Harkoon through the rewards screen. The run was accelerated and muted. |
 | Verified on one Windows PC | The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks ran with the original disc files locked. |
-| Upcoming | Run clean Windows setup and startup in one uninterrupted pass, then test on a separate physical Windows PC. Broader campaign and tutorial coverage remains open. |
+| Upcoming | Test on a separate physical Windows PC and verify a portable player setup without compiler tools. Broader campaign and tutorial coverage remains open. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |
