@@ -14,3 +14,5 @@ The wizard is a preview. The interface and launcher entry point were checked on 
 The setup EXE contains only the original setup interface. It builds the game locally from the supplied disc. The separate Japanese native profile is still in development.
 
 A separate portable development build passed launcher and startup checks from an existing imported copy in a fresh Windows Sandbox with no compilers installed. The public Alpha download still uses the source-build steps above. See the [development status](STATUS.md) for portable testing.
+
+The local portable development build now also passes first-time import and starts from the imported copy. The current public download continues to use the source-based setup above.

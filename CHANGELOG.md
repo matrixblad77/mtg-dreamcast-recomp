@@ -90,3 +90,7 @@
 ## Second-PC test preparation
 
 - Prepared a portable-player test for a second Windows PC without developer tools. The project PC rehearsal opened the game from the launcher's Start Game button using the imported copy. All seven source files were locked. It reached 1,024 frames with zero guest traps and zero save writes. The second-PC run is pending.
+
+## First-time portable import
+
+- A local portable development ZIP created and verified its first import without a separate Python installation or build tools. The importer checked six tracks and 505,220 sectors. It refused to replace the existing import on a repeat attempt. Start Game opened the game window from the new copy with the GDI and all six tracks locked. The 1,024-frame startup had zero guest traps, save writes, audio drops or underruns at 15% volume.
