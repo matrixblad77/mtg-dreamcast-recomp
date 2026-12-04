@@ -25,8 +25,8 @@ git clone --recursive https://github.com/danielgomesvieira2000/dreamcomp.git dre
 git -C dreamcomp checkout 2f7b7c333e1600ba70c506b86ae1789edf8d5447
 git -C dreamcomp submodule update --init --recursive
 $patch = (Resolve-Path patches/dreamcomp/linear-texture-stride.patch).Path
-git -C dreamcomp apply --check $patch
-git -C dreamcomp apply $patch
+git -C dreamcomp apply --ignore-space-change --check $patch
+git -C dreamcomp apply --ignore-space-change $patch
 python dreamcomp/tools/dc.py deps
 python dreamcomp/tools/dc.py doctor
 python dreamcomp/tools/dc.py setup . --disc 'D:\Games\Magic\Magic - The Gathering EngT.gdi'

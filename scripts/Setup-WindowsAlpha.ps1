@@ -45,7 +45,9 @@ if (!$RunOnly) {
         $variables = & cmd.exe /d /c $setup
         if ($LASTEXITCODE -ne 0) { throw 'Could not initialize the x64 C++ build tools.' }
         foreach ($variable in $variables) {
-            if ($variable -match '^([^=]+)=(.*)$') {
+            if ($variable -match '^([^=]+)=(.+)$') {
+                # On Windows PowerShell, setting an empty value removes the
+                # variable. Preserve inherited empty values used by tools.
                 [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
             }
         }
@@ -77,14 +79,14 @@ if (!$RunOnly) {
     $checkErrorPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'
-        & git -C $framework apply --reverse --check $patch 2>$null
+        & git -C $framework apply --ignore-space-change --reverse --check $patch 2>$null
         $alreadyApplied = $LASTEXITCODE -eq 0
     } finally {
         $ErrorActionPreference = $checkErrorPreference
     }
     if (!$alreadyApplied) {
-        Invoke-Checked git @('-C', $framework, 'apply', '--check', $patch)
-        Invoke-Checked git @('-C', $framework, 'apply', $patch)
+        Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', '--check', $patch)
+        Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', $patch)
     }
 
     $dc = Join-Path $framework 'tools/dc.py'
