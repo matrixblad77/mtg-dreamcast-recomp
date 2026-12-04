@@ -31,3 +31,7 @@
 ## Imported save reload and Training
 
 - The experimental imported-data build reloaded a saved town and passed Training startup with the original image and tracks unavailable. This covers entry into the match and interactive Card Text. The published Alpha continues to use GDI.
+
+## Imported new-save round trip
+
+- Created a new save in the experimental imported-data build, confirmed the starter deck and reloaded the same save in a fresh process. The original disc files were unavailable for both runs. The current public Alpha still uses GDI.

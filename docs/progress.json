@@ -51,7 +51,7 @@
       "id": "disc",
       "label": "Disc independence",
       "status": "Prototype verified",
-      "detail": "Demo, save reload and Training startup passed."
+      "detail": "New save, reload and Training startup passed."
     },
     {
       "id": "modules",
