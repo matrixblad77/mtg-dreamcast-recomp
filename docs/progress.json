@@ -1,0 +1,109 @@
+{
+  "title": "Magic: The Gathering",
+  "subtitle": "Dreamcast recompilation · Windows Alpha",
+  "updated": "2026-12-04",
+  "areas": [
+    {
+      "id": "core",
+      "label": "Core recompilation",
+      "status": "Verified baseline",
+      "detail": "Title, new save and reload",
+      "required": [
+        "title-menu",
+        "new-save",
+        "reload"
+      ],
+      "passed": [
+        "title-menu",
+        "new-save",
+        "reload"
+      ]
+    },
+    {
+      "id": "gameplay",
+      "label": "Gameplay coverage",
+      "status": "Partially verified",
+      "detail": "Sampled paths passed. Campaign coverage unmeasured."
+    },
+    {
+      "id": "freeze",
+      "label": "Historical loading freeze",
+      "status": "Verified on Alpha",
+      "detail": "Deck Building, Training and no-input demo",
+      "required": [
+        "deck",
+        "training",
+        "demo"
+      ],
+      "passed": [
+        "deck",
+        "training",
+        "demo"
+      ]
+    },
+    {
+      "id": "import",
+      "label": "Game-data importer",
+      "status": "In progress",
+      "detail": "Map disc access and validate import contents."
+    },
+    {
+      "id": "disc",
+      "label": "Disc independence",
+      "status": "Planned",
+      "detail": "The current runtime reads the GDI and tracks."
+    },
+    {
+      "id": "modules",
+      "label": "Dynamic module support",
+      "status": "Interpreter support",
+      "detail": "Native module checks passed",
+      "required": [
+        "DECK",
+        "DUEL",
+        "DUEL2",
+        "EFF",
+        "INET",
+        "QUEST",
+        "START"
+      ],
+      "passed": []
+    },
+    {
+      "id": "setup",
+      "label": "Windows packaging",
+      "status": "Source setup verified",
+      "detail": "Setup builds locally. A player ZIP is planned."
+    },
+    {
+      "id": "display",
+      "label": "Graphics and widescreen",
+      "status": "Partially verified",
+      "detail": "Original 4:3 and borderless tested on one PC."
+    },
+    {
+      "id": "input",
+      "label": "Settings and input",
+      "status": "Partially verified",
+      "detail": "Overlay navigation tested. Rebinding needs checks."
+    },
+    {
+      "id": "achievements",
+      "label": "RecompAchievements",
+      "status": "Under investigation",
+      "detail": "Optional event integration is planned."
+    },
+    {
+      "id": "mods",
+      "label": "Modding",
+      "status": "Under investigation",
+      "detail": "Deck and card format research."
+    },
+    {
+      "id": "text",
+      "label": "Translation polish",
+      "status": "In progress",
+      "detail": "Starter colors and hand spacing verified."
+    }
+  ]
+}

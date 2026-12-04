@@ -11,3 +11,9 @@
 
 - Display Player's Hand with a space in the duel's hand header. Verified in Training using a locally rebuilt executable.
 - Added a Windows setup wizard preview with GDI verification and a guided patching workflow.
+
+## December 4 development update
+
+- Windows Setup Preview 2 corrected fresh-folder build failures on the test PC.
+- Added the checklist-based progress dashboard, existing Alpha screenshots and an updated roadmap.
+- Current engineering priority is one-time game-data import and a portable Windows player build.
