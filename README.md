@@ -1,19 +1,21 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-A Windows source Alpha of the 2001 Dreamcast game, using the English v1.2 fan translation as the first supported build input. Dreamcomp recompiles the main executable, runs disc-loaded modules through its interpreter, and provides the launcher and settings overlay.
+A community Windows port of the 2001 Dreamcast game. Bring your own game disc and use the English v1.2 fan translation for the supported build.
 
-[**Download Windows Setup Preview 2**](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) · [Alpha release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/tag/v0.1.0-alpha.1) · [Manual build](docs/ALPHA.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/issues/new/choose)
+**Alpha testing · v0.1.0-alpha.1 · Windows x64**
+
+[**Download Windows Setup Preview 2**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 ## Install on Windows
 
 | Method | Start here |
 |---|---|
-| **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
+| **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
-| **Compiler-free portable player** | In development. The current download uses the setup wizard to build on your PC. |
+| **Compiler-free portable player** | In development. The current download builds the game on your PC. |
 
-You need your own English-patched v1.2 Dreamcast GDI and its six tracks. Keep the files together. Choose **Build game**, then **Open launcher**. If you start with the Japanese disc, see the [patching and build requirements](docs/WINDOWS-SETUP.md).
+Keep the English v1.2 GDI and its six tracks together. Choose **Build game**, then **Open launcher**. See the [build requirements and Japanese-disc patching steps](docs/WINDOWS-SETUP.md). New tested packages will appear on [GitHub Releases](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) with their own version and notes.
 
 ## What you can play today
 
@@ -38,6 +40,10 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 <td><img src="assets/screenshots/deck-building.png" width="300" alt="Deck construction screen with the Edit action selected"><br>Deck Building</td>
 </tr>
 </table>
+
+## Graphics settings
+
+Keep the original 4:3 shape. Start at **Original** resolution and try **2×** internal resolution if play stays smooth. Window and fullscreen control how the game is displayed. Anti-aliasing and optional FSR and DLSS are tracked in the [graphics roadmap](docs/ROADMAP.md#later).
 
 ## Progress
 

@@ -8,7 +8,7 @@ Install Python, Git, CMake 3.24 or later, Ninja, Visual Studio 2022 Build Tools 
 
 ### Guided setup
 
-If you downloaded the tagged Alpha ZIP, use the manual steps below. To use this helper, [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/archive/refs/heads/main.zip). Change the example path to your own GDI.
+If you downloaded the tagged Alpha ZIP, use the manual steps below. To use this helper, [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/archive/refs/heads/main.zip). Change the example path to your own GDI.
 
 ```powershell
 .\scripts\Setup-WindowsAlpha.ps1 -Disc 'D:\Games\Magic\Magic - The Gathering EngT.gdi'

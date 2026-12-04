@@ -12,14 +12,14 @@ All options on this page use your own English-patched v1.2 Dreamcast GDI. Keep t
 
 ## Explorer
 
-Download [Windows Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip). In Explorer, right-click the ZIP, choose **Extract All**, then open `MTG-Alpha-Setup.exe` in the extracted folder. Keep the EXE beside the files it came with.
+Download [Windows Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip). In Explorer, right-click the ZIP, choose **Extract All**, then open `MTG-Alpha-Setup.exe` in the extracted folder. Keep the EXE beside the files it came with.
 
 ## PowerShell
 
 Run from a writable folder you want to use for setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip'
 Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Windows-Setup.zip'
 Expand-Archive -LiteralPath 'MTG-Windows-Setup.zip' -DestinationPath 'MTG-Windows-Setup'
 Start-Process -FilePath '.\MTG-Windows-Setup\MTG-Alpha-Setup.exe'
@@ -30,7 +30,7 @@ Start-Process -FilePath '.\MTG-Windows-Setup\MTG-Alpha-Setup.exe'
 Run the Windows commands from a writable folder. The `&&` chain stops if a command fails.
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip" -o "MTG-Windows-Setup.zip" && mkdir "MTG-Windows-Setup" && tar.exe -xf "MTG-Windows-Setup.zip" -C "MTG-Windows-Setup" && start "" "MTG-Windows-Setup\MTG-Alpha-Setup.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip" -o "MTG-Windows-Setup.zip" && mkdir "MTG-Windows-Setup" && tar.exe -xf "MTG-Windows-Setup.zip" -C "MTG-Windows-Setup" && start "" "MTG-Windows-Setup\MTG-Alpha-Setup.exe"
 ```
 
 ## Git Bash on Windows
@@ -38,7 +38,7 @@ curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/release
 Use Git Bash from Git for Windows. The extracted setup and game run on Windows.
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip' -o 'MTG-Windows-Setup.zip' &&
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip' -o 'MTG-Windows-Setup.zip' &&
 unzip -q 'MTG-Windows-Setup.zip' -d 'MTG-Windows-Setup' &&
 ./MTG-Windows-Setup/MTG-Alpha-Setup.exe
 ```
@@ -52,13 +52,19 @@ In **MTG Alpha Setup**, choose your English-patched `.gdi`, select **Build game*
 After installing the build tools, run this in an x64 Visual Studio developer PowerShell. Change the example disc path to your own.
 
 ```powershell
-git clone https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha.git
-Set-Location mtg-dreamcast-recomp-alpha
+git clone https://github.com/matrixblad77/mtg-dreamcast-recomp.git
+Set-Location mtg-dreamcast-recomp
 .\scripts\Setup-WindowsAlpha.ps1 -Disc 'D:\My Games\Magic English v1.2.gdi'
 ```
 
-You can also [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/archive/refs/heads/main.zip), extract it and run the same PowerShell helper inside it. Use the [manual build guide](ALPHA.md#manual-setup) for the individual commands. The source helper fetches the pinned Dreamcomp dependency during setup.
+You can also [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/archive/refs/heads/main.zip), extract it and run the same PowerShell helper inside it. Use the [manual build guide](ALPHA.md#manual-setup) for the individual commands. The source helper fetches the pinned Dreamcomp dependency during setup.
 
 ## Compiler-free player
 
-A separate prebuilt player ZIP with one-time import is in development. Local tests covered first-time import, launch, and ZIP replacement. A second physical PC test and public player packaging remain open. The currently downloadable `MTG-Alpha-Setup.exe` is the build wizard. [Alpha release assets](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/tag/v0.1.0-alpha.1)
+A separate prebuilt player ZIP with one-time import is in development. Local tests covered first-time import, launch, and ZIP replacement. A second physical PC test and public player packaging remain open. The currently downloadable `MTG-Alpha-Setup.exe` is the build wizard. [Alpha release assets](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1)
+
+## First session
+
+Start with the original 4:3 shape. In Dreamcomp Graphics, Resolution **Original** is the baseline. Try **2×** internal resolution if the game has performance to spare. This controls rendering inside the game. Use the window or fullscreen setting to change where it is displayed.
+
+For a first play check, open the game from the launcher, load or create a save, reach town, and try Deck Building or Training. If something blocks setup, report the release tag, Windows version, graphics card, and the step that stopped. Include the message shown by setup. Keep disc files and saves local. [Report a setup issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)

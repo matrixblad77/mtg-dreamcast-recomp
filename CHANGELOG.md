@@ -125,3 +125,8 @@
 ## First verified Training victory
 
 - A player-controlled Training duel with the stock White starter deck reached **YOU WIN!** on the development Windows build. Armored Pegasus dealt the final five damage, leaving the opponent at zero life and the player at seven. The build used imported game data with the GDI and six tracks locked. The Alpha and saves were preserved. The test time limit ended the process after the win screen. The reward save and trophy trigger still need verification.
+
+## Player setup and project name
+
+- Renamed the public repository to `mtg-dreamcast-recomp`. Both the new download URL and the old redirect returned the same verified Alpha installer ZIP. Release tags continue to identify the testing stage and version.
+- Put first-time setup and versioned downloads near the top of the public README. Recorded the graphics test order and the planned corner trophy badge and chime.
