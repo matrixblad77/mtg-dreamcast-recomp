@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Compiler-free startup verified",
-      "detail": "Portable ZIP booted from the verified local import."
+      "detail": "Portable boot passed. Second-PC test is ready."
     },
     {
       "id": "display",

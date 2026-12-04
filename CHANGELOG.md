@@ -86,3 +86,7 @@
 
 - A local prebuilt ZIP opened Dreamcomp and booted from the verified imported copy in a fresh offline Windows Sandbox with no compilers or SDKs. All seven source files stayed locked. The 300-frame boot read 371 sectors and reported zero guest traps and zero save writes. The Sandbox lacked the Vulkan support needed to open the game window. Windowed startup on a separate Windows PC remains open.
 - The same ZIP ran in a game window on the project PC for 1,024 frames with the GDI and six tracks locked. It reported zero guest traps, save writes, audio drops or underruns at 15% volume.
+
+## Second-PC test preparation
+
+- Prepared a portable-player test for a second Windows PC without developer tools. The project PC rehearsal opened the game from the launcher's Start Game button using the imported copy. All seven source files were locked. It reached 1,024 frames with zero guest traps and zero save writes. The second-PC run is pending.

@@ -30,7 +30,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks ran with the original disc files locked. |
 | Verified in a fresh Windows Sandbox | A local prebuilt ZIP opened Dreamcomp and booted from imported data without compilers, with the GDI and all six tracks locked. The Sandbox could not open the Vulkan game window. |
 | Verified on one Windows PC | The same portable ZIP opened a game window from imported data with the GDI and six tracks locked. Startup reached 1,024 frames with clean audio at 15% volume. |
-| Upcoming | Test the portable ZIP on a separate physical Windows PC. Verify first-run import and save persistence across a ZIP update. Broader campaign and tutorial coverage remains open. |
+| Ready to test | A separate Windows PC without developer tools still needs to run the portable ZIP. The new test checks Start Game, locked disc files and a disposable save. |
+| Upcoming | Verify first-run import and save persistence across a ZIP update. Broader campaign and tutorial coverage remains open. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |
@@ -38,3 +39,11 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
 See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](WINDOWS-SETUP.md) for the current Alpha.
+
+## Next five project goals
+
+1. **Portable Windows Alpha.** Import the disc once, then keep game data, saves and settings through player updates.
+2. **Reliable gameplay.** Cover more of the campaign, tutorials, decks and card effects, including longer audio and save checks.
+3. **More native game code.** Verify each disc-loaded module on its own so fewer parts need the interpreter.
+4. **Better PC controls and display.** Finish remapping and controller checks, then validate true 16:9 while keeping original 4:3.
+5. **Deck mods and translation polish.** Start with decks using existing cards and review English text in the game.
