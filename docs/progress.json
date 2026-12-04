@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Source setup verified",
-      "detail": "Blank-folder import, build and reopen passed."
+      "detail": "Separate Windows test is ready and pending."
     },
     {
       "id": "display",
