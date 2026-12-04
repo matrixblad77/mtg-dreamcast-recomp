@@ -20,7 +20,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 |---|---|
 | Verified on one Windows PC | Source Alpha boots, title menu responds, a new VMU persists across launches, and the three historical freezes pass regression checks. |
 | Verified on one Windows PC | Windows setup preview 2 built the Alpha from a fresh folder using the wizard’s build script. The project owner separately reported successful limited Training play. |
-| In progress | Map disc reads and validate that an imported copy can serve the same data to the runtime. |
+| In progress | Mapped the runtime disc interfaces and tested a read-only prototype to verify track layout and file integrity. Next compare imported reads against the disc-backed runtime. |
 | Upcoming | Add one-time import, then verify offline launch and rebuild with the source GDI unavailable. Keep the current image-backed launch available during testing. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
