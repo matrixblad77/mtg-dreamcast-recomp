@@ -59,4 +59,8 @@
 ## Clean Windows Sandbox verification
 
 - Set up the build tools in a fresh Windows 10 Sandbox and built the game from a new source folder. Setup verified all six imported tracks and completed the build while the GDI and tracks were unavailable.
-- The runtime checks resumed in the same guest after the build. Dreamcomp opened the imported selection, the game completed a 300-frame startup with zero traps, and the GDI fallback reopened after the disc files were unlocked. The current public download uses the GDI setup. Full matches on the imported build and testing on a separate physical Windows PC remain open.
+- The runtime checks resumed in the same guest after the build. Dreamcomp opened the imported selection, the game completed a 300-frame startup with zero traps, and the GDI fallback reopened after the disc files were unlocked. Testing on a separate physical Windows PC remains open.
+
+## Full Training duel from imported data
+
+- The development build completed a scripted Training duel with the GDI and six tracks unavailable. The White starter played a Plains and lost in combat, and the game continued to the rewards screen. This run used accelerated, muted playback and exited with zero guest traps. The current Alpha download uses GDI.
