@@ -94,3 +94,7 @@
 ## First-time portable import
 
 - A local portable development ZIP created and verified its first import without a separate Python installation or build tools. The importer checked six tracks and 505,220 sectors. It refused to replace the existing import on a repeat attempt. Start Game opened the game window from the new copy with the GDI and all six tracks locked. The 1,024-frame startup had zero guest traps, save writes, audio drops or underruns at 15% volume.
+
+## Portable ZIP replacement
+
+- On the project Windows PC, the import-capable portable ZIP replaced the earlier player-only ZIP in the same folder. Start Game found the existing imported data, reloaded the disposable save into town, and kept 15% volume and 1x render scale. The GDI and all six tracks stayed locked. The game-data package, verification record, VMU and settings matched their original checksums. This was a package update with the same game executable.

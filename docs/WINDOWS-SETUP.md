@@ -16,3 +16,5 @@ The setup EXE contains only the original setup interface. It builds the game loc
 A separate portable development build passed launcher and startup checks from an existing imported copy in a fresh Windows Sandbox with no compilers installed. The public Alpha download still uses the source-build steps above. See the [development status](STATUS.md) for portable testing.
 
 The local portable development build now also passes first-time import and starts from the imported copy. The current public download continues to use the source-based setup above.
+
+The portable development test also preserved imported game data, a disposable save and remembered settings through a ZIP replacement. The app directory was replaced while the data and player profile remained in their existing locations. The current download remains source-based.
