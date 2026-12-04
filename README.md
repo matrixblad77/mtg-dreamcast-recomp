@@ -8,6 +8,12 @@ A native Windows source Alpha for the English-patched Dreamcast game. The projec
 
 The current download is source-only. The executable contains translated code generated from the supplied disc, so the release provides the original port source and instructions to generate it locally. After building, use the launch command in the guide, or run `build\game\magic-the-gathering-recomp.exe` to open the launcher. Select the English v1.2 `.gdi` descriptor and keep its track files beside it. The game reads that image during play.
 
+## Guided Windows setup
+
+[Download the Windows setup ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview.zip). See the [Windows setup wizard preview](docs/WINDOWS-SETUP.md) for a graphical way to choose the GDI and start the build.
+
+[Download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/archive/refs/heads/main.zip) for the setup script. After installing the tools in the guide, pass the script your English v1.2 GDI in the x64 Visual Studio developer PowerShell. It builds the executable and opens the launcher. The tagged Alpha ZIP also supports the manual build steps.
+
 ## Verified progress
 
 **Reported loading regressions: 3/3 passed (100%).** This percentage covers the three reproducible loading paths below. It does not estimate overall project completion.

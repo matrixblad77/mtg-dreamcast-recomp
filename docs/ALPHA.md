@@ -4,7 +4,21 @@ Build the port locally from your own English-patched v1.2 Dreamcast GDI for HDR-
 
 ## Build and run
 
-Install Python, Git, CMake 3.24 or later, Ninja, Visual Studio 2022 Build Tools with the C++ and Clang tools, and the Vulkan SDK. Open an x64 Visual Studio developer shell and confirm that `clang-cl`, `llvm-rc`, and `glslc` are on PATH. Run these commands from the port source directory. Change the example GDI path to your own descriptor.
+Install Python, Git, CMake 3.24 or later, Ninja, Visual Studio 2022 Build Tools with the C++ and Clang tools, and the Vulkan SDK. Open an x64 Visual Studio developer PowerShell and confirm that `clang-cl`, `llvm-rc`, and `glslc` are on PATH. Extract the source into a writable folder and open that folder in the shell.
+
+### Guided setup
+
+If you downloaded the tagged Alpha ZIP, use the manual steps below. To use this helper, [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/archive/refs/heads/main.zip). Change the example path to your own GDI.
+
+```powershell
+.\scripts\Setup-WindowsAlpha.ps1 -Disc 'D:\Games\Magic\Magic - The Gathering EngT.gdi'
+```
+
+The script gets the pinned Dreamcomp dependency, installs its local SDL3 dependency, verifies and extracts the boot file, builds the port and opens the launcher. Allow time for the first build. For later launches, run `.\scripts\Setup-WindowsAlpha.ps1 -RunOnly`. Pass `-Disc` again if you moved your image. Use `-BuildOnly` to build without opening the launcher.
+
+### Manual setup
+
+Run these commands from the port source directory. Change the example GDI path to your own descriptor.
 
 ```powershell
 git clone --recursive https://github.com/danielgomesvieira2000/dreamcomp.git dreamcomp
