@@ -121,3 +121,7 @@
 
 - Documented the release ZIP in Explorer, PowerShell, Command Prompt and Git Bash, along with Git checkout and source ZIP routes. The three shell download and extraction tests produced the same Windows setup EXE.
 - Drafted 24 possible offline and launcher trophies, with most unlocked through regular play and a few replayable challenges.
+
+## First verified Training victory
+
+- A player-controlled Training duel with the stock White starter deck reached **YOU WIN!** on the development Windows build. Armored Pegasus dealt the final five damage, leaving the opponent at zero life and the player at seven. The build used imported game data with the GDI and six tracks locked. The Alpha and saves were preserved. The test time limit ended the process after the win screen. The reward save and trophy trigger still need verification.

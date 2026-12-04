@@ -22,7 +22,7 @@ You can start a new game, pick a starter deck, save and return to town, edit a d
 | Alpha check | Observed result |
 |---|---|
 | Deck Building | Opened the 40-card deck and reached Edit. |
-| Training | Passed loading and the coin toss, then opened a card’s rules panel. |
+| Training | Reached **YOU WIN!** in a development test from the imported copy. |
 | Automatic demo | Started without input and played a land. |
 | Save and reload | Created a VMU save, chose a starter deck and reloaded into town on a fresh launch. |
 | Intro and deck names | Verified the Digiplanet animation and all five starting-deck colors. |
@@ -48,7 +48,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 ## What’s next
 
 - **Now** Finish portable setup checks and plan mouse remapping after successful town, card detail and Deck Building tests.
-- **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) with a verified Training win.
+- **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) by connecting the verified Training win to the first unlock.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 
 [Full player roadmap](docs/ROADMAP.md)
