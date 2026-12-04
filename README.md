@@ -44,7 +44,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 ## What’s next
 
-- **Now** Finish portable setup checks and extend the verified town and card detail mouse controls to deck editing.
+- **Now** Finish portable setup checks and plan mouse remapping after successful town, card detail and Deck Building tests.
 - **Next** Test optional RecompLauncher Easy Setup and start with one verified event for both local and launcher trophies.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 

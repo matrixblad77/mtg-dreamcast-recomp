@@ -111,3 +111,8 @@
 ## In-game mouse navigation
 
 - The development build adds mouse navigation on the first player slot. Left click confirms the highlighted choice, right click goes back and the wheel moves the highlight. It can be switched off in Controls. The imported-data test scrolled from Leave Town to Training, opened Training, moved between Card Text and Flavor Text, opened the Plains card text and backed out, with the GDI and all six tracks locked. Separate keyboard and virtual controller runs opened Training.
+
+## Deck Building controls and trophy scope
+
+- The mouse passed Deck Building from imported data with the GDI and six tracks locked. It opened Deck Building and selected Edit. Mouse, keyboard and a virtual controller each navigated to Ardent Militia's card details and backed out to the card menu. The 40-card deck and the disposable save stayed unchanged.
+- Planned a compact local and launcher trophy set with regular progression and replayable challenges.
