@@ -68,3 +68,7 @@
 ## Normal-speed Training with audio
 
 - The development build replayed a full Training duel from imported data at normal speed with Windows audio active and all original disc files locked. It reached Cards Obtained and exited with zero guest traps. The audio log recorded zero underruns and ten dropped blocks totaling about 0.12 seconds.
+
+## Traced Training audio replay
+
+- Repeated the match from imported data at normal speed with audio tracing on. The original disc files were locked throughout. The replay reached Cards Obtained and recorded zero guest traps, audio drops or audio underruns. The earlier drops did not recur and their timing remains unknown.
