@@ -79,7 +79,7 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "Original 4:3 and borderless tested on one PC."
+      "detail": "4:3 verified. True 16:9 is still in development."
     },
     {
       "id": "input",
