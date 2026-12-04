@@ -51,3 +51,7 @@
 ## Combined Windows import setup
 
 - A blank-folder test on the existing Windows PC passed import, build and reopening while the original files were unavailable. The GDI fallback also passed. A separate clean Windows installation is still a release check. The public Alpha download remains unchanged.
+
+## Independent Windows test preparation
+
+- Prepared a source-only test kit for validating setup on a separate clean Windows installation. The independent run is still pending. The current GDI-based Alpha download remains unchanged.
