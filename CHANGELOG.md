@@ -81,3 +81,8 @@
 ## Uninterrupted Windows Sandbox verification
 
 - One fresh Windows 10 Sandbox installed its tools, imported and verified six tracks, built the game, and booted from the imported copy while all seven source files were locked. Dreamcomp opened with the verified import and reopened with the GDI after the locks were released. The 300-frame boot reported zero guest traps and zero save writes.
+
+## Compiler-free portable Windows Sandbox test
+
+- A local prebuilt ZIP opened Dreamcomp and booted from the verified imported copy in a fresh offline Windows Sandbox with no compilers or SDKs. All seven source files stayed locked. The 300-frame boot read 371 sectors and reported zero guest traps and zero save writes. The Sandbox lacked the Vulkan support needed to open the game window. Windowed startup on a separate Windows PC remains open.
+- The same ZIP ran in a game window on the project PC for 1,024 frames with the GDI and six tracks locked. It reported zero guest traps, save writes, audio drops or underruns at 15% volume.
