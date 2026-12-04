@@ -3,7 +3,7 @@
 ## Now
 
 1. **Easy standalone setup.** Finish checking the prebuilt Windows ZIP on a second PC. A player supplies their English-patched GDI and its six tracks once. The imported copy, saves and settings stay outside the replaceable player folder.
-2. **Mouse and keyboard.** Keep working keyboard and controller input. Add remappable mouse actions for selecting, going back and scrolling. Test town menus, deck editing and card details before extending mouse control to duels.
+2. **Mouse and keyboard.** Mouse confirm, back and scroll have passed development checks in town and card details. Check the same controls in deck editing, then plan remapping and pointer selection. Keep keyboard and controller support.
 
 ## Next
 

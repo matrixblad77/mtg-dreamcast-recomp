@@ -107,3 +107,7 @@
 
 - Added an optional Stretch choice to the development Graphics menu. Keep proportions remains the default. Default, selected Stretch and remembered Stretch passed on the project PC from imported data with the GDI and six tracks locked. The Training rendering capture is saved for later camera work. True widescreen remains on hold.
 - Added the ordered roadmap for portable setup, mouse and keyboard, and both trophy tracks.
+
+## In-game mouse navigation
+
+- The development build adds mouse navigation on the first player slot. Left click confirms the highlighted choice, right click goes back and the wheel moves the highlight. It can be switched off in Controls. The imported-data test scrolled from Leave Town to Training, opened Training, moved between Card Text and Flavor Text, opened the Plains card text and backed out, with the GDI and all six tracks locked. Separate keyboard and virtual controller runs opened Training.
