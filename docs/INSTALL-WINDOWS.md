@@ -61,7 +61,7 @@ You can also [download the current source ZIP](https://github.com/matrixblad77/m
 
 ## Compiler-free player
 
-A separate prebuilt player ZIP with one-time import is in development. Local tests covered first-time import, launch, and ZIP replacement. A second physical PC test and public player packaging remain open. The currently downloadable `MTG-Alpha-Setup.exe` is the build wizard. [Alpha release assets](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1)
+A separate prebuilt player ZIP with one-time import is in development. Local tests covered first-time import, launch, and ZIP replacement. A private test kit is ready to run first import and start the game from the local copy on a second Windows PC. Independent hardware qualification and public player packaging remain open. The currently downloadable `MTG-Alpha-Setup.exe` is the build wizard. [Alpha release assets](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1)
 
 ## First session
 
