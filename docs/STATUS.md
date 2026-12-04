@@ -21,8 +21,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | Source Alpha boots, title menu responds, a new VMU persists across launches, and the three historical freezes pass regression checks. |
 | Verified on one Windows PC | Windows setup preview 2 built the Alpha from a fresh folder using the wizard’s build script. The project owner separately completed an entire Training match without issues. |
 | In progress | The experimental imported-data build booted, played the automatic demo, created and reloaded a new save and reached interactive Training with the originals unavailable. A fresh Windows rebuild from the verified package also passed. |
-| Verified in development | Windows setup can create a local copy and its verification record together, then reopen Dreamcomp from that copy with the originals unavailable. Selecting GDI remains supported. |
-| Upcoming | Verify full Training matches with imported data. Test a fresh Windows setup before releasing the one-time import to players. |
+| Verified in development | The combined Windows setup passed a blank-folder test. It created the local copy, built the game, and reopened it with the originals unavailable. The GDI fallback passed separately. |
+| Upcoming | Verify full Training matches with imported data. Test on a separate clean Windows installation before releasing the one-time import to players. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |

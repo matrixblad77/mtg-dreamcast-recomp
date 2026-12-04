@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Source setup verified",
-      "detail": "One-time import and GDI both verified."
+      "detail": "Blank-folder import, build and reopen passed."
     },
     {
       "id": "display",
