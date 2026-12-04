@@ -23,7 +23,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | In progress | The experimental imported-data build booted, played the automatic demo, created and reloaded a new save and reached interactive Training with the originals unavailable. A fresh Windows rebuild from the verified package also passed. |
 | Verified in development | The combined Windows setup passed a blank-folder test. It created the local copy, built the game, and reopened it with the originals unavailable. The GDI fallback passed separately. |
 | Verified in a clean Windows Sandbox | Fresh tools and dependencies, six-track import and clean build, opening the imported package and a 300-frame startup with the disc files locked, and the GDI fallback. The runtime checks resumed after the build in the same guest. |
-| Upcoming | Verify a full Training match from imported data, run setup and startup in one uninterrupted pass, and test on a separate physical Windows PC. |
+| Verified on one Windows PC | The imported-data build played a full scripted Training duel and displayed the post-duel rewards with the original files locked. The run used accelerated, muted playback. |
+| Upcoming | Play an imported-data duel at normal speed with audio, run setup and startup in one uninterrupted pass, and test on a separate physical Windows PC. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |

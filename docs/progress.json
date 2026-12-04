@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Owner completed a full Training match."
+      "detail": "Completed a Training duel from imported data."
     },
     {
       "id": "freeze",
@@ -50,8 +50,8 @@
     {
       "id": "disc",
       "label": "Disc independence",
-      "status": "Sandbox startup verified",
-      "detail": "Built and booted with all seven disc files unavailable."
+      "status": "Startup and Training verified",
+      "detail": "Boot and a full duel with source files locked."
     },
     {
       "id": "modules",
