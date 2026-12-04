@@ -98,3 +98,7 @@
 ## Portable ZIP replacement
 
 - On the project Windows PC, the import-capable portable ZIP replaced the earlier player-only ZIP in the same folder. Start Game found the existing imported data, reloaded the disposable save into town, and kept 15% volume and 1x render scale. The GDI and all six tracks stayed locked. The game-data package, verification record, VMU and settings matched their original checksums. This was a package update with the same game executable.
+
+## Imported display check
+
+- Tested the imported copy on the project Windows PC with the GDI and all six tracks locked. The normal 16:9 request kept the 4:3 picture, with readable town menus and the Plains Card Text panel. The forced 16:9 render widened the same picture and stretched the menus, card graphics and mana icon. The verified fullscreen fallback kept the original proportions with side bars. True 16:9 remains in development.
