@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Source setup verified",
-      "detail": "Separate Windows test is ready and pending."
+      "status": "Sandbox setup verified",
+      "detail": "Clean build and startup passed in Sandbox."
     },
     {
       "id": "display",
