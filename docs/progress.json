@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Source setup verified",
-      "detail": "Development setup verifies packages and GDI."
+      "detail": "One-time import and GDI both verified."
     },
     {
       "id": "display",

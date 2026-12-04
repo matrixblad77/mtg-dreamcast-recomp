@@ -43,3 +43,7 @@
 ## Windows setup package selection
 
 - The development wizard now verifies an existing imported package before building and opening Dreamcomp. The package workflow passed with the original files unavailable, and the GDI fallback was verified separately. The public download continues to use the GDI workflow.
+
+## One-time import in development setup
+
+- The development wizard now creates the local game-data package and its verification record together. Setup reopened the new copy while the original files were unavailable and separately verified the GDI fallback. The public Alpha download still uses GDI.
