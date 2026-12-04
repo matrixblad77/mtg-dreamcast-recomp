@@ -22,3 +22,8 @@
 
 - Tested a read-only prototype that checks GDI layout and track integrity. Next comes a storage backend with equivalent reads.
 - Identified the runtime libraries for future Windows packaging. The current Alpha setup continues to build from source.
+
+## Imported-disc prototype and Training update
+
+- Matched every stored sector of an English game dump against the regular GDI reader. The experimental build reached the title screen and played the automatic demo using imported data with the originals unavailable. The current release still uses GDI.
+- The project owner completed a full Training match without issues. The gallery now shows Training gameplay, the town menu and deck construction.
