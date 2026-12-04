@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Compiler-free startup verified",
-      "detail": "Portable boot passed. Second-PC test is ready."
+      "detail": "Portable first import and locked startup passed."
     },
     {
       "id": "display",
