@@ -3,13 +3,32 @@
 // SH-4 output is generated during the build and must not be edited by hand.
 #include "dreamcomp/hook.h"
 #include "dreamcomp/port.h"
+#include "dream/runtime/system.h"
 
 namespace {
+
+void space_duel_hand_label(dream::System& system, dreamcomp::Settings&) {
+    // DUEL is loaded into the shared module window at runtime. Match its
+    // exact English v1.2 format string and padding before updating guest RAM.
+    constexpr std::uint32_t label = 0x8C2C3354;
+    constexpr char original[] = "%s`sHand\0\0\0";
+    constexpr char spaced[] = "%s`s Hand";
+    static_assert(sizeof(spaced) <= sizeof(original));
+    for (std::uint32_t i = 0; i < sizeof(original); ++i) {
+        if (system.memory.read8(label + i) != static_cast<std::uint8_t>(original[i])) {
+            return;
+        }
+    }
+    for (std::uint32_t i = 0; i < sizeof(spaced); ++i) {
+        system.memory.write8(label + i, static_cast<std::uint8_t>(spaced[i]));
+    }
+}
 
 const dreamcomp::PortInfo kInfo = [] {
     dreamcomp::PortInfo p;
     p.id = "mtg";
     p.title = "Magic: The Gathering";
+    p.on_vblank = space_duel_hand_label;
     return p;
 }();
 

@@ -6,3 +6,8 @@
 - Corrected stale BOOT dispatch where disc modules replace its code.
 - Corrected movie texture row stride in the Digiplanet intro.
 - Displayed English color names on the five starter-deck rows.
+
+## After Alpha 0.1.0-alpha.1
+
+- Display Player's Hand with a space in the duel's hand header. Verified in Training using a locally rebuilt executable.
+- Added a Windows setup wizard preview with GDI verification and a guided patching workflow.
