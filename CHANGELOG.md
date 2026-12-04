@@ -39,3 +39,7 @@
 ## Clean rebuild from imported data
 
 - The experimental package passed SHA-256 verification on all six tracks. Dreamcomp then rebuilt the Windows executable from scratch using game data from the package alone. The original image and tracks were unavailable throughout. The public Alpha still uses GDI.
+
+## Windows setup package selection
+
+- The development wizard now verifies an existing imported package before building and opening Dreamcomp. The package workflow passed with the original files unavailable, and the GDI fallback was verified separately. The public download continues to use the GDI workflow.
