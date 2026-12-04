@@ -17,3 +17,8 @@
 - Windows Setup Preview 2 corrected fresh-folder build failures on the test PC.
 - Added the checklist-based progress dashboard, existing Alpha screenshots and an updated roadmap.
 - Current engineering priority is one-time game-data import and a portable Windows player build.
+
+## Disc-import engineering checkpoint
+
+- Tested a read-only prototype that checks GDI layout and track integrity. Next comes a storage backend with equivalent reads.
+- Identified the runtime libraries for future Windows packaging. The current Alpha setup continues to build from source.
