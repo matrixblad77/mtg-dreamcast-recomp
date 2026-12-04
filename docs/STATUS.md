@@ -28,7 +28,9 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | An audio-traced replay completed the same Training match at normal speed with the disc files locked. It recorded zero drops and zero underruns. Timing for the earlier drops remains unknown. |
 | Verified on one Windows PC | The imported-data build completed the Yeluk campaign duel against Harkoon through the rewards screen. The run was accelerated and muted. |
 | Verified on one Windows PC | The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks ran with the original disc files locked. |
-| Upcoming | Test on a separate physical Windows PC and verify a portable player setup without compiler tools. Broader campaign and tutorial coverage remains open. |
+| Verified in a fresh Windows Sandbox | A local prebuilt ZIP opened Dreamcomp and booted from imported data without compilers, with the GDI and all six tracks locked. The Sandbox could not open the Vulkan game window. |
+| Verified on one Windows PC | The same portable ZIP opened a game window from imported data with the GDI and six tracks locked. Startup reached 1,024 frames with clean audio at 15% volume. |
+| Upcoming | Test the portable ZIP on a separate physical Windows PC. Verify first-run import and save persistence across a ZIP update. Broader campaign and tutorial coverage remains open. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |

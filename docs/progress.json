@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Clean Sandbox run passed",
-      "detail": "One uninterrupted import, build and launch."
+      "status": "Compiler-free startup verified",
+      "detail": "Portable ZIP booted from the verified local import."
     },
     {
       "id": "display",
