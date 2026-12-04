@@ -44,14 +44,14 @@
     {
       "id": "import",
       "label": "Game-data importer",
-      "status": "In progress",
-      "detail": "Prototype matched the full English disc."
+      "status": "Verified in Windows Sandbox",
+      "detail": "One-time import and six-track verification passed."
     },
     {
       "id": "disc",
       "label": "Disc independence",
-      "status": "Prototype verified",
-      "detail": "Imported save round trip and clean rebuild passed."
+      "status": "Sandbox startup verified",
+      "detail": "Built and booted with all seven disc files unavailable."
     },
     {
       "id": "modules",
@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Source setup verified",
-      "detail": "Separate Windows test is ready and pending."
+      "status": "Sandbox setup verified",
+      "detail": "Clean build and startup passed in Sandbox."
     },
     {
       "id": "display",

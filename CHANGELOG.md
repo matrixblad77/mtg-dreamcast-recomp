@@ -54,4 +54,9 @@
 
 ## Independent Windows test preparation
 
-- Prepared a source-only test kit for validating setup on a separate clean Windows installation. The independent run is still pending. The current GDI-based Alpha download remains unchanged.
+- Prepared a source-only test kit for validating setup on a clean Windows installation.
+
+## Clean Windows Sandbox verification
+
+- Set up the build tools in a fresh Windows 10 Sandbox and built the game from a new source folder. Setup verified all six imported tracks and completed the build while the GDI and tracks were unavailable.
+- The runtime checks resumed in the same guest after the build. Dreamcomp opened the imported selection, the game completed a 300-frame startup with zero traps, and the GDI fallback reopened after the disc files were unlocked. The current public download uses the GDI setup. Full matches on the imported build and testing on a separate physical Windows PC remain open.
