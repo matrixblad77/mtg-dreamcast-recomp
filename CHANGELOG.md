@@ -64,3 +64,7 @@
 ## Full Training duel from imported data
 
 - The development build completed a scripted Training duel with the GDI and six tracks unavailable. The White starter played a Plains and lost in combat, and the game continued to the rewards screen. This run used accelerated, muted playback and exited with zero guest traps. The current Alpha download uses GDI.
+
+## Normal-speed Training with audio
+
+- The development build replayed a full Training duel from imported data at normal speed with Windows audio active and all original disc files locked. It reached Cards Obtained and exited with zero guest traps. The audio log recorded zero underruns and ten dropped blocks totaling about 0.12 seconds.

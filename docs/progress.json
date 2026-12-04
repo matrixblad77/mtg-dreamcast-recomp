@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Completed a Training duel from imported data."
+      "detail": "Training completed at normal speed with audio."
     },
     {
       "id": "freeze",
