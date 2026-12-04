@@ -43,10 +43,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 
 See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](WINDOWS-SETUP.md) for the current Alpha.
 
-## Next five project goals
+## Roadmap
 
-1. **Portable Windows Alpha.** Import the disc once, then keep game data, saves and settings through player updates.
-2. **Reliable gameplay.** Cover more of the campaign, tutorials, decks and card effects, including longer audio and save checks.
-3. **More native game code.** Verify each disc-loaded module on its own so fewer parts need the interpreter.
-4. **Better PC controls and display.** Finish remapping and controller checks, then validate true 16:9 while keeping original 4:3.
-5. **Deck mods and translation polish.** Start with decks using existing cards and review English text in the game.
+See the [Now, Next and Later plan](ROADMAP.md) for setup, controls, both trophy tracks, widescreen and modding.
+
+The development build also passed a separate **Stretch** setting check. Keep proportions remains the default. True widescreen is paused while easier setup, controls and trophies take priority.

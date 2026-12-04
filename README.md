@@ -10,7 +10,7 @@ A Windows source Alpha of the 2001 Dreamcast game, using the English v1.2 fan tr
 2. Open `MTG-Alpha-Setup.exe`, review the [build requirements](docs/WINDOWS-SETUP.md), and select your own English-patched v1.2 GDI. If you have the original Japanese GDI, the guide walks through patching a separate copy.
 3. Choose **Build game**, then **Open launcher** when it finishes. Keep the GDI and its tracks together and available during play.
 
-The wizard builds the executable on your PC and requires the developer tools listed in the guide. A prebuilt player download and one-time data import are future milestones. Setup does not supply the game or the English patch. Use a legally obtained copy of the game.
+The wizard builds the executable on your PC and requires the developer tools listed in the guide. The prebuilt player with one-time import is in development and has passed local launch and update tests. Setup does not supply the game or the English patch. Use a legally obtained copy of the game.
 
 ## What you can play today
 
@@ -40,7 +40,15 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 ![Project dashboard with Windows Alpha milestones and checklist percentages](docs/assets/progress.svg)
 
-**Historical freeze checks: 3/3 passed (100%)** on the English source Alpha. This covers the three loading paths in the table and has no bearing on total game completion. The [roadmap and checklist definitions](docs/STATUS.md) track the current priorities, including the experimental import build that ran the automatic demo, created and reloaded a new save, and started Training with the original image unavailable. A clean Windows rebuild passed, and the development wizard can now import a disc once, verify the local copy and reopen it in Dreamcomp. The combined setup passed a blank-folder Windows test. The current release still uses GDI. Prebuilt Windows packaging, native overlays and PC settings are tracked on the same roadmap. See the [changelog](CHANGELOG.md) for recent changes.
+**Historical freeze checks:** 3/3 passed on the English source Alpha. The [development status](docs/STATUS.md) explains what has been tested and what still needs work. See the [changelog](CHANGELOG.md) for recent results.
+
+## What’s next
+
+- **Now** Finish portable setup checks and work on in-game mouse controls.
+- **Next** Test optional RecompLauncher Easy Setup and start with one verified event for both local and launcher trophies.
+- **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
+
+[Full player roadmap](docs/ROADMAP.md)
 
 ## Credits
 

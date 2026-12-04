@@ -102,3 +102,8 @@
 ## Imported display check
 
 - Tested the imported copy on the project Windows PC with the GDI and all six tracks locked. The normal 16:9 request kept the 4:3 picture, with readable town menus and the Plains Card Text panel. The forced 16:9 render widened the same picture and stretched the menus, card graphics and mana icon. The verified fullscreen fallback kept the original proportions with side bars. True 16:9 remains in development.
+
+## Optional stretch and player roadmap
+
+- Added an optional Stretch choice to the development Graphics menu. Keep proportions remains the default. Default, selected Stretch and remembered Stretch passed on the project PC from imported data with the GDI and six tracks locked. The Training rendering capture is saved for later camera work. True widescreen remains on hold.
+- Added the ordered roadmap for portable setup, mouse and keyboard, and both trophy tracks.
