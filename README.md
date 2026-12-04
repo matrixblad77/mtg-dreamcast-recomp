@@ -4,13 +4,16 @@ A Windows source Alpha of the 2001 Dreamcast game, using the English v1.2 fan tr
 
 [**Download Windows Setup Preview 2**](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) · [Alpha release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/tag/v0.1.0-alpha.1) · [Manual build](docs/ALPHA.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/issues/new/choose)
 
-## Try the Windows Alpha
+## Install on Windows
 
-1. Extract the entire Windows Setup ZIP to a writable folder.
-2. Open `MTG-Alpha-Setup.exe`, review the [build requirements](docs/WINDOWS-SETUP.md), and select your own English-patched v1.2 GDI. If you have the original Japanese GDI, the guide walks through patching a separate copy.
-3. Choose **Build game**, then **Open launcher** when it finishes. Keep the GDI and its tracks together and available during play.
+| Method | Start here |
+|---|---|
+| **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
+| **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
+| **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
+| **Compiler-free portable player** | In development. The current download uses the setup wizard to build on your PC. |
 
-The wizard builds the executable on your PC and requires the developer tools listed in the guide. The prebuilt player with one-time import is in development and has passed local launch and update tests. Setup does not supply the game or the English patch. Use a legally obtained copy of the game.
+You need your own English-patched v1.2 Dreamcast GDI and its six tracks. Keep the files together. Choose **Build game**, then **Open launcher**. If you start with the Japanese disc, see the [patching and build requirements](docs/WINDOWS-SETUP.md).
 
 ## What you can play today
 
@@ -45,7 +48,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 ## What’s next
 
 - **Now** Finish portable setup checks and plan mouse remapping after successful town, card detail and Deck Building tests.
-- **Next** Test optional RecompLauncher Easy Setup and start with one verified event for both local and launcher trophies.
+- **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) with a verified Training win.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 
 [Full player roadmap](docs/ROADMAP.md)

@@ -40,7 +40,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified in development | Mouse confirm, back and scroll worked in the town menu and the Plains card detail screen. Keyboard input and a virtual controller also opened Training. The Controls menu can turn mouse navigation off. |
 | Verified in development | Mouse opened Deck Building and selected Edit. Mouse, keyboard and a virtual controller each opened card details and returned to the card menu. Imported data was used with the seven disc files locked and a disposable save. |
 | Planned | Implement and validate true 16:9 camera framing and menu layout. Verify remapping, upscaling, fast-forward and save states individually. |
-| Planned | Verify duel outcomes for built-in trophies and optional RecompAchievements. Evaluate optional RecompLauncher Easy Setup separately. |
+| Planned | Verify duel outcomes for built-in trophies and optional RecompAchievements. See the [24-trophy draft](TROPHY-IDEAS.md). Evaluate optional RecompLauncher Easy Setup separately. |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
 See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](WINDOWS-SETUP.md) for the current Alpha.

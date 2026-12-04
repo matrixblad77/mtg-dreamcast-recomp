@@ -116,3 +116,8 @@
 
 - The mouse passed Deck Building from imported data with the GDI and six tracks locked. It opened Deck Building and selected Edit. Mouse, keyboard and a virtual controller each navigated to Ardent Militia's card details and backed out to the card menu. The 40-card deck and the disposable save stayed unchanged.
 - Planned a compact local and launcher trophy set with regular progression and replayable challenges.
+
+## Windows install choices and trophy ideas
+
+- Documented the release ZIP in Explorer, PowerShell, Command Prompt and Git Bash, along with Git checkout and source ZIP routes. The three shell download and extraction tests produced the same Windows setup EXE.
+- Drafted 24 possible offline and launcher trophies, with most unlocked through regular play and a few replayable challenges.

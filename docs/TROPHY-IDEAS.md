@@ -1,0 +1,41 @@
+# Trophy ideas
+
+Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing.
+
+## What the examples suggest
+
+- Xbox 360's *Magic 2014* had **30 base achievements** and eight more in DLC. “Skilled Tactician” rewards solving a challenge and “Spellbook Complete” rewards developing one deck. Xbox announced up to 30 achievements for the later Xbox Live Arcade policy. [Xbox list](https://www.trueachievements.com/game/Magic-2014-Duels-of-the-Planeswalkers/achievements) · [Xbox Wire policy](https://news.xbox.com/en-us/2012/03/12/xbox-live-arcade-gamerscore-policy-change/)
+- PS3's *Magic 2014* has **22 listed trophies including expansion content**. PlayStation's trophy tiers give us Bronze, Silver and Gold for different milestones and a potential completion trophy. [PS3 list](https://www.playstationtrophies.org/game/magic-the-gathering-duels-of-the-planeswalkers-2014/trophies/) · [PlayStation trophy grades](https://www.playstation.com/en-us/support/games/how-to-earn-trophies-on-playstation--consoles/)
+- *Slay the Spire* lists **46 achievements on Steam** and **46 trophies on PS4**. The PS4 set uses “Eternal One” for completion. “Minimalist” is a focused deck-building challenge. Our deck challenge can reward a regular edited deck, with an easier bar. [Steam listing](https://store.steampowered.com/app/646570/Slay_the_Spire/) · [PS4 list](https://www.playstationtrophies.org/game/slay-the-spire/trophies/)
+- The existing Dreamcast RetroAchievements set has **100 base achievements**. Its named opponent and collection goals are useful ideas. The draft uses a few story duels and ordinary new-card pickups, with the full collection left out of the requirements. [Dreamcast set](https://retroachievements.org/game/6564)
+
+## Proposed names and unlocks
+
+| Tier | Name | Draft condition |
+|---|---|---|
+| Bronze | A Duelist's First Day | Finish a tutorial lesson. |
+| Bronze | Pick a Color | Choose a starter deck. |
+| Bronze | Mana on the Table | Play your first land in a regular duel. |
+| Bronze | The Spell Is Cast | Resolve your first nonland spell. |
+| Bronze | First Strike of the Journey | Deal combat damage to the opponent. |
+| Bronze | Practice Pays Off | Win a Training duel. |
+| Bronze | Paper and Plans | Save your first legal deck edit. |
+| Bronze | Room in the Binder | Obtain your first new card from a duel. |
+| Bronze | Outside the Gates | Reach the first campaign town after Magic Heart. |
+| Bronze | A Trial Answered | Win your first campaign duel. |
+| Silver | A Stone Awakens | Earn your first Mana Stone through ordinary play. |
+| Silver | Ready for Rematch | Win another Training duel against a different opponent, once replay is verified. |
+| Silver | A Deck of Your Own | Win a duel using a deck you edited. |
+| Silver | More Than One Color | Win a duel with a legal deck containing spells of two colors. |
+| Silver | Over Their Heads | Win a duel after dealing combat damage with a flying creature. |
+| Silver | The Right Reply | Win a duel after one of your spells removes an opposing creature. |
+| Silver | Safe Passage | Win a duel after blocking at least once. |
+| Silver | The Harkoon Trial | Win the Yeluk campaign fight against Harkoon. |
+| Silver | Color Scholar | Finish the available tutorial lessons. |
+| Gold | Stones Along the Way | Complete all verified Mana Stone progression milestones. |
+| Gold | A Journey's End | Finish the main campaign. |
+| Gold | Three Ways to Win | Win Training with three different single-color decks. |
+| Gold | Held the Line | Win a replayable duel after starting one of your turns at 5 life or less. |
+| Completion | Dreamcast Planeswalker | Earn the other 23 base trophies. |
+
+Use ordinary game progress for most unlocks. Challenges must be retryable. A missed scene, cut-off quest, inaccessible opponent, or one-time reward must have a reachable path before its trophy can go into the base set. Avoid rare drop grinds, online requirements and forced repeat playthroughs. Where the launcher has no completion tier, the completion event can still be represented as a normal achievement after both implementations are verified.
