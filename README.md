@@ -40,7 +40,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 ![Project dashboard with Windows Alpha milestones and checklist percentages](docs/assets/progress.svg)
 
-**Historical freeze checks: 3/3 passed (100%)** on the English source Alpha. This covers the three loading paths in the table and has no bearing on total game completion. The [roadmap and checklist definitions](docs/STATUS.md) track the current priorities, including the experimental import build that reached the automatic demo with the original image unavailable. The current release still uses GDI. Prebuilt Windows packaging, native overlays and PC settings are tracked on the same roadmap. See the [changelog](CHANGELOG.md) for recent changes.
+**Historical freeze checks: 3/3 passed (100%)** on the English source Alpha. This covers the three loading paths in the table and has no bearing on total game completion. The [roadmap and checklist definitions](docs/STATUS.md) track the current priorities, including the experimental import build that ran the automatic demo, reloaded a save and started Training with the original image unavailable. The current release still uses GDI. Prebuilt Windows packaging, native overlays and PC settings are tracked on the same roadmap. See the [changelog](CHANGELOG.md) for recent changes.
 
 ## Credits
 
