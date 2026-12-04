@@ -37,15 +37,15 @@
 <g transform="translate(509 223)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Game-data importer</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Prototype matched the full English disc.</text>
-<text x="16" y="74" fill="#f0c67b" font-size="13">In progress</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">One-time import and six-track verification passed.</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">Verified in Windows Sandbox</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
 <g transform="translate(27 334)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Disc independence</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Imported save round trip and clean rebuild passed.</text>
-<text x="16" y="74" fill="#f0c67b" font-size="13">Prototype verified</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Built and booted with all seven disc files unavailable.</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">Sandbox startup verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
 <g transform="translate(509 334)">
