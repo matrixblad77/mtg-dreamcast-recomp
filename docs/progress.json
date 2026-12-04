@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Sampled paths passed. Campaign coverage unmeasured."
+      "detail": "Owner completed a full Training match."
     },
     {
       "id": "freeze",
@@ -45,19 +45,19 @@
       "id": "import",
       "label": "Game-data importer",
       "status": "In progress",
-      "detail": "Map disc access and validate import contents."
+      "detail": "Prototype matched the full English disc."
     },
     {
       "id": "disc",
       "label": "Disc independence",
-      "status": "Planned",
-      "detail": "The current runtime reads the GDI and tracks."
+      "status": "Prototype verified",
+      "detail": "Title and demo ran from imported data."
     },
     {
       "id": "modules",
       "label": "Dynamic module support",
       "status": "Interpreter support",
-      "detail": "Native module checks passed",
+      "detail": "Modules verified with native dispatch",
       "required": [
         "DECK",
         "DUEL",
@@ -91,7 +91,7 @@
       "id": "achievements",
       "label": "RecompAchievements",
       "status": "Under investigation",
-      "detail": "Optional event integration is planned."
+      "detail": "Built-in trophies and optional integration."
     },
     {
       "id": "mods",

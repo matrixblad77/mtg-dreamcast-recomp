@@ -12,7 +12,9 @@ A Windows source Alpha of the 2001 Dreamcast game, using the English v1.2 fan tr
 
 The wizard builds the executable on your PC and requires the developer tools listed in the guide. A prebuilt player download and one-time data import are future milestones. Setup does not supply the game or the English patch. Use a legally obtained copy of the game.
 
-## What works today
+## What you can play today
+
+You can start a new game, pick a starter deck, save and return to town, edit a deck, and play Training. The project owner completed a full Training match without issues. Other players' reports are welcome, especially on different PCs and controllers. Campaign and wider compatibility testing are still in progress.
 
 | Alpha check | Observed result |
 |---|---|
@@ -22,14 +24,15 @@ The wizard builds the executable on your PC and requires the developer tools lis
 | Save and reload | Created a VMU save, chose a starter deck and reloaded into town on a fresh launch. |
 | Intro and deck names | Verified the Digiplanet animation and all five starting-deck colors. |
 
-Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 Super and 32 GB RAM. The project owner separately played Training and reported it worked well in limited testing. The campaign and other PCs have limited coverage. The current display preserves original 4:3. Dreamcomp provides window mode, internal render scaling and an in-game settings overlay.
+Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 Super and 32 GB RAM. The current display preserves original 4:3. Dreamcomp provides window mode, internal render scaling and an in-game settings overlay.
 
 ## Screenshots
 
 <table>
 <tr>
-<td><img src="assets/screenshots/deck-building.png" width="400" alt="Deck construction screen with the Edit action selected"><br>Deck Building reached the Edit menu.</td>
-<td><img src="assets/screenshots/attract-demo.png" width="400" alt="Automatic demo in its main phase with a land on the battlefield"><br>The no-input demo reached its main phase.</td>
+<td><img src="assets/screenshots/training.png" width="300" alt="Training match in the main phase with a Mountain on the battlefield"><br>Training match</td>
+<td><img src="assets/screenshots/town-menu.png" width="300" alt="Town menu with Deck Building, Card Collection, Training and Options"><br>Town menu</td>
+<td><img src="assets/screenshots/deck-building.png" width="300" alt="Deck construction screen with the Edit action selected"><br>Deck Building</td>
 </tr>
 </table>
 
@@ -37,7 +40,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 ![Project dashboard with Windows Alpha milestones and checklist percentages](docs/assets/progress.svg)
 
-**Historical freeze checks: 3/3 passed (100%)** on the English source Alpha. This covers the three loading paths in the table and has no bearing on total game completion. The [roadmap and checklist definitions](docs/STATUS.md) track the current priorities, including disc-independent import, prebuilt Windows packaging, native overlays and PC settings. See the [changelog](CHANGELOG.md) for recent changes.
+**Historical freeze checks: 3/3 passed (100%)** on the English source Alpha. This covers the three loading paths in the table and has no bearing on total game completion. The [roadmap and checklist definitions](docs/STATUS.md) track the current priorities, including the experimental import build that reached the automatic demo with the original image unavailable. The current release still uses GDI. Prebuilt Windows packaging, native overlays and PC settings are tracked on the same roadmap. See the [changelog](CHANGELOG.md) for recent changes.
 
 ## Credits
 

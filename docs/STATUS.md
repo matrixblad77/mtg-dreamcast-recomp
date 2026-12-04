@@ -19,13 +19,13 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Status | Milestone |
 |---|---|
 | Verified on one Windows PC | Source Alpha boots, title menu responds, a new VMU persists across launches, and the three historical freezes pass regression checks. |
-| Verified on one Windows PC | Windows setup preview 2 built the Alpha from a fresh folder using the wizard’s build script. The project owner separately reported successful limited Training play. |
-| In progress | Mapped the runtime disc interfaces and tested a read-only prototype to verify track layout and file integrity. Next compare imported reads against the disc-backed runtime. |
-| Upcoming | Add one-time import, then verify offline launch and rebuild with the source GDI unavailable. Keep the current image-backed launch available during testing. |
+| Verified on one Windows PC | Windows setup preview 2 built the Alpha from a fresh folder using the wizard’s build script. The project owner separately completed an entire Training match without issues. |
+| In progress | An experimental reader matched the full English GDI and reached the title screen and playable automatic demo with the originals unavailable. |
+| Upcoming | Verify imported save/reload, Training and other data paths. Test a clean rebuild from imported data and integrate import into setup before a player release. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |
-| Planned | Verify duel outcomes as achievement events for optional RecompAchievements. Evaluate optional RecompLauncher Easy Setup separately. |
+| Planned | Verify duel outcomes for built-in trophies and optional RecompAchievements. Evaluate optional RecompLauncher Easy Setup separately. |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
 See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](WINDOWS-SETUP.md) for the current Alpha.

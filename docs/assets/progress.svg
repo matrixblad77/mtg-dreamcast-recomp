@@ -21,7 +21,7 @@
 <g transform="translate(509 112)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Gameplay coverage</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Sampled paths passed. Campaign coverage unmeasured.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Owner completed a full Training match.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Partially verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
@@ -37,21 +37,21 @@
 <g transform="translate(509 223)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Game-data importer</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Map disc access and validate import contents.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Prototype matched the full English disc.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">In progress</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
 <g transform="translate(27 334)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Disc independence</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">The current runtime reads the GDI and tracks.</text>
-<text x="16" y="74" fill="#f0c67b" font-size="13">Planned</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Title and demo ran from imported data.</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">Prototype verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
 <g transform="translate(509 334)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Dynamic module support</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Native module checks passed</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Modules verified with native dispatch</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Interpreter support</text>
 <text x="448" y="74" text-anchor="end" fill="#a6eed6" font-size="13" font-weight="bold">0/7 · 0%</text>
 <rect x="16" y="82" width="432" height="4" rx="2" fill="#3f5066"/>
@@ -81,7 +81,7 @@
 <g transform="translate(509 556)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">RecompAchievements</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Optional event integration is planned.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Built-in trophies and optional integration.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Under investigation</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
