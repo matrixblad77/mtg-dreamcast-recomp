@@ -32,7 +32,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | The same portable ZIP opened a game window from imported data with the GDI and six tracks locked. Startup reached 1,024 frames with clean audio at 15% volume. |
 | Ready to test | A separate Windows PC without developer tools still needs to run the portable ZIP. The new test checks Start Game, locked disc files and a disposable save. |
 | Verified on one Windows PC | The local portable development ZIP created its first verified import and opened the game window with the GDI and six tracks locked. Its repeat import left the existing copy in place. |
-| Upcoming | Verify that a portable ZIP update preserves game data, saves and settings. Broader campaign and tutorial coverage remains open. |
+| Verified on one Windows PC | Replacing the player-only ZIP with the import-capable ZIP kept the verified import, reloaded the same disposable save and preserved settings with the GDI and tracks locked. Both ZIPs used the same executable. |
+| Upcoming | Check a separate Windows PC and future updates that change the executable. Broader campaign and tutorial coverage remains open. |
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Planned | Validate controls, remapping and settings persistence, then true 16:9. Assess upscaling, fast-forward and save states individually. |
