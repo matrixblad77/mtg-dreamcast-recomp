@@ -1,13 +1,13 @@
 # Trophy ideas
 
-Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing.
+Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The game result field and both unlock paths are still open.
 
 ## What the examples suggest
 
 - Xbox 360's *Magic 2014* had **30 base achievements** and eight more in DLC. “Skilled Tactician” rewards solving a challenge and “Spellbook Complete” rewards developing one deck. Xbox announced up to 30 achievements for the later Xbox Live Arcade policy. [Xbox list](https://www.trueachievements.com/game/Magic-2014-Duels-of-the-Planeswalkers/achievements) · [Xbox Wire policy](https://news.xbox.com/en-us/2012/03/12/xbox-live-arcade-gamerscore-policy-change/)
 - PS3's *Magic 2014* has **22 listed trophies including expansion content**. PlayStation's trophy tiers give us Bronze, Silver and Gold for different milestones and a potential completion trophy. [PS3 list](https://www.playstationtrophies.org/game/magic-the-gathering-duels-of-the-planeswalkers-2014/trophies/) · [PlayStation trophy grades](https://www.playstation.com/en-us/support/games/how-to-earn-trophies-on-playstation--consoles/)
 - *Slay the Spire* lists **46 achievements on Steam** and **46 trophies on PS4**. The PS4 set uses “Eternal One” for completion. “Minimalist” is a focused deck-building challenge. Our deck challenge can reward a regular edited deck, with an easier bar. [Steam listing](https://store.steampowered.com/app/646570/Slay_the_Spire/) · [PS4 list](https://www.playstationtrophies.org/game/slay-the-spire/trophies/)
-- The existing Dreamcast RetroAchievements set has **100 base achievements**. Its named opponent and collection goals are useful ideas. The draft uses a few story duels and ordinary new-card pickups, with the full collection left out of the requirements. [Dreamcast set](https://retroachievements.org/game/6564)
+- The existing Dreamcast RetroAchievements set has **100 base achievements**. Its named-opponent goals and entries like “Collection: Tornell Starter” are useful ideas. The draft uses a few story duels and ordinary new-card pickups, with the full collection left out of the requirements. [Dreamcast set](https://retroachievements.org/game/6564)
 
 ## Proposed names and unlocks
 
