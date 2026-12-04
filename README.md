@@ -4,15 +4,13 @@ A native Windows source Alpha for the English-patched Dreamcast game. The projec
 
 [Download the source Alpha](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/tag/v0.1.0-alpha.1) · [Windows install and build guide](docs/ALPHA.md) · [Report a bug](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/issues/new/choose)
 
-## Can I download an EXE?
+## Install and run
 
-The current download is source-only. The executable contains translated code generated from the supplied disc, so the release provides the original port source and instructions to generate it locally. After building, use the launch command in the guide, or run `build\game\magic-the-gathering-recomp.exe` to open the launcher. Select the English v1.2 `.gdi` descriptor and keep its track files beside it. The game reads that image during play.
+1. Extract the entire **Windows Setup ZIP** to a writable folder.
+2. Open `MTG-Alpha-Setup.exe` and choose your own English-patched v1.2 `.gdi` file.
+3. Select **Build game**, then **Open launcher** when the build finishes. The [setup guide](docs/WINDOWS-SETUP.md) lists the required Windows tools and explains how to prepare a Japanese disc with the external patcher.
 
-## Guided Windows setup
-
-[Download the Windows setup ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip). See the [Windows setup wizard preview](docs/WINDOWS-SETUP.md) for a graphical way to choose the GDI and start the build.
-
-[Download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp-alpha/archive/refs/heads/main.zip) for the setup script. After installing the tools in the guide, pass the script your English v1.2 GDI in the x64 Visual Studio developer PowerShell. It builds the executable and opens the launcher. The tagged Alpha ZIP also supports the manual build steps.
+The setup EXE builds the game from your disc. The GDI and tracks stay together and available during play. The manual build is also supported. RecompLauncher Easy Setup is a planned third route.
 
 ## Verified progress
 
@@ -26,7 +24,7 @@ The current download is source-only. The executable contains translated code gen
 | New save and reload | Chose a starting deck, wrote the VMU and reopened the saved town in a fresh process. |
 | Intro and starter labels | Verified the Digiplanet logo and all five starter-deck color names. |
 
-Test system: Windows 10 Pro 64-bit build 19045, Intel Core i5-7600K, GeForce RTX 2080 Super, 32 GB RAM. Gameplay checks used the English-patched GDI and isolated VMU copies. A full campaign and other systems still need testing.
+Test system: Windows 10 Pro 64-bit build 19045, Intel Core i5-7600K, GeForce RTX 2080 Super, 32 GB RAM. The owner separately played Training and reported it worked well in limited personal testing. Scripted gameplay checks used the English-patched GDI and isolated VMU copies. A full campaign and other systems still need testing.
 
 ## Settings and planned work
 
