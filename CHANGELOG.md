@@ -130,3 +130,8 @@
 
 - Renamed the public repository to `mtg-dreamcast-recomp`. Both the new download URL and the old redirect returned the same verified Alpha installer ZIP. Release tags continue to identify the testing stage and version.
 - Put first-time setup and versioned downloads near the top of the public README. Recorded the graphics test order and the planned corner trophy badge and chime.
+
+## Second-PC test preparation and graphics capability
+
+- Prepared a one-step first-import and startup test for a second Windows PC. The test uses a disposable profile, with the original disc files locked after import. Independent hardware qualification is still open.
+- Queried the graphics card and found 2×, 4× and 8× support for the tested color and depth attachments on the RTX 2080 Super. The result helps scope the upcoming anti-aliasing work.

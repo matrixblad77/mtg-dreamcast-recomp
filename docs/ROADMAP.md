@@ -13,6 +13,6 @@
 ## Later
 
 1. **True widescreen.** Resume once a camera change shows more of the scene without stretching menus or card text. Verify 16:9 first, then 16:10 and 21:9 separately. Keep original 4:3 available.
-2. **Graphics quality.** Check internal render scale and 2×/4× anti-aliasing first. Evaluate 8×/16× where the hardware and renderer support them. Prototype FSR 1 and check card text, menus and subtitles. Evaluate DLSS Super Resolution once suitable motion and depth data are available.
+2. **Graphics quality.** Check internal render scale and 2×/4× anti-aliasing first. The test RTX 2080 Super reports 2×, 4× and 8× support for the tested attachments. Keep 16× as an option only on compatible hardware after renderer validation. Prototype FSR 1 and check card text, menus and subtitles. Evaluate DLSS Super Resolution once suitable motion and depth data are available.
 3. **More game coverage and native modules.** Verify more campaign fights, tutorials and card effects as features change. Translate disc-loaded modules and check them individually.
 4. **Deck sharing and English polish.** Start with decks made from existing cards. Review translation changes in-game, preserve the fan translation baseline, and investigate card, art and booster mods after the formats are understood.
