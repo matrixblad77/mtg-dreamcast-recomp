@@ -37,6 +37,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Ship a prebuilt portable Windows ZIP and evaluate an installer with the same data import. |
 | Verified on one Windows PC | With imported data and the disc files locked, original 4:3 kept town menus and the Plains Card Text panel readable. Forcing 16:9 stretched the picture. The supported fullscreen fallback keeps the original proportions with side bars. |
+| Verified in development | Mouse confirm, back and scroll worked in the town menu and the Plains card detail screen. Keyboard input and a virtual controller also opened Training. The Controls menu can turn mouse navigation off. |
 | Planned | Implement and validate true 16:9 camera framing and menu layout. Verify remapping, upscaling, fast-forward and save states individually. |
 | Planned | Verify duel outcomes for built-in trophies and optional RecompAchievements. Evaluate optional RecompLauncher Easy Setup separately. |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
