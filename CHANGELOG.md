@@ -35,3 +35,7 @@
 ## Imported new-save round trip
 
 - Created a new save in the experimental imported-data build, confirmed the starter deck and reloaded the same save in a fresh process. The original disc files were unavailable for both runs. The current public Alpha still uses GDI.
+
+## Clean rebuild from imported data
+
+- The experimental package passed SHA-256 verification on all six tracks. Dreamcomp then rebuilt the Windows executable from scratch using game data from the package alone. The original image and tracks were unavailable throughout. The public Alpha still uses GDI.
