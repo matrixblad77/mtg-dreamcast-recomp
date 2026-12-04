@@ -3,12 +3,12 @@
 ## Now
 
 1. **Easy standalone setup.** Finish checking the prebuilt Windows ZIP on a second PC. A player supplies their English-patched GDI and its six tracks once. The imported copy, saves and settings stay outside the replaceable player folder.
-2. **Mouse and keyboard.** Mouse confirm, back and scroll have passed development checks in town and card details. Check the same controls in deck editing, then plan remapping and pointer selection. Keep keyboard and controller support.
+2. **Mouse and keyboard.** Mouse confirm, back and scroll have passed development checks in town, Deck Building and card details. Plan remapping and pointer selection while keeping keyboard and controller support.
 
 ## Next
 
 1. **Optional RecompLauncher Easy Setup.** Use the same prebuilt player and local importer. Verify that setup can see all six tracks beside the GDI and that updates preserve saves. Standalone Dreamcomp launch stays available. [Easy Setup SDK guide](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
-2. **Local trophies and Recomp Achievements.** Confirm a real duel win, then use that one event for a local trophy and the optional launcher integration. Make local trophies work offline. RecompLauncher achievements are in open beta for signed-in players of supported games. This port's trophy lists are planned. [RecompLauncher open beta release](https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1)
+2. **Local trophies and Recomp Achievements.** Confirm a real duel win, then use that one event for a local trophy and the optional launcher integration. Keep the main set small and finishable in regular play, with a few replayable challenges and no permanently missable trophies. Make local trophies work offline. RecompLauncher achievements are in open beta for signed-in players of supported games. This port's trophy lists are planned. [RecompLauncher open beta release](https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1)
 
 ## Later
 
