@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Source setup verified",
-      "detail": "Setup builds locally. A player ZIP is planned."
+      "detail": "Development setup verifies packages and GDI."
     },
     {
       "id": "display",
