@@ -79,19 +79,19 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "4:3 verified. True 16:9 is still in development."
+      "detail": "4:3 and optional Stretch tested. True wide paused."
     },
     {
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Overlay navigation tested. Rebinding needs checks."
+      "detail": "Keyboard works in-game. Mouse mapping is planned."
     },
     {
       "id": "achievements",
       "label": "RecompAchievements",
       "status": "Under investigation",
-      "detail": "Built-in trophies and optional integration."
+      "detail": "Offline trophies plus optional launcher unlocks."
     },
     {
       "id": "mods",
