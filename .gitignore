@@ -1,0 +1,59 @@
+# Local game images and disc tracks
+*.gdi
+*.cue
+*.chd
+*.cdi
+*.iso
+*.bin
+*.raw
+
+# Game dumps / extracted resources
+IP.BIN
+1ST_READ.BIN
+extracted/
+disc-dump/
+romfs/
+assets-dump/
+texture-dump/
+*.dcp
+*.vmu
+*.sav
+
+# Generated game-derived code / build output
+build/
+out/
+gen/
+*.generated.cpp
+*.reloc.cpp
+
+# Local-only translation material derived from the game
+private-translation/
+translation-dumps/
+*.strings.csv
+*.strings.tsv
+*.strings.jsonl
+
+# Local user configuration and logs
+.env
+.env.*
+*.log
+CLAUDE.local.md
+.local/
+
+# Personal setup notes; never publish
+LOCAL-SETUP-PRIVATE.md
+
+
+# dreamcomp local setup and generated port data
+.dreamcomp/
+game/extracted/
+game/suggested.toml
+build*/
+shots/
+traces/
+*.ppm
+*.PVR
+*.DAT
+*.vmi
+*.vms
+.regress/
