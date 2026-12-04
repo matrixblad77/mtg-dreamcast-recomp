@@ -72,3 +72,8 @@
 ## Traced Training audio replay
 
 - Repeated the match from imported data at normal speed with audio tracing on. The original disc files were locked throughout. The replay reached Cards Obtained and recorded zero guest traps, audio drops or audio underruns. The earlier drops did not recur and their timing remains unknown.
+
+## Campaign and tutorial from imported data
+
+- The Yeluk campaign duel against Harkoon reached a loss and the rewards screen in an accelerated, muted run.
+- The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks used imported data with the original disc files locked and ended with zero guest traps and zero save writes.

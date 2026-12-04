@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Training replay passed with audio tracing."
+      "detail": "Yeluk duel and first tutorial video verified."
     },
     {
       "id": "freeze",
@@ -50,8 +50,8 @@
     {
       "id": "disc",
       "label": "Disc independence",
-      "status": "Startup and Training verified",
-      "detail": "Boot and a full duel with source files locked."
+      "status": "Startup, duels and video verified",
+      "detail": "Boot, duels and video with source files locked."
     },
     {
       "id": "modules",
