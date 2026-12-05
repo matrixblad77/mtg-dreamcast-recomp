@@ -51,3 +51,7 @@ See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup g
 See the [Now, Next and Later plan](ROADMAP.md) for setup, controls, both trophy tracks, widescreen and modding.
 
 The development build also passed a separate **Stretch** setting check. Keep proportions remains the default. True widescreen is paused while easier setup, controls and trophies take priority.
+
+## Graphical first import
+
+The private Windows x64 wizard verified an English v1.2 import, opened Dreamcomp on the verified copy, and remembered the import after reopening. The development engine without linked game code rendered with the original seven files locked, but did not meet the startup time limit. The downloadable source Alpha remains the available version.
