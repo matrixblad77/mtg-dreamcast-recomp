@@ -54,4 +54,4 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 
 ## Graphical first import
 
-The private Windows x64 wizard verified an English v1.2 import, opened Dreamcomp on the verified copy, and remembered the import after reopening. The development engine without linked game code rendered with the original seven files locked, but did not meet the startup time limit. The downloadable source Alpha remains the available version.
+The private Windows x64 wizard verified an English v1.2 import, opened Dreamcomp on the verified copy, and remembered the import after reopening. A new prototype built the game executable on the development PC from the imported copy. Dreamcomp opened the Vulkan window and ran 1,024 startup frames with the GDI and six tracks locked. The prototype still needs installed developer libraries and wizard integration. The downloadable source Alpha remains the available version.

@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Compiler-free startup verified",
-      "detail": "Independent startup passed. GUI import prototyped."
+      "detail": "Independent startup passed. Local first-run build prototyped."
     },
     {
       "id": "display",
