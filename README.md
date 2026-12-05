@@ -13,7 +13,7 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 | **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
-| **Compiler-free portable player** | In development. The current download builds the game on your PC. |
+| **Compiler-free portable player** | Qualified for first import and startup on a second Windows PC. The public download builds on your PC. |
 
 Keep the English v1.2 GDI and its six tracks together. Choose **Build game**, then **Open launcher**. See the [build requirements and Japanese-disc patching steps](docs/WINDOWS-SETUP.md). New tested packages will appear on [GitHub Releases](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) with their own version and notes.
 
@@ -53,7 +53,7 @@ Keep the original 4:3 shape. Start at **Original** resolution and try **2×** in
 
 ## What’s next
 
-- **Now** Finish portable setup checks and plan mouse remapping after successful town, card detail and Deck Building tests.
+- **Now** Resolve distribution for the independently qualified Windows player and continue mouse remapping.
 - **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) by connecting the verified Training win to the first unlock.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 

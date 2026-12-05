@@ -39,7 +39,7 @@ Use the built-in Dreamcomp launcher. Keep the development interpreter enabled fo
 
 ## Test coverage and known issues
 
-Owner test system was Windows 10 Pro 64-bit (build 19045), Core i5-7600K, GeForce RTX 2080 Super, 32 GB RAM. Native tests exercised the title menu, new VMU creation and reload, Deck Building, Training, and the automatic demo. The owner separately reported testing multiple modes, settings, and navigation without another loading freeze. The Digiplanet video was checked at three previously corrupted frames. These checks cover the recorded routes. A full campaign, additional hardware, Japanese builds, disc-independent import, and native compilation of every overlay remain open.
+Owner test system was Windows 10 Pro 64-bit (build 19045), Core i5-7600K, GeForce RTX 2080 Super, 32 GB RAM. Native tests exercised the title menu, new VMU creation and reload, Deck Building, Training, and the automatic demo. The owner separately reported testing multiple modes, settings, and navigation without another loading freeze. The Digiplanet video was checked at three previously corrupted frames. These checks cover the recorded routes. A full campaign, broader hardware coverage, Japanese builds, and native compilation of every overlay remain open.
 
 Before filing a bug, record the source revision, Windows and GPU model, game version, exact menu or card, and whether the issue repeats. Use the local gameplay capture script for repeatable captures. Share a short redacted log excerpt. Keep disc data, save images, captured game art, and personal paths out of public reports.
 

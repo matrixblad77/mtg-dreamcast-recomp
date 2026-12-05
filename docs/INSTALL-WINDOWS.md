@@ -61,7 +61,7 @@ You can also [download the current source ZIP](https://github.com/matrixblad77/m
 
 ## Compiler-free player
 
-A separate prebuilt player ZIP with one-time import is in development. Local tests covered first-time import, launch, and ZIP replacement. A private test kit is ready to run first import and start the game from the local copy on a second Windows PC. Independent hardware qualification and public player packaging remain open. The currently downloadable `MTG-Alpha-Setup.exe` is the build wizard. [Alpha release assets](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1)
+On a separate compiler-free Windows 11 PC, first import and game-window startup passed with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. The Windows player is still a private candidate. The native executable contains copied bytes from the patched game and redistribution clearance is unresolved. The public Alpha download remains the source-build setup.
 
 ## First session
 

@@ -44,8 +44,8 @@
     {
       "id": "import",
       "label": "Game-data importer",
-      "status": "Verified in Windows Sandbox",
-      "detail": "One-time import and six-track verification passed."
+      "status": "Verified on independent Windows 11 PC",
+      "detail": "First import passed on Windows 11 and Radeon."
     },
     {
       "id": "disc",
@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Compiler-free startup verified",
-      "detail": "ZIP replacement kept game data, saves and settings."
+      "detail": "Independent 1,024-frame startup passed."
     },
     {
       "id": "display",
