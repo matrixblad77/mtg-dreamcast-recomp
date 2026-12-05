@@ -2,7 +2,7 @@
 
 ## Now
 
-1. **Easy standalone setup.** Independent Windows 11 first import and locked-disc startup passed. The graphical import prototype passed first import. Measure and improve the runtime that starts from the owner's files without bundled game code. Then validate an update between different player versions with saves intact and publish a versioned prerelease.
+1. **Easy standalone setup.** Independent Windows 11 first import and locked-disc startup passed. The graphical import prototype passed first import. Make the new local native build work without installed developer libraries, integrate it with the wizard, and check it on a clean Windows PC. Then validate an update between different player versions with saves intact and publish a versioned prerelease.
 2. **Mouse and keyboard.** Mouse confirm, back and scroll have passed development checks in town, Deck Building and card details. Plan remapping and pointer selection while keeping keyboard and controller support.
 
 ## Next

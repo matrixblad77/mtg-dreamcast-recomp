@@ -147,3 +147,7 @@ The Windows player is still a private candidate. The native executable contains 
 The private x64 setup EXE opened the Windows picker, imported and verified the English v1.2 six-track set, opened Dreamcomp on the verified copy, and remembered the import after reopening. An engine with no linked translated game object rendered from imported data with the original files locked and exceeded the 1,024-frame run's time limit. The public release remains the source Alpha.
 
 Added the [English translation patching guide](docs/INSTALL-ENGLISH-TRANSLATION.md) and the [source acquisition guide](docs/INSTALL-SOURCE.md) for Git, GitHub Desktop and source ZIP users.
+
+## Local native build prototype
+
+The Windows build prototype generates the game executable locally using an imported copy and prebuilt engine files. On the development PC it opened the game and ran 1,024 startup frames with the GDI and six tracks locked, with zero guest traps or save writes. It currently uses installed developer libraries. The [Windows setup guide](docs/WINDOWS-SETUP.md) describes the available source Alpha.
