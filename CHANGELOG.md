@@ -59,7 +59,7 @@
 ## Clean Windows Sandbox verification
 
 - Set up the build tools in a fresh Windows 10 Sandbox and built the game from a new source folder. Setup verified all six imported tracks and completed the build while the GDI and tracks were unavailable.
-- The runtime checks resumed in the same guest after the build. Dreamcomp opened the imported selection, the game completed a 300-frame startup with zero traps, and the GDI fallback reopened after the disc files were unlocked. Testing on a separate physical Windows PC remains open.
+- The runtime checks resumed in the same guest after the build. Dreamcomp opened the imported selection, the game completed a 300-frame startup with zero traps, and the GDI fallback reopened after the disc files were unlocked. At that point the separate hardware test was still pending.
 
 ## Full Training duel from imported data
 
@@ -89,7 +89,7 @@
 
 ## Second-PC test preparation
 
-- Prepared a portable-player test for a second Windows PC without developer tools. The project PC rehearsal opened the game from the launcher's Start Game button using the imported copy. All seven source files were locked. It reached 1,024 frames with zero guest traps and zero save writes. The second-PC run is pending.
+- Prepared a portable-player test for a second Windows PC without developer tools. The project PC rehearsal opened the game from the launcher's Start Game button using the imported copy. All seven source files were locked. It reached 1,024 frames with zero guest traps and zero save writes. The later qualification is recorded below.
 
 ## First-time portable import
 
@@ -133,5 +133,11 @@
 
 ## Second-PC test preparation and graphics capability
 
-- Prepared a one-step first-import and startup test for a second Windows PC. The test uses a disposable profile, with the original disc files locked after import. Independent hardware qualification is still open.
+- Prepared a one-step first-import and startup test for a second Windows PC. The test uses a disposable profile, with the original disc files locked after import. The later qualification is recorded below.
 - Queried the graphics card and found 2×, 4× and 8× support for the tested color and depth attachments on the RTX 2080 Super. The result helps scope the upcoming anti-aliasing work.
+
+## Independent Windows 11 player qualification
+
+On a separate compiler-free Windows 11 PC, first import and game-window startup passed with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open.
+
+The Windows player is still a private candidate. The native executable contains copied bytes from the patched game and redistribution clearance is unresolved. The public Alpha download remains the source-build setup.
