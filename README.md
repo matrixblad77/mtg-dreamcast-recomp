@@ -8,6 +8,8 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 
 ## Install on Windows
 
+[Prepare your English v1.2 disc](docs/INSTALL-ENGLISH-TRANSLATION.md) · [Git, GitHub Desktop, source ZIP and developer guide](docs/INSTALL-SOURCE.md)
+
 | Method | Start here |
 |---|---|
 | **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |

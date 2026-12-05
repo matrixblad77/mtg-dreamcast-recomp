@@ -63,6 +63,10 @@ You can also [download the current source ZIP](https://github.com/matrixblad77/m
 
 On a separate compiler-free Windows 11 PC, first import and game-window startup passed with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. The Windows player is still a private candidate. The native executable contains copied bytes from the patched game and redistribution clearance is unresolved. The public Alpha download remains the source-build setup.
 
+## Graphical player under development
+
+The new setup EXE opens the Windows GDI picker, checks the six files, and offers a separate file picker for a missing track. The importer verifies the English boot data, copies the tracks, and verifies the new local package before making it available. The intended install is to extract the full player ZIP and double-click the setup EXE. Game data, settings and the save card live outside the ZIP in a separate per-user folder so replacing the player can preserve them. The prototype is private. For the available download, use the source Alpha above. [Prepare English v1.2 files](INSTALL-ENGLISH-TRANSLATION.md)
+
 ## First session
 
 Start with the original 4:3 shape. In Dreamcomp Graphics, Resolution **Original** is the baseline. Try **2×** internal resolution if the game has performance to spare. This controls rendering inside the game. Use the window or fullscreen setting to change where it is displayed.
