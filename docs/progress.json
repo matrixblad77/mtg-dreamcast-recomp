@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Alpha",
-  "updated": "2026-12-04",
+  "updated": "2026-12-10",
   "areas": [
     {
       "id": "core",
@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Compiler-free startup verified",
-      "detail": "Independent startup passed. Local first-run build prototyped."
+      "status": "Bundled build passed in Sandbox",
+      "detail": "Built and booted offline from a verified import."
     },
     {
       "id": "display",

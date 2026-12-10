@@ -15,7 +15,7 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 | **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
-| **Compiler-free portable player** | Qualified for first import and startup on a second Windows PC. The public download builds on your PC. |
+| **Portable player in development** | The bundled local build and startup passed in a clean offline Windows Sandbox. Setup Preview 2 is the available download and uses the developer tools in the setup guide. |
 
 Keep the English v1.2 GDI and its six tracks together. Choose **Build game**, then **Open launcher**. See the [build requirements and Japanese-disc patching steps](docs/WINDOWS-SETUP.md). New tested packages will appear on [GitHub Releases](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) with their own version and notes.
 

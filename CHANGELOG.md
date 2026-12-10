@@ -151,3 +151,7 @@ Added the [English translation patching guide](docs/INSTALL-ENGLISH-TRANSLATION.
 ## Local native build prototype
 
 The Windows build prototype generates the game executable locally using an imported copy and prebuilt engine files. On the development PC it opened the game and ran 1,024 startup frames with the GDI and six tracks locked, with zero guest traps or save writes. It currently uses installed developer libraries. The [Windows setup guide](docs/WINDOWS-SETUP.md) describes the available source Alpha.
+
+## Clean offline bundled Windows build
+
+In a clean offline Windows Sandbox the development candidate imported and verified the disc, generated and retained the game's C++ locally, and built and started the player using its bundled tools. It completed 300 startup frames with the selected GDI and all six tracks locked and recorded zero game-code traps. The graphical click-through and release package review remain open. The public download remains the source-build preview.

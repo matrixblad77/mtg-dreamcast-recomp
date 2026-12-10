@@ -54,4 +54,4 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 
 ## Graphical first import
 
-The private Windows x64 wizard verified an English v1.2 import, opened Dreamcomp on the verified copy, and remembered the import after reopening. A new prototype built the game executable on the development PC from the imported copy. Dreamcomp opened the Vulkan window and ran 1,024 startup frames with the GDI and six tracks locked. The prototype still needs installed developer libraries and wizard integration. The downloadable source Alpha remains the available version.
+The Windows x64 prototype verified graphical import in development. A newer candidate used its bundled tools in a clean offline Windows Sandbox to import, generate and build the game locally. The generated C++ was kept on that machine and the executable ran 300 startup frames with the selected GDI and all six tracks locked. The clean test exercised the same import and build operations as the wizard. A full graphical run of this candidate and release package review remain open. The current download is the source-build Alpha.
