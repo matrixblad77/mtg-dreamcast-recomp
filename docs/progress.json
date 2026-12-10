@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · Windows Alpha",
+  "subtitle": "Dreamcast recompilation Â· Windows Alpha",
   "updated": "2026-12-10",
   "areas": [
     {
@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows Player Preview released",
-      "detail": "Windows 10 passed. Exact Win11 GPU test pending."
+      "detail": "Alpha 2 shipped. Win11 GPU check pending."
     },
     {
       "id": "display",
