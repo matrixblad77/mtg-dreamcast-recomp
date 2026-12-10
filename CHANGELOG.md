@@ -167,3 +167,7 @@ The setup now uses plain-language buttons and hover hints. The local Windows x64
 ## Source rebuild and clean Windows setup check
 
 The first independent rebuild caught a missing FreeType configuration file in the source archive. The corrected archive built successfully, and the rebuilt game passed 300 startup frames from imported data with the disc files locked. The exact review ZIP passed graphical import, build and reopen in an offline Windows Sandbox. Rendered gameplay in a clean hardware Vulkan environment remains open.
+
+## Windows Player Preview 0.1.0-alpha.2
+
+Published the graphical Windows setup with bundled build tools for a one-time import and local native build. Windows 10 graphical startup and an independent source rebuild passed. Independent hardware Vulkan testing of this exact ZIP on Windows 11 remains open. Setup Preview 2 is still available. [Release and installation steps](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2)

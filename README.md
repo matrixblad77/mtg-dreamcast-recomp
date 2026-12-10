@@ -2,9 +2,9 @@
 
 A community Windows port of the 2001 Dreamcast game. Bring your own game disc and use the English v1.2 fan translation for the supported build.
 
-**Alpha testing · v0.1.0-alpha.1 · Windows x64**
+**Alpha testing · v0.1.0-alpha.2 · Windows x64**
 
-[**Download Windows Setup Preview 2**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+[**Download Windows Player Preview**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 ## Install on Windows
 
@@ -12,12 +12,12 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 
 | Method | Start here |
 |---|---|
-| **Windows setup EXE** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip), extract the ZIP, and open `MTG-Alpha-Setup.exe`. |
+| **Windows player setup EXE** | [Download Alpha 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
+| **Previous Windows setup** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) and open `MTG-Alpha-Setup.exe` to use the earlier source-build workflow. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
-| **Portable player in development** | The bundled local build and startup passed in a clean offline Windows Sandbox. Setup Preview 2 is the available download and uses the developer tools in the setup guide. |
 
-Keep the English v1.2 GDI and its six tracks together. Choose **Build game**, then **Open launcher**. See the [build requirements and Japanese-disc patching steps](docs/WINDOWS-SETUP.md). New tested packages will appear on [GitHub Releases](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) with their own version and notes.
+For Alpha 2, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. A Vulkan-capable graphics driver is required. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) for test results and known limits.
 
 ## What you can play today
 
@@ -55,7 +55,7 @@ Keep the original 4:3 shape. Start at **Original** resolution and try **2×** in
 
 ## What’s next
 
-- **Now** Resolve distribution for the independently qualified Windows player and continue mouse remapping.
+- **Now** Collect Windows Player Preview feedback, verify this release on more GPUs, and continue mouse remapping.
 - **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) by connecting the verified Training win to the first unlock.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 
