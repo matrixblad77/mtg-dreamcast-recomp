@@ -207,3 +207,7 @@ The Windows development build saves keyboard and controller mappings through Dre
 ## Development mouse remapping and sensitivity
 
 The Windows 10 development test saved a right-click Confirm mapping and 200% wheel sensitivity through Dreamcomp. Two half-detent SDL wheel events selected Training, and the remapped right click entered its dialogue. The copied VMU stayed unchanged, with zero guest traps or VMU writes. The tested mouse feature is menu navigation.
+
+## Windows Player Preview v0.2.0-alpha.3 released
+
+Published the reviewed Windows x64 ZIP with keyboard and controller remapping, adjustable hold-to-fast-forward, and mouse remapping with wheel sensitivity. The previous Alpha remains available. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.3)

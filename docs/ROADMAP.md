@@ -22,7 +22,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone release.** The bundled v0.2.0-alpha.2 player is available with verified build progress. Keep Windows 11 testing deferred.
+3. **Standalone release.** The bundled v0.2.0-alpha.3 player is available with remapping, fast-forward and wheel sensitivity. Keep Windows 11 testing deferred.
 
 ## Next
 
