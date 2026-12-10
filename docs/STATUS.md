@@ -80,4 +80,6 @@ The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official Eng
 
 ## Build progress on a fresh profile
 
-On Windows 10, a fresh profile imported a complete English v1.2 test GDI, then the new setup’s Build game button ran the bundled compiler. The animated bar showed all three steps and remained responsive during 262 seconds of compilation. Setup cleared the bar at completion and opened Dreamcomp from the imported package. The v0.2.0-alpha.2 review ZIP contains the tested wizard. The current public download remains v0.2.0-alpha.1.
+On Windows 10, a fresh profile imported a complete English v1.2 test GDI, then the new setup’s Build game button ran the bundled compiler. The animated bar showed all three steps and remained responsive during 262 seconds of compilation. Setup cleared the bar at completion and opened Dreamcomp from the imported package. The v0.2.0-alpha.2 review ZIP contains the tested wizard. [v0.2.0-alpha.2 is available as a prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2). v0.2.0-alpha.1 remains available.
+
+See the [beta criteria and release naming](ROADMAP.md#from-alpha-to-beta).
