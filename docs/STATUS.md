@@ -93,3 +93,7 @@ The Windows development build saves keyboard and controller mappings through Dre
 The Windows 10 development test saved a right-click Confirm mapping and 200% wheel sensitivity through Dreamcomp. Two half-detent SDL wheel events selected Training, and the remapped right click entered its dialogue. The copied VMU stayed unchanged, with zero guest traps or VMU writes. The tested mouse feature is menu navigation.
 
 [Windows Player Preview v0.2.0-alpha.3](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.3) includes the tested controls changes. Windows 11 testing is deferred.
+
+## First 16:9 development result
+
+A Windows 10 development build displayed additional Training battlefield on both sides while keeping the cards and interface at their original proportions. The title and town menus retained centered 4:3 framing. The prototype covers a measured Training battlefield. Other battlefields, visual effects and transitions need additional checks before 16:9 appears in the player settings.

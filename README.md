@@ -14,7 +14,7 @@ An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The current 
 | **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and save reload passed. A full Training match reached the result screen. Campaign coverage is still limited. |
 | **Windows setup** | Import an English v1.2 GDI once, build locally, then start or rebuild from the imported copy. Setup can guide owners of a Japanese GDI through the optional English patch. |
 | **Controls** | Remap keyboard, controller, and mouse inputs. Left click confirms, right click goes back, and F8 or R3 holds fast-forward at 2×, 3×, or 4× by default. |
-| **Graphics** | Original 4:3, fullscreen and internal resolution scaling are available. True 16:9 is being tested in development. |
+| **Graphics** | Original 4:3, fullscreen and internal resolution scaling are available. A development prototype shows more of the Training battlefield without stretching. The released Alpha uses the original view. |
 | **Coming later** | Wider game and PC testing, native coverage for more game modules, local trophies, and deck sharing. |
 
 The percentages in the dashboard are completion counts for specific test checklists.
