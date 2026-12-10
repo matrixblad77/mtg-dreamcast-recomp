@@ -175,3 +175,5 @@ Published the graphical Windows setup with bundled build tools for a one-time im
 ## Optional Japanese-disc setup
 
 The next setup preview adds an optional Japanese-disc route. It asks before downloading the official English v1.2 patch, verifies the download or an existing local patch, and guides the player through Universal Dreamcast Patcher. The existing English GDI route is also available. The published `v0.1.0-alpha.2` continues to use the manual patch guide. Import and build work without Vulkan. The game launcher and gameplay require a Vulkan-capable graphics driver.
+
+The Japanese-to-English patch and import round trip passed offline with a freshly patched GDI and all six tracks. The existing public Alpha 2 archive remains available.

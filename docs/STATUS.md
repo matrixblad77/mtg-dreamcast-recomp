@@ -62,4 +62,4 @@ Downloads use full version labels such as `v0.1.0-alpha.2`. A future feature mil
 
 ## Local English patch check
 
-The exact review wizard accepted the official local patch with matching size and SHA-256. No download was needed. The separate patcher round trip through a freshly produced English GDI and import remains pending.
+The exact review wizard accepted the official local patch with matching size and SHA-256. No download was needed. Universal Dreamcast Patcher 2.1.9 applied the official local English v1.2 patch to a Japanese v1.011 GDI and wrote a separate GDI and six tracks. The review setup's importer verified the English boot file, imported and checked all six tracks offline, and created a new local game package. The original Japanese files matched their recorded checksums. The patcher step used its graphical interface. The new route remains in review for a future release.

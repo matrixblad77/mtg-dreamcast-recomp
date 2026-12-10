@@ -13,4 +13,4 @@ The published `v0.1.0-alpha.2` uses the manual steps below. If your setup shows 
 7. Open the newly created `MagicEnPatch1.2 [GDI]` subfolder, or its numbered copy. Confirm it contains a new `.gdi` descriptor and all six referenced `.bin` or `.raw` files. If files are missing or the patcher reported an error, prepare a complete output set before using setup. Keep the finished files together and keep your original copy separate.
 8. Open **MTG-Player.exe**, select **Choose game disc** (or **Choose patched GDI** in the optional patch guide), and select the newly created English GDI. Setup verifies the English v1.2 build and tracks before importing it. In the older source setup, use **MTG-Alpha-Setup.exe** and choose the same English GDI. [Windows setup](INSTALL-WINDOWS.md)
 
-The translation and patcher are separate downloads from their authors. The project supplies neither the disc nor the patched output.
+The Japanese v1.011 to English v1.2 path was tested offline with Universal Dreamcast Patcher 2.1.9 and the bundled importer. The translation and patcher are separate downloads from their authors. The project supplies neither the disc nor the patched output.
