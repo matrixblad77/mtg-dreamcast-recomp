@@ -85,7 +85,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Remapping and fast-forward tested in development."
+      "detail": "Mouse remapping and wheel sensitivity tested."
     },
     {
       "id": "achievements",

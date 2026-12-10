@@ -35,11 +35,9 @@ unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.2.zip' -d 'MTG-Player-v0.2.0-alpha
 
 Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The bar shows the current build step. Compiling is step 2 of 3 and can take several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
 
-## Windows 11 test
+## Reporting problems
 
-Use the exact **v0.2.0-alpha.2** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
-
-A short pass/fail list is enough. Include the Windows version from `winver`, the GPU name, and the driver version if handy. If a step fails, send the exact message from setup or a cropped screenshot. There is no required log file for a passing run. Keep disc files, saves, generated C++ and personal paths private.
+Include the release tag, Windows version, GPU, and the step that failed. A short error message or a cropped screenshot is usually enough. Keep game files, saves and generated code private.
 
 ## Updating an earlier Windows Player Preview
 
@@ -76,3 +74,9 @@ On Windows, the default bindings file is `%APPDATA%\dream-recomp\dream-recomp\bi
 In the development build, **Fast-forward** appears in both binding profiles. Hold **F8** or **R3** by default, and release it to return to normal speed. A binding assigned to a game action takes priority. Use the **Fast-forward** speed button in the Controls footer to cycle 2x, 3x, and 4x. Audio is muted while speeding up and resumes on release.
 
 For a development profile configured by hand, set `fast_forward_speed = 3` above the device sections. Use `fast_forward = key:F8` under `[keyboard]` and `fast_forward = button:rightstick` under `[gamepad]`. An advanced profile can point `DREAMCOMP_BINDINGS_FILE` to a separate bindings file. The published Alpha remains available with its original controls.
+
+### Mouse options in development
+
+Open **Controls → Mouse options** to change left, right and middle clicks and both wheel directions. Wheel sensitivity offers 50%, 100%, 150%, and 200%. Choose **Apply**, then restart the game. The wheel moves the highlighted menu item. Mouse buttons send mapped Dreamcast actions.
+
+The settings file also accepts `mouse_right = confirm` and `mouse_scroll_percent = 200`. Use `off` for an unassigned mouse action.
