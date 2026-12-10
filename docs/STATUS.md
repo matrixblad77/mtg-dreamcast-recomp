@@ -59,3 +59,7 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 ### Release versions
 
 Downloads use full version labels such as `v0.1.0-alpha.2`. A future feature milestone can use `v0.2.0-alpha.1`. The project is still in alpha while broader hardware, gameplay and the install and update paths are being tested.
+
+## Local English patch check
+
+The exact review wizard accepted the official local patch with matching size and SHA-256. No download was needed. The separate patcher round trip through a freshly produced English GDI and import remains pending.
