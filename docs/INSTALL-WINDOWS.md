@@ -43,7 +43,7 @@ A short pass/fail list is enough. Include the Windows version from `winver`, the
 
 ## Updating an earlier Windows Player Preview
 
-Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves, settings and cached build remain in the Windows per-user profile. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2)
+Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves and settings remain in the Windows per-user profile. The same build recipe reuses the cached executable. If an update changes the engine, setup can rebuild from the existing import. Keep the local profile across updates; GitHub currently provides versioned ZIPs. Optional RecompLauncher Easy Setup is planned to reuse the same profile and import. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2)
 
 ## Previous setups
 
@@ -64,3 +64,15 @@ Set-Location mtg-dreamcast-recomp
 ```
 
 You can also [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/archive/refs/heads/main.zip), extract it and run the same PowerShell helper inside it. Use the [manual build guide](ALPHA.md#manual-setup) for the individual commands. The source helper fetches the pinned Dreamcomp dependency during setup.
+
+## Controls and editable bindings
+
+Open **Controls** in Dreamcomp, choose **Edit Profile**, then select the keyboard or controller profile. A control can have two bindings. Select a binding box and press the key or controller input you want to use. Changes are saved automatically. Use **Reset to defaults** on the profile you want to reset.
+
+On Windows, the default bindings file is `%APPDATA%\dream-recomp\dream-recomp\bindings.txt`. The menu creates it after the first change. Close the game and launcher before editing. Keep the `[keyboard]` and `[gamepad]` sections intact. For example, place `a = key:K` under `[keyboard]` and `a = button:x` under `[gamepad]`. A `.2` suffix selects the second slot. An empty primary value clears that binding.
+
+### Fast-forward in development
+
+In the development build, **Fast-forward** appears in both binding profiles. Hold **F8** or **R3** by default, and release it to return to normal speed. A binding assigned to a game action takes priority. Use the **Fast-forward** speed button in the Controls footer to cycle 2x, 3x, and 4x. Audio is muted while speeding up and resumes on release.
+
+For a development profile configured by hand, set `fast_forward_speed = 3` above the device sections. Use `fast_forward = key:F8` under `[keyboard]` and `fast_forward = button:rightstick` under `[gamepad]`. An advanced profile can point `DREAMCOMP_BINDINGS_FILE` to a separate bindings file. The published Alpha remains available with its original controls.
