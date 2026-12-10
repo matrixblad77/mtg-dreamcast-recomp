@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Japanese patch and offline import verified."
+      "detail": "Patched import built and played offline."
     },
     {
       "id": "display",
