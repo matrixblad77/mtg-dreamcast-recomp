@@ -155,3 +155,7 @@ The Windows build prototype generates the game executable locally using an impor
 ## Clean offline bundled Windows build
 
 In a clean offline Windows Sandbox the development candidate imported and verified the disc, generated and retained the game's C++ locally, and built and started the player using its bundled tools. It completed 300 startup frames with the selected GDI and all six tracks locked and recorded zero game-code traps. The graphical click-through and release package review remain open. The public download remains the source-build preview.
+
+## Windows setup and reopen check
+
+The exact candidate passed Browse, import, build and launcher reopen in Windows Sandbox. The rendered startup check ran on regular Windows using that same locally built executable. Both launches reached the title with all seven original-format files unavailable, and the second opened after closing and restarting setup. The public download is still the source-build preview while release notices and corresponding source are prepared.

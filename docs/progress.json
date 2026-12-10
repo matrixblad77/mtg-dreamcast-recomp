@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Bundled build passed in Sandbox",
-      "detail": "Built and booted offline from a verified import."
+      "status": "GUI build and reopen verified",
+      "detail": "Built in Sandbox. Title reached twice on Windows."
     },
     {
       "id": "display",
