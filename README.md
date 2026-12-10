@@ -12,12 +12,12 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 
 | Method | Start here |
 |---|---|
-| **Windows player setup EXE** | [Download Alpha 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
+| **Windows player setup EXE** | [Download v0.1.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
 | **Previous Windows setup** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) and open `MTG-Alpha-Setup.exe` to use the earlier source-build workflow. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
 
-For Alpha 2, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. A Vulkan-capable graphics driver is required. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) for test results and known limits.
+For `v0.1.0-alpha.2`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) for test results and known limits.
 
 ## What you can play today
 

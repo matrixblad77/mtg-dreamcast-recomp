@@ -171,3 +171,7 @@ The first independent rebuild caught a missing FreeType configuration file in th
 ## Windows Player Preview 0.1.0-alpha.2
 
 Published the graphical Windows setup with bundled build tools for a one-time import and local native build. Windows 10 graphical startup and an independent source rebuild passed. Independent hardware Vulkan testing of this exact ZIP on Windows 11 remains open. Setup Preview 2 is still available. [Release and installation steps](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2)
+
+## Optional Japanese-disc setup
+
+The next setup preview adds an optional Japanese-disc route. It asks before downloading the official English v1.2 patch, verifies the download or an existing local patch, and guides the player through Universal Dreamcast Patcher. The existing English GDI route is also available. The published `v0.1.0-alpha.2` continues to use the manual patch guide. Import and build work without Vulkan. The game launcher and gameplay require a Vulkan-capable graphics driver.
