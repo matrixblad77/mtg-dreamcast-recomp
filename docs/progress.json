@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "v0.2.0-alpha.2 shipped with live build progress."
+      "detail": "v0.2.0-alpha.3 ships remapping and fast-forward."
     },
     {
       "id": "display",
@@ -85,7 +85,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Mouse, keyboard and pad checked in Deck Building."
+      "detail": "Mouse, keyboard and gamepad options shipped."
     },
     {
       "id": "achievements",

@@ -7,7 +7,7 @@
 
 ## Next four development milestones
 
-1. **Controls and timing.** Start with keyboard and controller remapping and an adjustable fast-forward control. Verify optional save states with audio, timing and VMU checks.
+1. **Controls and timing.** Start with keyboard and controller remapping and adjustable fast-forward. Add mouse remapping, scroll sensitivity and pointer sensitivity where each applies. Verify optional save states with audio, timing, VMU and trophy eligibility checks. The project excludes rewind.
 2. **Display and graphics.** Keep the original 4:3 mode and validate true 16:9 without stretching menus, card text or video. Check window modes and internal resolution, then evaluate upscaling against the renderer's inputs.
 3. **RecompLauncher Easy Setup.** Test optional setup using the same Windows package and verified local import. Check all six tracks, first build, reopen and updates that preserve saves. Keep the standalone installer and Dreamcomp launcher available. [RecompLauncher SDK](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
 4. **Gameplay and modules.** Use player reports to guide targeted campaign, card and tutorial tests. Continue native module verification and regression tests when a change affects gameplay.
@@ -22,7 +22,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone release.** The bundled v0.2.0-alpha.2 player is available with verified build progress. Keep Windows 11 testing deferred.
+3. **Standalone release.** The bundled v0.2.0-alpha.3 player is available with remapping, fast-forward and wheel sensitivity. Keep Windows 11 testing deferred.
 
 ## Next
 

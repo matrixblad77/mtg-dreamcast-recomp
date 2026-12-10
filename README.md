@@ -2,9 +2,9 @@
 
 A community Windows port of the 2001 Dreamcast game. Bring your own game disc and use the English v1.2 fan translation for the supported build.
 
-**Alpha testing · v0.2.0-alpha.2 · Windows x64**
+**Alpha testing · v0.2.0-alpha.3 · Windows x64**
 
-[**Download Windows Player Preview**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+[**Download Windows Player Preview**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 ## Install on Windows
 
@@ -12,14 +12,14 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 
 | Method | Start here |
 |---|---|
-| **Windows player setup EXE** | [Download v0.2.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
+| **Windows player setup EXE** | [Download v0.2.0-alpha.3](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
 | **Previous Windows setup** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) and open `MTG-Alpha-Setup.exe` to use the earlier source-build workflow. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
 
-For `v0.2.0-alpha.2`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2) for test results and known limits.
+For `v0.2.0-alpha.3`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.3) for test results and known limits.
 
-[Windows 11 test checklist](docs/INSTALL-WINDOWS.md#windows-11-test) · [What’s next](docs/ROADMAP.md#next-four-development-milestones)
+[Reporting problems](docs/INSTALL-WINDOWS.md#reporting-problems) · [What’s next](docs/ROADMAP.md#next-four-development-milestones)
 
 ## What you can play today
 
@@ -49,15 +49,18 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 Keep the original 4:3 shape. Start at **Original** resolution and try **2×** internal resolution if play stays smooth. Window and fullscreen control how the game is displayed. Anti-aliasing and optional FSR and DLSS are tracked in the [graphics roadmap](docs/ROADMAP.md#later).
 
-## Progress
+## Current milestones
 
 ![Project dashboard with Windows Alpha milestones and checklist percentages](docs/assets/progress.svg)
 
-**Historical freeze checks:** 3/3 passed on the English source Alpha. The [development status](docs/STATUS.md) explains what has been tested and what still needs work. See the [changelog](CHANGELOG.md) for recent results.
+- **Play and save.** Deck Building, Training, the no-input demo, and VMU save reload passed the checks above.
+- **Install and reopen offline.** Windows Setup can import your English GDI once, then build and launch from the local copy. If you own the Japanese disc, Setup can guide you through the optional English patch.
+- **Adjust controls.** The current Alpha adds keyboard, controller and mouse remapping, scroll sensitivity, and 2×, 3× or 4× fast-forward. Left click confirms and right click goes back by default.
+- **Still in progress.** Broader campaign and PC testing, proper widescreen, and local trophies. See the [development status](docs/STATUS.md) and [changelog](CHANGELOG.md).
 
 ## What’s next
 
-- **Now** Improve keyboard and controller remapping, fast-forward, and true widescreen.
+- **Now** Gather feedback on the new controls and test widescreen without stretching the game.
 - **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) by connecting the verified Training win to the first unlock.
 - **Later** Return to true widescreen once the camera can widen without stretching text. Continue native module work, deck sharing and English polish.
 

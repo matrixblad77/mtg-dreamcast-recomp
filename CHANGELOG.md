@@ -199,3 +199,15 @@ On Windows 10, a fresh profile imported a complete English v1.2 test GDI, then t
 ## Windows Player Preview v0.2.0-alpha.2 released
 
 Published the exact reviewed ZIP with the verified three-stage build indicator. v0.2.0-alpha.1 remains available. Prioritized controls and graphics, with optional RecompLauncher Easy Setup and targeted gameplay checks after them. [Release and downloads](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2)
+
+## Development controls and fast-forward
+
+The Windows development build saves keyboard and controller mappings through Dreamcomp Controls. Its adjustable hold-to-fast-forward shortcut defaults to F8 or R3 when free. A disposable-save check exercised virtual R3 at 3x and a remapped keyboard key at 4x, then returned to normal speed on release. The controller route reached Training dialogue. Both runs recorded zero guest traps, audio drops, audio underruns or VMU writes. The released Alpha is unchanged.
+
+## Development mouse remapping and sensitivity
+
+The Windows 10 development test saved a right-click Confirm mapping and 200% wheel sensitivity through Dreamcomp. Two half-detent SDL wheel events selected Training, and the remapped right click entered its dialogue. The copied VMU stayed unchanged, with zero guest traps or VMU writes. The tested mouse feature is menu navigation.
+
+## Windows Player Preview v0.2.0-alpha.3 released
+
+Published the reviewed Windows x64 ZIP with keyboard and controller remapping, adjustable hold-to-fast-forward, and mouse remapping with wheel sensitivity. The previous Alpha remains available. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.3)
