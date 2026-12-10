@@ -171,3 +171,23 @@ The first independent rebuild caught a missing FreeType configuration file in th
 ## Windows Player Preview 0.1.0-alpha.2
 
 Published the graphical Windows setup with bundled build tools for a one-time import and local native build. Windows 10 graphical startup and an independent source rebuild passed. Independent hardware Vulkan testing of this exact ZIP on Windows 11 remains open. Setup Preview 2 is still available. [Release and installation steps](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2)
+
+## Optional Japanese-disc setup
+
+The next setup preview adds an optional Japanese-disc route. It asks before downloading the official English v1.2 patch, verifies the download or an existing local patch, and guides the player through Universal Dreamcast Patcher. The existing English GDI route is also available. The published `v0.1.0-alpha.2` continues to use the manual patch guide. Import and build work without Vulkan. The game launcher and gameplay require a Vulkan-capable graphics driver.
+
+The Japanese-to-English patch and import round trip passed offline with a freshly patched GDI and all six tracks. The existing public Alpha 2 archive remains available.
+
+A Windows 10 development check built and played from a freshly patched English import using the bundled tools. With the staged GDI and all six tracks unreadable, the automatic demo reached its main phase, a fresh launcher process booted from the cached build, and a separate scripted Training check played a Plains using a disposable save. The demo and fresh launch ran with audio and recorded zero drops, underruns or guest traps. Training was accelerated and muted. The released Alpha 2 archive remains unchanged, and this result does not extend to Windows 11.
+
+## Windows Player Preview v0.2.0-alpha.1 review
+
+On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.1 review ZIPs were extracted into separate folders. They reused the same disposable imported package and cached executable while the staged GDI and six tracks denied reads. Both runs loaded the same save into town at the stored 2× resolution. The package, six-track inventory, save, settings and cached build matched their original SHA-256 checksums. Both prereleases are available.
+
+The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official English v1.2 patch from the translator’s GitHub release. It verified the 245,400,933-byte file against the expected SHA-256, left no partial file, and refused to overwrite it on retry. This check ran the wizard’s download code directly. The graphical confirmation and folder selection were outside this live test. The tested archive is now available as v0.2.0-alpha.1.
+
+## Windows Player Preview v0.2.0-alpha.1 released
+
+The reviewed Windows x64 package is available as a prerelease. It adds the optional English patch download and verification guide for original Japanese disc owners. The Windows 10 update test preserved the local import, saves and settings. Alpha 2 remains available. [Release and downloads](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
+
+The development setup displays an animated build indicator and names the three build stages. The compiler exposes stage changes rather than a reliable time-based percentage.

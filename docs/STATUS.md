@@ -55,3 +55,25 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 ## Graphical first import
 
 [Windows Player Preview Alpha 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) ships the graphical setup and bundled build tools. Clean offline setup passed import, build and reopen with the original files locked. A regular Windows 10 desktop reached the title. The corrected source rebuilt and passed 300 headless startup frames. The earlier Windows 11 startup result applies to a development package. Independent Windows 11 hardware Vulkan qualification for Alpha 2 remains open. The previous source-build setup remains available.
+
+### Release versions
+
+Downloads use full version labels such as `v0.1.0-alpha.2`. The current feature milestone is `v0.2.0-alpha.1`. The project is still in alpha while broader hardware, gameplay and the install and update paths are being tested.
+
+## Local English patch check
+
+The exact review wizard accepted the official local patch with matching size and SHA-256. No download was needed. Universal Dreamcast Patcher 2.1.9 applied the official local English v1.2 patch to a Japanese v1.011 GDI and wrote a separate GDI and six tracks. The review setup's importer verified the English boot file, imported and checked all six tracks offline, and created a new local game package. The original Japanese files matched their recorded checksums. The patcher step used its graphical interface. The new route remains in review for a future release.
+
+## Freshly patched import play check
+
+A Windows 10 development check built and played from a freshly patched English import using the bundled tools. With the staged GDI and all six tracks unreadable, the automatic demo reached its main phase, a fresh launcher process booted from the cached build, and a separate scripted Training check played a Plains using a disposable save. The demo and fresh launch ran with audio and recorded zero drops, underruns or guest traps. Training was accelerated and muted. The released Alpha 2 archive remains unchanged, and this result does not extend to Windows 11.
+
+## Alpha 2 update preservation
+
+On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.1 review ZIPs were extracted into separate folders. They reused the same disposable imported package and cached executable while the staged GDI and six tracks denied reads. Both runs loaded the same save into town at the stored 2× resolution. The package, six-track inventory, save, settings and cached build matched their original SHA-256 checksums. Both prereleases are available.
+
+## Official English patch download
+
+The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official English v1.2 patch from the translator’s GitHub release. It verified the 245,400,933-byte file against the expected SHA-256, left no partial file, and refused to overwrite it on retry. This check ran the wizard’s download code directly. The graphical confirmation and folder selection were outside this live test. The tested archive is now available as v0.2.0-alpha.1.
+
+[Windows Player Preview v0.2.0-alpha.1](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1) is published. The release uses the reviewed ZIP. Windows 11 hardware qualification remains open.

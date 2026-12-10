@@ -1,51 +1,55 @@
-# Install the Windows Alpha
+# Install the Windows player
 
-All options on this page use your own English-patched v1.2 Dreamcast GDI. Keep the descriptor and its six tracks together. If you have a Japanese v1.011 disc, follow the [patching steps](WINDOWS-SETUP.md) for a separate copy. The published Alpha builds locally. Install the [Windows build requirements](ALPHA.md#build-and-run) before choosing **Build game**.
+The current Windows x64 preview is **v0.2.0-alpha.1**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
-| Choose this | What you use |
-|---|---|
-| **Explorer** | Download the release ZIP, choose **Extract All**, and double-click the setup EXE. |
-| **PowerShell** | Download and extract the same release ZIP with Windows commands. |
-| **Command Prompt** | Use Windows `curl.exe` and `tar.exe`. |
-| **Git Bash on Windows** | Use `curl` and `unzip` from Git for Windows. |
-| **Git source checkout** | Clone the repository for the PowerShell build helper and source edits. |
+## File Explorer
 
-## Explorer
-
-Download [Windows Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip). In Explorer, right-click the ZIP, choose **Extract All**, then open `MTG-Alpha-Setup.exe` in the extracted folder. Keep the EXE beside the files it came with.
+[Download MTG-Player-Windows-x64-v0.2.0-alpha.1.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
-Run from a writable folder you want to use for setup.
+Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Windows-Setup.zip'
-Expand-Archive -LiteralPath 'MTG-Windows-Setup.zip' -DestinationPath 'MTG-Windows-Setup'
-Start-Process -FilePath '.\MTG-Windows-Setup\MTG-Alpha-Setup.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
+Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.1'
+Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.1\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
-Run the Windows commands from a writable folder. The `&&` chain stops if a command fails.
-
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip" -o "MTG-Windows-Setup.zip" && mkdir "MTG-Windows-Setup" && tar.exe -xf "MTG-Windows-Setup.zip" -C "MTG-Windows-Setup" && start "" "MTG-Windows-Setup\MTG-Alpha-Setup.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" && mkdir "MTG-Player-v0.2.0-alpha.1" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -C "MTG-Player-v0.2.0-alpha.1" && start "" "MTG-Player-v0.2.0-alpha.1\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
-Use Git Bash from Git for Windows. The extracted setup and game run on Windows.
-
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip' -o 'MTG-Windows-Setup.zip' &&
-unzip -q 'MTG-Windows-Setup.zip' -d 'MTG-Windows-Setup' &&
-./MTG-Windows-Setup/MTG-Alpha-Setup.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' &&
+unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -d 'MTG-Player-v0.2.0-alpha.1' &&
+./MTG-Player-v0.2.0-alpha.1/MTG-Player.exe
 ```
 
-## Finish the wizard
+## Finish setup
 
-In **MTG Alpha Setup**, choose your English-patched `.gdi`, select **Build game**, and wait for the success message. Select **Open launcher** and use Dreamcomp's **Load Game** to pick the GDI on the first launch. Your game executable is built into the local `build/game` folder. Keep your existing save backed up when switching Alpha builds. [Windows setup wizard help](WINDOWS-SETUP.md)
+Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The first build takes several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
+
+## Windows 11 test
+
+Use the exact **v0.2.0-alpha.1** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
+
+A short pass/fail list is enough. Include the Windows version from `winver`, the GPU name, and the driver version if handy. If a step fails, send the exact message from setup or a cropped screenshot. There is no required log file for a passing run. Keep disc files, saves, generated C++ and personal paths private.
+
+## Updating from Alpha 2
+
+Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves, settings and cached build remain in the Windows per-user profile. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
+
+## Previous setups
+
+[Windows Player Preview v0.1.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) remains available.
+
+[Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1) remains available for the original source-build workflow. [Older setup instructions](WINDOWS-SETUP.md)
 
 ## Git source checkout
 
@@ -58,17 +62,3 @@ Set-Location mtg-dreamcast-recomp
 ```
 
 You can also [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/archive/refs/heads/main.zip), extract it and run the same PowerShell helper inside it. Use the [manual build guide](ALPHA.md#manual-setup) for the individual commands. The source helper fetches the pinned Dreamcomp dependency during setup.
-
-## Compiler-free player
-
-On a separate compiler-free Windows 11 PC, first import and game-window startup passed with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. The Windows player is still a private candidate. The native executable contains copied bytes from the patched game and redistribution clearance is unresolved. The public Alpha download remains the source-build setup.
-
-## Graphical player under development
-
-The new setup EXE opens the Windows GDI picker, checks the six files, and offers a separate file picker for a missing track. The importer verifies the English boot data, copies the tracks, and verifies the new local package before making it available. The intended install is to extract the full player ZIP and double-click the setup EXE. Game data, settings and the save card live outside the ZIP in a separate per-user folder so replacing the player can preserve them. The prototype is private. For the available download, use the source Alpha above. [Prepare English v1.2 files](INSTALL-ENGLISH-TRANSLATION.md)
-
-## First session
-
-Start with the original 4:3 shape. In Dreamcomp Graphics, Resolution **Original** is the baseline. Try **2×** internal resolution if the game has performance to spare. This controls rendering inside the game. Use the window or fullscreen setting to change where it is displayed.
-
-For a first play check, open the game from the launcher, load or create a save, reach town, and try Deck Building or Training. If something blocks setup, report the release tag, Windows version, graphics card, and the step that stopped. Include the message shown by setup. Keep disc files and saves local. [Report a setup issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
