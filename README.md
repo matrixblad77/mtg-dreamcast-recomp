@@ -1,23 +1,23 @@
-# Magic: The Gathering Â· Dreamcast Recompilation
+# Magic: The Gathering · Dreamcast Recompilation
 
 A community Windows port of the 2001 Dreamcast game. Bring your own game disc and use the English v1.2 fan translation for the supported build.
 
-**Alpha testing Â· v0.1.0-alpha.2 Â· Windows x64**
+**Alpha testing · v0.2.0-alpha.1 · Windows x64**
 
-[**Download Windows Player Preview**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip) Â· [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) Â· [Changelog](CHANGELOG.md) Â· [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+[**Download Windows Player Preview**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip) · [All versions](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 ## Install on Windows
 
-[Prepare your English v1.2 disc](docs/INSTALL-ENGLISH-TRANSLATION.md) Â· [Git, GitHub Desktop, source ZIP and developer guide](docs/INSTALL-SOURCE.md)
+[Prepare your English v1.2 disc](docs/INSTALL-ENGLISH-TRANSLATION.md) · [Git, GitHub Desktop, source ZIP and developer guide](docs/INSTALL-SOURCE.md)
 
 | Method | Start here |
 |---|---|
-| **Windows player setup EXE** | [Download v0.1.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
+| **Windows player setup EXE** | [Download v0.2.0-alpha.1](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip), extract the entire ZIP, and open `MTG-Player.exe`. Setup includes the tools for the first build. |
 | **Previous Windows setup** | [Download Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.1/mtg-windows-setup-preview-2.zip) and open `MTG-Alpha-Setup.exe` to use the earlier source-build workflow. |
 | **PowerShell, Command Prompt or Git Bash** | [Copy the commands for your shell](docs/INSTALL-WINDOWS.md). |
 | **Git or source ZIP** | [Build from a checkout or the current source ZIP](docs/INSTALL-WINDOWS.md#git-source-checkout). |
 
-For `v0.1.0-alpha.2`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) for test results and known limits.
+For `v0.2.0-alpha.1`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1) for test results and known limits.
 
 [Windows 11 test checklist](docs/INSTALL-WINDOWS.md#windows-11-test) · [What’s next](docs/ROADMAP.md#next-five-milestones)
 
@@ -47,7 +47,7 @@ Verified on Windows 10 Pro 64-bit build 19045, Core i5-7600K, GeForce RTX 2080 S
 
 ## Graphics settings
 
-Keep the original 4:3 shape. Start at **Original** resolution and try **2Ã—** internal resolution if play stays smooth. Window and fullscreen control how the game is displayed. Anti-aliasing and optional FSR and DLSS are tracked in the [graphics roadmap](docs/ROADMAP.md#later).
+Keep the original 4:3 shape. Start at **Original** resolution and try **2×** internal resolution if play stays smooth. Window and fullscreen control how the game is displayed. Anti-aliasing and optional FSR and DLSS are tracked in the [graphics roadmap](docs/ROADMAP.md#later).
 
 ## Progress
 
@@ -55,7 +55,7 @@ Keep the original 4:3 shape. Start at **Original** resolution and try **2Ã—**
 
 **Historical freeze checks:** 3/3 passed on the English source Alpha. The [development status](docs/STATUS.md) explains what has been tested and what still needs work. See the [changelog](CHANGELOG.md) for recent results.
 
-## Whatâ€™s next
+## What’s next
 
 - **Now** Collect Windows Player Preview feedback, verify this release on more GPUs, and continue mouse remapping.
 - **Next** Test optional RecompLauncher Easy Setup and start the [24-trophy draft](docs/TROPHY-IDEAS.md) by connecting the verified Training win to the first unlock.
@@ -71,4 +71,4 @@ Keep the original 4:3 shape. Start at **Original** resolution and try **2Ã—**
 - [SDL](https://github.com/libsdl-org/SDL), [RmlUi](https://github.com/mikke89/RmlUi) and [libchdr](https://github.com/rtissera/libchdr) provide framework components.
 - [Universal Dreamcast Patcher](https://github.com/DerekPascarella/UniversalDreamcastPatcher) is a separate tool for applying the translation. [Flycast](https://github.com/flyinghead/flycast) supplied a reference for visual comparisons.
 
-The projectâ€™s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial and AI-assisted.
+The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial and AI-assisted.

@@ -60,7 +60,7 @@
 <g transform="translate(27 445)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Windows packaging</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Alpha 2 update and live patch download passed.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">v0.2.0-alpha.1 shipped. Update and patch verified.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Windows setup preview</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>

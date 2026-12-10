@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 preview is **v0.1.0-alpha.2**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 preview is **v0.2.0-alpha.1**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download MTG-Player-Windows-x64-alpha.2.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download MTG-Player-Windows-x64-v0.2.0-alpha.1.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-alpha.2.zip'
-Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-alpha.2.zip' -DestinationPath 'MTG-Player-alpha.2'
-Start-Process -FilePath '.\MTG-Player-alpha.2\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
+Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.1'
+Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.1\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip" -o "MTG-Player-Windows-x64-alpha.2.zip" && mkdir "MTG-Player-alpha.2" && tar.exe -xf "MTG-Player-Windows-x64-alpha.2.zip" -C "MTG-Player-alpha.2" && start "" "MTG-Player-alpha.2\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" && mkdir "MTG-Player-v0.2.0-alpha.1" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -C "MTG-Player-v0.2.0-alpha.1" && start "" "MTG-Player-v0.2.0-alpha.1\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.1.0-alpha.2/MTG-Player-Windows-x64-alpha.2.zip' -o 'MTG-Player-Windows-x64-alpha.2.zip' &&
-unzip -q 'MTG-Player-Windows-x64-alpha.2.zip' -d 'MTG-Player-alpha.2' &&
-./MTG-Player-alpha.2/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' &&
+unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -d 'MTG-Player-v0.2.0-alpha.1' &&
+./MTG-Player-v0.2.0-alpha.1/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -37,11 +37,17 @@ Select **Choose game disc**, pick the English `.gdi`, then select **Build game**
 
 ## Windows 11 test
 
-Use the exact **v0.1.0-alpha.2** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
+Use the exact **v0.2.0-alpha.1** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
 
 A short pass/fail list is enough. Include the Windows version from `winver`, the GPU name, and the driver version if handy. If a step fails, send the exact message from setup or a cropped screenshot. There is no required log file for a passing run. Keep disc files, saves, generated C++ and personal paths private.
 
-## Previous setup
+## Updating from Alpha 2
+
+Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves, settings and cached build remain in the Windows per-user profile. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
+
+## Previous setups
+
+[Windows Player Preview v0.1.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) remains available.
 
 [Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1) remains available for the original source-build workflow. [Older setup instructions](WINDOWS-SETUP.md)
 

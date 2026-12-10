@@ -2,7 +2,7 @@
 
 You need your own Japanese Dreamcast **v1.011** dump of *Magic: The Gathering* (HDR-0116) in GDI format. A GDI is the small descriptor file that tells the patcher where to find the six tracks. Keep the descriptor and its `.bin` and `.raw` files together.
 
-The published `v0.1.0-alpha.2` uses the manual steps below. If your setup shows **I have a Japanese disc**, it can download the patch after you confirm, or verify a patch you already have. It then guides you through the same separate patcher.
+In `v0.2.0-alpha.1`, choose **I have a Japanese disc** to download the patch after you confirm, or verify a patch you already have. Setup then shows the steps for the separate patcher. Use the manual steps below with Alpha 2 or when applying the patch yourself.
 
 1. Open AstraleAmalthea’s **Version 1.2** release, tagged **patchrelease3**. Under **Assets**, download **MagicEnPatch1.2.dcp**. The earlier 1.0 and 1.1 files on the project home page are different patches. [Version 1.2 release](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG/releases/tag/patchrelease3) · [Download MagicEnPatch1.2.dcp](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG/releases/download/patchrelease3/MagicEnPatch1.2.dcp)
 2. Download **UniversalDreamcastPatcher.v2.1.9-win-x64.zip** from its author. In File Explorer, right-click it and choose **Extract All**, or extract it with 7-Zip. Open the patcher EXE from the extracted folder. [Universal Dreamcast Patcher 2.1.9](https://github.com/DerekPascarella/UniversalDreamcastPatcher/releases/tag/2.1.9)

@@ -182,6 +182,12 @@ A Windows 10 development check built and played from a freshly patched English i
 
 ## Windows Player Preview v0.2.0-alpha.1 review
 
-On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.1 review ZIPs were extracted into separate folders. They reused the same disposable imported package and cached executable while the staged GDI and six tracks denied reads. Both runs loaded the same save into town at the stored 2× resolution. The package, six-track inventory, save, settings and cached build matched their original SHA-256 checksums. The new ZIP is ready for review. Alpha 2 remains the current public download.
+On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.1 review ZIPs were extracted into separate folders. They reused the same disposable imported package and cached executable while the staged GDI and six tracks denied reads. Both runs loaded the same save into town at the stored 2× resolution. The package, six-track inventory, save, settings and cached build matched their original SHA-256 checksums. Both prereleases are available.
 
-The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official English v1.2 patch from the translator’s GitHub release. It verified the 245,400,933-byte file against the expected SHA-256, left no partial file, and refused to overwrite it on retry. This check ran the wizard’s download code directly. The graphical confirmation and folder selection were outside this live test. Release review remains open, and Alpha 2 is still the published version.
+The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official English v1.2 patch from the translator’s GitHub release. It verified the 245,400,933-byte file against the expected SHA-256, left no partial file, and refused to overwrite it on retry. This check ran the wizard’s download code directly. The graphical confirmation and folder selection were outside this live test. The tested archive is now available as v0.2.0-alpha.1.
+
+## Windows Player Preview v0.2.0-alpha.1 released
+
+The reviewed Windows x64 package is available as a prerelease. It adds the optional English patch download and verification guide for original Japanese disc owners. The Windows 10 update test preserved the local import, saves and settings. Alpha 2 remains available. [Release and downloads](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
+
+The development setup displays an animated build indicator and names the three build stages. The compiler exposes stage changes rather than a reliable time-based percentage.
