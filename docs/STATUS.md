@@ -77,3 +77,7 @@ On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.
 The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official English v1.2 patch from the translator’s GitHub release. It verified the 245,400,933-byte file against the expected SHA-256, left no partial file, and refused to overwrite it on retry. This check ran the wizard’s download code directly. The graphical confirmation and folder selection were outside this live test. The tested archive is now available as v0.2.0-alpha.1.
 
 [Windows Player Preview v0.2.0-alpha.1](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1) is published. The release uses the reviewed ZIP. Windows 11 hardware qualification remains open.
+
+## Build progress on a fresh profile
+
+On Windows 10, a fresh profile imported a complete English v1.2 test GDI, then the new setup’s Build game button ran the bundled compiler. The animated bar showed all three steps and remained responsive during 262 seconds of compilation. Setup cleared the bar at completion and opened Dreamcomp from the imported package. The v0.2.0-alpha.2 review ZIP contains the tested wizard. The current public download remains v0.2.0-alpha.1.

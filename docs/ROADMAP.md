@@ -5,17 +5,18 @@
 - The Windows x64 Alpha imports English v1.2, builds the game locally, and reopens from imported data. The source-build setup remains available.
 - Tested gameplay includes Deck Building, Training, the no-input demo, save and reload, a sampled campaign duel, and the first tutorial video. The original 4:3 display remains the baseline.
 
-## Next five milestones
+## Next four development milestones
 
-1. **Finish setup and compatibility.** Validate the Japanese-to-English patch route, test the exact public build on Windows 11 with Vulkan, and verify safe updates and save reload.
-2. **Expand gameplay coverage.** Exercise more campaign duels, card effects, tutorials and external overlays. Verify native module dispatch one module at a time.
-3. **Make controls and timing configurable.** Improve keyboard, mouse and controller remapping. Validate adjustable fast-forward and optional save states with audio, VMU and timing checks.
-4. **Improve display and graphics.** Test true 16:9 with readable cards, menus and video. Check window modes, internal resolution and FSR 1. Assess FSR 2/3 and DLSS separately if the renderer provides the required inputs.
-5. **Build trophies and community tools.** Start with offline trophies and an optional chime. Plan a cheat-code menu for English v1.2 and pause local and RecompAchievements unlocks during cheat play and resume in the same save slot from a clean checkpoint. Then evaluate Easy Setup, translation review, deck sharing and mod tools.
+The build indicator is in review. The published download remains v0.2.0-alpha.1. Pick up the separate Windows 11 hardware check when the owner is ready.
+
+1. **Gameplay and modules.** Verify more campaign duels, card effects and tutorials. Use those runs to validate native module dispatch one module at a time.
+2. **Controls and timing.** Add controller and keyboard remapping, then verify adjustable fast-forward and optional save states with audio and VMU checks.
+3. **Display and graphics.** Test true 16:9 with readable cards, menus and video. Verify window modes and internal resolution, then evaluate FSR 1, FSR 2/3 and DLSS against renderer requirements.
+4. **Trophies and cheats.** Start with an offline Training trophy and an optional chime. Give cheat play an isolated copy and restore trophy eligibility when the player reloads their clean checkpoint. Evaluate RecompAchievements once local unlocks work.
 
 ## Now
 
-1. **Easy standalone setup.** The bundled Alpha 2 player is available. Validate the exact download on Windows 11 hardware Vulkan, the optional English patch route, and an update that preserves saves.
+1. **Easy standalone setup.** The bundled v0.2.0-alpha.1 player is available. The patch and update checks passed on Windows 10. The build indicator is in review and Windows 11 testing is deferred.
 2. **Mouse and keyboard.** Mouse confirm, back and scroll have passed development checks in town, Deck Building and card details. Plan remapping and pointer selection while keeping keyboard and controller support.
 
 ## Next

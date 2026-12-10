@@ -19,7 +19,7 @@ A community Windows port of the 2001 Dreamcast game. Bring your own game disc an
 
 For `v0.2.0-alpha.1`, keep the English v1.2 GDI and its six tracks together. Select **Choose game disc**, import it, then select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import. **Vulkan is required to open the game launcher and play.** Setup can import and build without Vulkan. Use a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK. See the [release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1) for test results and known limits.
 
-[Windows 11 test checklist](docs/INSTALL-WINDOWS.md#windows-11-test) · [What’s next](docs/ROADMAP.md#next-five-milestones)
+[Windows 11 test checklist](docs/INSTALL-WINDOWS.md#windows-11-test) · [What’s next](docs/ROADMAP.md#next-four-development-milestones)
 
 ## What you can play today
 
