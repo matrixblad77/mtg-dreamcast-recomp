@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Patched import built and played offline."
+      "detail": "Alpha 2 update preserved import, save and settings."
     },
     {
       "id": "display",

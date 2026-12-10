@@ -179,3 +179,7 @@ The next setup preview adds an optional Japanese-disc route. It asks before down
 The Japanese-to-English patch and import round trip passed offline with a freshly patched GDI and all six tracks. The existing public Alpha 2 archive remains available.
 
 A Windows 10 development check built and played from a freshly patched English import using the bundled tools. With the staged GDI and all six tracks unreadable, the automatic demo reached its main phase, a fresh launcher process booted from the cached build, and a separate scripted Training check played a Plains using a disposable save. The demo and fresh launch ran with audio and recorded zero drops, underruns or guest traps. Training was accelerated and muted. The released Alpha 2 archive remains unchanged, and this result does not extend to Windows 11.
+
+## Windows Player Preview v0.2.0-alpha.1 review
+
+On Windows 10 with an RTX 2080 Super, the exact v0.1.0-alpha.2 and v0.2.0-alpha.1 review ZIPs were extracted into separate folders. They reused the same disposable imported package and cached executable while the staged GDI and six tracks denied reads. Both runs loaded the same save into town at the stored 2× resolution. The package, six-track inventory, save, settings and cached build matched their original SHA-256 checksums. The new ZIP is ready for review. Alpha 2 remains the current public download.
