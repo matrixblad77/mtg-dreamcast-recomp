@@ -163,3 +163,7 @@ The exact candidate passed Browse, import, build and launcher reopen in Windows 
 ## Windows player package prepared for review
 
 The setup now uses plain-language buttons and hover hints. The local Windows x64 review ZIP includes third-party notices, pinned source references and a source snapshot for the reusable engine and libraries. Package and source integrity checks passed. The public download is still the source-build preview while the new package is reviewed.
+
+## Source rebuild and clean Windows setup check
+
+The first independent rebuild caught a missing FreeType configuration file in the source archive. The corrected archive built successfully, and the rebuilt game passed 300 startup frames from imported data with the disc files locked. The exact review ZIP passed graphical import, build and reopen in an offline Windows Sandbox. Rendered gameplay in a clean hardware Vulkan environment remains open.
