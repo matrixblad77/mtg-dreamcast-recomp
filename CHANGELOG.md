@@ -159,3 +159,7 @@ In a clean offline Windows Sandbox the development candidate imported and verifi
 ## Windows setup and reopen check
 
 The exact candidate passed Browse, import, build and launcher reopen in Windows Sandbox. The rendered startup check ran on regular Windows using that same locally built executable. Both launches reached the title with all seven original-format files unavailable, and the second opened after closing and restarting setup. The public download is still the source-build preview while release notices and corresponding source are prepared.
+
+## Windows player package prepared for review
+
+The setup now uses plain-language buttons and hover hints. The local Windows x64 review ZIP includes third-party notices, pinned source references and a source snapshot for the reusable engine and libraries. Package and source integrity checks passed. The public download is still the source-build preview while the new package is reviewed.

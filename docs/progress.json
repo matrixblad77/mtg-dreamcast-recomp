@@ -72,8 +72,8 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "GUI build and reopen verified",
-      "detail": "Built in Sandbox. Title reached twice on Windows."
+      "status": "Review ZIP verified",
+      "detail": "Setup, local startup and source archive verified."
     },
     {
       "id": "display",

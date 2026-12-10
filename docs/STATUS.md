@@ -54,4 +54,4 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 
 ## Graphical first import
 
-The Windows x64 candidate passed the graphical import, bundled build and launcher reopen in a clean offline Windows Sandbox with the original files locked. Start Game did not produce a game window in Sandbox. The same locally generated executable reached the title twice on regular Windows, including after closing and reopening setup, with the files still unavailable. The ZIP integrity and content checks passed. Completing the runtime notices and corresponding-source record remains release work. The current download is the source-build Alpha.
+The Windows x64 candidate passed graphical import, bundled build and launcher reopen in an offline Windows Sandbox with the original files locked. Start Game did not produce a game window in Sandbox. The same locally generated executable reached the title twice on regular Windows with the files still unavailable. A local package is ready for owner review with clearer setup labels, tooltips, component licenses and a matching source snapshot. The current download is the source-build Alpha.
