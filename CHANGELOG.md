@@ -151,3 +151,23 @@ Added the [English translation patching guide](docs/INSTALL-ENGLISH-TRANSLATION.
 ## Local native build prototype
 
 The Windows build prototype generates the game executable locally using an imported copy and prebuilt engine files. On the development PC it opened the game and ran 1,024 startup frames with the GDI and six tracks locked, with zero guest traps or save writes. It currently uses installed developer libraries. The [Windows setup guide](docs/WINDOWS-SETUP.md) describes the available source Alpha.
+
+## Clean offline bundled Windows build
+
+In a clean offline Windows Sandbox the development candidate imported and verified the disc, generated and retained the game's C++ locally, and built and started the player using its bundled tools. It completed 300 startup frames with the selected GDI and all six tracks locked and recorded zero game-code traps. The graphical click-through and release package review remain open. The public download remains the source-build preview.
+
+## Windows setup and reopen check
+
+The exact candidate passed Browse, import, build and launcher reopen in Windows Sandbox. The rendered startup check ran on regular Windows using that same locally built executable. Both launches reached the title with all seven original-format files unavailable, and the second opened after closing and restarting setup. The public download is still the source-build preview while release notices and corresponding source are prepared.
+
+## Windows player package prepared for review
+
+The setup now uses plain-language buttons and hover hints. The local Windows x64 review ZIP includes third-party notices, pinned source references and a source snapshot for the reusable engine and libraries. Package and source integrity checks passed. The public download is still the source-build preview while the new package is reviewed.
+
+## Source rebuild and clean Windows setup check
+
+The first independent rebuild caught a missing FreeType configuration file in the source archive. The corrected archive built successfully, and the rebuilt game passed 300 startup frames from imported data with the disc files locked. The exact review ZIP passed graphical import, build and reopen in an offline Windows Sandbox. Rendered gameplay in a clean hardware Vulkan environment remains open.
+
+## Windows Player Preview 0.1.0-alpha.2
+
+Published the graphical Windows setup with bundled build tools for a one-time import and local native build. Windows 10 graphical startup and an independent source rebuild passed. Independent hardware Vulkan testing of this exact ZIP on Windows 11 remains open. Setup Preview 2 is still available. [Release and installation steps](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2)

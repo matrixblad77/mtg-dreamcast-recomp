@@ -54,4 +54,4 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 
 ## Graphical first import
 
-The private Windows x64 wizard verified an English v1.2 import, opened Dreamcomp on the verified copy, and remembered the import after reopening. A new prototype built the game executable on the development PC from the imported copy. Dreamcomp opened the Vulkan window and ran 1,024 startup frames with the GDI and six tracks locked. The prototype still needs installed developer libraries and wizard integration. The downloadable source Alpha remains the available version.
+[Windows Player Preview Alpha 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) ships the graphical setup and bundled build tools. Clean offline setup passed import, build and reopen with the original files locked. A regular Windows 10 desktop reached the title. The corrected source rebuilt and passed 300 headless startup frames. The earlier Windows 11 startup result applies to a development package. Independent Windows 11 hardware Vulkan qualification for Alpha 2 remains open. The previous source-build setup remains available.
