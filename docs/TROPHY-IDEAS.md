@@ -43,3 +43,9 @@ Use ordinary game progress for most unlocks. Challenges must be retryable. A mis
 ## In-game trophy notification
 
 When **Practice Pays Off** is earned, briefly show an original badge and trophy name in a screen corner that clears life totals, card text and menus. Play a short original chime at a comfortable level. Let the player mute the chime or hide popups independently. Use the same verified result for the optional launcher award, and check that using both systems only produces one notice.
+
+## Offline cheats and trophies
+
+The planned English v1.2 cheat menu will keep the normal save intact. Before you enable a cheat, the game preserves a checkpoint and uses a separate temporary copy for cheat play. Trophies pause during that play. **Return to normal play** reloads the checkpoint on the same slot and restores eligibility for future trophies. Already-earned trophies stay earned. Show which progress will be discarded before starting, and label cheat save states so loading one cannot replace normal progress.
+
+Max Payne 3 resumes achievements when the player returns to normal single-player play. GTA V Story Mode pauses trophies for the cheat session and clears the restriction after a restart or reload. [Rockstar on Max Payne 3](https://support.rockstargames.com/articles/7tBWjfdCaiydiMyYVfgPwQ/information-about-cheats-in-max-payne-3-single-player) · [GTA V Story Mode cheat behavior](https://www.gtabase.com/grand-theft-auto-v/gta-5-cheats-pc-full-list-of-cheat-codes)

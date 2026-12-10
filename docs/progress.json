@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Alpha 2 update preserved import, save and settings."
+      "detail": "Alpha 2 update and live patch download passed."
     },
     {
       "id": "display",

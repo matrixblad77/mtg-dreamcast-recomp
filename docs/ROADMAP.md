@@ -11,7 +11,7 @@
 2. **Expand gameplay coverage.** Exercise more campaign duels, card effects, tutorials and external overlays. Verify native module dispatch one module at a time.
 3. **Make controls and timing configurable.** Improve keyboard, mouse and controller remapping. Validate adjustable fast-forward and optional save states with audio, VMU and timing checks.
 4. **Improve display and graphics.** Test true 16:9 with readable cards, menus and video. Check window modes, internal resolution and FSR 1. Assess FSR 2/3 and DLSS separately if the renderer provides the required inputs.
-5. **Build trophies and community tools.** Start with offline trophies and an optional chime. Plan a cheat-code menu for English v1.2 and block local and RecompAchievements unlocks for runs that use cheats. Then evaluate Easy Setup, translation review, deck sharing and mod tools.
+5. **Build trophies and community tools.** Start with offline trophies and an optional chime. Plan a cheat-code menu for English v1.2 and pause local and RecompAchievements unlocks during cheat play and resume in the same save slot from a clean checkpoint. Then evaluate Easy Setup, translation review, deck sharing and mod tools.
 
 ## Now
 
