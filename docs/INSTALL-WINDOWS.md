@@ -1,51 +1,53 @@
 # Install the Windows player
 
-The current Windows x64 preview is **v0.2.0-alpha.1**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 preview is **v0.2.0-alpha.2**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download MTG-Player-Windows-x64-v0.2.0-alpha.1.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download MTG-Player-Windows-x64-v0.2.0-alpha.2.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip'
-Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.1'
-Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.1\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.2.zip'
+Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.2.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.2'
+Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.2\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" && mkdir "MTG-Player-v0.2.0-alpha.1" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.1.zip" -C "MTG-Player-v0.2.0-alpha.1" && start "" "MTG-Player-v0.2.0-alpha.1\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.2.zip" && mkdir "MTG-Player-v0.2.0-alpha.2" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.2.zip" -C "MTG-Player-v0.2.0-alpha.2" && start "" "MTG-Player-v0.2.0-alpha.2\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.1/MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' &&
-unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.1.zip' -d 'MTG-Player-v0.2.0-alpha.1' &&
-./MTG-Player-v0.2.0-alpha.1/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.2/MTG-Player-Windows-x64-v0.2.0-alpha.2.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.2.zip' &&
+unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.2.zip' -d 'MTG-Player-v0.2.0-alpha.2' &&
+./MTG-Player-v0.2.0-alpha.2/MTG-Player.exe
 ```
 
 ## Finish setup
 
-Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The first build takes several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
+Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The bar shows the current build step. Compiling is step 2 of 3 and can take several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
 
 ## Windows 11 test
 
-Use the exact **v0.2.0-alpha.1** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
+Use the exact **v0.2.0-alpha.2** download. Confirm whether **import**, **build**, **Start Game to title**, and **reopen from imported data** each work. If practical, close the game, disconnect a removable drive holding the disc set, then reopen setup and start the game again. Run one game window at a time. A new disposable test save is enough to check a fresh-process save reload and Training startup.
 
 A short pass/fail list is enough. Include the Windows version from `winver`, the GPU name, and the driver version if handy. If a step fails, send the exact message from setup or a cropped screenshot. There is no required log file for a passing run. Keep disc files, saves, generated C++ and personal paths private.
 
-## Updating from Alpha 2
+## Updating an earlier Windows Player Preview
 
-Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves, settings and cached build remain in the Windows per-user profile. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
+Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves, settings and cached build remain in the Windows per-user profile. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2)
 
 ## Previous setups
+
+[Windows Player Preview v0.2.0-alpha.1](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1) remains available.
 
 [Windows Player Preview v0.1.0-alpha.2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.2) remains available.
 

@@ -191,3 +191,11 @@ The downloader from the exact v0.2.0-alpha.1 review ZIP fetched the official Eng
 The reviewed Windows x64 package is available as a prerelease. It adds the optional English patch download and verification guide for original Japanese disc owners. The Windows 10 update test preserved the local import, saves and settings. Alpha 2 remains available. [Release and downloads](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.1)
 
 The development setup displays an animated build indicator and names the three build stages. The compiler exposes stage changes rather than a reliable time-based percentage.
+
+## Build progress verified in v0.2.0-alpha.2 review
+
+On Windows 10, a fresh profile imported a complete English v1.2 test GDI, then the new setup’s Build game button ran the bundled compiler. The animated bar showed all three steps and remained responsive during 262 seconds of compilation. Setup cleared the bar at completion and opened Dreamcomp from the imported package. The v0.2.0-alpha.2 review ZIP contains the tested wizard. v0.2.0-alpha.1 remains available.
+
+## Windows Player Preview v0.2.0-alpha.2 released
+
+Published the exact reviewed ZIP with the verified three-stage build indicator. v0.2.0-alpha.1 remains available. Prioritized controls and graphics, with optional RecompLauncher Easy Setup and targeted gameplay checks after them. [Release and downloads](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.2)
