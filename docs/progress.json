@@ -72,8 +72,16 @@
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Windows setup preview",
-      "detail": "Beta passes import, Build, Play and reopen."
+      "status": "Published Windows Beta",
+      "detail": "Standalone import, build, play and reopen."
+    },
+    {
+      "id": "easy-setup",
+      "label": "Optional RecompLauncher",
+      "status": "Verified locally",
+      "detail": "First import, Play and disc-free update.",
+      "required": ["first-import", "play", "disc-free-update"],
+      "passed": ["first-import", "play", "disc-free-update"]
     },
     {
       "id": "display",
