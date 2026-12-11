@@ -141,3 +141,7 @@ On Windows 10, the development player saved the FSR 1 setting from the launcher 
 ## Mouse input in development
 
 Windows 10 testing confirmed horizontal wheel movement across the Training hand and the Edit, Rename and Delete selector. Normal town wheel navigation was retained. A direct click on Yes created and reloaded a disposable save even when No was initially highlighted. These input changes ship in v0.5.0-beta. The Deck Building Exit badge shows actual remapped keyboard, mouse or Xbox inputs and can be restored to the original Dreamcast artwork. Wider pointer navigation and replacement prompts for other screens remain planned.
+
+## Training Pass and Skip in development
+
+On Windows 10, the development player showed the remapped keyboard keys, mouse buttons and virtual Xbox bindings in Training. Middle click opened Skip when mapped to Skip in Controls. Dreamcast mode restored the original Pass and Skip artwork. This work will be in a later package. The current downloadable Beta is v0.5.0-beta.

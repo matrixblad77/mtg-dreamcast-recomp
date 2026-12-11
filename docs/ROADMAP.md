@@ -12,7 +12,7 @@
 1. **Optional RecompLauncher Easy Setup.** Available in v0.4.0-beta alongside standalone Setup. First import, Play and a disc-free update passed in the Windows 10 launcher client. Use tester reports to improve setup and update guidance.
 2. **Beta fixes and gameplay checks.** Follow reports from other Windows PCs, check later campaign transitions, and investigate abbreviated deck labels where they obscure the player's choice. Preserve saves and retest the specific problem each fix touches. Windows 11 testing stays with the owner.
 3. **First offline trophy.** Verify a committed duel-result event, then test one trophy, its local storage and its eligibility rules before adding more. Ordinary VMU saving remains independent.
-4. **Display and input polish.** Extend device-specific artwork to other prompts. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
+4. **Display and input polish.** Qualify the Training Pass and Skip prompts for the next package, then extend the artwork to other screens. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
 
 ## Beta qualification and coverage
 
