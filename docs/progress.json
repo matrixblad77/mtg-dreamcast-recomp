@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Beta review passes Build, Play and reopen on Windows 10."
+      "detail": "Beta review passes import, Build, Play and reopen."
     },
     {
       "id": "display",
