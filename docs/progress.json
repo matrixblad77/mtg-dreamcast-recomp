@@ -79,7 +79,7 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "Original 4:3 and experimental wider Training field."
+      "detail": "4:3 default. 16:9 qualified in development duels."
     },
     {
       "id": "input",

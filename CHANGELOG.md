@@ -215,3 +215,7 @@ Published the reviewed Windows x64 ZIP with keyboard and controller remapping, a
 ## Experimental Training widescreen
 
 A Windows development build widened the Training battlefield without changing the original proportions. Title and town menus kept their centered 4:3 framing. The experiment remains separate from the released player.
+
+## 16:9 Graphics option in development
+
+The development build keeps 4:3 as the default and adds 16:9 for verified battlefields. The attract demo and Yeluk campaign battle show additional scenery at the sides, and menus and card panels preserve their original proportions. Stretch is a separate option. The setup also supports a resizable window and exact starting window dimensions.
