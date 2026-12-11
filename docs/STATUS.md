@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.5.0-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.6.0-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -141,3 +141,7 @@ On Windows 10, the development player saved the FSR 1 setting from the launcher 
 ## Mouse input in development
 
 Windows 10 testing confirmed horizontal wheel movement across the Training hand and the Edit, Rename and Delete selector. Normal town wheel navigation was retained. A direct click on Yes created and reloaded a disposable save even when No was initially highlighted. These input changes ship in v0.5.0-beta. The Deck Building Exit badge shows actual remapped keyboard, mouse or Xbox inputs and can be restored to the original Dreamcast artwork. Wider pointer navigation and replacement prompts for other screens remain planned.
+
+## Training Pass, Skip and Cancel in v0.6.0-beta
+
+On Windows 10, the development player showed the remapped keyboard keys, mouse buttons and virtual Xbox bindings in Training. Middle click opened Skip when mapped to Skip in Controls. Dreamcast mode restored the original Pass and Skip artwork. The Skip menu also showed the assigned Cancel button, and holding the mouse Back button reached Skip Stop. Dreamcast mode matched the original Cancel glyph pixel for pixel.

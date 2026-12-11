@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows Beta v0.6.0-beta
+
+- Training’s Pass, Skip and Cancel prompts display the assigned keyboard, mouse or Xbox controls. Dreamcast mode restores the console artwork.
+- Added Skip (X) to mouse remapping. Hold a mouse Back button to stop an active skip.
+
 ## Windows Beta v0.5.0-beta
 
 - Added an adaptive Exit badge in Deck Building. Auto follows keyboard, mouse and Xbox inputs, including remapped controls. Dreamcast mode restores the original.
