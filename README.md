@@ -1,16 +1,20 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-An unofficial native Windows x64 port of the 2001 Dreamcast game. Setup uses your own English v1.2 game disc to generate and build the native player on your PC. The player uses Dreamcomp for graphics, audio, controllers and VMU saves. An emulator installation is unnecessary.
+An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
+
+**Game disc required.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
+
+**AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
 [**Download v0.4.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
-[Install and play](#install-and-play) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
-**What you need.** A Windows x64 PC with a Vulkan-capable graphics driver, plus your own English v1.2 GDI and all six tracks. If you have the Japanese v1.011 original, use Setup’s English patch guide to prepare a separate copy.
+Play requires a Vulkan-capable graphics driver. Setup builds the native game on your PC from your disc files.
 
 1. Extract the entire ZIP and open **MTG-Player.exe**.
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
@@ -20,6 +24,14 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game. Setup uses you
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
+## Beta features
+
+- **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress.
+- **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
+- **Controls** · Remap keyboard, mouse and controller. Left click confirms, right click goes back, and the mouse wheel navigates supported menus.
+- **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
+- **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
+
 ## Current milestones
 
 | Milestone | What has been completed |
@@ -28,8 +40,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game. Setup uses you
 | **Original loading freeze fixed** | **3 of 3 checks passed.** Deck Building reaches Edit, Training reaches a playable duel, and the title-screen demo starts unattended. |
 | **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and reload passed. A full Training match reached the result screen. In campaign testing, a Vestas win under normal duel rules survived save and reload, and Ashuza reached its opening hand on Alpha 4. |
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
-| **Controls and fast-forward** | Keyboard, controller and mouse actions can be remapped. Left click confirms, right click goes back, and the mouse wheel navigates supported menus. Hold F8 or R3 by default for adjustable fast-forward at 2×, 3×, or 4×. |
-| **Graphics and presentation** | Original 4:3 is the default. 16:9 Expanded shows more of supported Training and campaign battlefields. The interface and card panels retain their proportions. Stretch, custom window sizing, borderless fullscreen and internal resolution scaling are available. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. |
+| **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. |
 | **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
@@ -69,8 +80,6 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 </table>
 
 ## Credits
-
-**AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
 - [Dreamcomp](https://github.com/danielgomesvieira2000/dreamcomp) and [dream-recomp](https://github.com/phobos665/dream-recomp) provide the porting framework, translator and runtime.
 - [SDL](https://github.com/libsdl-org/SDL), [RmlUi](https://github.com/mikke89/RmlUi) and [libchdr](https://github.com/rtissera/libchdr) provide framework components.
