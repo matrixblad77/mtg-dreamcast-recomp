@@ -37,6 +37,8 @@ A **Vulkan-capable graphics driver** is required for the launcher and gameplay. 
 </tr>
 </table>
 
+<p><img src="assets/screenshots/yeluk-16x9.png" width="640" alt="Yeluk battle in 16:9 with extra battlefield visible beside the original HUD"><br>Yeluk campaign battle with 16:9 Expanded enabled.</p>
+
 ## Credits
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
