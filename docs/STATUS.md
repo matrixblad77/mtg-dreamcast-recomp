@@ -133,3 +133,7 @@ Windows Beta fixes a launch dependency found in Alpha 4 on a Windows 10 test wit
 ## Optional launcher setup in development
 
 A Windows 10 test of the optional setup command imported all six tracks, built locally, and reused the same player with the original disc files unavailable. It also rejected an incomplete disc set before creating a profile. A later test in the RecompLauncher client passed first import, Play and a disc-free update. [Windows v0.4.0-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
+
+## Experimental FSR 1 in development
+
+On Windows 10, the development player saved the FSR 1 setting from the launcher and applied it in the in-game Graphics menu. It defaults to Off and only runs when the game image is scaled up. The tested 4:3 card text remained readable, with some texture softening and no demonstrated speed gain. Motion, frame pacing and other display modes need further testing. The downloadable v0.4.0-beta does not include the switch.
