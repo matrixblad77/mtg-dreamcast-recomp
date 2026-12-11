@@ -11,7 +11,7 @@ An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The current 
 | Area | Current state |
 | --- | --- |
 | **Original loading freeze** | **3 of 3 checks passed.** Deck Building opens, Training reaches a playable match, and the title-screen demo starts unattended. |
-| **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and save reload passed. A full Training match reached the result screen. The Yeluk route saved and reloaded into a second duel. Campaign victory unlocks still need testing. |
+| **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and save reload passed. A full Training match reached the result screen. The Yeluk route saved and reloaded into a second duel. An assisted campaign win unlocked a Harkoon rematch that loaded on Alpha 4 after a restart. Unassisted and later campaign progression remain open. |
 | **Windows setup** | Import an English v1.2 GDI once, build locally, then start or rebuild from the imported copy. Setup can guide owners of a Japanese GDI through the optional English patch. |
 | **Controls** | Remap keyboard, controller, and mouse inputs. Left click confirms, right click goes back, and F8 or R3 holds fast-forward at 2×, 3×, or 4× by default. |
 | **Graphics** | Original 4:3, fullscreen and internal resolution scaling are available. Alpha 4 offers 16:9 for verified battlefields. Original 4:3 stays the default, with optional Stretch and custom window sizes. |

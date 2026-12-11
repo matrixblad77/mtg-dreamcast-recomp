@@ -100,7 +100,7 @@ A Windows 10 development build displayed additional Training battlefield on both
 
 ## 16:9 qualified on Windows 10 development build
 
-True 16:9 was checked in Training, the no-input attract demo and Yeluk’s campaign duel. Card Text, the selected card and the original 4:3 menus retained their proportions. Turn transitions, hand tint and a direct-damage effect were checked. The Graphics page offers 4:3 Original, 16:9 Expanded and a separate Picture fit choice. Unsupported scenes retain their original framing. Other game view ratios still need validation. Alpha 3 remains the public download.
+True 16:9 was checked in Training, the no-input attract demo and Yeluk’s campaign duel. Card Text, the selected card and the original 4:3 menus retained their proportions. Turn transitions, hand tint and a direct-damage effect were checked. The Graphics page offers 4:3 Original, 16:9 Expanded and a separate Picture fit choice. Unsupported scenes retain their original framing. Other game view ratios still need validation.
 
 [v0.2.0-alpha.4 is now available as a prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4). A fresh local build from the published ZIP ran the no-input demo at 16:9 on Windows 10.
 
@@ -115,7 +115,9 @@ The published Alpha 3 and Alpha 4 packages were tested in separate folders with 
 | Harkoon campaign duel and rewards | **PASS**. The duel reached its result and card rewards. |
 | Campaign save and fresh-process reload | **PASS**. The post-duel VMU persisted and loaded into Magic Heart. |
 | Next campaign duel | **PASS**. Vestas opened from the reloaded save and reached the interactive opening hand. |
-| Victory-based story unlock and broader campaign play | **NEEDS MANUAL TEST**. This route ended in a loss and Vestas was already accessible. |
+| Assisted Harkoon victory, save and story progression | **PASS**. Alpha 4 reloaded the victory save, showed new dialogue, and Yeluk presented its post-victory scene with Vestas as the remaining opponent. |
+| Newly unlocked Harkoon rematch | **PASS**. Mana Stones went from empty before the win to offering Harkoon after reload. The published build opened the rematch and showed the playable opening hand. |
+| Unassisted victory and later campaign gates | **NEEDS MANUAL TEST**. Vestas was already available before the win. |
 | Alpha 4 Windows 11 campaign path | **NOT TESTED**. The owner handles Windows 11 verification. |
 
-The Windows 10 check used published Alpha 4, one game window at a time, scripted inputs, and a disposable save. No release files or existing player data were changed.
+The Windows 10 checks used one game window at a time, scripted inputs and disposable saves. A local test build lowered Harkoon's life before the finishing hit. The published Alpha 4 player verified the resulting save, dialogue and rematch. Release files and existing player data were unchanged.

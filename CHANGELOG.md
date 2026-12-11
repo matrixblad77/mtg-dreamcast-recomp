@@ -230,4 +230,8 @@ On Windows 10, Alpha 4 setup built from an existing Alpha 3 import while the sou
 
 ## Alpha 4 campaign round trip
 
-The published Alpha 4 build completed the Harkoon result and rewards, saved on its disposable VMU, and opened Vestas after a fresh-process reload. Campaign victory unlocks still need a manual check.
+The published Alpha 4 build completed the Harkoon result and rewards, saved on its disposable VMU, and opened Vestas after a fresh-process reload. That run ended in a loss.
+
+## Alpha 4 Harkoon victory and reload
+
+On Windows 10 a disposable test lowered Harkoon's life before an in-game hit. The game recorded the win, awarded cards, and saved. The published Alpha 4 player reloaded the same save and showed the post-victory campaign dialogue. The newly unlocked Harkoon rematch reached its playable opening hand. Unassisted and later campaign progression remain open.
