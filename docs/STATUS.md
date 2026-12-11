@@ -1,6 +1,6 @@
 # Development status
 
-![Windows Alpha progress dashboard](assets/progress.svg)
+![Windows Beta progress dashboard](assets/progress.svg)
 
 ## How progress is counted
 
@@ -11,6 +11,7 @@ Each percentage is the number of verified passing items divided by the number of
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
 | Native external modules | **0/7 (0%)**. Seven known `MODULE/*.BIN` files. A pass requires native dispatch for the module and a verified loading/execution test without the fallback masking missing code. The Alpha uses the interpreter for disc-loaded code. |
+| Optional RecompLauncher | **3/3 (100%)**. The Windows 10 local candidate passed first import, Play and a disc-free update. The downloadable Beta currently uses standalone Setup. |
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
 
@@ -45,13 +46,13 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Planned | Verify the game’s result signal and reward save for built-in trophies and optional RecompAchievements. See the [24-trophy draft](TROPHY-IDEAS.md). |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
-See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](WINDOWS-SETUP.md) for the current Alpha.
+See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](INSTALL-WINDOWS.md) for the current Beta.
 
 ## Roadmap
 
 See the [Now, Next and Later plan](ROADMAP.md) for setup, controls, both trophy tracks, widescreen and modding.
 
-The development build also passed a separate **Stretch** setting check. Keep proportions remains the default. True widescreen is paused while easier setup, controls and trophies take priority.
+The Beta includes **16:9 Expanded** for supported battlefields and a separate **Stretch** picture fit option. Original 4:3 remains the default.
 
 ## Graphical first import
 
@@ -59,7 +60,7 @@ The development build also passed a separate **Stretch** setting check. Keep pro
 
 ### Release versions
 
-Downloads use full version labels such as `v0.1.0-alpha.2`. The current feature milestone is `v0.2.0-alpha.1`. The project is still in alpha while broader hardware, gameplay and the install and update paths are being tested.
+The current public download is `v0.3.0-beta`. New releases increment the numeric version. Earlier Alpha downloads remain available.
 
 ## Local English patch check
 
