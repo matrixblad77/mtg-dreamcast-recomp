@@ -18,7 +18,7 @@ Beta is the next testing stage once first install, updates and save reload hold 
 
 ### Beta qualification
 
-1. Verify an Alpha 3 to Alpha 4 update using an existing import, save and settings. Check that the new engine builds and the save reloads into playable Training.
+1. **Passed on Windows 10.** Alpha 4 setup rebuilt from an Alpha 3 profile and preserved the import, save, settings and bindings. The same save reloaded and reached playable Training.
 2. Complete a representative campaign stretch with real player input and confirm the next story or duel opens after saving and reloading. Track any repeatable progression blocker.
 3. Confirm install, upgrade, reload, and the advertised controls and display modes on another supported Windows PC. Windows 11 testing remains deferred.
 

@@ -223,3 +223,7 @@ The development build keeps 4:3 as the default and adds 16:9 for verified battle
 ## Windows Player Preview v0.2.0-alpha.4 released
 
 The verified Windows x64 ZIP adds 16:9 for supported battles, optional Stretch, and exact starting window dimensions. Original 4:3 remains the default. A clean extraction built locally from imported data and ran the no-input demo on Windows 10. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
+
+## Alpha 3 to Alpha 4 upgrade verified
+
+On Windows 10, Alpha 4 setup built from an existing Alpha 3 import while the source disc files were unavailable. The saved profile and old build were preserved. The same save reloaded and played Training.
