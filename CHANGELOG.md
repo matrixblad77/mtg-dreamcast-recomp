@@ -219,3 +219,7 @@ A Windows development build widened the Training battlefield without changing th
 ## 16:9 Graphics option in development
 
 The development build keeps 4:3 as the default and adds 16:9 for verified battlefields. The attract demo and Yeluk campaign battle show additional scenery at the sides, and menus and card panels preserve their original proportions. Stretch is a separate option. The setup also supports a resizable window and exact starting window dimensions.
+
+## Windows Player Preview v0.2.0-alpha.4 released
+
+The verified Windows x64 ZIP adds 16:9 for supported battles, optional Stretch, and exact starting window dimensions. Original 4:3 remains the default. A clean extraction built locally from imported data and ran the no-input demo on Windows 10. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
