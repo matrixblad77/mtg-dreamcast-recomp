@@ -107,3 +107,15 @@ True 16:9 was checked in Training, the no-input attract demo and Yeluk’s campa
 ## Alpha 4 upgrade check passed
 
 The published Alpha 3 and Alpha 4 packages were tested in separate folders with a shared disposable profile. Alpha 4 setup reused the import, created a separate cached build, and preserved the save, settings and keyboard and controller bindings. The save reloaded in town and reached Training. The original 2× rendering setting applied. This completes the local upgrade item on the beta checklist.
+
+## Alpha 4 campaign save and reload
+
+| Check | Result |
+| --- | --- |
+| Harkoon campaign duel and rewards | **PASS**. The duel reached its result and card rewards. |
+| Campaign save and fresh-process reload | **PASS**. The post-duel VMU persisted and loaded into Magic Heart. |
+| Next campaign duel | **PASS**. Vestas opened from the reloaded save and reached the interactive opening hand. |
+| Victory-based story unlock and broader campaign play | **NEEDS MANUAL TEST**. This route ended in a loss and Vestas was already accessible. |
+| Alpha 4 Windows 11 campaign path | **NOT TESTED**. The owner handles Windows 11 verification. |
+
+The Windows 10 check used published Alpha 4, one game window at a time, scripted inputs, and a disposable save. No release files or existing player data were changed.
