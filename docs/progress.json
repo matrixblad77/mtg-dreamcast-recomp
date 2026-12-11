@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Alpha 3 to 4 upgrade and Training reload verified."
+      "detail": "Beta review passes Build, Play and reopen on Windows 10."
     },
     {
       "id": "display",

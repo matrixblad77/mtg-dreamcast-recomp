@@ -242,4 +242,4 @@ An input-only test build played Vestas with the stock White deck and won under n
 
 ## v0.2.0-beta.1 local review candidate
 
-The local build places the bundled C++ runtime libraries beside the player. A Windows 10 build and headless launch passed with only Windows system folders on PATH. The full graphical setup still needs qualification.
+The local build places the bundled C++ runtime libraries beside the player. A Windows 10 build and headless launch passed with only Windows system folders on PATH. The exact review ZIP also passed graphical Build, Play and reopen on Windows 10 with Vulkan and Windows-only PATH.
