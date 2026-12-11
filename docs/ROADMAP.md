@@ -22,7 +22,7 @@ Beta is the next testing stage once first install, updates and save reload hold 
 2. **PASS for the scripted Yeluk save-and-reload route.** Harkoon reached the rewards screen, the committed VMU reloaded into Magic Heart, and Vestas reached playable gameplay. **PASS** for the assisted Harkoon victory, save reload, post-victory dialogue and the newly unlocked Mana Stones rematch. **PASS** for an unassisted Vestas win, VMU save and Ashuza opening after reload. **NEEDS MANUAL TEST** for later campaign gates.
 3. Confirm install, upgrade, reload, and the advertised controls and display modes on another supported Windows PC. Windows 11 testing remains deferred.
 
-Optional upscaling, trophies, and mods can continue during beta.
+Optional upscaling, trophies, and mods can continue during beta. Each distributed Beta update increments the main version. Use a patch increment for fixes and a minor increment for feature releases while the project remains in Beta.
 
 Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dreamcast-Recomp_Windows-x64_v1.0.0.zip` for the stable release. Zelda64Recomp puts the project, version and platform in its Windows ZIP. Ship of Harkinian puts its release name and platform in the ZIP and the numeric version on the release page. [Zelda64Recomp v1.2.2](https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2) · [Ship of Harkinian 9.3.2](https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.2)
 

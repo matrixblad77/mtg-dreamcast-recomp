@@ -240,6 +240,6 @@ On Windows 10 a disposable test lowered Harkoon's life before an in-game hit. Th
 
 An input-only test build played Vestas with the stock White deck and won under normal duel rules. The published Alpha 4 player reloaded the disposable save and reached Ashuza's opening hand. The run used Windows 10.
 
-## Windows Beta 1 (v0.2.0-beta.1)
+## Windows Beta (v0.3.0-beta)
 
-The local build places the bundled C++ runtime libraries beside the player. A Windows 10 build and headless launch passed with only Windows system folders on PATH. The release ZIP passed first-time graphical import, Build, Play and reopen on Windows 10 with Vulkan and Windows-only PATH. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-beta.1)
+The local build places the bundled C++ runtime libraries beside the player. A Windows 10 build and headless launch passed with only Windows system folders on PATH. The release ZIP passed first-time graphical import, Build, Play and reopen on Windows 10 with Vulkan and Windows-only PATH. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta)
