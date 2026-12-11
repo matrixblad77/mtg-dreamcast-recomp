@@ -1,5 +1,11 @@
 # Changelog
 
+## Windows Beta v0.5.0-beta
+
+- Added an adaptive Exit badge in Deck Building. Auto follows keyboard, mouse and Xbox inputs, including remapped controls. Dreamcast mode restores the original.
+- Added horizontal wheel movement in Player’s Hand and the Deck Building action selector. Town retains vertical scrolling.
+- Added direct Yes clicks to the new-save and load confirmations. Preserved the profile layout and VMU format.
+
 ## Windows Beta v0.4.0-beta
 
 Adds optional RecompLauncher Easy Setup alongside the standalone wizard. On Windows 10, first import, build and Play passed in the launcher client. A test update rebuilt and played from the retained import with the GDI and tracks unavailable. The save and settings were preserved. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
