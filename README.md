@@ -6,7 +6,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.4.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta)
+[**Download v0.5.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.5.0-beta/Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.5.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
@@ -28,7 +28,8 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 - **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress.
 - **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
-- **Controls** · Remap keyboard, mouse and controller. Left click confirms, right click goes back, and the mouse wheel navigates supported menus.
+- **Controls** · Remap keyboard, mouse and controller. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts.
+- **Deck Building prompts** · The Exit badge follows the actual keyboard, mouse or Xbox binding. Choose **Controls → Button prompts → Dreamcast** for the original badge.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
 
@@ -63,7 +64,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
-| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Context-aware wheel movement and direct save confirmation clicks passed initial development tests. An optional FSR 1 switch passed initial tests in a development build. Wider graphics testing is pending. Temporal FSR and DLSS are research items. |
+| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts to other game screens and test broader mouse support. An optional FSR 1 switch remains in development pending wider graphics testing. Temporal FSR and DLSS are research items. |
 | **Trophies and save states** | Prove a duel-result signal and ship one offline trophy first. Test eligibility and state restores while keeping ordinary VMU saving independent. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 

@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.4.0-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.5.0-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -140,4 +140,4 @@ On Windows 10, the development player saved the FSR 1 setting from the launcher 
 
 ## Mouse input in development
 
-Windows 10 testing confirmed horizontal wheel movement across the Training hand and the Edit, Rename and Delete selector. Normal town wheel navigation was retained. A direct click on Yes created and reloaded a disposable save even when No was initially highlighted. These changes are in development. They are not in v0.4.0-beta. Device-specific game prompts and free pointer navigation remain planned.
+Windows 10 testing confirmed horizontal wheel movement across the Training hand and the Edit, Rename and Delete selector. Normal town wheel navigation was retained. A direct click on Yes created and reloaded a disposable save even when No was initially highlighted. These input changes ship in v0.5.0-beta. The Deck Building Exit badge shows actual remapped keyboard, mouse or Xbox inputs and can be restored to the original Dreamcast artwork. Wider pointer navigation and replacement prompts for other screens remain planned.

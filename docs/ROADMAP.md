@@ -5,12 +5,14 @@
 - The Windows x64 Beta imports English v1.2, builds the game locally, and reopens from imported data. The source-build setup remains available.
 - Tested gameplay includes Deck Building, Training, the no-input demo, save and reload, a sampled campaign duel, and the first tutorial video. The original 4:3 display remains the baseline.
 
+- v0.5.0-beta adds a binding-aware Deck Building Exit prompt, horizontal wheel navigation in the hand and action selector, and direct save confirmation clicks.
+
 ## Next four development milestones
 
 1. **Optional RecompLauncher Easy Setup.** Available in v0.4.0-beta alongside standalone Setup. First import, Play and a disc-free update passed in the Windows 10 launcher client. Use tester reports to improve setup and update guidance.
 2. **Beta fixes and gameplay checks.** Follow reports from other Windows PCs, check later campaign transitions, and investigate abbreviated deck labels where they obscure the player's choice. Preserve saves and retest the specific problem each fix touches. Windows 11 testing stays with the owner.
 3. **First offline trophy.** Verify a committed duel-result event, then test one trophy, its local storage and its eligibility rules before adding more. Ordinary VMU saving remains independent.
-4. **Display and input polish.** Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
+4. **Display and input polish.** Extend device-specific artwork to other prompts. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
 
 ## Beta qualification and coverage
 
@@ -30,7 +32,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone release.** The bundled v0.4.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
+3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
 ## Next
 

@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.4.0-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.5.0-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.5.0-beta/Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.4.0-beta'
-Start-Process -FilePath '.\MTG-Player-v0.4.0-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.5.0-beta/Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.5.0-beta'
+Start-Process -FilePath '.\MTG-Player-v0.5.0-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.4.0-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip" -C "MTG-Player-v0.4.0-beta" && start "" "MTG-Player-v0.4.0-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.5.0-beta/Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.5.0-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip" -C "MTG-Player-v0.5.0-beta" && start "" "MTG-Player-v0.5.0-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.4.0-beta/Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.4.0-beta-Windows-x64.zip' -d 'MTG-Player-v0.4.0-beta' &&
-./MTG-Player-v0.4.0-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.5.0-beta/Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.5.0-beta-Windows-x64.zip' -d 'MTG-Player-v0.5.0-beta' &&
+./MTG-Player-v0.5.0-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -100,3 +100,9 @@ The settings file also accepts `mouse_right = confirm` and `mouse_scroll_percent
 ## Game view and window size
 
 In **Graphics**, use **Game view** to select **4:3 Original** (default) or **16:9 Expanded**. Supported battles show more of the field. Menus keep their original proportions. **Picture fit → Stretch** is optional. Drag the window edges to resize, or set an exact startup size with `window_size = 1120x650` in the player settings. Internal resolution remains a separate option.
+
+## Deck Building prompts and mouse navigation
+
+Choose **Controls → Button prompts → Auto** to follow the last input you used. Choose **Xbox**, **Keyboard & mouse**, or **Dreamcast** to set a preference. This version replaces the Exit badge in Deck Building’s action selector. Its label reflects the controls you have bound to go back.
+
+Scroll up for Left and down for Right in Player’s Hand and the Deck Building action selector. Town still scrolls vertically. Click **Yes** directly in the save creation and load confirmations.
