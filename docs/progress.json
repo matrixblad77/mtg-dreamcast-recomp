@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Yeluk duel and first tutorial video verified."
+      "detail": "Yeluk duel, campaign reload, and next duel verified."
     },
     {
       "id": "freeze",

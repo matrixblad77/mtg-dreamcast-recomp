@@ -227,3 +227,7 @@ The verified Windows x64 ZIP adds 16:9 for supported battles, optional Stretch, 
 ## Alpha 3 to Alpha 4 upgrade verified
 
 On Windows 10, Alpha 4 setup built from an existing Alpha 3 import while the source disc files were unavailable. The saved profile and old build were preserved. The same save reloaded and played Training.
+
+## Alpha 4 campaign round trip
+
+The published Alpha 4 build completed the Harkoon result and rewards, saved on its disposable VMU, and opened Vestas after a fresh-process reload. Campaign victory unlocks still need a manual check.
