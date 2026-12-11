@@ -35,6 +35,12 @@ unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.4.zip' -d 'MTG-Player-v0.2.0-alpha
 
 Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The bar shows the current build step. Compiling is step 2 of 3 and can take several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
 
+## Back up and restore saves
+
+Close the game and setup before backing up or restoring. In File Explorer, open `%LOCALAPPDATA%\MTG Dreamcast Recomp` and copy the profile folder to a dated backup. It includes `vmu_a1.bin`, settings and the imported game. Use your actual profile path if you configured a different one. To restore, keep a separate copy of the current profile first, then copy the backed-up profile back before launching. Keep the Alpha 4 ZIP available for recovery.
+
+Normal VMU saves work independently of future trophy features. Cheats, rewind and save-state eligibility checks are not active in Alpha 4. The project excludes rewind.
+
 ## Reporting problems
 
 Include the release tag, Windows version, GPU, and the step that failed. A short error message or a cropped screenshot is usually enough. Keep game files, saves and generated code private.

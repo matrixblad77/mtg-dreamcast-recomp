@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Yeluk duel, campaign reload, and next duel verified."
+      "detail": "Vestas win, VMU reload and Ashuza opening passed."
     },
     {
       "id": "freeze",

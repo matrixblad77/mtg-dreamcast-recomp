@@ -117,7 +117,13 @@ The published Alpha 3 and Alpha 4 packages were tested in separate folders with 
 | Next campaign duel | **PASS**. Vestas opened from the reloaded save and reached the interactive opening hand. |
 | Assisted Harkoon victory, save and story progression | **PASS**. Alpha 4 reloaded the victory save, showed new dialogue, and Yeluk presented its post-victory scene with Vestas as the remaining opponent. |
 | Newly unlocked Harkoon rematch | **PASS**. Mana Stones went from empty before the win to offering Harkoon after reload. The published build opened the rematch and showed the playable opening hand. |
-| Unassisted victory and later campaign gates | **NEEDS MANUAL TEST**. Vestas was already available before the win. |
+| Vestas victory and VMU save | **PASS**. The White starter won through normal combat using an input-only test build. The disposable VMU recorded the second Yeluk stone. |
+| Ashuza unlock after restart | **PASS**. The published Alpha 4 player reloaded the Vestas save, let the player challenge Ashuza, and reached the opening hand. |
+| Later campaign gates | **NEEDS MANUAL TEST**. The Ashuza check ended at the opening hand. |
 | Alpha 4 Windows 11 campaign path | **NOT TESTED**. The owner handles Windows 11 verification. |
 
 The Windows 10 checks used one game window at a time, scripted inputs and disposable saves. A local test build lowered Harkoon's life before the finishing hit. The published Alpha 4 player verified the resulting save, dialogue and rematch. Release files and existing player data were unchanged.
+
+## Early Beta candidate in local testing
+
+A local review package fixes a launch dependency found in Alpha 4 on a Windows 10 test with a clean executable search path. The candidate built locally and ran a 1,024-frame startup from imported data. Graphical setup through Play and reopen remains a release check. Alpha 4 is still the public prerelease.
