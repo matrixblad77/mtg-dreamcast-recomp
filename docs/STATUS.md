@@ -137,3 +137,7 @@ A Windows 10 test of the optional setup command imported all six tracks, built l
 ## Experimental FSR 1 in development
 
 On Windows 10, the development player saved the FSR 1 setting from the launcher and applied it in the in-game Graphics menu. It defaults to Off and only runs when the game image is scaled up. The tested 4:3 card text remained readable, with some texture softening and no demonstrated speed gain. Motion, frame pacing and other display modes need further testing. The downloadable v0.4.0-beta does not include the switch.
+
+## Mouse input in development
+
+Windows 10 testing confirmed horizontal wheel movement across the Training hand and the Edit, Rename and Delete selector. Normal town wheel navigation was retained. A direct click on Yes created and reloaded a disposable save even when No was initially highlighted. These changes are in development. They are not in v0.4.0-beta. Device-specific game prompts and free pointer navigation remain planned.
