@@ -127,3 +127,7 @@ The Windows 10 checks used one game window at a time, scripted inputs and dispos
 ## Early Beta — Testing in progress
 
 Windows Beta fixes a launch dependency found in Alpha 4 on a Windows 10 test with a clean executable search path. The candidate built locally and ran a 1,024-frame startup from imported data. The exact review ZIP passed first-time graphical import from an English v1.2 GDI and all six tracks. The fresh import matched the package that passed graphical Build, Play and restart on Windows 10 with a Vulkan-capable RTX 2080 Super. The restarted player reused the build and reached the attract demo with the original disc files unavailable. [Windows Beta prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta) · [Alpha 4 remains available](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
+
+## Optional launcher setup in development
+
+A Windows 10 test of the optional setup command imported all six tracks, built locally, and reused the same player without needing the original disc files. It also rejected an incomplete disc set before creating a profile. RecompLauncher integration itself still needs testing. The Windows Beta download continues to use the standalone setup.

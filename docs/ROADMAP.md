@@ -2,21 +2,21 @@
 
 ## What works today
 
-- The Windows x64 Alpha imports English v1.2, builds the game locally, and reopens from imported data. The source-build setup remains available.
+- The Windows x64 Beta imports English v1.2, builds the game locally, and reopens from imported data. The source-build setup remains available.
 - Tested gameplay includes Deck Building, Training, the no-input demo, save and reload, a sampled campaign duel, and the first tutorial video. The original 4:3 display remains the baseline.
 
 ## Next four development milestones
 
-1. **Controls and timing.** Start with keyboard and controller remapping and adjustable fast-forward. Add mouse remapping, scroll sensitivity and pointer sensitivity where each applies. Verify optional save states with audio, timing, VMU and trophy eligibility checks. The project excludes rewind.
-2. **Display and graphics.** Keep the original 4:3 mode and validate true 16:9 without stretching menus, card text or video. Check window modes and internal resolution, then evaluate upscaling against the renderer's inputs.
-3. **RecompLauncher Easy Setup.** Test optional setup using the same Windows package and verified local import. Check all six tracks, first build, reopen and updates that preserve saves. Keep the standalone installer and Dreamcomp launcher available. [RecompLauncher SDK](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
-4. **Gameplay and modules.** Use player reports to guide targeted campaign, card and tutorial tests. Continue native module verification and regression tests when a change affects gameplay.
+1. **Optional RecompLauncher Easy Setup.** A prototype setup command can import and build without a window. Next, test its file picker, Play, and updates in RecompLauncher itself. Keep the existing standalone Windows setup.
+2. **Beta fixes and gameplay checks.** Follow reports from other Windows PCs, check later campaign transitions, and investigate abbreviated deck labels where they obscure the player's choice. Preserve saves and retest the specific problem each fix touches. Windows 11 testing stays with the owner.
+3. **First offline trophy.** Verify a committed duel-result event, then test one trophy, its local storage and its eligibility rules before adding more. Ordinary VMU saving remains independent.
+4. **Display and input polish.** Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
 
-## From alpha to beta
+## Beta qualification and coverage
 
-Beta is the next testing stage once first install, updates and save reload hold up on more Windows PCs, the main controls and advertised display modes are dependable, and representative campaign play has no known progression blocker. Owners can contribute their normal gameplay tests while development focuses on controls and graphics. The separate Windows 11 check can wait until the owner is ready. Optional graphics upgrades, trophies and mods can continue after beta begins.
+The published Beta passed first import, build, play and reopen on Windows 10. Wider Windows hardware and representative later campaign play remain open. Owners can contribute their normal gameplay tests while development focuses on controls and graphics. The separate Windows 11 check can wait until the owner is ready. Optional graphics upgrades, trophies and mods can continue after beta begins.
 
-### Beta qualification
+### Recorded tests
 
 1. **Passed on Windows 10.** Alpha 4 setup rebuilt from an Alpha 3 profile and preserved the import, save, settings and bindings. The same save reloaded and reached playable Training.
 2. **PASS for the scripted Yeluk save-and-reload route.** Harkoon reached the rewards screen, the committed VMU reloaded into Magic Heart, and Vestas reached playable gameplay. **PASS** for the assisted Harkoon victory, save reload, post-victory dialogue and the newly unlocked Mana Stones rematch. **PASS** for an unassisted Vestas win, VMU save and Ashuza opening after reload. **NEEDS MANUAL TEST** for later campaign gates.
@@ -30,7 +30,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone release.** The bundled v0.2.0-alpha.4 player is available with 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
+3. **Standalone release.** The bundled v0.3.0-beta player is available with 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
 ## Next
 
