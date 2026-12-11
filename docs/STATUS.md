@@ -97,3 +97,7 @@ The Windows 10 development test saved a right-click Confirm mapping and 200% whe
 ## First 16:9 development result
 
 A Windows 10 development build displayed additional Training battlefield on both sides while keeping the cards and interface at their original proportions. The title and town menus retained centered 4:3 framing. The prototype covers a measured Training battlefield. Other battlefields, visual effects and transitions need additional checks before 16:9 appears in the player settings.
+
+## 16:9 qualified on Windows 10 development build
+
+True 16:9 was checked in Training, the no-input attract demo and Yeluk’s campaign duel. Card Text, the selected card and the original 4:3 menus retained their proportions. Turn transitions, hand tint and a direct-damage effect were checked. The Graphics page offers 4:3 Original, 16:9 Expanded and a separate Picture fit choice. Unsupported scenes retain their original framing. Other game view ratios still need validation. Alpha 3 remains the public download.
