@@ -9,7 +9,7 @@
 
 1. **Controls and timing.** Start with keyboard and controller remapping and adjustable fast-forward. Add mouse remapping, scroll sensitivity and pointer sensitivity where each applies. Verify optional save states with audio, timing, VMU and trophy eligibility checks. The project excludes rewind.
 2. **Display and graphics.** Keep the original 4:3 mode and validate true 16:9 without stretching menus, card text or video. Check window modes and internal resolution, then evaluate upscaling against the renderer's inputs.
-3. **RecompLauncher Easy Setup.** The local candidate passed direct Setup and Play from a retained import. Test first import, Play and updates that preserve saves in RecompLauncher itself. [RecompLauncher SDK](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
+3. **RecompLauncher Easy Setup.** First import, Play and a disc-free update passed in the Windows 10 launcher client. Prepare the optional launcher package for release review. [RecompLauncher SDK](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
 4. **Gameplay and modules.** Use player reports to guide targeted campaign, card and tutorial tests. Continue native module verification and regression tests when a change affects gameplay.
 
 ## From alpha to beta
@@ -34,7 +34,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 ## Next
 
-1. **Optional RecompLauncher Easy Setup.** The candidate uses the existing Windows Setup and local importer. Verify all six tracks beside the selected GDI in the client, then test an update that preserves the import, settings and saves. Standalone Setup remains available. [Easy Setup SDK guide](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
+1. **Optional RecompLauncher Easy Setup.** The local candidate uses the existing Windows importer. First setup verified all six tracks and launched the native game. A separate test update rebuilt from the retained import and preserved settings and the VMU save. [Easy Setup SDK guide](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
 2. **Local trophies and Recomp Achievements.** Use the verified Training victory and the earlier defeat to identify the game’s committed result, then use it for a local trophy and optional launcher integration. Draft around 24 trophies, with most from normal play, a few replayable challenges and no permanently missable trophies. See [Trophy ideas](TROPHY-IDEAS.md). Make local trophies work offline. Show a small corner badge with the trophy name and an original chime, with separate controls for sound and notifications. RecompLauncher achievements are in open beta for signed-in players of supported games. This port's trophy lists are planned. [RecompLauncher open beta release](https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1)
 
 ## Longer-term details

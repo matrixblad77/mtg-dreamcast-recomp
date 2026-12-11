@@ -41,7 +41,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified in development | Mouse opened Deck Building and selected Edit. Mouse, keyboard and a virtual controller each opened card details and returned to the card menu. Imported data was used with the seven disc files locked and a disposable save. |
 | Planned | Implement and validate true 16:9 camera framing and menu layout. Verify remapping, upscaling, fast-forward and save states individually. |
 | Verified in development | A player-controlled Training duel showed **YOU WIN!** at 7–0 from imported data with all seven disc files locked. |
-| In testing | Optional RecompLauncher Easy Setup has a local candidate. Its packaged Setup and Play commands passed directly on Windows 10 with the staged disc files unavailable. First setup and update through RecompLauncher itself are still pending. |
+| Verified locally | Optional RecompLauncher Easy Setup passed first import and Play on Windows 10. A local launcher update rebuilt and played with the disc files unavailable and preserved the import, save and settings. The current public Beta uses standalone Setup. |
 | Planned | Verify the game’s result signal and reward save for built-in trophies and optional RecompAchievements. See the [24-trophy draft](TROPHY-IDEAS.md). |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
