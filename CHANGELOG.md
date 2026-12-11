@@ -1,8 +1,8 @@
 # Changelog
 
-## In review for v0.4.0-beta
+## Windows Beta v0.4.0-beta
 
-The local Windows x64 candidate adds optional RecompLauncher Easy Setup alongside the standalone wizard. On Windows 10, first import, build and Play passed in the launcher client. A test update rebuilt and played from the retained import with the GDI and tracks unavailable. The save and settings were preserved. The current public download remains v0.3.0-beta.
+Adds optional RecompLauncher Easy Setup alongside the standalone wizard. On Windows 10, first import, build and Play passed in the launcher client. A test update rebuilt and played from the retained import with the GDI and tracks unavailable. The save and settings were preserved. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
 
 ## 0.1.0-alpha.1 candidate
 

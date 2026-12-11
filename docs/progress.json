@@ -78,7 +78,7 @@
     {
       "id": "easy-setup",
       "label": "Optional RecompLauncher",
-      "status": "Verified locally",
+      "status": "Released in v0.4.0-beta",
       "detail": "First import, Play and disc-free update.",
       "required": ["first-import", "play", "disc-free-update"],
       "passed": ["first-import", "play", "disc-free-update"]
