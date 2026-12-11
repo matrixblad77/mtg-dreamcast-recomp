@@ -11,7 +11,7 @@ Each percentage is the number of verified passing items divided by the number of
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
 | Native external modules | **0/7 (0%)**. Seven known `MODULE/*.BIN` files. A pass requires native dispatch for the module and a verified loading/execution test without the fallback masking missing code. The Alpha uses the interpreter for disc-loaded code. |
-| Optional RecompLauncher | **3/3 (100%)**. The Windows 10 local candidate passed first import, Play and a disc-free update. The downloadable Beta currently uses standalone Setup. |
+| Optional RecompLauncher | **3/3 (100%)**. First import, Play and a disc-free update passed on Windows 10. v0.4.0-beta ships optional Easy Setup alongside standalone Setup. |
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
 
@@ -42,7 +42,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified in development | Mouse opened Deck Building and selected Edit. Mouse, keyboard and a virtual controller each opened card details and returned to the card menu. Imported data was used with the seven disc files locked and a disposable save. |
 | Planned | Implement and validate true 16:9 camera framing and menu layout. Verify remapping, upscaling, fast-forward and save states individually. |
 | Verified in development | A player-controlled Training duel showed **YOU WIN!** at 7–0 from imported data with all seven disc files locked. |
-| Verified locally | Optional RecompLauncher Easy Setup passed first import and Play on Windows 10. A local launcher update rebuilt and played with the disc files unavailable and preserved the import, save and settings. The current public Beta uses standalone Setup. |
+| Verified on Windows 10 | Optional RecompLauncher Easy Setup passed first import and Play. A launcher update rebuilt from the retained import with the disc files unavailable and preserved the save and settings. |
 | Planned | Verify the game’s result signal and reward save for built-in trophies and optional RecompAchievements. See the [24-trophy draft](TROPHY-IDEAS.md). |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.3.0-beta`. New releases increment the numeric version. Earlier Alpha downloads remain available.
+The current public download is `v0.4.0-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -132,4 +132,4 @@ Windows Beta fixes a launch dependency found in Alpha 4 on a Windows 10 test wit
 
 ## Optional launcher setup in development
 
-A Windows 10 test of the optional setup command imported all six tracks, built locally, and reused the same player without needing the original disc files. It also rejected an incomplete disc set before creating a profile. RecompLauncher integration itself still needs testing. The Windows Beta download continues to use the standalone setup.
+A Windows 10 test of the optional setup command imported all six tracks, built locally, and reused the same player with the original disc files unavailable. It also rejected an incomplete disc set before creating a profile. A later test in the RecompLauncher client passed first import, Play and a disc-free update. [Windows v0.4.0-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
