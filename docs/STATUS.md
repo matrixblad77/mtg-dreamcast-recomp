@@ -103,3 +103,7 @@ A Windows 10 development build displayed additional Training battlefield on both
 True 16:9 was checked in Training, the no-input attract demo and Yeluk’s campaign duel. Card Text, the selected card and the original 4:3 menus retained their proportions. Turn transitions, hand tint and a direct-damage effect were checked. The Graphics page offers 4:3 Original, 16:9 Expanded and a separate Picture fit choice. Unsupported scenes retain their original framing. Other game view ratios still need validation. Alpha 3 remains the public download.
 
 [v0.2.0-alpha.4 is now available as a prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4). A fresh local build from the published ZIP ran the no-input demo at 16:9 on Windows 10.
+
+## Alpha 4 upgrade check passed
+
+The published Alpha 3 and Alpha 4 packages were tested in separate folders with a shared disposable profile. Alpha 4 setup reused the import, created a separate cached build, and preserved the save, settings and keyboard and controller bindings. The save reloaded in town and reached Training. The original 2× rendering setting applied. This completes the local upgrade item on the beta checklist.

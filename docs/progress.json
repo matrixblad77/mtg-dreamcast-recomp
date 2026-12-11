@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "v0.2.0-alpha.4 ships the verified graphics options."
+      "detail": "Alpha 3 to 4 upgrade and Training reload verified."
     },
     {
       "id": "display",
