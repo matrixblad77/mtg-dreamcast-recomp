@@ -235,3 +235,11 @@ The published Alpha 4 build completed the Harkoon result and rewards, saved on i
 ## Alpha 4 Harkoon victory and reload
 
 On Windows 10 a disposable test lowered Harkoon's life before an in-game hit. The game recorded the win, awarded cards, and saved. The published Alpha 4 player reloaded the same save and showed the post-victory campaign dialogue. The newly unlocked Harkoon rematch reached its playable opening hand. Unassisted and later campaign progression remain open.
+
+## Alpha 4 Vestas victory and Ashuza unlock
+
+An input-only test build played Vestas with the stock White deck and won under normal duel rules. The published Alpha 4 player reloaded the disposable save and reached Ashuza's opening hand. The run used Windows 10.
+
+## Windows Beta (v0.3.0-beta)
+
+The local build places the bundled C++ runtime libraries beside the player. A Windows 10 build and headless launch passed with only Windows system folders on PATH. The release ZIP passed first-time graphical import, Build, Play and reopen on Windows 10 with Vulkan and Windows-only PATH. [Release notes and download](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta)

@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · Windows Alpha",
+  "subtitle": "Dreamcast recompilation · Windows Beta",
   "updated": "2026-12-11",
   "areas": [
     {
@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Yeluk duel, campaign reload, and next duel verified."
+      "detail": "Vestas win, VMU reload and Ashuza opening passed."
     },
     {
       "id": "freeze",
@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Alpha 3 to 4 upgrade and Training reload verified."
+      "detail": "Beta passes import, Build, Play and reopen."
     },
     {
       "id": "display",

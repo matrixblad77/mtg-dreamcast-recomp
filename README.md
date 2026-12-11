@@ -1,8 +1,10 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The current Alpha supports the English v1.2 fan translation and uses your own game disc.
+An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The Windows Beta supports the English v1.2 fan translation and builds a native player locally from your own game disc.
 
-[**Download Windows Player Preview v0.2.0-alpha.4**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip) · [Release notes and older builds](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases)
+[**Download Windows Beta**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.3.0-beta/Magic-The-Gathering-Recomp-v0.3.0-beta-Windows-x64.zip) · [Release notes and older builds](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases)
+
+**EARLY BETA — TESTING IN PROGRESS.** v0.3.0-beta passed first import, build, launch and reopen on Windows 10 with hardware Vulkan. [Beta release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.3.0-beta) · [Previous Alpha 4](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
 
 ## Project progress
 
@@ -11,7 +13,7 @@ An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The current 
 | Area | Current state |
 | --- | --- |
 | **Original loading freeze** | **3 of 3 checks passed.** Deck Building opens, Training reaches a playable match, and the title-screen demo starts unattended. |
-| **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and save reload passed. A full Training match reached the result screen. The Yeluk route saved and reloaded into a second duel. An assisted campaign win unlocked a Harkoon rematch that loaded on Alpha 4 after a restart. Unassisted and later campaign progression remain open. |
+| **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and save reload passed. A full Training match reached the result screen. The Yeluk route saved and reloaded into a second duel. An assisted campaign win unlocked a Harkoon rematch that loaded on Alpha 4 after a restart. An unassisted Vestas win saved, reloaded and opened Ashuza on Alpha 4. Later campaign progression remains open. |
 | **Windows setup** | Import an English v1.2 GDI once, build locally, then start or rebuild from the imported copy. Setup can guide owners of a Japanese GDI through the optional English patch. |
 | **Controls** | Remap keyboard, controller, and mouse inputs. Left click confirms, right click goes back, and F8 or R3 holds fast-forward at 2×, 3×, or 4× by default. |
 | **Graphics** | Original 4:3, fullscreen and internal resolution scaling are available. Alpha 4 offers 16:9 for verified battlefields. Original 4:3 stays the default, with optional Stretch and custom window sizes. |
@@ -26,6 +28,8 @@ The percentages in the dashboard are completion counts for specific test checkli
 3. Select **Build game**. The first build takes several minutes. Open the game launcher and select **Start Game**. Later launches use the local import.
 
 A **Vulkan-capable graphics driver** is required for the launcher and gameplay. See the [Windows installation guide](docs/INSTALL-WINDOWS.md) for PowerShell, Command Prompt, Git Bash, or source builds.
+
+Back up the player profile and VMU before updates. Normal VMU saving is supported. Trophies, cheat eligibility and save states are planned. Rewind is excluded. Preview builds can have gameplay or compatibility issues. [Save backup and issue reporting](docs/INSTALL-WINDOWS.md#back-up-and-restore-saves)
 
 ## Screenshots
 
