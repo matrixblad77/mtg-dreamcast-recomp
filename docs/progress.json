@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Alpha",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "areas": [
     {
       "id": "core",
@@ -73,13 +73,13 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "v0.2.0-alpha.3 ships remapping and fast-forward."
+      "detail": "v0.2.0-alpha.4 ships the verified graphics options."
     },
     {
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "4:3 default. 16:9 qualified in development duels."
+      "detail": "4:3 default. 16:9 on verified battlefields."
     },
     {
       "id": "input",

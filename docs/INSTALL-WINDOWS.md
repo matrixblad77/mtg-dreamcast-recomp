@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 preview is **v0.2.0-alpha.3**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 preview is **v0.2.0-alpha.4**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download MTG-Player-Windows-x64-v0.2.0-alpha.3.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download MTG-Player-Windows-x64-v0.2.0-alpha.4.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.3.zip'
-Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.3.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.3'
-Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.3\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'MTG-Player-Windows-x64-v0.2.0-alpha.4.zip'
+Expand-Archive -LiteralPath 'MTG-Player-Windows-x64-v0.2.0-alpha.4.zip' -DestinationPath 'MTG-Player-v0.2.0-alpha.4'
+Start-Process -FilePath '.\MTG-Player-v0.2.0-alpha.4\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.3.zip" && mkdir "MTG-Player-v0.2.0-alpha.3" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.3.zip" -C "MTG-Player-v0.2.0-alpha.3" && start "" "MTG-Player-v0.2.0-alpha.3\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip" -o "MTG-Player-Windows-x64-v0.2.0-alpha.4.zip" && mkdir "MTG-Player-v0.2.0-alpha.4" && tar.exe -xf "MTG-Player-Windows-x64-v0.2.0-alpha.4.zip" -C "MTG-Player-v0.2.0-alpha.4" && start "" "MTG-Player-v0.2.0-alpha.4\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.3/MTG-Player-Windows-x64-v0.2.0-alpha.3.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.3.zip' &&
-unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.3.zip' -d 'MTG-Player-v0.2.0-alpha.3' &&
-./MTG-Player-v0.2.0-alpha.3/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip' -o 'MTG-Player-Windows-x64-v0.2.0-alpha.4.zip' &&
+unzip -q 'MTG-Player-Windows-x64-v0.2.0-alpha.4.zip' -d 'MTG-Player-v0.2.0-alpha.4' &&
+./MTG-Player-v0.2.0-alpha.4/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -41,7 +41,7 @@ Include the release tag, Windows version, GPU, and the step that failed. A short
 
 ## Updating an earlier Windows Player Preview
 
-Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves and settings remain in the Windows per-user profile. The same build recipe reuses the cached executable. If an update changes the engine, setup can rebuild from the existing import. Keep the local profile across updates; GitHub currently provides versioned ZIPs. Optional RecompLauncher Easy Setup is planned to reuse the same profile and import. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.3)
+Close the player and setup. Extract the new ZIP to a new folder and open its setup. The imported game, saves and settings remain in the Windows per-user profile. The same build recipe reuses the cached executable. If an update changes the engine, setup can rebuild from the existing import. Keep the local profile across updates; GitHub currently provides versioned ZIPs. Optional RecompLauncher Easy Setup is planned to reuse the same profile and import. [Update details](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
 
 ## Previous setups
 
@@ -73,7 +73,7 @@ On Windows, the default bindings file is `%APPDATA%\dream-recomp\dream-recomp\bi
 
 ### Fast-forward
 
-In v0.2.0-alpha.3, **Fast-forward** appears in both binding profiles. Hold **F8** or **R3** by default, and release it to return to normal speed. A binding assigned to a game action takes priority. Use the **Fast-forward** speed button in the Controls footer to cycle 2x, 3x, and 4x. Audio is muted while speeding up and resumes on release.
+In Controls, **Fast-forward** appears in both binding profiles. Hold **F8** or **R3** by default, and release it to return to normal speed. A binding assigned to a game action takes priority. Use the **Fast-forward** speed button in the Controls footer to cycle 2x, 3x, and 4x. Audio is muted while speeding up and resumes on release.
 
 For a profile configured by hand, set `fast_forward_speed = 3` above the device sections. Use `fast_forward = key:F8` under `[keyboard]` and `fast_forward = button:rightstick` under `[gamepad]`. An advanced profile can point `DREAMCOMP_BINDINGS_FILE` to a separate bindings file.
 
@@ -82,3 +82,7 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 Open **Controls → Mouse options** to change left, right and middle clicks and both wheel directions. Wheel sensitivity offers 50%, 100%, 150%, and 200%. Choose **Apply**, then restart the game. The wheel moves the highlighted menu item. Mouse buttons send mapped Dreamcast actions.
 
 The settings file also accepts `mouse_right = confirm` and `mouse_scroll_percent = 200`. Use `off` for an unassigned mouse action.
+
+## Game view and window size
+
+In **Graphics**, use **Game view** to select **4:3 Original** (default) or **16:9 Expanded**. Supported battles show more of the field. Menus keep their original proportions. **Picture fit → Stretch** is optional. Drag the window edges to resize, or set an exact startup size with `window_size = 1120x650` in the player settings. Internal resolution remains a separate option.
