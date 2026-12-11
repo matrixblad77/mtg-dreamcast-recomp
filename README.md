@@ -1,10 +1,10 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The current Alpha supports the English v1.2 fan translation and uses your own game disc.
+An unofficial Windows x64 recompilation of the 2001 Dreamcast game. The Windows Beta supports the English v1.2 fan translation and builds a native player locally from your own game disc.
 
-[**Download Windows Player Preview v0.2.0-alpha.4**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-alpha.4/MTG-Player-Windows-x64-v0.2.0-alpha.4.zip) · [Release notes and older builds](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases)
+[**Download Windows Beta 1**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.2.0-beta.1/Magic-The-Gathering-Recomp-v0.2.0-beta.1-Windows-x64.zip) · [Release notes and older builds](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases)
 
-**Early Beta candidate in local testing.** Alpha 4 is the current public download.
+**EARLY BETA — TESTING IN PROGRESS.** v0.2.0-beta.1 passed first import, build, launch and reopen on Windows 10 with hardware Vulkan. [Beta release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-beta.1) · [Previous Alpha 4](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.2.0-alpha.4)
 
 ## Project progress
 

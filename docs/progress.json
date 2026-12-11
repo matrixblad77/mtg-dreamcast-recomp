@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · Windows Alpha",
+  "subtitle": "Dreamcast recompilation · Windows Beta",
   "updated": "2026-12-11",
   "areas": [
     {
@@ -73,7 +73,7 @@
       "id": "setup",
       "label": "Windows packaging",
       "status": "Windows setup preview",
-      "detail": "Beta review passes import, Build, Play and reopen."
+      "detail": "Beta 1 passes import, Build, Play and reopen."
     },
     {
       "id": "display",
