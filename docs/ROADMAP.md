@@ -24,7 +24,7 @@ The published Beta passed first import, build, play and reopen on Windows 10. Wi
 ### Recorded tests
 
 1. **Passed on Windows 10.** Alpha 4 setup rebuilt from an Alpha 3 profile and preserved the import, save, settings and bindings. The same save reloaded and reached playable Training.
-2. **PASS for the scripted Yeluk save-and-reload route.** Harkoon reached the rewards screen, the committed VMU reloaded into Magic Heart, and Vestas reached playable gameplay. **PASS** for the assisted Harkoon victory, save reload, post-victory dialogue and the newly unlocked Mana Stones rematch. **PASS** for an unassisted Vestas win, VMU save and Ashuza opening after reload. **NEEDS MANUAL TEST** for later campaign gates.
+2. **PASS for the scripted Yeluk save-and-reload route.** Harkoon reached the rewards screen, the committed VMU reloaded into Magic Heart, and Vestas reached playable gameplay. **PASS** for the assisted Harkoon victory, save reload, post-victory dialogue and the newly unlocked Mana Stones rematch. **PASS** for an unassisted Vestas win, VMU save and Ashuza opening after reload. **PASS** for the assisted Ashuza win, reward reload and Element opening. A pre-win comparison already opened the same Forest route. **NEEDS MANUAL TEST** for later campaign gates.
 3. Confirm install, upgrade, reload, and the advertised controls and display modes on another supported Windows PC. Windows 11 testing remains deferred.
 
 Optional upscaling, trophies, and mods can continue during beta. Each distributed Beta update increments the main version. Use a patch increment for fixes and a minor increment for feature releases while the project remains in Beta.
@@ -36,6 +36,8 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
+
+**Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. Plan a show/hide option for the Windows pointer during gameplay, with the pointer restored in menus that use it, outside the game window, and on focus loss. Prototype direct control of the blue cursor separately on supported screens.
 
 ## Longer-term details
 
