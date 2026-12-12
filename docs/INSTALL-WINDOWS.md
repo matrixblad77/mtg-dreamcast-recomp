@@ -37,7 +37,7 @@ Select **Choose game disc**, pick the English `.gdi`, then select **Build game**
 
 ## Optional RecompLauncher setup
 
-Extract the same Windows ZIP. In RecompLauncher, enable **Developer tools**, choose **Add a build**, and select the folder containing `MTG-Player.exe` and `recomplauncher.json`. Run **Easy Setup** with an already-patched English v1.2 `.gdi` and all six tracks. Use the standalone patch guide first if you have a Japanese disc. RecompLauncher 0.95.0-beta.1 was used for testing. [RecompLauncher local-build instructions](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#checking-your-file)
+Extract the same Windows ZIP. In RecompLauncher, enable **Developer tools**, choose **Add a build**, and select the folder containing `MTG-Player.exe` and `recomplauncher.json`. Run **Easy Setup** with an already-patched English v1.2 `.gdi` and all six tracks. If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before opening Easy Setup. Easy Setup opens a disc picker. Open `MTG-Player.exe` separately for the guided patch workflow. RecompLauncher 0.95.0-beta.1 was used for testing. [RecompLauncher local-build instructions](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#checking-your-file)
 
 RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
 

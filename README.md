@@ -4,6 +4,8 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Game disc required.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
+**Using RecompLauncher Easy Setup?** Apply the English v1.2 patch first, then point Easy Setup at the patched `.gdi`. Easy Setup opens a disc picker. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](docs/INSTALL-ENGLISH-TRANSLATION.md)
+
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
 [**Download v0.6.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.6.0-beta/Magic-The-Gathering-Recomp-v0.6.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.6.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.5.0-beta)
