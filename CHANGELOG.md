@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- In Training, fixed mouse selection of Info and wheel routing in the hand's Command popup. Added an experimental free blue cursor for the hand Command popup, the main duel Command menu, and the Load Save confirmation.
+
 - Prototyped optional mouse pointing in the Deck Building Edit, Rename and Delete selector. Hover changes the highlight. Confirm remains separate.
 
 ## Windows v0.9.0-beta
