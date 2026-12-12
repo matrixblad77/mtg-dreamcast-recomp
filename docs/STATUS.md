@@ -153,3 +153,9 @@ Graphics now offers two off-by-default switches. The FPS counter shows frame rat
 The Training card panel now shows mapped Read text and Back hints. The keyboard, mouse and a virtual Xbox controller opened the text and returned to the hand in targeted replays. Dreamcast mode preserved the original screen. A follow-up fixed short Confirm and Back keyboard taps missed between polls.
 
 The owner reported good mouse and controller input in v0.6 through RecompLauncher and slower gameplay on a Windows 11 AMD PC. The reason remains unverified. No new Windows 11 testing was performed.
+
+## First local trophy trigger verified
+
+Windows 10 replay testing compared a player-controlled Training win with a Training loss from disposable saves. The loss granted five cards and recorded them in the copied VMU. The win showed 7 cards in the reward screen. The reward screen was verified. Persistence of the win rewards remains open. The candidate emitted once for the completed Training win and zero times for the loss and no-input demo. The trigger uses the game’s win-specific reward transition.
+
+**Practice Pays Off** is the first local trophy planned around this trigger. Local unlock storage, eligibility checks, the popup and sound remain in development. No trophy release or Windows 11 test was part of this work.
