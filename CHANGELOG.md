@@ -1,5 +1,9 @@
 # Changelog
 
+## Windows v0.8.1-beta review candidate
+
+- Added the Windows pointer show/hide option. Verified both settings and the blue cursor after Alt+Tab in the exact Windows x64 review ZIP.
+
 ## Windows v0.8.0-beta
 
 - Added Practice Pays Off as the first offline trophy. The popup and chime have separate controls.
