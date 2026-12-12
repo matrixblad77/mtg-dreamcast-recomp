@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Prototyped optional mouse-motion highlighting in Yeluk’s Command menu. The option defaults to Off.
+- Prototyped optional mouse-motion highlighting in Yeluk’s Command menu. The option defaults to Off. Verified after a live resize and in 16:9 Expanded on Windows 10. Confirmed the Lydar Forest and Camat Island encounter choices stay independent of mouse motion.
 
 ## Windows v0.8.1-beta
 
