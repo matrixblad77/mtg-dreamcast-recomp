@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.8.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.0-beta) · [Previous Beta (v0.7.0)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.7.0-beta)
+[**Download v0.8.1-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.1-beta/Magic-The-Gathering-Recomp-v0.8.1-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta) · [Previous Beta (v0.8.0)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.0-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
@@ -68,7 +68,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
-| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts and prepare the verified v0.8.1-beta cursor update for release. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
+| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. The Windows pointer visibility option shipped in v0.8.1-beta. Extend adaptive prompts. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 

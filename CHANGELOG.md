@@ -1,8 +1,8 @@
 # Changelog
 
-## Windows v0.8.1-beta review candidate
+## Windows v0.8.1-beta
 
-- Added the Windows pointer show/hide option. Verified both settings and the blue cursor after Alt+Tab in the exact Windows x64 review ZIP.
+- Added the Windows pointer show/hide option. Verified both settings and the blue cursor after Alt+Tab in the exact Windows x64 release ZIP.
 
 ## Windows v0.8.0-beta
 
