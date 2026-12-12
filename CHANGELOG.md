@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended the optional blue cursor to battlefield cards in the Field view. Point to a card and click separately to open it. The mouse wheel still scrolls the hand.
+
 - Extended the rotating blue cursor to Press Start. Added click-to-skip for opening movies and an Off-by-default auto-skip option.
 
 - Extended the experimental free blue cursor to the title choices and memory-card picker. Retained the mouse position across supported screen changes and verified loading a disposable save on Windows 10.
