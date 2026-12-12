@@ -189,3 +189,9 @@ The development build adds **Controls → Mouse options → Show Windows pointer
 ## v0.8.1-beta cursor release
 
 **PASS on Windows 10.** The exact v0.8.1-beta release ZIP built a new native player from a copied import. The extracted build passed Alt+Tab with **Show Windows pointer** Off and On. The blue cursor moved from Leave Town to Options with the mouse wheel after returning in both runs. Applying the option in Controls took effect and saved. Disposable saves and imported data stayed unchanged. [v0.8.1-beta is available as a prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta). [v0.8.0-beta remains available](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.0-beta).
+
+## Experimental town mouse pointing
+
+**Experimental — development build.** Turn on **Controls → Mouse options → Point at town menu items** to move the blue cursor by pointing at a row in Yeluk’s Command menu. Mouse navigation must be enabled. The option defaults to Off. Pointing highlights a row without opening it, and the mouse wheel still moves the highlight.
+
+**PASS on Windows 10 in the original 4:3 view.** With the option On, pointing moved the highlight from Leave Town to Deck Building and Training. Moving outside the menu left Training highlighted, and the wheel then moved to Mana Stones. With the option Off, pointing left Leave Town selected and the wheel still moved to Options. The switch was also enabled from Mouse options, applied immediately and saved. This is a Yeluk prototype. Wider layouts, other towns and duel screens remain unqualified. v0.8.1-beta remains the public prerelease.
