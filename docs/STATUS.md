@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.6.0-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.7.0-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -134,7 +134,7 @@ Windows Beta fixes a launch dependency found in Alpha 4 on a Windows 10 test wit
 
 A Windows 10 test of the optional setup command imported all six tracks, built locally, and reused the same player with the original disc files unavailable. It also rejected an incomplete disc set before creating a profile. A later test in the RecompLauncher client passed first import, Play and a disc-free update. [Windows v0.4.0-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.4.0-beta)
 
-## Experimental FSR 1 in development
+## Historical FSR 1 prototype
 
 On Windows 10, the development player saved the FSR 1 setting from the launcher and applied it in the in-game Graphics menu. It defaults to Off and only runs when the game image is scaled up. The tested 4:3 card text remained readable, with some texture softening and no demonstrated speed gain. Motion, frame pacing and other display modes need further testing. The downloadable v0.4.0-beta does not include the switch.
 
@@ -145,3 +145,11 @@ Windows 10 testing confirmed horizontal wheel movement across the Training hand 
 ## Training Pass, Skip and Cancel in v0.6.0-beta
 
 On Windows 10, the development player showed the remapped keyboard keys, mouse buttons and virtual Xbox bindings in Training. Middle click opened Skip when mapped to Skip in Controls. Dreamcast mode restored the original Pass and Skip artwork. The Skip menu also showed the assigned Cancel button, and holding the mouse Back button reached Skip Stop. Dreamcast mode matched the original Cancel glyph pixel for pixel.
+
+## FPS counter, experimental FSR 1 and Training card controls in v0.7.0-beta
+
+Graphics now offers two off-by-default switches. The FPS counter shows frame rate and game speed while the experimental FSR 1 filter can scale up rendered frames. The Windows 10 check confirmed that both work together and that native-size output bypasses FSR. A previous comparison found no consistent speed benefit from FSR.
+
+The Training card panel now shows mapped Read text and Back hints. The keyboard, mouse and a virtual Xbox controller opened the text and returned to the hand in targeted replays. Dreamcast mode preserved the original screen. A follow-up fixed short Confirm and Back keyboard taps missed between polls.
+
+The owner reported good mouse and controller input in v0.6 through RecompLauncher and slower gameplay on a Windows 11 AMD PC. The reason remains unverified. No new Windows 11 testing was performed.

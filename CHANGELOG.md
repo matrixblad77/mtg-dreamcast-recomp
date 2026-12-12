@@ -1,5 +1,12 @@
 # Changelog
 
+## Windows Beta v0.7.0-beta
+
+- Added a live FPS and game-speed counter in Graphics.
+- Added optional experimental FSR 1 upscaling. It defaults to Off.
+- Added Training Read text and Back prompts, and fixed missed short keyboard taps on Confirm and Back.
+- Clarified that RecompLauncher Easy Setup expects an already-patched English v1.2 disc.
+
 ## Windows Beta v0.6.0-beta
 
 - Training’s Pass, Skip and Cancel prompts display the assigned keyboard, mouse or Xbox controls. Dreamcast mode restores the console artwork.

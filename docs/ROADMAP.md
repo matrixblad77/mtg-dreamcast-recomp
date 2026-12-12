@@ -12,7 +12,7 @@
 1. **Optional RecompLauncher Easy Setup.** Available in v0.4.0-beta alongside standalone Setup. First import, Play and a disc-free update passed in the Windows 10 launcher client. Use tester reports to improve setup and update guidance.
 2. **Beta fixes and gameplay checks.** Follow reports from other Windows PCs, check later campaign transitions, and investigate abbreviated deck labels where they obscure the player's choice. Preserve saves and retest the specific problem each fix touches. Windows 11 testing stays with the owner.
 3. **First offline trophy.** Verify a committed duel-result event, then test one trophy, its local storage and its eligibility rules before adding more. Ordinary VMU saving remains independent.
-4. **Display and input polish.** Extend the verified Training Pass, Skip and Cancel artwork to other commonly used prompts. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate spatial FSR with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
+4. **Display and input polish.** Extend verified adaptive prompts to other commonly used screens as reports come in. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate the optional FSR 1 filter with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
 
 ## Beta qualification and coverage
 
@@ -42,6 +42,6 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 ## Longer-term details
 
 1. **True widescreen.** Extend 16:9 coverage to additional battlefields and transitions. Verify 16:10 and 21:9 separately before offering them. Keep original 4:3 available.
-2. **Graphics quality.** Check internal render scale and 2×/4× anti-aliasing first. The test RTX 2080 Super reports 2×, 4× and 8× support for the tested attachments. Keep 16× as an option only on compatible hardware after renderer validation. Prototype FSR 1 and check card text, menus and subtitles. Evaluate DLSS Super Resolution once suitable motion and depth data are available.
+2. **Graphics quality.** Check internal render scale and 2×/4× anti-aliasing first. The test RTX 2080 Super reports 2×, 4× and 8× support for the tested attachments. Keep 16× as an option only on compatible hardware after renderer validation. Measure the optional FSR 1 filter and check card text, menus and subtitles. Evaluate DLSS Super Resolution once suitable motion and depth data are available.
 3. **More game coverage and native modules.** Verify more campaign fights, tutorials and card effects as features change. Translate disc-loaded modules and check them individually.
 4. **Deck sharing and English polish.** Start with decks made from existing cards. Review translation changes in-game, preserve the fan translation baseline, and investigate card, art and booster mods after the formats are understood.
