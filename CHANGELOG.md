@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verified battlefield pointing and hand-wheel navigation in 16:9 Expanded. At Beginning of Combat, hovering highlighted the opponent’s creature and the player’s land. A separate click opened the card command menu.
+
 - Extended the optional blue cursor to battlefield cards in the Field view. Point to a card and click separately to open it. The mouse wheel still scrolls the hand.
 
 - Extended the rotating blue cursor to Press Start. Added click-to-skip for opening movies and an Off-by-default auto-skip option.
