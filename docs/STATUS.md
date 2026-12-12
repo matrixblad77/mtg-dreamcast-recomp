@@ -121,7 +121,7 @@ The published Alpha 3 and Alpha 4 packages were tested in separate folders with 
 | Newly unlocked Harkoon rematch | **PASS**. Mana Stones went from empty before the win to offering Harkoon after reload. The published build opened the rematch and showed the playable opening hand. |
 | Vestas victory and VMU save | **PASS**. The White starter won through normal combat using an input-only test build. The disposable VMU recorded the second Yeluk stone. |
 | Ashuza unlock after restart | **PASS**. The published Alpha 4 player reloaded the Vestas save, let the player challenge Ashuza, and reached the opening hand. |
-| Later campaign gates | **NEEDS MANUAL TEST**. The Ashuza check ended at the opening hand. |
+| Ashuza rewards and onward play | **PASS** on v0.8.0-beta for the assisted win, 14-card reload and Lydar Forest's Element opening. Further campaign gates remain open. |
 | Alpha 4 Windows 11 campaign path | **NOT TESTED**. The owner handles Windows 11 verification. |
 
 The Windows 10 checks used one game window at a time, scripted inputs and disposable saves. A local test build lowered Harkoon's life before the finishing hit. The published Alpha 4 player verified the resulting save, dialogue and rematch. Release files and existing player data were unchanged.
@@ -175,3 +175,7 @@ A separate restart with the second disposable VMU recognized the same earned tro
 ## Training win rewards passed save and reload
 
 On Windows 10, the v0.8.0-beta player saved all seven Training win rewards and loaded them in a fresh process. This was an assisted save test using a disposable VMU and a test-only defeated-opponent state. The game generated the same cards as the earlier unassisted win and wrote them using its normal save flow. All 354 saved collection counts matched the live collection after reload.
+
+## Ashuza save and onward route
+
+The released v0.8.0-beta player registered an assisted Ashuza win on Windows 10. The game awarded 14 cards and wrote its normal VMU save. A fresh process reloaded all rewards and reached the opening hand in the Element duel at Lydar Forest. Ora offered Element and Fellores before the Ashuza win as well. The two Yeluk stones stayed the same. Further campaign gates and an unassisted Ashuza win remain unverified.
