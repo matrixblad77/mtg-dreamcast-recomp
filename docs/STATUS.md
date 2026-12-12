@@ -179,3 +179,9 @@ On Windows 10, the v0.8.0-beta player saved all seven Training win rewards and l
 ## Ashuza save and onward route
 
 The released v0.8.0-beta player registered an assisted Ashuza win on Windows 10. The game awarded 14 cards and wrote its normal VMU save. A fresh process reloaded all rewards and reached the opening hand in the Element duel at Lydar Forest. Ora offered Element and Fellores before the Ashuza win as well. The two Yeluk stones stayed the same. Further campaign gates and an unassisted Ashuza win remain unverified.
+
+## Windows pointer preference in development
+
+The development build adds **Controls → Mouse options → Show Windows pointer**. It defaults to Off during gameplay. The blue game cursor still appears, and the Windows pointer returns for the settings overlay and directly clickable save dialogs. Direct blue-cursor movement remains a separate experiment.
+
+Windows 10 testing verified the setting, menu behavior, and focus loss. The pointer stayed visible in the automated focus-regain check. That remains open for the development build. v0.8.0-beta is still the current download.
