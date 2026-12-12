@@ -214,3 +214,9 @@ Each run used one game window and a disposable save. The saves retained their ch
 **Experimental development option.** Open **Controls → Mouse options → Point at deck actions** and choose **Apply**. It defaults to Off and requires Mouse navigation. Point at a side card in the Edit, Rename and Delete carousel to bring that action to the center. Hovering within the same side slot moves it once. Use Confirm separately to open the action.
 
 **PASS on Windows 10 using disposable saves.** With the option On, the highlight moved from Edit to Rename and Delete without opening an action. Small movements over the same side card, and moving away from the carousel, left the highlight in place. An explicit Confirm opened the Delete dialog. Mouse motion left that dialog alone, Back canceled it, and pointing and wheel navigation worked again. With the option Off, the wheel still moved the highlight. The save stayed unchanged. v0.9.0-beta remains the public download.
+
+## Training hand mouse controls
+
+In development on Windows 10, the wheel moves vertically in the hand's **Play / Info** or **Spell / Info** popup and horizontally through the cards after the popup closes. With **Left click** mapped to Confirm, clicking Info opens the details panel directly. Clicks outside the two choices leave the popup open. Right click with the default Back binding returns to the hand.
+
+**Free blue cursor (experimental)** is an optional setting under **Controls → Mouse options**, Off by default. It moves the original animated blue cursor with the mouse across the game view in the hand's Command popup, Training's main Command menu, and the Load Save confirmation. The startup title and save-slot picker still need their own input mapping. The wheel and the original controller controls still handle the hand itself. Other screens will need their own input checks before the cursor can move freely there. v0.9.0-beta remains the public download.
