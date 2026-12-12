@@ -1,6 +1,6 @@
 # Trophy ideas
 
-Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The Training win trigger is verified. Local and launcher unlock storage still need implementation and testing.
+Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The first offline trophy passed a development test. The broader list and optional launcher unlocks remain planned.
 
 ## What the examples suggest
 

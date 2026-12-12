@@ -159,3 +159,9 @@ The owner reported good mouse and controller input in v0.6 through RecompLaunche
 Windows 10 replay testing compared a player-controlled Training win with a Training loss from disposable saves. The loss granted five cards and recorded them in the copied VMU. The win showed 7 cards in the reward screen. The reward screen was verified. Persistence of the win rewards remains open. The candidate emitted once for the completed Training win and zero times for the loss and no-input demo. The trigger uses the game’s win-specific reward transition.
 
 **Practice Pays Off** is the first local trophy planned around this trigger. Local unlock storage, eligibility checks, the popup and sound remain in development. No trophy release or Windows 11 test was part of this work.
+
+## First offline trophy in development
+
+**Practice Pays Off** is implemented in the Windows development build. It unlocks when the game reaches the verified Training win rewards. An original bronze badge and four-note chime announce a new unlock. A single game profile shares trophies across all of its VMU saves. Standalone Setup and RecompLauncher keep their own profiles. **General** shows the status and controls the popup. **Sound** controls the chime.
+
+The Windows 10 test fed captured states from the previously verified Training win through the actual trophy code. It recorded one unlock and no repeat after a restart with a different disposable VMU. A separate no-input run reached real demo gameplay with the production build and earned nothing. The notification switches were also tested. The public v0.7.0-beta release remains unchanged.

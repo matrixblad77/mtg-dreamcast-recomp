@@ -68,7 +68,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
 | **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts to other game screens and test broader mouse support. Compare experimental FSR 1 across more display sizes. Investigate an owner-reported slowdown on one Windows 11 AMD setup. Temporal FSR and DLSS are research items. |
-| **Trophies and save states** | The Training win trigger is verified. Implement and test one offline trophy first. Test eligibility and state restores while keeping ordinary VMU saving independent. |
+| **Trophies and save states** | Practice Pays Off passed a local unlock, restart and demo safeguard test in development. Package the first trophy for testers after release checks. Test eligibility and state restores before expanding. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
 [Detailed roadmap](docs/ROADMAP.md) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
