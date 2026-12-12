@@ -13,7 +13,7 @@
 
 1. **Reproduce the reported slowdown.** Collect FPS, game speed, and an audio observation in one Training scene. Compare with one changed setting only if useful.
 2. **Diagnose and verify a targeted fix.** Compare renderer timing, game speed and audio. Test any justified fix against the published Beta, then package a patch if needed.
-3. **Expand gameplay and save coverage.** Verify more Training rewards and campaign transitions across save and reload. Fix progression or save regressions first.
+3. **Expand gameplay and save coverage.** Training win rewards passed save and reload. Verify more campaign transitions, fixes and save recovery as needed.
 4. **Expand local trophies.** Use proven gameplay events for more unlocks. Test demo exclusion and profile persistence before adding optional achievement integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
 5. **Build the first editable content tools.** Validate deck data for import and export, then document stable card and text formats for English polish and later mods.
 

@@ -103,7 +103,7 @@ In **Graphics**, use **Game view** to select **4:3 Original** (default) or **16:
 
 ### Quick FPS and game-speed check
 
-1. Open **v0.8.0-beta** the way you normally play and use a disposable save. In **Graphics**, choose **Game view → 4:3 Original**, **Resolution → Original**, **Window mode → Windowed**, and **Picture fit → Keep proportions**. Turn **FPS counter** on and **FSR 1 (experimental)** off. Select **Apply** and return to the game.
+1. Open the **Beta version you are testing** the way you normally play and use a disposable save. Record its release tag and use the same version for both readings. In **Graphics**, choose **Game view → 4:3 Original**, **Resolution → Original**, **Window mode → Windowed**, and **Picture fit → Keep proportions**. Turn **FPS counter** on and **FSR 1 (experimental)** off. Select **Apply** and return to the game.
 2. Enter **Training** and wait until you can act on your first turn. Keep the window focused and let it run for about 15 seconds with no input or fast-forward. Record both numbers on the FPS counter and whether audio sounds normal, choppy, or slow. If you cannot get into Training, use the title screen before the demo starts and label the scene.
 3. If you normally use different graphics settings or a different monitor, repeat the same scene after changing **one** thing. Keep the other settings and the window size the same. A baseline alone is useful.
 4. Share the launch method, monitor and refresh rate if known, and both results. Example: `Training, RecompLauncher, 60 Hz, windowed. Baseline 60 FPS / 1.00×, audio normal. With Resolution at 2×: 38 FPS / 0.74×, audio choppy.`
