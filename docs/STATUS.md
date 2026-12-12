@@ -194,4 +194,13 @@ The development build adds **Controls → Mouse options → Show Windows pointer
 
 **Experimental — development build.** Turn on **Controls → Mouse options → Point at town menu items** to move the blue cursor by pointing at a row in Yeluk’s Command menu. Mouse navigation must be enabled. The option defaults to Off. Pointing highlights a row without opening it, and the mouse wheel still moves the highlight.
 
-**PASS on Windows 10 in the original 4:3 view.** With the option On, pointing moved the highlight from Leave Town to Deck Building and Training. Moving outside the menu left Training highlighted, and the wheel then moved to Mana Stones. With the option Off, pointing left Leave Town selected and the wheel still moved to Options. The switch was also enabled from Mouse options, applied immediately and saved. This is a Yeluk prototype. Wider layouts, other towns and duel screens remain unqualified. v0.8.1-beta remains the public prerelease.
+**PASS on Windows 10 in the original 4:3 view.** With the option On, pointing moved the highlight from Leave Town to Deck Building and Training. Moving outside the menu left Training highlighted, and the wheel then moved to Mana Stones. With the option Off, pointing left Leave Town selected and the wheel still moved to Options. The switch was also enabled from Mouse options, applied immediately and saved. v0.8.1-beta remains the public prerelease.
+
+| Windows 10 check | Result |
+| --- | --- |
+| Yeluk after a live resize to a 901×602 client | **PASS.** Pointing highlighted the intended rows in the fitted 4:3 picture. Pointing away left the highlight in place and the wheel still moved it. |
+| Yeluk in 16:9 Expanded, 960×540 client | **PASS.** The centered town menu kept its original shape and used the same mouse positions as the displayed rows. The wheel still worked. |
+| Lydar Forest and Camat Island encounter menus | **PASS for isolation.** Mouse motion left each encounter choice unchanged. In Lydar Forest, keyboard navigation still changed the selection. |
+| A second town Command menu | **NOT TESTED.** The two destinations reached from the campaign map had encounter menus. Pointing remains scoped to Yeluk’s Command layout. |
+
+Each run used one game window and a disposable save. The saves retained their checksums. Windows 11 was skipped.
