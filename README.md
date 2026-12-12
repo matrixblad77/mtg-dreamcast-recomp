@@ -59,7 +59,7 @@ The dashboard percentages measure individual test checklists. Core startup, save
 
 Bring your own game disc. The game files, fan translation patch, generated game code and saves stay on your PC.
 
-Back up the player profile and VMU before updates. Normal VMU saving is supported. Trophies, cheat eligibility and save states are planned. Rewind is excluded. Preview builds can have gameplay or compatibility issues. [Save backup and issue reporting](docs/INSTALL-WINDOWS.md#back-up-and-restore-saves)
+Back up the player profile and VMU before updates. Normal VMU saving is supported. The first offline trophy is in the next Beta candidate. Cheat eligibility and save states are future work. Rewind is excluded. Preview builds can have gameplay or compatibility issues. [Save backup and issue reporting](docs/INSTALL-WINDOWS.md#back-up-and-restore-saves)
 
 ## What still needs work
 
@@ -68,10 +68,10 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
 | **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts to other game screens and test broader mouse support. Compare experimental FSR 1 across more display sizes. Investigate an owner-reported slowdown on one Windows 11 AMD setup. Temporal FSR and DLSS are research items. |
-| **Trophies and save states** | Practice Pays Off passed a local unlock, restart and demo safeguard test in development. Package the first trophy for testers after release checks. Test eligibility and state restores before expanding. |
+| **Trophies and save states** | The next Beta candidate retained Practice Pays Off on upgrade. Publish the verified package and test eligibility before expanding to more trophies or save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
-[Detailed roadmap](docs/ROADMAP.md) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
+[Next three milestones](docs/ROADMAP.md#next-three-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
 
 ## Screenshots
 

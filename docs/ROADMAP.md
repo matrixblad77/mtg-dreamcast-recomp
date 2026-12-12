@@ -7,12 +7,13 @@
 
 - v0.5.0-beta adds a binding-aware Deck Building Exit prompt, horizontal wheel navigation in the hand and action selector, and direct save confirmation clicks.
 
-## Next four development milestones
+- Optional RecompLauncher Easy Setup has been available since v0.4.0-beta. First import, Play and an update with the GDI unavailable passed in the Windows 10 client.
 
-1. **Optional RecompLauncher Easy Setup.** Available in v0.4.0-beta alongside standalone Setup. First import, Play and a disc-free update passed in the Windows 10 launcher client. Use tester reports to improve setup and update guidance.
-2. **Beta fixes and gameplay checks.** Follow reports from other Windows PCs, check later campaign transitions, and investigate abbreviated deck labels where they obscure the player's choice. Preserve saves and retest the specific problem each fix touches. Windows 11 testing stays with the owner.
-3. **First offline trophy.** Practice Pays Off passed the development unlock, restart and demo safeguard tests. Verify the exact next Beta package and profile upgrade before expanding. Ordinary VMU saving remains independent.
-4. **Display and input polish.** Extend verified adaptive prompts to other commonly used screens as reports come in. Expand true 16:9 coverage by scene, test more physical controllers, and evaluate the optional FSR 1 filter with readable cards and menus. Optional save states and temporal upscaling have separate validation gates.
+## Next three milestones
+
+1. **Ship the first trophy Beta.** The exact v0.8.0-beta Windows ZIP passed the local upgrade check. Finish release review and publish it with clear upgrade steps for standalone Setup and RecompLauncher.
+2. **Investigate slow gameplay on AMD.** Use the FPS and game-speed counter to compare native 4:3 with scaling and optional FSR 1 on the same scene. Start with the owner's measurements from the affected PC so fixes can target the cause.
+3. **Extend verified progression and trophy coverage.** Check more real wins, rewards and save transitions. Use proven events for later offline trophies. Check eligibility and VMU safety before adding optional integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage
 
@@ -34,14 +35,10 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
-## Next
-
-1. **Optional RecompLauncher Easy Setup.** The local candidate uses the existing Windows importer. First setup verified all six tracks and launched the native game. A separate test update rebuilt from the retained import and preserved settings and the VMU save. [Easy Setup SDK guide](https://github.com/elripalda/RecompLauncher-SDK/blob/main/docs/guide.md)
-2. **Local trophies and Recomp Achievements.** Practice Pays Off is the first offline trophy in development. Complete release and eligibility checks before evaluating the optional launcher integration. Draft around 24 trophies, with most from normal play, a few replayable challenges and no permanently missable trophies. See [Trophy ideas](TROPHY-IDEAS.md). Make local trophies work offline. Show a small corner badge with the trophy name and an original chime, with separate controls for sound and notifications. RecompLauncher achievements are in open beta for signed-in players of supported games. This port's trophy lists are planned. [RecompLauncher open beta release](https://github.com/elripalda/RecompLauncher/releases/tag/v0.95.0-beta.1)
-
 ## Longer-term details
 
 1. **True widescreen.** Extend 16:9 coverage to additional battlefields and transitions. Verify 16:10 and 21:9 separately before offering them. Keep original 4:3 available.
 2. **Graphics quality.** Check internal render scale and 2×/4× anti-aliasing first. The test RTX 2080 Super reports 2×, 4× and 8× support for the tested attachments. Keep 16× as an option only on compatible hardware after renderer validation. Measure the optional FSR 1 filter and check card text, menus and subtitles. Evaluate DLSS Super Resolution once suitable motion and depth data are available.
 3. **More game coverage and native modules.** Verify more campaign fights, tutorials and card effects as features change. Translate disc-loaded modules and check them individually.
 4. **Deck sharing and English polish.** Start with decks made from existing cards. Review translation changes in-game, preserve the fan translation baseline, and investigate card, art and booster mods after the formats are understood.
+5. **Illustrated player guide (later).** Write a human-reviewed, AI-assisted walkthrough covering first setup, controls, Training and a first duel. Keep a GitHub-readable guide and a downloadable tutorial PDF in sync, with original or expressly cleared artwork.
