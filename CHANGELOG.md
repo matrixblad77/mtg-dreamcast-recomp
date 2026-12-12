@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Prototyped optional mouse-motion highlighting in Yeluk’s Command menu. The option defaults to Off.
+
 ## Windows v0.8.1-beta
 
 - Added the Windows pointer show/hide option. Verified both settings and the blue cursor after Alt+Tab in the exact Windows x64 release ZIP.
