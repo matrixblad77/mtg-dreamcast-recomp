@@ -158,10 +158,16 @@ The owner reported good mouse and controller input in v0.6 through RecompLaunche
 
 Windows 10 replay testing compared a player-controlled Training win with a Training loss from disposable saves. The loss granted five cards and recorded them in the copied VMU. The win showed 7 cards in the reward screen. The reward screen was verified. Persistence of the win rewards remains open. The candidate emitted once for the completed Training win and zero times for the loss and no-input demo. The trigger uses the game’s win-specific reward transition.
 
-**Practice Pays Off** is the first local trophy planned around this trigger. Local unlock storage, eligibility checks, the popup and sound remain in development. No trophy release or Windows 11 test was part of this work.
+This trigger became the basis for **Practice Pays Off**. That replay verified the result event before the trophy storage, popup and sound were added. No Windows 11 test was part of the trigger work.
 
 ## First offline trophy in development
 
 **Practice Pays Off** is implemented in the Windows development build. It unlocks when the game reaches the verified Training win rewards. An original bronze badge and four-note chime announce a new unlock. A single game profile shares trophies across all of its VMU saves. Standalone Setup and RecompLauncher keep their own profiles. **General** shows the status and controls the popup. **Sound** controls the chime.
 
 The Windows 10 test fed captured states from the previously verified Training win through the actual trophy code. It recorded one unlock and no repeat after a restart with a different disposable VMU. A separate no-input run reached real demo gameplay with the production build and earned nothing. The notification switches were also tested. The public v0.7.0-beta release remains unchanged.
+
+## First trophy Beta upgrade
+
+The exact v0.8.0-beta review ZIP passed a Windows 10 upgrade using a disposable copy of a v0.7.0-beta profile and a trophy receipt earned in the development build. The new native player built from the retained import while the GDI and all tracks were locked. Play recognized the existing trophy, and the primary VMU reloaded into Training. Both VMUs, settings, bindings and imported data retained their checksums. The current public download remains v0.7.0-beta.
+
+A separate restart with the second disposable VMU recognized the same earned trophy without a second award or chime.

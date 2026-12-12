@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows v0.8.0-beta review candidate
+
+- Added Practice Pays Off as the first offline trophy. The popup and chime have separate controls.
+- Verified that an upgrade to the v0.8.0-beta review package retains an earned local trophy, two disposable VMUs, settings, bindings and the imported disc. The upgrade builds with the GDI unavailable.
+
 ## Windows Beta v0.7.0-beta
 
 - Added a live FPS and game-speed counter in Graphics.
