@@ -152,7 +152,7 @@ Graphics now offers two off-by-default switches. The FPS counter shows frame rat
 
 The Training card panel now shows mapped Read text and Back hints. The keyboard, mouse and a virtual Xbox controller opened the text and returned to the hand in targeted replays. Dreamcast mode preserved the original screen. A follow-up fixed short Confirm and Back keyboard taps missed between polls.
 
-The owner reported good mouse and controller input in v0.6 through RecompLauncher and slower gameplay on a Windows 11 AMD PC. The reason remains unverified. No new Windows 11 testing was performed.
+The owner reported good mouse and controller input in v0.6 through RecompLauncher and slower gameplay on a Windows 11 AMD PC. The reason remains unverified. No new Windows 11 testing was performed. Players can record FPS, game speed and audio in a short Training comparison. [Quick FPS and game-speed check](INSTALL-WINDOWS.md#quick-fps-and-game-speed-check)
 
 ## First local trophy trigger verified
 

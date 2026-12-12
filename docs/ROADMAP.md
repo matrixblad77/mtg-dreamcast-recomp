@@ -9,11 +9,13 @@
 
 - Optional RecompLauncher Easy Setup has been available since v0.4.0-beta. First import, Play and an update with the GDI unavailable passed in the Windows 10 client.
 
-## Next three milestones
+## Next five milestones
 
-1. **Investigate reported slow gameplay.** Compare FPS and game speed in the same scene using the affected Windows 11 PC. The cause is open.
-2. **Check setup and updates across player reports.** Use v0.8.0-beta feedback to improve standalone Setup and RecompLauncher instructions while preserving profiles, imports, and saves.
-3. **Extend verified progression and trophy coverage.** Check more real wins, rewards and save transitions. Use proven events for later offline trophies. Check eligibility and VMU safety before adding optional integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
+1. **Reproduce the reported slowdown.** Collect FPS, game speed, and an audio observation in one Training scene. Compare with one changed setting only if useful.
+2. **Diagnose and verify a targeted fix.** Compare renderer timing, game speed and audio. Test any justified fix against the published Beta, then package a patch if needed.
+3. **Expand gameplay and save coverage.** Verify more Training rewards and campaign transitions across save and reload. Fix progression or save regressions first.
+4. **Expand local trophies.** Use proven gameplay events for more unlocks. Test demo exclusion and profile persistence before adding optional achievement integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
+5. **Build the first editable content tools.** Validate deck data for import and export, then document stable card and text formats for English polish and later mods.
 
 ## Beta qualification and coverage
 
