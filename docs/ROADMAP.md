@@ -14,7 +14,7 @@
 1. **Reproduce the reported slowdown.** Collect FPS, game speed, and an audio observation in one Training scene. Compare with one changed setting only if useful.
 2. **Diagnose and verify a targeted fix.** Compare renderer timing, game speed and audio. Test any justified fix against the published Beta, then package a patch if needed.
 3. **Expand gameplay and save coverage.** Training win rewards passed save and reload. Verify more campaign transitions, fixes and save recovery as needed.
-4. **Expand local trophies.** Use proven gameplay events for more unlocks. Test demo exclusion and profile persistence before adding optional achievement integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
+4. **Expand local trophies.** Use proven gameplay events for more unlocks. Test demo exclusion and profile persistence before adding optional achievement integrations or gameplay modifiers. Give the growing list its own Trophies panel with Locked and Earned states. [Trophy ideas](TROPHY-IDEAS.md)
 5. **Build the first editable content tools.** Validate deck data for import and export, then document stable card and text formats for English polish and later mods.
 
 ## Beta qualification and coverage
@@ -37,7 +37,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
-**Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. A gameplay visibility switch is implemented in the development build and is being verified for a future Beta. Prototype direct control of the blue cursor separately on supported screens.
+**Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. The gameplay visibility switch passed Windows 10 menu and Alt+Tab checks for both settings in development. Qualify the next package before shipping it. Prototype direct control of the blue cursor separately on supported screens.
 
 ## Longer-term details
 
