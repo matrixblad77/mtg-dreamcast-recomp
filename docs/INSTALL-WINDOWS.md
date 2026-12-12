@@ -101,11 +101,16 @@ The settings file also accepts `mouse_right = confirm` and `mouse_scroll_percent
 
 In **Graphics**, use **Game view** to select **4:3 Original** (default) or **16:9 Expanded**. Supported battles show more of the field. Menus keep their original proportions. **Picture fit → Stretch** is optional. Drag the window edges to resize, or set an exact startup size with `window_size = 1120x650` in the player settings. Internal resolution remains a separate option.
 
-### FPS counter and experimental FSR 1
+### Quick FPS and game-speed check
 
-In **Graphics**, turn on **FPS counter** and choose **Apply**. The first number is presented frames per second. **1.00×** means the game is running at its usual speed. If the game feels slow, note both numbers after entering Training, along with the graphics settings and monitor used.
+1. Open **v0.8.0-beta** the way you normally play and use a disposable save. In **Graphics**, choose **Game view → 4:3 Original**, **Resolution → Original**, **Window mode → Windowed**, and **Picture fit → Keep proportions**. Turn **FPS counter** on and **FSR 1 (experimental)** off. Select **Apply** and return to the game.
+2. Enter **Training** and wait until you can act on your first turn. Keep the window focused and let it run for about 15 seconds with no input or fast-forward. Record both numbers on the FPS counter and whether audio sounds normal, choppy, or slow. If you cannot get into Training, use the title screen before the demo starts and label the scene.
+3. If you normally use different graphics settings or a different monitor, repeat the same scene after changing **one** thing. Keep the other settings and the window size the same. A baseline alone is useful.
+4. Share the launch method, monitor and refresh rate if known, and both results. Example: `Training, RecompLauncher, 60 Hz, windowed. Baseline 60 FPS / 1.00×, audio normal. With Resolution at 2×: 38 FPS / 0.74×, audio choppy.`
 
-**FSR 1 (experimental)** changes the scaling filter when the game image is enlarged. Both switches default to Off. To compare performance, start in a window at **4:3 Original**, select **Original** internal resolution, and keep FSR off for the first check.
+**FPS** counts presented frames. **1.00×** means the game is running at its usual speed. Consistently low FPS with speed near 1.00× points to uneven or less frequent presentation. Speed below 1.00× means gameplay itself is running slowly. These readings help identify what to investigate next.
+
+FSR 1 is an optional scaling filter that applies when the game image is enlarged. Both FSR and the FPS counter default to Off.
 
 ## Button prompts and mouse navigation
 
