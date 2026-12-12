@@ -184,4 +184,4 @@ The released v0.8.0-beta player registered an assisted Ashuza win on Windows 10.
 
 The development build adds **Controls → Mouse options → Show Windows pointer**. It defaults to Off during gameplay. The blue game cursor still appears, and the Windows pointer returns for the settings overlay and directly clickable save dialogs. Direct blue-cursor movement remains a separate experiment.
 
-The published v0.8.0-beta stays available as the current download.
+Windows 10 testing verified the setting, menu behavior, and focus loss. The pointer stayed visible in the automated focus-regain check. That remains open for the development build. v0.8.0-beta is still the current download.
