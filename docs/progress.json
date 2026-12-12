@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "areas": [
     {
       "id": "core",
@@ -87,13 +87,13 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "4:3 default. 16:9 on verified battlefields."
+      "detail": "4:3 default, 16:9, FPS and optional FSR 1."
     },
     {
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Mouse, keyboard and gamepad options shipped."
+      "detail": "Remaps and Training card prompts verified."
     },
     {
       "id": "achievements",
