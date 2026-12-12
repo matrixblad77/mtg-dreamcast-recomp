@@ -93,11 +93,11 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 
 ### Mouse options
 
-[Mouse settings and defaults](../README.md#mouse-settings) lists every option. Mouse navigation starts On. The Windows pointer starts hidden during gameplay. Both the Windows pointer setting and the new experimental pointing setting in the v0.9.0-beta review build take effect when you choose **Apply**. After changing Mouse navigation, sensitivity or mouse bindings, Apply and restart the game.
+[Mouse settings and defaults](../README.md#mouse-settings) lists every option. Mouse navigation starts On. The Windows pointer starts hidden during gameplay. Both the Windows pointer setting and the experimental pointing setting introduced in v0.9.0-beta take effect when you choose **Apply**. After changing Mouse navigation, sensitivity or mouse bindings, Apply and restart the game.
 
-For optional pointing in Yeluk’s Command menu, keep **Mouse navigation** On and turn on **Point at town menu items (experimental)**. Pointing only highlights the row. Use your Confirm binding to open it.
+For optional pointing in Yeluk’s Command menu, where you choose Deck Building or Training, keep **Mouse navigation** On and turn on **Point at town menu items (experimental)**. Pointing only highlights the row. Use your Confirm binding to open it.
 
-If you edit the profile's settings file directly, close the game first. These are the default mouse values. The pointing key applies to the v0.9.0-beta review build.
+If you edit the profile's settings file directly, close the game first. These are the default mouse values. The pointing key applies from v0.9.0-beta.
 
 ```ini
 mouse_navigation = true
