@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Training Info mouse controls tested in development."
+      "detail": "Title and save-slot pointing passed in development."
     },
     {
       "id": "achievements",
