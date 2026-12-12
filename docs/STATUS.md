@@ -156,7 +156,7 @@ The owner reported good mouse and controller input in v0.6 through RecompLaunche
 
 ## First local trophy trigger verified
 
-Windows 10 replay testing compared a player-controlled Training win with a Training loss from disposable saves. The loss granted five cards and recorded them in the copied VMU. The win showed 7 cards in the reward screen. The reward screen was verified. Persistence of the win rewards remains open. The candidate emitted once for the completed Training win and zero times for the loss and no-input demo. The trigger uses the game’s win-specific reward transition.
+Windows 10 replay testing compared a player-controlled Training win with a Training loss from disposable saves. The loss granted five cards and recorded them in the copied VMU. The win showed seven cards in the reward screen. That run ended before a VMU write. The candidate emitted once for the completed Training win and zero times for the loss and no-input demo. The trigger uses the game’s win-specific reward transition.
 
 This trigger became the basis for **Practice Pays Off**. That replay verified the result event before the trophy storage, popup and sound were added. No Windows 11 test was part of the trigger work.
 
@@ -171,3 +171,7 @@ The Windows 10 test fed captured states from the previously verified Training wi
 The exact v0.8.0-beta review ZIP passed a Windows 10 upgrade using a disposable copy of a v0.7.0-beta profile and a trophy receipt earned in the development build. The new native player built from the retained import while the GDI and all tracks were locked. Play recognized the existing trophy, and the primary VMU reloaded into Training. Both VMUs, settings, bindings and imported data retained their checksums. The verified ZIP was published as v0.8.0-beta. v0.7.0-beta remains available.
 
 A separate restart with the second disposable VMU recognized the same earned trophy without a second award or chime.
+
+## Training win rewards passed save and reload
+
+On Windows 10, the v0.8.0-beta player saved all seven Training win rewards and loaded them in a fresh process. This was an assisted save test using a disposable VMU and a test-only defeated-opponent state. The game generated the same cards as the earlier unassisted win and wrote them using its normal save flow. All 354 saved collection counts matched the live collection after reload.
