@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.7.0-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.8.0-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -168,6 +168,6 @@ The Windows 10 test fed captured states from the previously verified Training wi
 
 ## First trophy Beta upgrade
 
-The exact v0.8.0-beta review ZIP passed a Windows 10 upgrade using a disposable copy of a v0.7.0-beta profile and a trophy receipt earned in the development build. The new native player built from the retained import while the GDI and all tracks were locked. Play recognized the existing trophy, and the primary VMU reloaded into Training. Both VMUs, settings, bindings and imported data retained their checksums. The current public download remains v0.7.0-beta.
+The exact v0.8.0-beta review ZIP passed a Windows 10 upgrade using a disposable copy of a v0.7.0-beta profile and a trophy receipt earned in the development build. The new native player built from the retained import while the GDI and all tracks were locked. Play recognized the existing trophy, and the primary VMU reloaded into Training. Both VMUs, settings, bindings and imported data retained their checksums. The verified ZIP was published as v0.8.0-beta. v0.7.0-beta remains available.
 
 A separate restart with the second disposable VMU recognized the same earned trophy without a second award or chime.

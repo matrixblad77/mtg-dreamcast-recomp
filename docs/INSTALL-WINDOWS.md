@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.7.0-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.8.0-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.7.0-beta/Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.7.0-beta/Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.7.0-beta'
-Start-Process -FilePath '.\MTG-Player-v0.7.0-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.8.0-beta'
+Start-Process -FilePath '.\MTG-Player-v0.8.0-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.7.0-beta/Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.7.0-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip" -C "MTG-Player-v0.7.0-beta" && start "" "MTG-Player-v0.7.0-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.8.0-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" -C "MTG-Player-v0.8.0-beta" && start "" "MTG-Player-v0.8.0-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.7.0-beta/Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip' -d 'MTG-Player-v0.7.0-beta' &&
-./MTG-Player-v0.7.0-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -d 'MTG-Player-v0.8.0-beta' &&
+./MTG-Player-v0.8.0-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -37,15 +37,15 @@ Select **Choose game disc**, pick the English `.gdi`, then select **Build game**
 
 ## Optional RecompLauncher setup
 
-Extract the same Windows ZIP. In RecompLauncher, enable **Developer tools**, choose **Add a build**, and select the folder containing `MTG-Player.exe` and `recomplauncher.json`. Run **Easy Setup** with an already-patched English v1.2 `.gdi` and all six tracks. If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before opening Easy Setup. Easy Setup opens a disc picker. Open `MTG-Player.exe` separately for the guided patch workflow. RecompLauncher 0.95.0-beta.1 was used for testing. [RecompLauncher local-build instructions](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#checking-your-file)
+Extract the same Windows ZIP. In RecompLauncher, enable **Developer tools**, choose **Add a build**, and select the folder containing `MTG-Player.exe` and `recomplauncher.json`. **Easy Setup requires an already-patched English v1.2 `.gdi` with all six tracks beside it.** If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before opening Easy Setup. Easy Setup opens a disc picker. Open `MTG-Player.exe` separately for the guided patch workflow. RecompLauncher 0.95.0-beta.1 was used for testing. [RecompLauncher local-build instructions](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#checking-your-file)
 
 RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
 
 ## Back up and restore saves
 
-Close the game and setup before backing up or restoring. In File Explorer, open `%LOCALAPPDATA%\MTG Dreamcast Recomp` and copy the profile folder to a dated backup. It includes `vmu_a1.bin`, settings and the imported game. Use your actual profile path if you configured a different one. To restore, keep a separate copy of the current profile first, then copy the backed-up profile back before launching. Keep the Alpha 4 ZIP available for recovery.
+Close the game and setup before backing up or restoring. In File Explorer, open `%LOCALAPPDATA%\MTG Dreamcast Recomp` and copy the profile folder to a dated backup. It includes `vmu_a1.bin`, settings and the imported game. Use your actual profile path if you configured a different one. To restore, keep a separate copy of the current profile first, then copy the backed-up profile back before launching. Keep the previous Beta ZIP available for recovery.
 
-Normal VMU saves work independently of future trophy features. Trophies, cheat eligibility and save states are planned. The project excludes rewind.
+Normal VMU saving is independent of trophy eligibility. Back up the whole profile to preserve locally earned trophies as well as VMU saves. Cheat eligibility and save states are planned. The project excludes rewind.
 
 ## Reporting problems
 

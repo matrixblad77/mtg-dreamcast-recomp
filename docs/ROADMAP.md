@@ -11,8 +11,8 @@
 
 ## Next three milestones
 
-1. **Ship the first trophy Beta.** The exact v0.8.0-beta Windows ZIP passed the local upgrade check. Finish release review and publish it with clear upgrade steps for standalone Setup and RecompLauncher.
-2. **Investigate slow gameplay on AMD.** Use the FPS and game-speed counter to compare native 4:3 with scaling and optional FSR 1 on the same scene. Start with the owner's measurements from the affected PC so fixes can target the cause.
+1. **Investigate reported slow gameplay.** Compare FPS and game speed in the same scene using the affected Windows 11 PC. The cause is open.
+2. **Check setup and updates across player reports.** Use v0.8.0-beta feedback to improve standalone Setup and RecompLauncher instructions while preserving profiles, imports, and saves.
 3. **Extend verified progression and trophy coverage.** Check more real wins, rewards and save transitions. Use proven events for later offline trophies. Check eligibility and VMU safety before adding optional integrations or gameplay modifiers. [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage

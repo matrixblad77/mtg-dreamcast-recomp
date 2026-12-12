@@ -4,11 +4,11 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Game disc required.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
-**Using RecompLauncher Easy Setup?** Apply the English v1.2 patch first, then point Easy Setup at the patched `.gdi`. Easy Setup opens a disc picker. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](docs/INSTALL-ENGLISH-TRANSLATION.md)
+**RecompLauncher Easy Setup requires an already-patched English v1.2 GDI.** Apply the patch first, then choose the patched GDI with all six tracks beside it. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.7.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.7.0-beta/Magic-The-Gathering-Recomp-v0.7.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.7.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.6.0-beta)
+[**Download v0.8.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.0-beta) · [Previous Beta (v0.7.0)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.7.0-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
@@ -34,6 +34,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
+- **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
 
 ## Current milestones
@@ -59,7 +60,7 @@ The dashboard percentages measure individual test checklists. Core startup, save
 
 Bring your own game disc. The game files, fan translation patch, generated game code and saves stay on your PC.
 
-Back up the player profile and VMU before updates. Normal VMU saving is supported. The first offline trophy is in the next Beta candidate. Cheat eligibility and save states are future work. Rewind is excluded. Preview builds can have gameplay or compatibility issues. [Save backup and issue reporting](docs/INSTALL-WINDOWS.md#back-up-and-restore-saves)
+Back up the player profile and VMU before updates. Normal VMU saving is supported. Trophies are stored in your game profile. Cheat eligibility and save states are future work. Rewind is excluded. Preview builds can have gameplay or compatibility issues. [Save backup and issue reporting](docs/INSTALL-WINDOWS.md#back-up-and-restore-saves)
 
 ## What still needs work
 
@@ -67,8 +68,8 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
-| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts to other game screens and test broader mouse support. Compare experimental FSR 1 across more display sizes. Investigate an owner-reported slowdown on one Windows 11 AMD setup. Temporal FSR and DLSS are research items. |
-| **Trophies and save states** | The next Beta candidate retained Practice Pays Off on upgrade. Publish the verified package and test eligibility before expanding to more trophies or save states. |
+| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. Extend adaptive prompts to other game screens and test broader mouse support. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. |
+| **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
 [Next three milestones](docs/ROADMAP.md#next-three-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
