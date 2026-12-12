@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Remaps and Training card prompts verified."
+      "detail": "Alt+Tab fix shipped in v0.8.1-beta."
     },
     {
       "id": "achievements",

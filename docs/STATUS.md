@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.8.0-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.8.1-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -184,4 +184,8 @@ The released v0.8.0-beta player registered an assisted Ashuza win on Windows 10.
 
 The development build adds **Controls → Mouse options → Show Windows pointer**. It defaults to Off during gameplay. The blue game cursor still appears, and the Windows pointer returns for the settings overlay and directly clickable save dialogs. Direct blue-cursor movement remains a separate experiment.
 
-**PASS on Windows 10 in the development build.** Alt+Tab restores the Windows pointer on the desktop and reapplies the selected gameplay preference on return. Both Off and On passed with a disposable VMU. The blue game cursor remained visible in Yeluk with either setting. One wheel step after Alt+Tab moved it from Leave Town to Options. The corrected test checks that the focused window belongs to the running game. v0.8.0-beta remains the current public download.
+**PASS on Windows 10 in the development build.** Alt+Tab restores the Windows pointer on the desktop and reapplies the selected gameplay preference on return. Both Off and On passed with a disposable VMU. The blue game cursor remained visible in Yeluk with either setting. One wheel step after Alt+Tab moved it from Leave Town to Options. The corrected test checks that the focused window belongs to the running game. v0.8.0-beta was the public download at the time of this test.
+
+## v0.8.1-beta cursor release
+
+**PASS on Windows 10.** The exact v0.8.1-beta release ZIP built a new native player from a copied import. The extracted build passed Alt+Tab with **Show Windows pointer** Off and On. The blue cursor moved from Leave Town to Options with the mouse wheel after returning in both runs. Applying the option in Controls took effect and saved. Disposable saves and imported data stayed unchanged. [v0.8.1-beta is available as a prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta). [v0.8.0-beta remains available](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.0-beta).
