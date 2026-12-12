@@ -37,7 +37,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
-**Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. Plan a show/hide option for the Windows pointer during gameplay, with the pointer restored in menus that use it, outside the game window, and on focus loss. Prototype direct control of the blue cursor separately on supported screens.
+**Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. A gameplay visibility switch is implemented in the development build and is being verified for a future Beta. Prototype direct control of the blue cursor separately on supported screens.
 
 ## Longer-term details
 
