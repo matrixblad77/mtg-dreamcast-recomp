@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Extended the rotating blue cursor to Press Start. Added click-to-skip for opening movies and an Off-by-default auto-skip option.
+
 - Extended the experimental free blue cursor to the title choices and memory-card picker. Retained the mouse position across supported screen changes and verified loading a disposable save on Windows 10.
 
 - In Training, fixed mouse selection of Info and wheel routing in the hand's Command popup. Added an experimental free blue cursor for the hand Command popup, the main duel Command menu, and the Load Save confirmation.
