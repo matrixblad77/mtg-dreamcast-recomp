@@ -204,3 +204,7 @@ The development build adds **Controls → Mouse options → Show Windows pointer
 | A second town Command menu | **NOT TESTED.** The two destinations reached from the campaign map had encounter menus. Pointing remains scoped to Yeluk’s Command layout. |
 
 Each run used one game window and a disposable save. The saves retained their checksums. Windows 11 was skipped.
+
+## v0.9.0-beta exact-package review
+
+**PASS on Windows 10.** A fresh extraction of the v0.9.0-beta review ZIP built its native player from a copied import. In Yeluk, with the pointing setting at its default Off, mouse motion left the highlight alone and the wheel still moved it. Turning the setting On in Mouse options and choosing Apply saved the preference and enabled pointing immediately. In 16:9 Expanded, pointing highlighted the intended rows, moving away left the selection in place, and the wheel still moved it. The checks used one window and disposable saves with no VMU writes. Windows 11 was skipped. v0.8.1-beta remains the public download.

@@ -93,9 +93,25 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 
 ### Mouse options
 
-Open **Controls → Mouse options** to change left, right and middle clicks and both wheel directions. Wheel sensitivity offers 50%, 100%, 150%, and 200%. Choose **Apply**, then restart the game. The wheel moves the highlighted menu item. Mouse buttons send mapped Dreamcast actions.
+[Mouse settings and defaults](../README.md#mouse-settings) lists every option. Mouse navigation starts On. The Windows pointer starts hidden during gameplay. Both the Windows pointer setting and the new experimental pointing setting in the v0.9.0-beta review build take effect when you choose **Apply**. After changing Mouse navigation, sensitivity or mouse bindings, Apply and restart the game.
 
-The settings file also accepts `mouse_right = confirm` and `mouse_scroll_percent = 200`. Use `off` for an unassigned mouse action.
+For optional pointing in Yeluk’s Command menu, keep **Mouse navigation** On and turn on **Point at town menu items (experimental)**. Pointing only highlights the row. Use your Confirm binding to open it.
+
+If you edit the profile's settings file directly, close the game first. These are the default mouse values. The pointing key applies to the v0.9.0-beta review build.
+
+```ini
+mouse_navigation = true
+show_system_cursor = false
+point_at_town_menu = false
+mouse_scroll_percent = 100
+mouse_left = confirm
+mouse_right = back
+mouse_middle = off
+mouse_wheel_up = up
+mouse_wheel_down = down
+```
+
+Mouse action values include `confirm`, `back`, `skip`, `up`, `down`, `left`, `right`, `start` and `off`.
 
 ## Game view and window size
 
