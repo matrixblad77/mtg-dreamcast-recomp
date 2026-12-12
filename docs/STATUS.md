@@ -208,3 +208,9 @@ Each run used one game window and a disposable save. The saves retained their ch
 ## v0.9.0-beta exact-package verification
 
 **PASS on Windows 10.** A fresh extraction of the v0.9.0-beta release ZIP built its native player from a copied import. In Yeluk, with the pointing setting at its default Off, mouse motion left the highlight alone and the wheel still moved it. Turning the setting On in Mouse options and choosing Apply saved the preference and enabled pointing immediately. In 16:9 Expanded, pointing highlighted the intended rows, moving away left the selection in place, and the wheel still moved it. The checks used one window and disposable saves with no VMU writes. Windows 11 was skipped. [v0.9.0-beta prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta)
+
+## Experimental Deck Building pointing
+
+**Experimental development option.** Open **Controls → Mouse options → Point at deck actions** and choose **Apply**. It defaults to Off and requires Mouse navigation. Point at a side card in the Edit, Rename and Delete carousel to bring that action to the center. Hovering within the same side slot moves it once. Use Confirm separately to open the action.
+
+**PASS on Windows 10 using disposable saves.** With the option On, the highlight moved from Edit to Rename and Delete without opening an action. Small movements over the same side card, and moving away from the carousel, left the highlight in place. An explicit Confirm opened the Delete dialog. Mouse motion left that dialog alone, Back canceled it, and pointing and wheel navigation worked again. With the option Off, the wheel still moved the highlight. The save stayed unchanged. v0.9.0-beta remains the public download.

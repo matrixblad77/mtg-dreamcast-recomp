@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Optional Yeluk pointing shipped in v0.9.0-beta."
+      "detail": "Yeluk pointing shipped. Deck hover tested in development."
     },
     {
       "id": "achievements",

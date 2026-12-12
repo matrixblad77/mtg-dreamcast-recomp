@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Prototyped optional mouse pointing in the Deck Building Edit, Rename and Delete selector. Hover changes the highlight. Confirm remains separate.
+
 ## Windows v0.9.0-beta
 
 - Prototyped optional mouse-motion highlighting in Yeluk’s Command menu. The option defaults to Off. Verified after a live resize and in 16:9 Expanded on Windows 10. The published ZIP passed default-Off and live Apply checks. Confirmed the Lydar Forest and Camat Island encounter choices stay independent of mouse motion.
