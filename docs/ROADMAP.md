@@ -11,11 +11,11 @@
 
 ## Next five milestones
 
-1. **Reproduce the reported slowdown.** Collect FPS, game speed, and an audio observation in one Training scene. Compare with one changed setting only if useful.
-2. **Diagnose and verify a targeted fix.** Compare renderer timing, game speed and audio. Test any justified fix against the published Beta, then package a patch if needed.
-3. **Expand gameplay and save coverage.** Training win rewards passed save and reload. Element’s rewards and first Forest stone persisted after an assisted win. Fellores was already available and reached its opening hand after reload. Fellores’ assisted result saved all ten rewards and the second Forest stone. Ora’s new dialogue and the opening of the Forest boss duel passed after reload. The assisted boss result saved 14 rewards and retained both stones. The same boss rematch opened after reload. Saji’s assisted result saved ten cards and the first blue Camat stone. Yeluk showed new combo advice and Kasheem reached its opening hand after reload. Kasheem’s assisted result saved ten more cards and Camat’s second blue stone. The Camat boss reached its opening hand after reload. The assisted boss result saved 14 rewards and retained both blue stones. The same rematch opened after reload. Continue with the next untested regional encounter.
-4. **Expand local trophies.** Use proven gameplay events for more unlocks. Test demo exclusion and profile persistence before adding optional achievement integrations or gameplay modifiers. Give the growing list its own Trophies panel with Locked and Earned states. [Trophy ideas](TROPHY-IDEAS.md)
-5. **Build the first editable content tools.** Validate deck data for import and export, then document stable card and text formats for English polish and later mods.
+1. **Open the Beta to more players.** Keep the Windows ZIP, simple Setup, reporting instructions and RecompLauncher Easy Setup in sync. Prepare the catalog request and verify the artwork matches the 2001 Dreamcast game.
+2. **Play more of the campaign under normal rules.** Continue from the post-Camat checkpoint through later areas. Check the ending and representative saves, rewards and recovery. Use previous assisted checks as evidence for the result and save paths.
+3. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
+4. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
+5. **Expand trophies and content tools as gameplay stabilizes.** Verify eligible unlocks and build editable deck and localization formats in stages. [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage
 

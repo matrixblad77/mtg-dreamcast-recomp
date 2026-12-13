@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows v0.9.4-beta
+
+- Moved **Auto-skip startup** to **Settings → General** and marked it **Next start**. It defaults to Off. The About Magic tutorials still play.
+- Windows 10 verification of the exact ZIP rebuilt from a retained import without the source GDI. The disposable VMU, bindings and imported files were unchanged. The startup switch was Off under General, saved as On, and took effect on restart at Press Start.
+
 ## Windows v0.9.3-beta
 
 - Added **Auto-skip startup** to bypass the visible logos and movies on the way to Press Start. The option defaults to Off. About Magic still plays the original tutorials.
