@@ -260,3 +260,7 @@ On Windows 10, v0.9.3-beta saved and reloaded an assisted Fellores win. All ten 
 ### Lydar Forest boss save and reload
 
 On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted win against the Lydar Forest boss. All 14 reward cards and both Forest stones persisted. After post-win dialogue and a restart, Ora’s battle prompt opened the same boss rematch. No new map area was verified. An unassisted boss win remains outstanding.
+
+### Camat Island’s first duel
+
+On Windows 10, v0.9.3-beta saved and reloaded an assisted win against Saji. All ten reward cards and Camat Island’s first blue Mana Stone persisted. New dialogue in Yeluk discussed combining cards. Saji cleared from the island’s choices. Kasheem was already available before the win and reached the opening hand after reload. No new map area was verified.
