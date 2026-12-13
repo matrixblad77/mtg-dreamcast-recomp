@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Both Camat stones persist. The Camat boss opens."
+      "detail": "Camat boss rewards reload. The rematch opens."
     },
     {
       "id": "freeze",

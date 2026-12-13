@@ -267,4 +267,8 @@ On Windows 10, v0.9.3-beta saved and reloaded an assisted win against Saji. All 
 
 ### Kasheem and the Camat Island boss
 
-On Windows 10, v0.9.3-beta saved and reloaded an assisted Kasheem win. All ten reward cards and both blue Mana Stones persisted. Returning to Camat Island opened a new boss challenge. The 60-card opponent reached its interactive opening hand. An unassisted Kasheem win and the Camat boss result are still unverified.
+On Windows 10, v0.9.3-beta saved and reloaded an assisted Kasheem win. All ten reward cards and both blue Mana Stones persisted. Returning to Camat Island opened a new boss challenge. The 60-card opponent reached its interactive opening hand. An unassisted Kasheem win remains unverified.
+
+### Camat Island boss save and reload
+
+On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted Camat boss win. All 14 reward cards and both blue Mana Stones persisted. Camat offered the same boss rematch after reload. No newly opened map area was verified. Murg already showed an entry prompt before the win. An unassisted Camat boss win remains unverified.
