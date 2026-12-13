@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added experimental pointer recognition for the dedicated combat pickers in development. Field motion and hand scrolling passed on Windows 10. Dedicated picker verification is pending.
+
 ## Windows v0.9.1-beta
 
 - Improved wheel reversal in Player’s Hand. Reversing direction drops pending detents from the previous direction and preserves queued clicks.

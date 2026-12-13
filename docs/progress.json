@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Experimental blue cursor, Windows pointer fallback and faster wheel reversal."
+      "detail": "Field cursor sweep passed. Dedicated combat picker tests in progress."
     },
     {
       "id": "achievements",

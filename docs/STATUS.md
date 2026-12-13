@@ -228,3 +228,9 @@ The Windows x64 review ZIP built a native player from a copied import on Windows
 ## Wheel reversal and pointer fallback
 
 Rapid wheel reversal now discards queued steps from the previous direction. The game keeps the next deliberate click in order. With **Free blue cursor** enabled, the Windows pointer stays visible on game screens that lack direct blue-cursor support, including the hand carousel. The wheel and directional controls still move the hand. The campaign combat replay ended on a card details screen. Hover in the dedicated attacker and blocker pickers remains **NOT TESTED**.
+
+## Dedicated combat picker pointing in development
+
+The development build recognizes live Select Attackers and Declare Blockers screens. Mouse motion only moves the blue cursor. Confirm remains a separate input. Both dedicated pickers still need an in-game check before this change ships.
+
+**PASS on Windows 10** for a Field sweep across cards, open ground and the four visible corners with one disposable save. The phase and life totals stayed fixed and no card menu opened on hover. Hand scrolling worked in both directions afterward. This test covers Field inspection. Windows 11 was skipped.
