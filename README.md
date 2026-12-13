@@ -24,7 +24,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** In Developer tools, use **Add a build** and select the extracted folder. Easy Setup accepts an already-patched English v1.2 GDI. RecompLauncher keeps its own import, save and settings in a separate profile. [Windows Setup, RecompLauncher and command-line instructions](docs/INSTALL-WINDOWS.md)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
@@ -38,6 +38,8 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
+
+**Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
 ## Mouse settings
 
