@@ -32,12 +32,14 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 - **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress.
 - **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
-- **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed default and remapped Training navigation and remapped Deck Building navigation in v0.9.3-beta on Windows 10. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
+- **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
+
+**Skip the opening logos and movies.** After launching the game, press **Esc** and open **Controls → Mouse options**. Scroll past **Free blue cursor** to **Auto-skip startup**, switch it **On**, choose **Apply**, and restart the game. If you launch through RecompLauncher, open Settings inside the game window.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 

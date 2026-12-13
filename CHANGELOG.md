@@ -6,7 +6,7 @@
 - Extended experimental blue cursor hover into the wide areas of Expanded Training’s Field view. Clicks there leave the current view open. The hand wheel still scrolls left and right.
 - Corrected the RecompLauncher Library, artwork and manual Update instructions.
 
-- Post-release Windows 10 verification covered default and remapped Training navigation and remapped Deck Building navigation with an 8BitDo Ultimate in Xbox mode. The published download is unchanged.
+- Post-release Windows 10 verification covered default and remapped Training navigation and remapped Deck Building navigation with an 8BitDo Ultimate in Xbox mode. Bumper bindings created in Controls carried over after restart in both modes. The published download is unchanged.
 
 ## Windows v0.9.2-beta
 

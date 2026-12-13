@@ -101,6 +101,8 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 
 ### Mouse options
 
+To skip the opening logos and movies, launch the game, open Settings with **Esc**, and choose **Controls → Mouse options**. Scroll past **Free blue cursor** to **Auto-skip startup**, choose **On** and **Apply**, then restart. RecompLauncher users change this inside the running game.
+
 [Mouse settings and defaults](../README.md#mouse-settings) lists every option. Mouse navigation starts On. The Windows pointer starts hidden during gameplay. Both the Windows pointer setting and the experimental pointing setting introduced in v0.9.0-beta take effect when you choose **Apply**. After changing Mouse navigation, sensitivity or mouse bindings, Apply and restart the game.
 
 For optional pointing in Yeluk’s Command menu, where you choose Deck Building or Training, keep **Mouse navigation** On and turn on **Point at town menu items (experimental)**. Pointing only highlights the row. Use your Confirm binding to open it.
