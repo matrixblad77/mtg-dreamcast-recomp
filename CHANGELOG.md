@@ -18,6 +18,8 @@
 
 - Post-release campaign testing verified that Kasheem’s ten rewards and Camat’s second stone survive reload after an assisted win. The Camat boss duel opened.
 
+- Post-release campaign testing verified the Camat boss rewards and rematch after saving and reloading an assisted win.
+
 ## Windows v0.9.2-beta
 
 - Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 hover checks passed on both pickers in 4:3 Original and 16:9 Expanded. The block target screen was checked in 4:3. Field motion and hand scrolling also passed. Free blue cursor remains experimental and off by default.
