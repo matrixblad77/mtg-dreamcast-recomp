@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "areas": [
     {
       "id": "core",
@@ -93,13 +93,13 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Expanded Field cursor and complete startup skip verified on Windows 10."
+      "detail": "8BitDo Xbox input checked in Training and Deck Building."
     },
     {
       "id": "achievements",
-      "label": "RecompAchievements",
-      "status": "Under investigation",
-      "detail": "First local trophy passed development tests."
+      "label": "Trophies",
+      "status": "Local upgrade passed",
+      "detail": "Practice Pays Off shipped in v0.8.0-beta."
     },
     {
       "id": "mods",
