@@ -252,3 +252,7 @@ The exact v0.9.3-beta ZIP also built from a copied import and passed startup ski
 ### Element campaign save and reload
 
 On Windows 10, v0.9.3-beta saved and reloaded an assisted Element win. Nine reward cards and the first Lydar Forest mana stone persisted. Element was cleared from Ora’s choices. Fellores was already listed before the win and reached its opening hand after reload. An unassisted Element win and later campaign progression remain unverified.
+
+### Fellores campaign save and reload
+
+On Windows 10, v0.9.3-beta saved and reloaded an assisted Fellores win. All ten reward cards and the second Lydar Forest mana stone persisted. Returning to Lydar Forest opened new dialogue from Ora and a boss duel that reached its interactive opening hand. The unassisted Fellores win and the new boss duel’s outcome remain unverified.
