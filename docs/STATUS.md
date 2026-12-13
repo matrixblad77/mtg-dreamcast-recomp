@@ -276,3 +276,7 @@ On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted Camat
 ## Windows v0.9.4-beta smoke test
 
 Windows 10 verification of the exact ZIP rebuilt from a retained import without the source GDI. The disposable VMU, bindings and imported files were unchanged. The startup switch was Off under General, saved as On, and took effect on restart at Press Start.
+
+### Murg campaign verification
+
+The exact v0.9.4-beta Windows 10 player displayed **Load successful** and returned to town after loading the disposable campaign save. Murg's unassisted victory, rewards, and progression after saving and reopening remain to be verified.
