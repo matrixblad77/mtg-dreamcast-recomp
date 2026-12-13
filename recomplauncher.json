@@ -1,0 +1,27 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "matrixblad77/mtg-dreamcast-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "English v1.2 .gdi patched by AstraleAmalthea, with all six tracks beside it",
+      "formats": [{ "type": "file", "extensions": ["gdi"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["MTG-Player.exe"],
+    "args": ["--launcher-prepare", "--data={data}", "--game={input:game}"],
+    "label": "Import the game data and build the Windows player",
+    "done": ["{data}/launcher-ready.txt", "{data}/Imported Game/game.mtgdisc", "{data}/Imported Game/game.mtgdisc.inventory.json"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["MTG-Player.exe"],
+    "args": ["--launcher-play", "--data={data}"]
+  },
+  "folders": {
+    "game": [{ "path": "{data}/Imported Game" }]
+  },
+  "saves": ["{data}/vmu_a1.bin"]
+}

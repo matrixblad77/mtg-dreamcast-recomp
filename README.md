@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.3-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.3-beta/Magic-The-Gathering-Recomp-v0.9.3-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.3-beta) · [Previous Beta (v0.9.2)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.2-beta)
+[**Download v0.9.4-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta) · [Previous Beta (v0.9.3)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.3-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
@@ -24,7 +24,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. The public catalog listing is pending. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
@@ -39,7 +39,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
 
-**Skip the opening logos and movies.** After launching the game, press **Esc** and open **Controls → Mouse options**. Scroll past **Free blue cursor** to **Auto-skip startup**, switch it **On**, choose **Apply**, and restart the game. If you launch through RecompLauncher, open Settings inside the game window.
+**Skip the opening logos and movies.** In v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
@@ -54,7 +54,6 @@ Open **Controls → Mouse options**. In game, press **Esc** to open Settings fir
 | Point at town menu items (experimental) | Off | From v0.9.0-beta, keep Mouse navigation On, turn pointing On and choose **Apply**. In Yeluk, the town with Deck Building and Training, pointing highlights a row in the Command menu. Confirm separately to open it. |
 | Free blue cursor (experimental) | Off | Keep Mouse navigation enabled and choose **Apply**. The original blue cursor follows the mouse on supported title, save and duel screens. Other screens keep the Windows pointer visible. Use the game’s highlight, directional controls or wheel there. Confirm separately to open a choice. |
 | Point at deck actions (experimental) | Off | Pointing highlights Edit, Rename or Delete in Deck Building. Confirm opens the highlighted action. |
-| Auto-skip startup | Off | On the next launch, go to Press Start without showing startup logos or movies. With left click mapped to Confirm, click an opening movie to skip it manually. **About Magic** still opens the tutorial videos. |
 | Wheel sensitivity | 100% | Choose 50%, 100%, 150% or 200%. This controls scrolling, including on a trackpad. Apply and restart the game. |
 | Left / right / middle click | Confirm (A) / Back (B) / Unassigned | Each input is remappable. Apply and restart the game. |
 | Wheel up / down | Up / Down | Both directions are remappable. Player’s Hand and Deck Building’s Edit, Rename and Delete selector use Left and Right. Starting with v0.9.1-beta, quickly reversing the wheel drops queued steps in the previous direction. Town scrolls vertically with the default bindings. Apply and restart after changing the bindings. |

@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.8.0-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.4-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.8.0-beta'
-Start-Process -FilePath '.\MTG-Player-v0.8.0-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.4-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.4-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.8.0-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip" -C "MTG-Player-v0.8.0-beta" && start "" "MTG-Player-v0.8.0-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.4-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" -C "MTG-Player-v0.9.4-beta" && start "" "MTG-Player-v0.9.4-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.8.0-beta/Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.8.0-beta-Windows-x64.zip' -d 'MTG-Player-v0.8.0-beta' &&
-./MTG-Player-v0.8.0-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.4-beta' &&
+./MTG-Player-v0.9.4-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -48,6 +48,16 @@ Until the game has a catalog listing, add it manually.
 If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before using Easy Setup. Open `MTG-Player.exe` from the standalone ZIP for guided patch setup.
 
 RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
+
+### Catalog and artwork
+
+The project can be added manually while the public catalog listing is pending. A catalog submission should use **Magic: The Gathering (Sega Dreamcast, 2001, Japan)** as the original game and the Windows Beta release from this repository. RecompLauncher’s published Beta procedure lets its maintainers enable an open Beta for a specified GitHub prerelease. [Catalog submission](https://recomplauncher.com/submit?platform=pc) · [RecompLauncher Beta guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
+
+Use artwork for the 2001 Dreamcast release. If automatic lookup gives a different game, use the correct image manually. The catalog form asks for a square icon and at least one actual gameplay screenshot, with optional wide grid, backdrop and transparent logo. Use original or cleared files. The project’s existing [Training gameplay screenshot](../assets/screenshots/training.png) illustrates the type of in-game capture. [Artwork requirements](https://recomplauncher.com/submit?platform=pc)
+
+## Skip the opening logos and movies
+
+In **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
 
 ## Back up and restore saves
 
@@ -100,8 +110,6 @@ In Controls, **Fast-forward** appears in both binding profiles. Hold **F8** or *
 For a profile configured by hand, set `fast_forward_speed = 3` above the device sections. Use `fast_forward = key:F8` under `[keyboard]` and `fast_forward = button:rightstick` under `[gamepad]`. An advanced profile can point `DREAMCOMP_BINDINGS_FILE` to a separate bindings file.
 
 ### Mouse options
-
-To skip the opening logos and movies, launch the game, open Settings with **Esc**, and choose **Controls → Mouse options**. Scroll past **Free blue cursor** to **Auto-skip startup**, choose **On** and **Apply**, then restart. RecompLauncher users change this inside the running game.
 
 [Mouse settings and defaults](../README.md#mouse-settings) lists every option. Mouse navigation starts On. The Windows pointer starts hidden during gameplay. Both the Windows pointer setting and the experimental pointing setting introduced in v0.9.0-beta take effect when you choose **Apply**. After changing Mouse navigation, sensitivity or mouse bindings, Apply and restart the game.
 
