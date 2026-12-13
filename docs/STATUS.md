@@ -231,6 +231,6 @@ Rapid wheel reversal now discards queued steps from the previous direction. The 
 
 ## Dedicated combat picker pointing in development
 
-The development build recognizes live Select Attackers and Declare Blockers screens. Mouse motion only moves the blue cursor. Confirm remains a separate input. Both dedicated pickers still need an in-game check before this change ships.
+**PASS on Windows 10, original 4:3.** On live **Select Attackers** and **Declare Blockers** screens, mouse-only sweeps over cards and empty areas moved the blue cursor. Moving to empty ground cleared the highlight. Camera movement near the edges followed the game’s existing behavior. No action popup opened, no new attacker or blocker was assigned, and life totals and phase stayed fixed during the sweeps. An explicit click on Ardent Militia opened Block / Info. Confirm opened Pick attacking Creature, where another sweep left the block unassigned. The input-only replay stopped at each screen so no recorded button presses ran during the mouse checks.
 
-**PASS on Windows 10** for a Field sweep across cards, open ground and the four visible corners with one disposable save. The phase and life totals stayed fixed and no card menu opened on hover. Hand scrolling worked in both directions afterward. This test covers Field inspection. Windows 11 was skipped.
+A separate run passed a Field sweep across cards, open ground and the four visible corners. Hand scrolling worked in both directions afterward. One game window and disposable saves were used, with zero guest traps or VMU writes. The changes are in development. Published v0.9.1-beta remains the current download. Windows 11 and 16:9 Expanded on the dedicated pickers were not tested.

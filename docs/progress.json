@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Field cursor sweep passed. Dedicated combat picker tests in progress."
+      "detail": "Combat picker hover and hand scrolling verified in 4:3 development tests."
     },
     {
       "id": "achievements",

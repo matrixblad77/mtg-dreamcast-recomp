@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added experimental pointer recognition for the dedicated combat pickers in development. Field motion and hand scrolling passed on Windows 10. Dedicated picker verification is pending.
+- Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 checks passed in original 4:3 for hover across both pickers and the block target screen. Field motion and hand scrolling also passed.
 
 ## Windows v0.9.1-beta
 
