@@ -10,6 +10,8 @@
 
 - Post-release campaign testing verified save and reload after an assisted Element win, the Forest mana stone, and the Fellores opening hand.
 
+- Post-release campaign testing verified Fellores’ ten rewards, the second Forest mana stone and the new Forest boss opening after save and reload. The result test used an assisted win.
+
 ## Windows v0.9.2-beta
 
 - Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 hover checks passed on both pickers in 4:3 Original and 16:9 Expanded. The block target screen was checked in 4:3. Field motion and hand scrolling also passed. Free blue cursor remains experimental and off by default.
