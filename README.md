@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.0-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.0-beta/Magic-The-Gathering-Recomp-v0.9.0-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta) · [Previous Beta (v0.8.1)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta)
+[**Download v0.9.1-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.1-beta/Magic-The-Gathering-Recomp-v0.9.1-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.1-beta) · [Previous Beta (v0.9.0)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan.
 
@@ -46,12 +46,12 @@ Open **Controls → Mouse options**. In game, press **Esc** to open Settings fir
 | Mouse navigation | On | Enables mouse buttons and wheel for Dreamcast actions in game. Apply and restart the game. |
 | Show Windows pointer | Off | Shows the Windows pointer alongside the blue game cursor. Apply for an immediate change. The pointer still appears in Settings, supported save/load prompts and when the game loses focus. |
 | Point at town menu items (experimental) | Off | From v0.9.0-beta, keep Mouse navigation On, turn pointing On and choose **Apply**. In Yeluk, the town with Deck Building and Training, pointing highlights a row in the Command menu. Confirm separately to open it. |
-| Free blue cursor (experimental) | Off | In the v0.9.1-beta test build, enable Mouse navigation and choose **Apply**. The original blue cursor follows the mouse on supported title, save and duel screens. Other screens keep the Windows pointer visible. Use the game’s highlight, directional controls or wheel there. Confirm separately to open a choice. |
-| Point at deck actions (experimental) | Off | In the v0.9.1-beta test build, pointing highlights Edit, Rename or Delete in Deck Building. Confirm opens the highlighted action. |
-| Auto-skip opening movies | Off | In the v0.9.1-beta test build, skip the opening movies automatically. With left click mapped to Confirm, click to skip manually. Static startup logos still play. |
+| Free blue cursor (experimental) | Off | In v0.9.1-beta, enable Mouse navigation and choose **Apply**. The original blue cursor follows the mouse on supported title, save and duel screens. Other screens keep the Windows pointer visible. Use the game’s highlight, directional controls or wheel there. Confirm separately to open a choice. |
+| Point at deck actions (experimental) | Off | In v0.9.1-beta, pointing highlights Edit, Rename or Delete in Deck Building. Confirm opens the highlighted action. |
+| Auto-skip opening movies | Off | In v0.9.1-beta, skip the opening movies automatically. With left click mapped to Confirm, click to skip manually. Static startup logos still play. |
 | Wheel sensitivity | 100% | Choose 50%, 100%, 150% or 200%. This controls scrolling, including on a trackpad. Apply and restart the game. |
 | Left / right / middle click | Confirm (A) / Back (B) / Unassigned | Each input is remappable. Apply and restart the game. |
-| Wheel up / down | Up / Down | Both directions are remappable. Player’s Hand and Deck Building’s Edit, Rename and Delete selector use Left and Right. Quickly reversing the wheel drops queued steps in the previous direction. Town scrolls vertically with the default bindings. Apply and restart after changing the bindings. |
+| Wheel up / down | Up / Down | Both directions are remappable. Player’s Hand and Deck Building’s Edit, Rename and Delete selector use Left and Right. Starting with v0.9.1-beta, quickly reversing the wheel drops queued steps in the previous direction. Town scrolls vertically with the default bindings. Apply and restart after changing the bindings. |
 
 With **Left click** mapped to Confirm, click **Yes** or **No** directly in the supported save creation and load prompts. In Training, you can map a mouse button to **Skip (X)**. Hold a button mapped to **Back (B)** to stop an active skip. **Controls → Button prompts** lets you pick Auto, Xbox, Keyboard & mouse, or Dreamcast artwork on supported screens.
 
