@@ -264,3 +264,7 @@ On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted win a
 ### Camat Island’s first duel
 
 On Windows 10, v0.9.3-beta saved and reloaded an assisted win against Saji. All ten reward cards and Camat Island’s first blue Mana Stone persisted. New dialogue in Yeluk discussed combining cards. Saji cleared from the island’s choices. Kasheem was already available before the win and reached the opening hand after reload. No new map area was verified.
+
+### Kasheem and the Camat Island boss
+
+On Windows 10, v0.9.3-beta saved and reloaded an assisted Kasheem win. All ten reward cards and both blue Mana Stones persisted. Returning to Camat Island opened a new boss challenge. The 60-card opponent reached its interactive opening hand. An unassisted Kasheem win and the Camat boss result are still unverified.
