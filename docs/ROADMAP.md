@@ -33,7 +33,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 ## Now
 
-1. **Keyboard and controller.** Reuse the existing input settings and test remapping first. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
+1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone release.** The bundled v0.5.0-beta player includes 16:9 for supported battlefields, optional Stretch and custom window sizing. Keep Windows 11 testing deferred.
 
