@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## Windows v0.9.1-beta
 
 - Improved wheel reversal in Player’s Hand. Reversing direction drops pending detents from the previous direction and preserves queued clicks.
 - With experimental Free blue cursor enabled, keep the Windows pointer visible on game screens that do not yet support direct blue-cursor movement.
-- Prepared a v0.9.1-beta Windows x64 test ZIP for the experimental mouse controls. Verified the exact archive’s local build, startup cursor, opening-movie skip and disposable save reload on Windows 10.
+- Verified the exact experimental Windows x64 ZIP on Windows 10. The local build, startup cursor, opening-movie skip, save reload, hand-wheel reversal and Settings mouse controls passed.
 
 - Verified battlefield pointing and hand-wheel navigation in 16:9 Expanded. At Beginning of Combat, hovering highlighted the opponent’s creature and the player’s land. A separate click opened the card command menu.
 
