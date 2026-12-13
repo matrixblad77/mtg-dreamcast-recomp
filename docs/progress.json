@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Combat picker hover and hand scrolling verified in 4:3 development tests."
+      "detail": "Combat picker hover verified in 4:3 Original and 16:9 Expanded."
     },
     {
       "id": "achievements",
