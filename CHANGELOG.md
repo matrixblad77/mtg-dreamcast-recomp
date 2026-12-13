@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 checks passed in original 4:3 for hover across both pickers and the block target screen. Field motion and hand scrolling also passed.
+
 ## Windows v0.9.1-beta
 
 - Improved wheel reversal in Player’s Hand. Reversing direction drops pending detents from the previous direction and preserves queued clicks.
