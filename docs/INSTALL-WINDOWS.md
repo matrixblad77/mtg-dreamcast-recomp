@@ -37,7 +37,15 @@ Select **Choose game disc**, pick the English `.gdi`, then select **Build game**
 
 ## Optional RecompLauncher setup
 
-Extract the same Windows ZIP. In RecompLauncher, enable **Developer tools**, choose **Add a build**, and select the folder containing `MTG-Player.exe` and `recomplauncher.json`. **Easy Setup requires an already-patched English v1.2 `.gdi` with all six tracks beside it.** If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before opening Easy Setup. Easy Setup opens a disc picker. Open `MTG-Player.exe` separately for the guided patch workflow. RecompLauncher 0.95.0-beta.1 was used for testing. [RecompLauncher local-build instructions](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#checking-your-file)
+The game is currently added manually while a catalog listing is pending.
+
+1. Open **Library → Add a Recomp** in RecompLauncher.
+2. Paste `https://github.com/matrixblad77/mtg-dreamcast-recomp`.
+3. Choose the artwork and accept to add the game to your library.
+4. Open the game entry and follow Easy Setup. Select your already-patched English v1.2 `.gdi` with all six tracks beside it.
+5. When a new Beta is available, open the game in your library and select **Update**.
+
+If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before using Easy Setup. Open `MTG-Player.exe` from the standalone ZIP for guided patch setup.
 
 RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
 
