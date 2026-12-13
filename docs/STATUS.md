@@ -255,4 +255,8 @@ On Windows 10, v0.9.3-beta saved and reloaded an assisted Element win. Nine rewa
 
 ### Fellores campaign save and reload
 
-On Windows 10, v0.9.3-beta saved and reloaded an assisted Fellores win. All ten reward cards and the second Lydar Forest mana stone persisted. Returning to Lydar Forest opened new dialogue from Ora and a boss duel that reached its interactive opening hand. The unassisted Fellores win and the new boss duel’s outcome remain unverified.
+On Windows 10, v0.9.3-beta saved and reloaded an assisted Fellores win. All ten reward cards and the second Lydar Forest mana stone persisted. Returning to Lydar Forest opened new dialogue from Ora and a boss duel that reached its interactive opening hand. An unassisted Fellores win remains unverified.
+
+### Lydar Forest boss save and reload
+
+On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted win against the Lydar Forest boss. All 14 reward cards and both Forest stones persisted. After post-win dialogue and a restart, Ora’s battle prompt opened the same boss rematch. No new map area was verified. An unassisted boss win remains outstanding.
