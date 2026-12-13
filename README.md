@@ -47,7 +47,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 Open **Controls → Mouse options**. In game, press **Esc** to open Settings first.
 
-The options are easier to understand when tested separately:
+The options are easier to understand when tested separately: (I'll be redoing the settings options for this in future)
 
 - **Mouse navigation** is the basic mouse-input switch. Keep it **On** for mouse clicks and wheel navigation, including all the pointing tests below.
 - **Free blue cursor**, **Point at town menu items**, and **Point at deck actions** are separate experimental pointing behaviors. They are not all required together. For a clear test, enable only the one you are testing.
