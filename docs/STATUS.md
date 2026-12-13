@@ -279,4 +279,4 @@ Windows 10 verification of the exact ZIP rebuilt from a retained import without 
 
 ### Murg campaign verification
 
-The exact v0.9.4-beta Windows 10 player displayed **Load successful** and returned to town after loading the disposable campaign save. Murg opened and offered the Vice and Balooz encounters. Murg's unassisted victory, rewards, and progression after saving and reopening remain to be verified.
+The exact v0.9.4-beta Windows 10 player displayed **Load successful** and returned to town after loading the disposable campaign save. Murg opened and offered Vice and Balooz. The Vice duel loaded and a creature spell resolved during normal play. Murg's unassisted victory, rewards, and progression after saving and reopening remain to be verified.
