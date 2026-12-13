@@ -93,7 +93,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Combat picker hover verified in 4:3 Original and 16:9 Expanded."
+      "detail": "Expanded Field cursor and complete startup skip verified on Windows 10."
     },
     {
       "id": "achievements",
