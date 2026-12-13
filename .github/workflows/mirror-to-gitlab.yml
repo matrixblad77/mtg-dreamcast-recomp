@@ -1,0 +1,48 @@
+name: Mirror repository to GitLab
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "*"
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitlab-repository-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Mirror Git branches and tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Clone the complete GitHub repository
+        run: git clone --mirror "https://github.com/${GITHUB_REPOSITORY}.git" mirror.git
+
+      - name: Push all Git refs to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "${GITLAB_TOKEN:-}" ]; then
+            echo "::error::Missing GITLAB_TOKEN. Add a GitLab personal access token with write_repository scope in GitHub repository Actions secrets."
+            exit 1
+          fi
+
+          cat > "${RUNNER_TEMP}/git-askpass.sh" <<'EOF'
+          #!/usr/bin/env sh
+          printf '%s\n' "$GITLAB_TOKEN"
+          EOF
+          chmod 700 "${RUNNER_TEMP}/git-askpass.sh"
+
+          cd mirror.git
+          GIT_ASKPASS="${RUNNER_TEMP}/git-askpass.sh" \
+          GIT_TERMINAL_PROMPT=0 \
+          git -c credential.helper= push --mirror \
+            "https://oauth2@gitlab.com/matrixdude-group/MatrixDude-project.git"
