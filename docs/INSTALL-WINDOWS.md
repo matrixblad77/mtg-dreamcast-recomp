@@ -37,7 +37,7 @@ Select **Choose game disc**, pick the English `.gdi`, then select **Build game**
 
 ## Optional RecompLauncher setup
 
-The game is currently added manually while a catalog listing is pending.
+Until the game has a catalog listing, add it manually.
 
 1. Open **Library → Add a Recomp** in RecompLauncher.
 2. Paste `https://github.com/matrixblad77/mtg-dreamcast-recomp`.

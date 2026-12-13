@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.2-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.9.3-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -240,3 +240,11 @@ A separate run passed a Field sweep across cards, open ground and the four visib
 **PASS on Windows 10.** Select Attackers and Declare Blockers each stayed open during a mouse sweep across cards, empty space and the widescreen margins. Moving the cursor highlighted cards and cleared the highlight over empty ground. Hover left selections, life totals and the combat phase unchanged. The blue cursor stays within the original play area. The game’s camera still pans near the edges. The test used one game window and an unchanged disposable save. Windows 11 was skipped.
 
 **PASS for the exact v0.9.2-beta ZIP on Windows 10.** It rebuilt using its bundled tools and an existing copied import, reloaded a disposable save, reached Training, and moved in both directions with the hand wheel in Expanded. The save stayed unchanged and the run logged zero guest traps or VMU writes. These checks used recorded controller inputs for the setup route. Physical-controller coverage depends on device and remains a focus for public testers.
+
+## Startup skip and Expanded battlefield cursor
+
+**PASS on Windows 10.** Auto-skip startup opens Press Start after the game’s short startup load without presenting the logos or movies. With the option off, the original startup still appears. With the option on, **About Magic → What is Magic?** still opened the original tutorial video. The setting is off by default.
+
+**PASS in Expanded Training Field.** The experimental blue cursor reached both outer areas with the phase and life totals unchanged. Moving off a card cleared the highlight. A click in the outer area left the Field open. Hand scrolling worked both ways. The previous dedicated combat picker checks covered their original play area in 4:3 and Expanded. The new outer-area check covers Field inspection. Free blue cursor remains off by default. One game window and disposable saves were used. Windows 11 was skipped.
+
+The exact v0.9.3-beta ZIP also built from a copied import and passed startup skip, disposable save reload, Expanded Field motion and hand scrolling on Windows 10. Recorded controller inputs navigated the startup route. Broader physical-controller testing is open.

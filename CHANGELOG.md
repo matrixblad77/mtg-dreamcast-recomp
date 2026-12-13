@@ -1,5 +1,11 @@
 # Changelog
 
+## Windows v0.9.3-beta
+
+- Added **Auto-skip startup** to bypass the visible logos and movies on the way to Press Start. The option defaults to Off. About Magic still plays the original tutorials.
+- Extended experimental blue cursor hover into the wide areas of Expanded Training’s Field view. Clicks there leave the current view open. The hand wheel still scrolls left and right.
+- Corrected the RecompLauncher Library, artwork and manual Update instructions.
+
 ## Windows v0.9.2-beta
 
 - Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 hover checks passed on both pickers in 4:3 Original and 16:9 Expanded. The block target screen was checked in 4:3. Field motion and hand scrolling also passed. Free blue cursor remains experimental and off by default.
