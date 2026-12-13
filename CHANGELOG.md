@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## Windows v0.9.2-beta
 
-- Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 checks passed in original 4:3 for hover across both pickers and the block target screen. Field motion and hand scrolling also passed.
+- Added experimental pointer recognition for Select Attackers and Declare Blockers. Windows 10 hover checks passed on both pickers in 4:3 Original and 16:9 Expanded. The block target screen was checked in 4:3. Field motion and hand scrolling also passed. Free blue cursor remains experimental and off by default.
 
 ## Windows v0.9.1-beta
 

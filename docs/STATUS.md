@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.1-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.9.2-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -233,4 +233,10 @@ Rapid wheel reversal now discards queued steps from the previous direction. The 
 
 **PASS on Windows 10, original 4:3.** On live **Select Attackers** and **Declare Blockers** screens, mouse-only sweeps over cards and empty areas moved the blue cursor. Moving to empty ground cleared the highlight. Camera movement near the edges followed the game’s existing behavior. No action popup opened, no new attacker or blocker was assigned, and life totals and phase stayed fixed during the sweeps. An explicit click on Ardent Militia opened Block / Info. Confirm opened Pick attacking Creature, where another sweep left the block unassigned. The input-only replay stopped at each screen so no recorded button presses ran during the mouse checks.
 
-A separate run passed a Field sweep across cards, open ground and the four visible corners. Hand scrolling worked in both directions afterward. One game window and disposable saves were used, with zero guest traps or VMU writes. The changes are in development. Published v0.9.1-beta remains the current download. Windows 11 and 16:9 Expanded on the dedicated pickers were not tested.
+A separate run passed a Field sweep across cards, open ground and the four visible corners. Hand scrolling worked in both directions afterward. One game window and disposable saves were used, with zero guest traps or VMU writes. At the time of the 4:3 tests, v0.9.1-beta was the published baseline. Windows 11 was skipped.
+
+## Combat picker hover in 16:9 Expanded
+
+**PASS on Windows 10.** Select Attackers and Declare Blockers each stayed open during a mouse sweep across cards, empty space and the widescreen margins. Moving the cursor highlighted cards and cleared the highlight over empty ground. Hover left selections, life totals and the combat phase unchanged. The blue cursor stays within the original play area. The game’s camera still pans near the edges. The test used one game window and an unchanged disposable save. Windows 11 was skipped.
+
+**PASS for the exact v0.9.2-beta ZIP on Windows 10.** It rebuilt using its bundled tools and an existing copied import, reloaded a disposable save, reached Training, and moved in both directions with the hand wheel in Expanded. The save stayed unchanged and the run logged zero guest traps or VMU writes. These checks used recorded controller inputs for the setup route. Physical-controller coverage depends on device and remains a focus for public testers.
