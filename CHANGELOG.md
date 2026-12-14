@@ -1,5 +1,9 @@
 # Changelog
 
+## Windows v0.9.5-beta
+
+- Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.
+
 ## Windows v0.9.4-beta
 
 - Moved **Auto-skip startup** to **Settings → General** and marked it **Next start**. It defaults to Off. The About Magic tutorials still play.
