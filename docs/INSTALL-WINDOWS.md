@@ -59,7 +59,7 @@ Use artwork for the 2001 Dreamcast release. If automatic lookup gives a differen
 
 From **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
 
-**Tutorial video enhancement is in development and is not part of the current Beta.** The project owner is preparing AI-upscaled versions of `TUTOR A1.SFD`–`A5.SFD` with AI-generated English narration based on the original Japanese recordings. A future setting is intended to retain an alternative with the original English-patched Dreamcast-quality videos and English subtitles only, without the Japanese voice-over. Neither the converted files nor this setting are currently integrated. See the [video enhancement plan](TUTORIAL-VIDEO-ENHANCEMENT.md).
+An owner-led AI tutorial-video experiment is underway outside the current Beta. The English narration is being cleaned before it is added to the videos; no replacement videos or playback setting are integrated. See the [side-project notes and future Codex handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
 
 ## Back up and restore saves
 
