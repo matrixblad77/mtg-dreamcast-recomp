@@ -85,7 +85,7 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 - The interpreter fallback currently keeps disc-loaded code running. Native translation is only an uncertain future possibility, not seven missing player-facing game features.
 - Completing native recompilation of these modules is **not a committed project milestone**, not a promised feature, and not a requirement for Beta or stable release. It may or may not be feasible to investigate in the future, and there is no guarantee the work will ever be undertaken or completed.
 - Do not advertise, schedule or begin this work automatically.
-- Only investigate it if the owner explicitly requests a feasibility review and has time/resources for it.
+- This work requires substantial additional AI-assisted engineering and verification. Current development capacity is prioritized for owner-authorized campaign completion, trophy-event observations and Windows compatibility. Do not schedule or start this work automatically; investigate it only if the owner explicitly requests a feasibility review and confirms it is practical to allocate resources.
 - If authorized, begin with a read-only audit of the translator, module loader, memory overlays and current interpreter fallback. Do not implement all modules at once.
 - Keep the interpreter fallback available unless a native path is independently verified with fallback masking disabled for that module.
 - A qualitative card may describe this only as a possible future investigation, with no commitment. Do not present it as a scored checklist, milestone or release gate.
@@ -93,7 +93,7 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 ## Documentation and progress reporting
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
-- The README may mention native-module translation only as an uncertain possibility, with no commitment or release requirement. Never present it as a planned or promised feature.
+- The README may mention native-module translation only as an uncertain possibility that requires substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Never present it as a planned or promised feature.
 - Keep checklist percentages tied to their actual required items. Do not invent an overall project-completion percentage.
 - Distinguish verified, partially verified, planned, deferred, optional and not tested work.
 - Include the tested release/build, operating system, scenario, save type and relevant settings when known.
