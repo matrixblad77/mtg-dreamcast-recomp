@@ -53,3 +53,42 @@ When **Practice Pays Off** is earned, briefly show an original badge and trophy 
 The planned English v1.2 cheat menu will keep the normal save intact. Before you enable a cheat, the game preserves a checkpoint and uses a separate temporary copy for cheat play. Trophies pause during that play. **Return to normal play** reloads the checkpoint on the same slot and restores eligibility for future trophies. Already-earned trophies stay earned. Show which progress will be discarded before starting, and label cheat save states so loading one cannot replace normal progress.
 
 Max Payne 3 resumes achievements when the player returns to normal single-player play. GTA V Story Mode pauses trophies for the cheat session and clears the restriction after a restart or reload. [Rockstar on Max Payne 3](https://support.rockstargames.com/articles/7tBWjfdCaiydiMyYVfgPwQ/information-about-cheats-in-max-payne-3-single-player) · [GTA V Story Mode cheat behavior](https://www.gtabase.com/grand-theft-auto-v/gta-5-cheats-pc-full-list-of-cheat-codes)
+
+
+## Planned controller playthrough and trophy observation log
+
+The owner plans to continue the campaign from the latest save using a controller and normal game rules. During that playthrough, record where the proposed trophy conditions occur. The purpose is to preserve gameplay evidence for later trophy implementation and reduce the need for another full campaign run. This is **observation only**; it does not implement or unlock the draft trophies.
+
+Before the run, identify the exact game build and preserve an untouched backup of the current VMU/profile. Continue from the existing campaign checkpoint. Do not restart already completed areas, use cheats/save states, force wins or inject rewards to trigger a draft condition. Keep notes brief so the playthrough can continue naturally.
+
+For each relevant event, record:
+
+- **When and where:** date/time or game/frame reference, campaign area, town or opponent.
+- **What happened:** exact action, card, duel result, reward or progression event.
+- **Draft match:** the trophy name and proposed condition from the table above.
+- **Eligibility context:** normal or assisted play; controller and build used.
+- **Persistence:** whether the result/reward/unlock survived a save and reload, but only when that was actually checked.
+- **Evidence:** screenshot, video timestamp, log or test report reference, stored privately where it contains game-derived material.
+
+Use these observation labels:
+
+| Label | Meaning |
+|---|---|
+| **Observed** | The gameplay condition occurred during the playthrough; the corresponding trophy is still only a proposal unless its implementation is separately verified. |
+| **Already verified** | Existing evidence already proves the condition or game event; cite the existing test rather than repeating it. |
+| **Not encountered** | The controller playthrough did not naturally reach this condition. |
+| **Separate test needed** | The condition needs a focused replayable test after the campaign run. |
+
+### Session event log
+
+Add rows as events are observed. Do not pre-fill results or assume all 24 candidates will occur during one campaign playthrough.
+
+| Date / time or frame | Area / opponent | Observed game event | Draft trophy match | Normal / assisted | Reward or save/reload result | Evidence reference | Observation |
+|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | Not yet run |
+
+### Candidate conditions that may need separate tests
+
+A campaign completion run will not necessarily cover every proposal. In particular, three different single-color Training wins, a second Training opponent, a low-life victory and some specific deck/card challenges may require separate targeted tests. Mark these **Separate test needed** if they are not naturally encountered. Do not replay the campaign or force conditions solely to complete this table.
+
+The first offline trophy, **Practice Pays Off**, is already implemented and has its own verified Training-win test. Do not count other observed events as implemented trophies. After the playthrough, use the evidence to revise the 24-trophy draft and design the smallest possible targeted tests before implementation.
