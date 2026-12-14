@@ -19,7 +19,7 @@ Treat existing status entries, release notes and test records as evidence. Do no
 
 ## Respect the owner's time and Codex allowance
 
-The project owner has a limited development budget and limited Codex usage.
+The project has limited AI-assisted development capacity and limited Codex usage.
 
 - Prefer bounded tasks, repository inspection, deterministic checks and focused regression tests.
 - Do not launch the game, start a long playthrough or run broad test suites unless the assigned task requires it.
