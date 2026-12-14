@@ -82,13 +82,13 @@ After this session, update `docs/TROPHY-IDEAS.md`, `docs/STATUS.md`, `docs/ROADM
 
 The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.BIN`, `INET.BIN`, `QUEST.BIN` and `START.BIN`.
 
-- The interpreter fallback currently keeps disc-loaded code running. The historical 0/7 native-dispatch count is an internal technical observation, not seven missing game features.
+- The interpreter fallback currently keeps disc-loaded code running. This is an optional technical area, not seven missing player-facing game features.
 - Completing native recompilation of these modules is **not a committed project milestone**, not a promised feature, and not a requirement for Beta or stable release. It may be reconsidered in the future, but there is no guarantee it will ever be undertaken.
 - Do not advertise, schedule or begin this work automatically.
 - Only investigate it if the owner explicitly requests a feasibility review and has time/resources for it.
 - If authorized, begin with a read-only audit of the translator, module loader, memory overlays and current interpreter fallback. Do not implement all modules at once.
 - Keep the interpreter fallback available unless a native path is independently verified with fallback masking disabled for that module.
-- Do not turn the old 0/7 count into a dashboard feature or release gate.
+- A qualitative card may describe this only as possible future work, deferred with no commitment. Do not present it as a scored checklist, milestone or release gate.
 
 ## Documentation and progress reporting
 

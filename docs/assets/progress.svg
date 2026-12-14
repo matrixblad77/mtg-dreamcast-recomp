@@ -21,7 +21,7 @@
 <g transform="translate(509 112)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Gameplay coverage</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Campaign continuation, trophy notes and Windows 11 check.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Camat boss rewards reload. The rematch opens.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Partially verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
@@ -107,6 +107,13 @@
 <text x="16" y="50" fill="#c2cce2" font-size="13">Starter colors and hand spacing verified.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">In progress</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
+</g>
+<g transform="translate(509 778)">
+<rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
+<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Possible future work</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Native translation of external modules</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">Deferred — no commitment</text>
+<text x="448" y="74" text-anchor="end" fill="#f0c67b" font-size="13" font-weight="bold">OPTIONAL</text>
 </g>
 </g>
 </svg>

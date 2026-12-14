@@ -57,7 +57,7 @@
       "id": "owner-session",
       "label": "Upcoming owner testing",
       "status": "Planned",
-      "detail": "Controller-led campaign continuation, trophy-event observations, and a separate Windows 11 compatibility check."
+      "detail": "Controller-led campaign continuation, candidate trophy-event observations, and a separate Windows 11 compatibility check."
     },
     {
       "id": "setup",
@@ -110,6 +110,12 @@
       "label": "Translation polish",
       "status": "In progress",
       "detail": "Starter colors and hand spacing verified."
+    },
+    {
+      "id": "native-modules-optional",
+      "label": "Possible future work",
+      "status": "Deferred — no commitment",
+      "detail": "Native translation of external modules may be explored later if practical. The interpreter fallback remains supported. Not a project milestone or release requirement."
     }
   ]
 }
