@@ -10,7 +10,7 @@ Each percentage is the number of verified passing items divided by the number of
 |---|---|
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
-| Native external modules | **0/7 (0%)**. Seven known `MODULE/*.BIN` files. A pass requires native dispatch for the module and a verified loading/execution test without the fallback masking missing code. The Alpha uses the interpreter for disc-loaded code. |
+| Native external modules | Deferred technical possibility only; not a planned milestone or release requirement. The interpreter fallback continues to run disc-loaded code. Future native translation may be investigated if practical, but there is no commitment or guarantee it will be completed. |
 | Optional RecompLauncher | **3/3 (100%)**. First import, Play and a disc-free update passed on Windows 10. v0.4.0-beta ships optional Easy Setup alongside standalone Setup. |
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.

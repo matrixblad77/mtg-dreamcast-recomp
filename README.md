@@ -10,7 +10,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 [**Download v0.9.5-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta) · [Previous Beta (v0.9.4)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta)
 
-**EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. I plan to test the latest build on my Windows 11 PC on **December 20, 2026**, using AI-assisted test runs, but may test sooner. Earlier development builds showed slowdown on my Win11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
+**EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. A separate Windows 11 test of the latest build is planned. Earlier development builds showed slowdown on a Windows 11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
@@ -72,7 +72,7 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
 
-The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**. Full native dispatch has passed **0/7** external-module checks so far.
+The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
 
 ## What’s in the Windows download
 

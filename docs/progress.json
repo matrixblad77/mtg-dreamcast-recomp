@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "areas": [
     {
       "id": "core",
@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Camat boss rewards reload. The rematch opens."
+      "detail": "Vice mission completed and next mission reached after display settings were restored. Campaign continuation is planned from the existing checkpoint."
     },
     {
       "id": "freeze",
@@ -54,20 +54,10 @@
       "detail": "Boot, duels and video with source files locked."
     },
     {
-      "id": "modules",
-      "label": "Dynamic module support",
-      "status": "Interpreter support",
-      "detail": "Modules verified with native dispatch",
-      "required": [
-        "DECK",
-        "DUEL",
-        "DUEL2",
-        "EFF",
-        "INET",
-        "QUEST",
-        "START"
-      ],
-      "passed": []
+      "id": "owner-session",
+      "label": "Upcoming owner testing",
+      "status": "Planned",
+      "detail": "Controller-led campaign continuation, candidate trophy-event observations, and a separate Windows 11 compatibility check."
     },
     {
       "id": "setup",
@@ -80,8 +70,16 @@
       "label": "Optional RecompLauncher",
       "status": "Released in v0.4.0-beta",
       "detail": "First import, Play and disc-free update.",
-      "required": ["first-import", "play", "disc-free-update"],
-      "passed": ["first-import", "play", "disc-free-update"]
+      "required": [
+        "first-import",
+        "play",
+        "disc-free-update"
+      ],
+      "passed": [
+        "first-import",
+        "play",
+        "disc-free-update"
+      ]
     },
     {
       "id": "display",
