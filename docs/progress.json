@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Camat boss rewards reload. The rematch opens."
+      "detail": "Camat reload passed. Murg win pending."
     },
     {
       "id": "freeze",
