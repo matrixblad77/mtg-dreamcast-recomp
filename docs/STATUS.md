@@ -60,7 +60,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.4-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.9.5-beta`. Earlier Beta and Alpha downloads remain available.
 
 ## Local English patch check
 
@@ -276,3 +276,7 @@ On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted Camat
 ## Windows v0.9.4-beta smoke test
 
 Windows 10 verification of the exact ZIP rebuilt from a retained import without the source GDI. The disposable VMU, bindings and imported files were unchanged. The startup switch was Off under General, saved as On, and took effect on restart at Press Start.
+
+## Windows v0.9.5-beta
+
+Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.

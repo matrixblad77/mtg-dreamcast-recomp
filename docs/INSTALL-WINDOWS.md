@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.4-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.5-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.4-beta'
-Start-Process -FilePath '.\MTG-Player-v0.9.4-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.5-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.5-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.4-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip" -C "MTG-Player-v0.9.4-beta" && start "" "MTG-Player-v0.9.4-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.5-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip" -C "MTG-Player-v0.9.5-beta" && start "" "MTG-Player-v0.9.5-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.4-beta' &&
-./MTG-Player-v0.9.4-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.5-beta' &&
+./MTG-Player-v0.9.5-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -57,7 +57,7 @@ Use artwork for the 2001 Dreamcast release. If automatic lookup gives a differen
 
 ## Skip the opening logos and movies
 
-In **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
+From **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
 
 ## Back up and restore saves
 
@@ -152,4 +152,4 @@ Choose **Controls → Button prompts → Auto** to follow the last input you use
 
 Scroll up for Left and down for Right in Player’s Hand and the Deck Building action selector. Town still scrolls vertically. Click **Yes** directly in the save creation and load confirmations.
 
-To use the mouse for skipping in Training, set a button to **Skip (X)** in **Controls → Mouse options**, apply the change and reopen the game. Hold a mouse button assigned to **Back (B)** to stop an active skip.
+To use the mouse for skipping in Training, set a button to **Skip (X)** in **Controls → Mouse & Cursor** (**Mouse options** in the previous Beta), apply the change and reopen the game. Hold a mouse button assigned to **Back (B)** to stop an active skip.

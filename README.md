@@ -8,11 +8,11 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.4-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.4-beta/Magic-The-Gathering-Recomp-v0.9.4-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta) · [Previous Beta (v0.9.3)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.3-beta)
+[**Download v0.9.5-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta) · [Previous Beta (v0.9.4)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. I plan to test the latest build on my Windows 11 PC on **December 20, 2026**, using AI-assisted test runs, but may test sooner. Earlier development builds showed slowdown on my Win11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
 
-**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse options**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 [Install and play](#install-and-play) · [Beta features](#beta-features) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
@@ -39,13 +39,13 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
 
-**Skip the opening logos and movies.** In v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
+**Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
 ## Mouse settings
 
-In v0.9.4-beta, press **Esc** or **Select** in-game, then open **Controls → Mouse options**.
+Press **Esc** or **Select** in-game, then open **Controls → Mouse & Cursor**. In v0.9.4-beta the same page is called **Mouse options**.
 
 | What you want | Settings |
 | --- | --- |
