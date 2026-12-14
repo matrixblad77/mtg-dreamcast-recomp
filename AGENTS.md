@@ -93,12 +93,12 @@ Current owner-side status:
 
 When the owner explicitly says the media is ready and asks for integration:
 - Inspect the delivered files and actual game-media loading/import path first. Do not assume codecs, dimensions, frame rates, audio layout or filenames.
-- Prefer a normal **persistent in-game runtime setting** over a mod. A player should be able to choose **Enhanced English** or **Original English-patched** without rebuilding the executable. The intended default is Enhanced English only once the complete converted set is installed and verified.
+- Prefer a normal **persistent in-game runtime setting** over a mod. A player should be able to choose **Enhanced English** or **Original Dreamcast (Japanese audio + English subtitles)** without rebuilding the executable. The intended default is Enhanced English only once the complete converted set is installed and verified.
 - Before implementing the setting, inspect how the first-time disc import and native build retain/read the tutorial video assets. Confirm whether runtime selection between two local video sets is technically supported. Do not assume the assets are embedded in, or independent of, the first compile.
-- Preserve the existing English-patched videos as the alternate: original Dreamcast video quality, their hard-coded English subtitles, and no Japanese voice-over. If disabling the Japanese voice requires muting the original clip's audio, do so; retain other audio only if it is separately available and confirmed not to contain Japanese narration.
+- Preserve the existing English-patched videos as the alternate: original Dreamcast video quality, the original Japanese voice-over/audio, and the hard-coded English subtitles added by the patch. The English patch does **not** replace the Japanese voice track. Do not mute or remove the Japanese audio in this original-video mode.
 - If a persistent runtime setting cannot be implemented cleanly without disrupting the base game or compile/import workflow, stop and report the technical options. Do not create a mod, compile-time switch, extra rebuild requirement or more complicated install flow without the owner's approval. A mod is only a fallback option to discuss if runtime selection proves infeasible.
 - Keep the subtitles as authored in the English-patched video; do not alter them merely to force synchronization with the AI narration.
-- Verify all five videos in both modes, setting persistence, correct audio behavior and fallback when enhanced media is absent or invalid. Report any untested cases honestly.
+- Verify all five videos in both modes, setting persistence, correct audio behavior and fallback when enhanced media is absent or invalid. In Original Dreamcast mode, explicitly confirm that the original Japanese audio plays with the hard-coded English subtitles. Report any untested cases honestly.
 - Do not commit original or converted game video, AI-upscaled clips, generated audio, subtitle assets or other game-derived media to GitHub or public releases. Use the owner's local game-data workflow and commit only necessary code, settings, tests and documentation.
 
 ## Native external modules: no commitment
