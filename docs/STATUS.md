@@ -35,7 +35,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | The local portable development ZIP created its first verified import and opened the game window with the GDI and six tracks locked. Its repeat import left the existing copy in place. |
 | Verified on one Windows PC | Replacing the player-only ZIP with the import-capable ZIP kept the verified import, reloaded the same disposable save and preserved settings with the GDI and tracks locked. Both ZIPs used the same executable. |
 | Upcoming | Check a separate Windows PC and future updates that change the executable. Broader campaign and tutorial coverage remains open. |
-| Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
+| Possible future work | A feasibility review of native overlay dispatch may be considered only if the owner later authorizes it and resources allow. Whether it will be pursued or completed is unknown; the interpreter fallback remains supported. |
 | Planned | Resolve binary redistribution and validate packaging before publishing a portable Windows ZIP. |
 | Verified on one Windows PC | With imported data and the disc files locked, original 4:3 kept town menus and the Plains Card Text panel readable. Forcing 16:9 stretched the picture. The supported fullscreen fallback keeps the original proportions with side bars. |
 | Verified in development | Mouse confirm, back and scroll worked in the town menu and the Plains card detail screen. Keyboard input and a virtual controller also opened Training. The Controls menu can turn mouse navigation off. |
