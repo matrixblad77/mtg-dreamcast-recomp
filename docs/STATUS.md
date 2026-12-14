@@ -10,10 +10,11 @@ Each percentage is the number of verified passing items divided by the number of
 |---|---|
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
-| Native external modules | Only a possibility for future investigation. Native translation would require substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Current development effort is prioritized for campaign coverage, trophy observations and Windows compatibility. The interpreter fallback continues to support disc-loaded code; there is no commitment, active milestone, or Beta/stable-release requirement. |
+| Native external modules | Possible future translation of the seven external `.BIN` modules currently handled by the interpreter fallback. It would require substantial additional AI-assisted engineering and verification; feasibility is unknown and it may not be undertaken. No commitment or release requirement. |
+| Tutorial video enhancement | Owner is preparing AI-upscaled, AI-English-narrated versions of `TUTOR A1.SFD`–`A5.SFD`. Media preparation is in progress; replacements and playback setting are not integrated or tested. |
 | Optional RecompLauncher | **3/3 (100%)**. First import, Play and a disc-free update passed on Windows 10. v0.4.0-beta ships optional Easy Setup alongside standalone Setup. |
 
-The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
+The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open. Tutorial video enhancement and the planned video-mode setting are owner media work and integration work, not verified Beta features.
 
 ## Milestones and to-do
 
@@ -35,7 +36,9 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | The local portable development ZIP created its first verified import and opened the game window with the GDI and six tracks locked. Its repeat import left the existing copy in place. |
 | Verified on one Windows PC | Replacing the player-only ZIP with the import-capable ZIP kept the verified import, reloaded the same disposable save and preserved settings with the GDI and tracks locked. Both ZIPs used the same executable. |
 | Upcoming | Check a separate Windows PC and future updates that change the executable. Broader campaign and tutorial coverage remains open. |
-| Possible future work | Native overlay dispatch would require substantial additional AI-assisted engineering and verification. It may not be feasible to undertake; current development effort is prioritized for campaign coverage, trophy observations and Windows compatibility. The interpreter fallback remains supported. |
+| Possible future work | Native translation of seven external `.BIN` modules may be investigated only if it proves practical; it would require substantial additional AI-assisted engineering and verification. It may not be feasible to undertake. The interpreter fallback remains supported. |
+| In progress — owner media preparation | Preparing AI-upscaled versions of the five in-game tutorial videos, `TUTOR A1.SFD` through `TUTOR A5.SFD`, with AI-generated English narration based on the original Japanese recordings. Existing English subtitles may not match the narration exactly; this is accepted. Not yet integrated or tested in-game. |
+| Planned — contingent on media compatibility | Codex integration of the completed A1–A5 video files into local game data, plus a persistent in-game setting to choose enhanced English videos or the original English-patched Dreamcast-quality videos with English subtitles only and no Japanese voice-over. No guarantee of integration until the assets and playback path are verified. |
 | Planned | Resolve binary redistribution and validate packaging before publishing a portable Windows ZIP. |
 | Verified on one Windows PC | With imported data and the disc files locked, original 4:3 kept town menus and the Plains Card Text panel readable. Forcing 16:9 stretched the picture. The supported fullscreen fallback keeps the original proportions with side bars. |
 | Verified in development | Mouse confirm, back and scroll worked in the town menu and the Plains card detail screen. Keyboard input and a virtual controller also opened Training. The Controls menu can turn mouse navigation off. |
