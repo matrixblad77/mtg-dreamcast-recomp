@@ -116,18 +116,6 @@
       "label": "Possible future work",
       "status": "Uncommitted possibility",
       "detail": "Native translation may require substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Current development effort is prioritized for campaign coverage, trophy observations and Windows compatibility. The interpreter fallback remains supported; no commitment or release requirement."
-    },
-    {
-      "id": "tutorial-video-enhancement",
-      "label": "Tutorial video enhancement",
-      "status": "Owner preparing media — not integrated",
-      "detail": "AI-upscaled visuals and AI-generated English narration based on the original Japanese recordings are being prepared for TUTOR A1.SFD through TUTOR A5.SFD. Existing English subtitles may not align exactly with the new narration."
-    },
-    {
-      "id": "tutorial-video-mode",
-      "label": "Original tutorial video choice",
-      "status": "Planned — not implemented",
-      "detail": "If the converted files are compatible, add a persistent setting to switch between enhanced English tutorials and original English-patched Dreamcast-quality videos with English subtitles only and no Japanese voice-over. Integration and release inclusion are not guaranteed."
     }
   ]
 }
