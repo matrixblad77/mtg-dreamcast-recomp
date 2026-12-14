@@ -45,58 +45,19 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Mouse settings
 
-Open **Controls → Mouse options**. In game, press **Esc** to open Settings first.
+In v0.9.4-beta, press **Esc** or **Select** in-game, then open **Controls → Mouse options**.
 
-The options are easier to understand when tested separately: (I'll be redoing the settings options for this in future)
-
-- **Mouse navigation** is the basic mouse-input switch. Keep it **On** for mouse clicks and wheel navigation, including all the pointing tests below.
-- **Free blue cursor**, **Point at town menu items**, and **Point at deck actions** are separate experimental pointing behaviors. They are not all required together. For a clear test, enable only the one you are testing.
-- **Show Windows pointer** controls whether the normal Windows arrow is also shown alongside the game cursor. It is a visibility preference, not a pointing mode.
-
-### Recommended starting settings
-
-For normal mouse navigation, and as the starting point before testing experimental features, use:
-
-| Option | Set it to |
+| What you want | Settings |
 | --- | --- |
-| Mouse navigation | **On** |
-| Show Windows pointer | **Off** |
-| Point at town menu items (experimental) | **Off** |
-| Free blue cursor (experimental) | **Off** |
-| Point at deck actions (experimental) | **Off** |
-| Wheel sensitivity | **100%** |
-| Left / right click | **Confirm (A) / Back (B)** |
-| Wheel up / down | **Up / Down** |
+| **Click and scroll normally** | Leave **Mouse navigation On**. The three experimental pointing options can stay **Off**. |
+| **Try the blue cursor** | Leave **Mouse navigation On**, turn **Free blue cursor (experimental) On**, and select **Apply**. Leave **Point at town menu items** and **Point at deck actions Off** for this test. |
+| **Hide the Windows arrow during play** | Set **Show Windows pointer Off** and select **Apply**. The arrow can still appear in Settings, on clickable save prompts, when the window loses focus, or as a fallback on some screens. |
 
-This keeps the experimental pointing modes out of the way while you check basic mouse clicks and scrolling.
+Start the blue cursor test at **Press Start**, the save picker, or a supported duel screen. Move the mouse to point, then use **Left click / Confirm** to select. Use the wheel or directional controls on screens where direct pointing is unavailable. To compare, switch only **Free blue cursor** back to **Off**.
 
-### Test Free blue cursor
+**Other pointing tests.** With **Mouse navigation On**, enable either **Point at town menu items** for Yeluk’s Command menu or **Point at deck actions** for Edit, Rename, and Delete in Deck Building. For a test of either feature on its own, keep the other pointing options Off. Pointing highlights a choice. Confirm opens it.
 
-Start with the settings above. Keep **Mouse navigation On**, turn **Free blue cursor (experimental) On**, and leave **Point at town menu items** and **Point at deck actions Off**. Keep **Show Windows pointer Off** for the least clutter while testing. Choose **Apply**.
-
-Move the mouse to check whether the original blue game cursor follows it on supported screens. Moving the cursor only highlights or points; it does not automatically confirm a choice. Use **Left click / Confirm** separately to select. The normal Windows pointer can still be used as a fallback on screens where direct blue-cursor movement is not supported, and the wheel or directional controls remain available for navigation there. Free blue cursor does not make every screen mouse-pointable.
-
-To compare behavior, turn **Free blue cursor Off** again and repeat the same steps. Change only that one setting between the two runs.
-
-### Test the other pointing options separately
-
-- **Point at town menu items:** Keep Mouse navigation On, turn this option On, and choose **Apply**. Test it in Yeluk, the town with Deck Building and Training. Pointing highlights a row in the Command menu; use Confirm separately to open it. For an isolated test, leave Free blue cursor and Point at deck actions Off.
-- **Point at deck actions:** Keep Mouse navigation On, turn this option On, and choose **Apply**. In Deck Building, pointing highlights Edit, Rename or Delete; use Confirm separately to open the highlighted action. For an isolated test, leave Free blue cursor and Point at town menu items Off.
-
-### Option reference
-
-| Option | Default | What it does and when it applies |
-| --- | --- | --- |
-| Mouse navigation | On | Enables mouse buttons and wheel for Dreamcast actions in game. After changing it, choose **Apply** and restart the game. |
-| Show Windows pointer | Off | Shows the Windows pointer alongside the blue game cursor. Apply for an immediate visibility change. The pointer can still appear in Settings, supported save/load prompts, when the game loses focus, or as a fallback on screens without direct blue-cursor support. |
-| Point at town menu items (experimental) | Off | In Yeluk, pointing highlights a row in the Command menu. Requires Mouse navigation. Choose **Apply**; Confirm separately opens the highlighted row. |
-| Free blue cursor (experimental) | Off | Moves the original blue cursor with the mouse on supported title, save and duel screens. Requires Mouse navigation. Choose **Apply**. On unsupported screens, use the available Windows pointer, game highlight, directional controls or wheel. Confirm separately to open a choice. |
-| Point at deck actions (experimental) | Off | In Deck Building, pointing highlights Edit, Rename or Delete. Requires Mouse navigation. Choose **Apply**; Confirm separately opens the highlighted action. |
-| Wheel sensitivity | 100% | Choose 50%, 100%, 150% or 200%. This controls scrolling, including on a trackpad. Apply and restart the game. |
-| Left / right / middle click | Confirm (A) / Back (B) / Unassigned | Each input is remappable. Apply and restart the game after changing bindings. |
-| Wheel up / down | Up / Down | Both directions are remappable. Player’s Hand and Deck Building’s Edit, Rename and Delete selector use Left and Right. Starting with v0.9.1-beta, quickly reversing the wheel drops queued steps in the previous direction. Town scrolls vertically with the default bindings. Apply and restart after changing bindings. |
-
-With **Left click** mapped to Confirm, click **Yes** or **No** directly in the supported save creation and load prompts. In Training, you can map a mouse button to **Skip (X)**. Hold a button mapped to **Back (B)** to stop an active skip. **Controls → Button prompts** lets you pick Auto, Xbox, Keyboard & mouse, or Dreamcast artwork on supported screens.
+**Mouse bindings.** By default, left click confirms, right click goes back, and the wheel navigates. In Player’s Hand and the Deck Building action picker, the wheel moves left and right. Apply and restart after changing Mouse navigation, wheel sensitivity, or bindings. [Full mouse and controller guide](docs/INSTALL-WINDOWS.md)
 
 ## Current milestones
 
