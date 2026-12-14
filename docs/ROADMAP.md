@@ -33,7 +33,7 @@ Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dre
 
 ## Owner-side side project: tutorial video experiment
 
-The owner is separately working on AI enhancement of `TUTOR A1.SFD`–`A5.SFD`. The English narration has been AI-converted from Japanese and is currently being cleaned; it has not yet been added to the video. The video enhancement/upscaling is also in progress. The source English-patched videos have hard-coded English subtitles, so they will not exactly match the new narration. Since the owner does not speak Japanese, the AI translation may not be fully accurate. This is not a near-term roadmap item; base-game stability, campaign testing and other planned features take priority. Nothing is integrated or promised for a release. The [handoff](TUTORIAL-VIDEO-ENHANCEMENT.md) records what Codex should inspect if the owner later supplies the finished files and requests integration.
+The owner is separately working on AI enhancement of `TUTOR A1.SFD`–`A5.SFD`. The English narration has been AI-converted from Japanese and is currently being cleaned; it has not yet been added to the video. The video enhancement/upscaling is also in progress. The source English-patched videos retain the original Japanese audio and have hard-coded English subtitles, so they will not exactly match the new English narration. Since the owner does not speak Japanese, the AI translation may not be fully accurate. This is not a near-term roadmap item; base-game stability, campaign testing and other planned features take priority. Nothing is integrated or promised for a release. The [handoff](TUTORIAL-VIDEO-ENHANCEMENT.md) records what Codex should inspect if the owner later supplies the finished files and requests integration.
 
 ## Now
 
