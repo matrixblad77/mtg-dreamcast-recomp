@@ -15,7 +15,7 @@ Each percentage is the number of verified passing items divided by the number of
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
 
-**Owner-side side project — tutorial videos, not a near-term milestone:** The owner has AI-converted the Japanese narration to English and is cleaning the audio; it has not yet been added to the videos. AI video enhancement/upscaling is also being worked on for `TUTOR A1.SFD`–`A5.SFD`. The English subtitles are hard-coded in the English-patched source videos and will not match the AI narration exactly. The owner does not speak Japanese, so the AI translation may contain inaccuracies. Nothing is integrated or tested in-game. See [the handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
+**Owner-side side project — tutorial videos, not a near-term milestone:** The owner has AI-converted the Japanese narration to English and is cleaning the audio; it has not yet been added to the videos. AI video enhancement/upscaling is also being worked on for `TUTOR A1.SFD`–`A5.SFD`. The English subtitles are hard-coded in the English-patched source videos, which retain the original Japanese voice-over/audio, and will not match the AI narration exactly. The owner does not speak Japanese, so the AI translation may contain inaccuracies. Nothing is integrated or tested in-game. See [the handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
 
 ## Milestones and to-do
 
