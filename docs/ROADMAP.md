@@ -31,6 +31,12 @@ Optional upscaling, trophies, and mods can continue during beta. Each distribute
 
 Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dreamcast-Recomp_Windows-x64_v1.0.0.zip` for the stable release.
 
+## Tutorial video enhancement (owner media preparation in progress)
+
+The project owner is preparing five in-game tutorial videos, `TUTOR A1.SFD` through `TUTOR A5.SFD`, with AI-upscaled visuals and AI-generated English narration based on the original Japanese voice recordings. Existing English subtitles may not match the new narration word-for-word or timing-for-timing; exact alignment is not required. This work is not integrated into the game or current Beta.
+
+After the owner supplies the completed files and authorizes integration, Codex should check the media format and Dreamcomp playback path, integrate the five converted videos into the user's local game data, and add a persistent tutorial-video setting. The intended default is the enhanced English presentation; the alternate keeps the original English-patched Dreamcast-quality video with English subtitles only and no Japanese voice-over. Preserve the current tutorial playback path. Integration and release inclusion are not guaranteed until compatibility and in-game playback are verified. See the [tutorial video enhancement plan](TUTORIAL-VIDEO-ENHANCEMENT.md).
+
 ## Now
 
 1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building, including saving remaps through Controls and restarting the player. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
