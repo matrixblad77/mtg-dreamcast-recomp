@@ -280,3 +280,5 @@ Windows 10 verification of the exact ZIP rebuilt from a retained import without 
 ## Windows v0.9.5-beta
 
 Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.
+
+The exact Windows 10 ZIP rebuilt from a retained import and preserved the disposable VMU, settings and bindings. Training opened. The Mouse & Cursor page saved Free blue cursor and the hand wheel moved between cards. The test ended with zero guest traps and zero VMU writes.
