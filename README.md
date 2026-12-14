@@ -14,7 +14,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-enhancement) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
@@ -42,6 +42,12 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
+
+## Tutorial video project
+
+**Side project in progress — not part of the current Beta or a near-term game milestone.** I’m working on AI enhancement for the five in-game tutorials (`TUTOR A1.SFD`–`A5.SFD`). The AI-generated English narration has been converted from the Japanese recordings and is being cleaned up; it has not yet been added to the videos. I’m also working on the video enhancement/upscaling. Because I don’t speak Japanese and the translation was done by AI, its accuracy is not guaranteed. The source videos already have hard-coded English subtitles from the English patch, so they will not match the new English narration exactly; that is expected.
+
+If the finished files prove compatible, the preferred approach would be a normal in-game setting—not a separate mod—to choose the enhanced English videos or the original English-patched Dreamcast-quality videos with their original Japanese audio and hard-coded English subtitles. The English patch added subtitles; it did not replace or dub the Japanese voice track. Codex must first check whether the existing game-data import and playback path can support that cleanly; this is not promised. Base-game stability, testing and other planned features take priority. The media and setting are not integrated, and release inclusion is not guaranteed. See the [video project handoff](docs/TUTORIAL-VIDEO-ENHANCEMENT.md).
 
 ## Mouse settings
 
@@ -74,7 +80,7 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 
 The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
 
-**Possible future work — no commitment:** Native translation of the game's external modules may be investigated someday, but whether it will be practical to pursue or complete is unknown. It would require substantial additional AI-assisted engineering and verification. Current development effort is focused on campaign coverage, trophy-event observations and Windows compatibility, so this work may not be feasible to take on. The interpreter fallback remains the supported path for disc-loaded code. This is not an active milestone, promised feature, or Beta/stable-release requirement, so it is not included in the dashboard's test percentages.
+**Possible future work — native translation of the seven external `.BIN` modules:** These modules are loaded from the game data and currently run through the interpreter fallback. Translating them for native dispatch would require substantial additional AI-assisted engineering and verification. Whether that work will be practical to undertake or complete is unknown, and it may not be feasible. The interpreter fallback remains supported; this is not a committed milestone or release requirement.
 
 ## What’s in the Windows download
 
@@ -91,7 +97,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | Area | Remaining work |
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
-| **Recompiler** | Native translation of external modules is only a possibility. It would require substantial additional AI-assisted engineering and verification, and may not be feasible to take on. The interpreter fallback remains supported; there is no commitment, active milestone, or Beta/stable-release requirement. |
+| **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification; feasibility is unknown and it may not be undertaken. |
 | **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. The Windows pointer visibility option shipped in v0.8.1-beta. Experimental Yeluk pointing shipped in v0.9.0-beta and defaults to Off. Deck Building pointing, Training Info clicks, and the free blue cursor from Press Start through the title and memory-card menus passed development tests. Development also adds optional opening-movie skip and mouse pointing in Training’s Field view, tested at 4:3 and 16:9, including Field inspection during combat. A click opens the card separately, and the wheel still scrolls the hand. Select Attackers and Declare Blockers passed Windows 10 hover checks in 4:3 Original and 16:9 Expanded. In Expanded Training’s Field view, hover now reaches the widened sides. Keep clicks in the original play area. Extend adaptive prompts. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |

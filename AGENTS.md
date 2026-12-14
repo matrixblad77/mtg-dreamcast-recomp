@@ -11,6 +11,7 @@ Before planning or changing anything, read the relevant current versions of:
 - `docs/ROADMAP.md`
 - `docs/progress.json`
 - `docs/TROPHY-IDEAS.md`
+- `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` when working on FMV/tutorial media or video settings
 - `CHANGELOG.md`
 - `CONTRIBUTING.md`
 - The applicable game configuration, scripts and source files
@@ -78,6 +79,28 @@ After this session, update `docs/TROPHY-IDEAS.md`, `docs/STATUS.md`, `docs/ROADM
 - Distinguish owner actions, environment changes and test-harness failures from defects in the game or runtime.
 - The owner clarified that the apparent rendering interruption during the Vice campaign test was caused by manual window-size/display-setting experimentation. Testing resumed after the settings were restored, completed the Vice mission and reached the next campaign mission. Do not reopen that incident as an unresolved Vulkan defect without new reproducible evidence.
 
+## Owner-side tutorial video side project
+
+This is a side project, not a near-term game milestone. The owner wants the base game stable, campaign/testing work completed and other planned features addressed first. Do not schedule or start game integration just because this section exists.
+
+Read `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` before any future tutorial-media work.
+
+Current owner-side status:
+- The owner is using the English-patched Dreamcast tutorial videos as the source because their English subtitles are already hard-coded into the picture.
+- AI has translated/converted the Japanese narration to English. The English audio is currently being cleaned; it has **not yet been added to the video files**.
+- The owner is also working on AI video enhancement/upscaling for `TUTOR A1.SFD` through `TUTOR A5.SFD`. Do not claim that five finished replacement files exist until the owner supplies them.
+- The owner does not speak Japanese. The translation is AI-generated and has not been independently verified by a Japanese speaker; wording or meaning may be inaccurate. The burned-in English subtitles will not match the English narration exactly. The owner accepts that mismatch.
+
+When the owner explicitly says the media is ready and asks for integration:
+- Inspect the delivered files and actual game-media loading/import path first. Do not assume codecs, dimensions, frame rates, audio layout or filenames.
+- Prefer a normal **persistent in-game runtime setting** over a mod. A player should be able to choose **Enhanced English** or **Original Dreamcast (Japanese audio + English subtitles)** without rebuilding the executable. The intended default is Enhanced English only once the complete converted set is installed and verified.
+- Before implementing the setting, inspect how the first-time disc import and native build retain/read the tutorial video assets. Confirm whether runtime selection between two local video sets is technically supported. Do not assume the assets are embedded in, or independent of, the first compile.
+- Preserve the existing English-patched videos as the alternate: original Dreamcast video quality, the original Japanese voice-over/audio, and the hard-coded English subtitles added by the patch. The English patch does **not** replace the Japanese voice track. Do not mute or remove the Japanese audio in this original-video mode.
+- If a persistent runtime setting cannot be implemented cleanly without disrupting the base game or compile/import workflow, stop and report the technical options. Do not create a mod, compile-time switch, extra rebuild requirement or more complicated install flow without the owner's approval. A mod is only a fallback option to discuss if runtime selection proves infeasible.
+- Keep the subtitles as authored in the English-patched video; do not alter them merely to force synchronization with the AI narration.
+- Verify all five videos in both modes, setting persistence, correct audio behavior and fallback when enhanced media is absent or invalid. In Original Dreamcast mode, explicitly confirm that the original Japanese audio plays with the hard-coded English subtitles. Report any untested cases honestly.
+- Do not commit original or converted game video, AI-upscaled clips, generated audio, subtitle assets or other game-derived media to GitHub or public releases. Use the owner's local game-data workflow and commit only necessary code, settings, tests and documentation.
+
 ## Native external modules: no commitment
 
 The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.BIN`, `INET.BIN`, `QUEST.BIN` and `START.BIN`.
@@ -94,6 +117,7 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
 - The README may mention native-module translation only as an uncertain possibility that requires substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Never present it as a planned or promised feature.
+- Keep the tutorial video work framed as an owner-side side project, not a near-term milestone or current Beta feature. Keep the README concise and point to `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` for the later Codex handoff.
 - Keep checklist percentages tied to their actual required items. Do not invent an overall project-completion percentage.
 - Distinguish verified, partially verified, planned, deferred, optional and not tested work.
 - Include the tested release/build, operating system, scenario, save type and relevant settings when known.

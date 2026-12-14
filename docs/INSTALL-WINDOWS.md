@@ -59,6 +59,8 @@ Use artwork for the 2001 Dreamcast release. If automatic lookup gives a differen
 
 From **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
 
+An owner-led AI tutorial-video experiment is underway outside the current Beta. The English narration is being cleaned before it is added to the videos; no replacement videos or playback setting are integrated. See the [side-project notes and future Codex handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
+
 ## Back up and restore saves
 
 Close the game and setup before backing up or restoring. In File Explorer, open `%LOCALAPPDATA%\MTG Dreamcast Recomp` and copy the profile folder to a dated backup. It includes `vmu_a1.bin`, settings and the imported game. Use your actual profile path if you configured a different one. To restore, keep a separate copy of the current profile first, then copy the backed-up profile back before launching. Keep the previous Beta ZIP available for recovery.
