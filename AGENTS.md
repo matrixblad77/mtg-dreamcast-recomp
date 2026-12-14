@@ -11,6 +11,7 @@ Before planning or changing anything, read the relevant current versions of:
 - `docs/ROADMAP.md`
 - `docs/progress.json`
 - `docs/TROPHY-IDEAS.md`
+- `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` when working on FMV/tutorial media or video settings
 - `CHANGELOG.md`
 - `CONTRIBUTING.md`
 - The applicable game configuration, scripts and source files
@@ -77,6 +78,20 @@ After this session, update `docs/TROPHY-IDEAS.md`, `docs/STATUS.md`, `docs/ROADM
 - If a run stops while the owner is experimenting with display/window settings, do not classify it as a game defect without reproducing it under a stable baseline.
 - Distinguish owner actions, environment changes and test-harness failures from defects in the game or runtime.
 - The owner clarified that the apparent rendering interruption during the Vice campaign test was caused by manual window-size/display-setting experimentation. Testing resumed after the settings were restored, completed the Vice mission and reached the next campaign mission. Do not reopen that incident as an unresolved Vulkan defect without new reproducible evidence.
+
+## Tutorial video enhancement and integration
+
+The project owner is preparing AI-enhanced versions of the five in-game tutorial videos, `TUTOR A1.SFD` through `TUTOR A5.SFD`. Read `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` before changing tutorial video handling.
+
+- Owner-side preparation is in progress: AI-upscaled visuals and AI-generated English narration based on the original Japanese voice recordings. Existing English subtitles may not match the English narration exactly; the owner accepts this.
+- Do not claim that the converted videos are integrated, tested, available in the current Beta, or guaranteed for a release.
+- Do not take over, restart or redo the owner's media conversion workflow. Wait until the owner supplies the completed files and explicitly requests integration.
+- Inspect the actual delivered files and the current Dreamcomp/SFD playback path before designing the integration. Do not assume an output container, codec, resolution, frame rate, audio layout or filename based on the source `.SFD` names.
+- Integrate the converted A1–A5 tutorial videos through the user's local game-data workflow. Preserve the original English-patched Dreamcast-quality video path; do not overwrite the user's source disc or destroy the original video option.
+- Add a persistent in-game tutorial-video mode setting. The intended default is the enhanced English version (AI-upscaled picture and AI English narration). The alternate mode must play the original English-patched Dreamcast-quality videos with English subtitles only and no Japanese voice-over. Keep the current working playback path available as a fallback.
+- Do not rewrite or retime the English subtitles merely to force an exact match to the AI narration. The owner has said exact subtitle/narration alignment is not required.
+- Verify all five tutorials in both modes, including video playback, English subtitle visibility, audio track selection, absence of the Japanese voice-over in the original mode, setting persistence, and fallback when enhanced media is missing or invalid. Report any untested cases honestly.
+- Never commit extracted game videos, original or converted `.SFD` files, AI-upscaled clips, voice tracks, subtitle assets, or other game-derived media to GitHub. Keep media in the user's local game-data workflow; commit only necessary code, settings and documentation.
 
 ## Native external modules: no commitment
 
