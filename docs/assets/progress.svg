@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 905" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1016" role="img" aria-labelledby="title description">
 <title id="title">Magic: The Gathering: project status</title>
-<desc id="description">Windows milestone dashboard. A text summary accompanies the image.</desc>
+<desc id="description">Windows milestone dashboard with verified project checklists, owner-prepared tutorial video enhancement work not yet integrated, and uncertain future native translation of external modules.</desc>
 <defs><linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101a2b"/><stop offset="1" stop-color="#0b101b"/></linearGradient></defs>
-<rect width="1000" height="905" rx="22" fill="url(#background)"/>
+<rect width="1000" height="1016" rx="22" fill="url(#background)"/>
 <rect x="27" y="30" width="5" height="62" rx="2" fill="#f0c67b"/>
 <g font-family="Verdana, Arial, sans-serif">
 <text x="49" y="56" fill="#f4f7ff" font-size="32" font-weight="bold">Magic: The Gathering</text>
@@ -110,10 +110,22 @@
 </g>
 <g transform="translate(509 778)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
-<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Possible future work</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Substantial AI-assisted work and verification</text>
-<text x="16" y="74" fill="#f0c67b" font-size="13">May not be feasible to undertake</text>
+<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Possible native module translation</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Seven external .BIN modules now using interpreter fallback</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">High AI effort · feasibility unknown</text>
 <text x="448" y="74" text-anchor="end" fill="#f0c67b" font-size="12" font-weight="bold">MAYBE</text>
+</g>
+<g transform="translate(27 889)">
+<rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
+<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Tutorial video enhancement</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">TUTOR A1.SFD–A5.SFD · AI upscale + English AI voice</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">Owner preparing media · not integrated</text>
+</g>
+<g transform="translate(509 889)">
+<rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
+<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Original tutorial video setting</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Original Dreamcast quality · English subtitles only</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">No Japanese voice-over · planned, not implemented</text>
 </g>
 </g>
 </svg>
