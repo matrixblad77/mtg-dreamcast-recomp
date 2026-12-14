@@ -115,7 +115,7 @@
       "id": "native-modules-possible",
       "label": "Possible future work",
       "status": "Uncommitted possibility",
-      "detail": "Native translation of external modules may or may not be practical to investigate or complete; this is unknown. The interpreter fallback remains supported. No commitment or release requirement."
+      "detail": "Native translation may require substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Current development effort is prioritized for campaign coverage, trophy observations and Windows compatibility. The interpreter fallback remains supported; no commitment or release requirement."
     }
   ]
 }
