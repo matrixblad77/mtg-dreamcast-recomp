@@ -10,10 +10,9 @@ Each percentage is the number of verified passing items divided by the number of
 |---|---|
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
-| Native external modules | Deferred technical possibility only; not a planned milestone or release requirement. The interpreter fallback continues to run disc-loaded code. Future native translation may be investigated if practical, but there is no commitment or guarantee it will be completed. |
 | Optional RecompLauncher | **3/3 (100%)**. First import, Play and a disc-free update passed on Windows 10. v0.4.0-beta ships optional Easy Setup alongside standalone Setup. |
 
-The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
+The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. The latest campaign continuation completed the Vice mission and reached the next mission after display settings were restored; detailed reward/save evidence is still being recorded. The earlier rendering interruption was not a confirmed game defect. Campaign completion, per-card behavior and broad hardware compatibility remain open.
 
 ## Milestones and to-do
 
@@ -34,8 +33,8 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on a second Windows PC | On a separate compiler-free Windows 11 PC, first import and game-window startup passed with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. |
 | Verified on one Windows PC | The local portable development ZIP created its first verified import and opened the game window with the GDI and six tracks locked. Its repeat import left the existing copy in place. |
 | Verified on one Windows PC | Replacing the player-only ZIP with the import-capable ZIP kept the verified import, reloaded the same disposable save and preserved settings with the GDI and tracks locked. Both ZIPs used the same executable. |
+| Planned | Owner session: continue the campaign from the current save with a controller, record candidate trophy events for later implementation, and separately test the current build on Windows 11. |
 | Upcoming | Check a separate Windows PC and future updates that change the executable. Broader campaign and tutorial coverage remains open. |
-| Upcoming | Identify and verify native overlay dispatch. The current interpreter keeps sampled modes playable. |
 | Planned | Resolve binary redistribution and validate packaging before publishing a portable Windows ZIP. |
 | Verified on one Windows PC | With imported data and the disc files locked, original 4:3 kept town menus and the Plains Card Text panel readable. Forcing 16:9 stretched the picture. The supported fullscreen fallback keeps the original proportions with side bars. |
 | Verified in development | Mouse confirm, back and scroll worked in the town menu and the Plains card detail screen. Keyboard input and a virtual controller also opened Training. The Controls menu can turn mouse navigation off. |
@@ -282,3 +281,27 @@ Windows 10 verification of the exact ZIP rebuilt from a retained import without 
 Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.
 
 The exact Windows 10 ZIP rebuilt from a retained import and preserved the disposable VMU, settings and bindings. Training opened. The Mouse & Cursor page saved Free blue cursor and the hand wheel moved between cards. The test ended with zero guest traps and zero VMU writes.
+
+
+## Murg campaign continuation — owner clarification (2026-12-14)
+
+The exact v0.9.4-beta Windows 10 player loaded the disposable campaign save and returned to town. Murg offered Vice and Balooz. The Vice duel loaded, a creature spell resolved, and Mesa Falcon dealt combat damage during normal play.
+
+The owner clarified that the apparent rendering interruption in the earlier test happened while manually experimenting with window size and display settings. It was not a confirmed Vulkan or game-rendering defect. After the display settings were restored, AI-assisted testing resumed, completed the Vice mission and advanced to the next campaign mission. Additional checks were run, but their individual results have not yet been fully transcribed here. Do not infer specific reward, save/reload or later-mission passes from the fact that the next mission was reached.
+
+Continue from the latest usable campaign checkpoint. Previously verified campaign routes and save/reload results remain valid and should not be repeated unless a relevant code change or reproducible regression gives a reason.
+
+
+## Planned owner session
+
+The owner plans to continue the campaign from the latest usable save using a controller-driven, normal-rule playthrough. The goal is to reach the campaign ending and record where the conditions in the proposed trophy list occur, so later trophy implementation can use observed gameplay evidence rather than requiring another full playthrough.
+
+This is a planned test, not a completed result. Record actual events in [Trophy ideas](TROPHY-IDEAS.md), including location/opponent, relevant action or card, whether a victory was assisted, rewards, unlocks and save/reload results when individually checked. Most draft trophies are not implemented; observing a matching event does not mean a trophy unlocked. Some proposed Training or challenge trophies will require separate targeted tests if they do not occur during the campaign.
+
+The owner also plans a separate Windows 11 check of the current build, focusing on the previously reported slowdown. Record the exact build, OS, GPU/driver, launch method, display settings, FPS, game speed and audio. Keep this separate from the campaign run.
+
+## Deferred technical possibility — native external modules (no commitment)
+
+The historical technical checklist identified seven known `MODULE/*.BIN` files: `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.BIN`, `INET.BIN`, `QUEST.BIN` and `START.BIN`. The earlier checklist did not record a successful native-dispatch verification for any of these modules. The interpreter fallback continues to run disc-loaded code.
+
+This is not a promised feature, an active milestone, or a release requirement. The project may investigate native module translation in the future if it becomes practical and the owner has the resources, but there is no commitment or guarantee that it will be done. This technical note is kept here for transparency and is intentionally excluded from the player-facing README and public progress dashboard.

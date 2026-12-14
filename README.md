@@ -10,7 +10,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 [**Download v0.9.5-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta) · [Previous Beta (v0.9.4)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta)
 
-**EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. A separate Windows 11 test of the latest build is planned. Earlier development builds showed slowdown on a Windows 11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
+**EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. I plan to resume the campaign from the existing save with a controller-led playthrough, record candidate trophy events for later implementation, and separately test the current build on Windows 11. Earlier development builds showed slowdown on the Windows 11 PC with its **AMD Radeon RX 9070 XT**; whether the latest build resolves this remains to be checked. These tests are planned, not yet completed.
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
@@ -63,16 +63,16 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 
 | Milestone | What has been completed |
 | --- | --- |
-| **Native Windows player** | The main game runs as a Windows executable generated locally from the Dreamcast program. Disc-loaded code uses interpreter fallback in the port. |
+| **Native Windows player** | The project builds a Windows executable from the Dreamcast program. Disc-loaded code that is not translated into native functions continues to run through the interpreter fallback. |
 | **Original loading freeze fixed** | **3 of 3 checks passed.** Deck Building reaches Edit, Training reaches a playable duel, and the title-screen demo starts unattended. |
-| **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and reload passed. Training reached playable matches, and an assisted win verified saving and reloading all seven reward cards. In campaign testing, a Vestas win under normal duel rules survived save and reload, and Ashuza reached its opening hand on Alpha 4. An assisted Ashuza win on Beta 0.8 saved and reloaded all 14 rewards. Assisted Element and Fellores wins on Beta 0.9.3 verified saving both Forest stones and the rewards. Reloading after Fellores opened the Forest boss duel. A separate assisted boss win verified all 14 rewards after a restart and confirmed the rematch. On Camat Island, assisted wins against Saji and Kasheem saved ten rewards each and both blue stones. The Camat boss reached its opening hand after reload. A separate assisted boss win verified all 14 rewards and the rematch after restart. |
+| **Gameplay and saves** | Starter selection, deck editing, Training, campaign duels and VMU save/reload have passed the recorded checks. The latest AI-assisted campaign run completed the Vice mission and reached the next mission after display settings were restored. The remaining campaign is planned to continue from that checkpoint, with candidate trophy events recorded for later design. |
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
 | **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
 
-The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
+The dashboard percentages measure individual test checklists, not overall project completion. Core startup, save and reload passed **3/3**. The original loading-freeze checks passed **3/3**.
 
 ## What’s in the Windows download
 
@@ -88,8 +88,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 | Area | Remaining work |
 | --- | --- |
-| **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
-| **Recompiler** | Verify native dispatch for each external executable module and keep testing the scenes that load and replace those modules. |
+| **Gameplay and compatibility** | Continue the campaign from the existing checkpoint, record candidate trophy events during a controller playthrough, and verify the campaign ending. Reuse existing results rather than replaying from the beginning. Test the current build on Windows 11 and check representative tutorials, card effects and additional hardware. |
 | **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. The Windows pointer visibility option shipped in v0.8.1-beta. Experimental Yeluk pointing shipped in v0.9.0-beta and defaults to Off. Deck Building pointing, Training Info clicks, and the free blue cursor from Press Start through the title and memory-card menus passed development tests. Development also adds optional opening-movie skip and mouse pointing in Training’s Field view, tested at 4:3 and 16:9, including Field inspection during combat. A click opens the card separately, and the wheel still scrolls the hand. Select Attackers and Declare Blockers passed Windows 10 hover checks in 4:3 Original and 16:9 Expanded. In Expanded Training’s Field view, hover now reaches the widened sides. Keep clicks in the original play area. Extend adaptive prompts. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
