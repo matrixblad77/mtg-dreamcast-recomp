@@ -74,7 +74,7 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 
 The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
 
-**Possible future work — not a commitment:** Native translation of the game's external modules may be explored later if practical. The current interpreter fallback remains the supported path for disc-loaded code. This is not a planned milestone, promised feature, or Beta/stable-release requirement, so it is not included in the dashboard's test percentages.
+**Possible future work — no commitment:** Native translation of the game's external modules may be investigated someday, but whether it will be practical to pursue or complete is unknown. The current interpreter fallback remains the supported path for disc-loaded code. This is not an active milestone, promised feature, or Beta/stable-release requirement, so it is not included in the dashboard's test percentages.
 
 ## What’s in the Windows download
 
@@ -91,7 +91,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | Area | Remaining work |
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
-| **Recompiler** | Possible future investigation only: native translation of external modules, if practical. No commitment, active milestone, or Beta/stable-release requirement; the interpreter fallback remains supported. |
+| **Recompiler** | Native translation of external modules is only a possibility for some future investigation. Whether it will be practical to pursue or complete is unknown. The interpreter fallback remains supported; there is no commitment, active milestone, or Beta/stable-release requirement. |
 | **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. The Windows pointer visibility option shipped in v0.8.1-beta. Experimental Yeluk pointing shipped in v0.9.0-beta and defaults to Off. Deck Building pointing, Training Info clicks, and the free blue cursor from Press Start through the title and memory-card menus passed development tests. Development also adds optional opening-movie skip and mouse pointing in Training’s Field view, tested at 4:3 and 16:9, including Field inspection during combat. A click opens the card separately, and the wheel still scrolls the hand. Select Attackers and Declare Blockers passed Windows 10 hover checks in 4:3 Original and 16:9 Expanded. In Expanded Training’s Field view, hover now reaches the widened sides. Keep clicks in the original play area. Extend adaptive prompts. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
