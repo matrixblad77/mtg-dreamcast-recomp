@@ -76,7 +76,7 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
 | **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 
-![Progress dashboard showing verified milestones and checklist percentages](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/docs/assets/progress.svg)
+![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
 
 The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
 
