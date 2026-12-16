@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.5-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.5-beta/Magic-The-Gathering-Recomp-v0.9.5-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta) · [Previous Beta (v0.9.4)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.4-beta)
+[**Download v0.9.6-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.6-beta) · [Previous Beta (v0.9.5)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta)
 
 **EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. A separate Windows 11 test of the latest build is planned. Earlier development builds showed slowdown on a Windows 11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
 
@@ -36,7 +36,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
-- **Offline trophy** · Win in Training and reach the reward screen to earn **Practice Pays Off**. VMU saves in the same game profile share the trophy.
+- **Offline trophies** · Open **Settings → Trophies** to see **Practice Pays Off** and control trophy popups and sound. Win in Training and reach the reward screen to earn it. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
@@ -75,6 +75,7 @@ Start the blue cursor test at **Press Start**, the save picker, or a supported d
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
 | **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
+| **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for Practice Pays Off. Popup and sound switches sit above the list. |
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
 

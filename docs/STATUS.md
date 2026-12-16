@@ -62,7 +62,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.5-beta`. Earlier Beta and Alpha downloads remain available.
+The current public download is `v0.9.6-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
@@ -284,3 +284,7 @@ Windows 10 verification of the exact ZIP rebuilt from a retained import without 
 Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.
 
 The exact Windows 10 ZIP rebuilt from a retained import and preserved the disposable VMU, settings and bindings. Training opened. The Mouse & Cursor page saved Free blue cursor and the hand wheel moved between cards. The test ended with zero guest traps and zero VMU writes.
+
+## v0.9.6-beta trophy settings verification
+
+The exact Windows x64 ZIP rebuilt from retained game data on Windows 10. At 640×480 the popup and sound switches sat above Practice Pays Off and stayed off after restart. Trophies and Quit had separate click targets, and Quit opened its confirmation. The disposable VMU, imported data and controller bindings kept their checksums. This was a focused settings and upgrade check.
