@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows v0.9.6-beta
+
+- Added a dedicated Trophies tab with popup and sound switches above the Practice Pays Off list.
+- Tightened the settings header so Trophies and Quit fit side by side in a small window. Quit still asks for confirmation.
+
 ## Windows v0.9.5-beta
 
 - Renamed Controls → Mouse options to **Mouse & Cursor** and grouped basic settings, experimental pointing, and bindings. Saved settings and defaults carry over.

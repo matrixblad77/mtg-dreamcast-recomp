@@ -2,6 +2,8 @@
 
 ## What works today
 
+- Trophies has a dedicated settings tab with separate popup and sound switches and a Locked or Earned status for Practice Pays Off.
+
 - The Windows x64 Beta imports English v1.2, builds the game locally, and reopens from imported data. The source-build setup remains available.
 - Tested gameplay includes Deck Building, Training, the no-input demo, save and reload, a sampled campaign duel, and the first tutorial video. The original 4:3 display remains the baseline.
 
