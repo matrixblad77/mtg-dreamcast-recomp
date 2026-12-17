@@ -1,8 +1,7 @@
-# VMU write integrity (unreleased)
+# VMU write integrity
 
 Close the game before copying a card, changing profiles or switching builds.
-Use one local folder per profile. Keep normal backups. The current downloadable
-v0.9.6-beta player predates these changes.
+Use one local folder per profile and keep regular backups. Windows v0.9.7-beta includes these changes.
 
 ## What happens during a save
 
@@ -70,5 +69,4 @@ short write, failed flush, failed replacement, sharing denial, invalid files,
 process exit before publication, lock contention, independent cards and lock
 release. POSIX and physical power loss remain untested. A 100-write local
 comparison averaged 2.26 ms for direct writes and 7.65 ms for durable staging.
-This measures synchronous file operations on one machine. Gameplay frame
-timing and the packaged player still need verification.
+The benchmark measures synchronous file operations. The Windows beta also passed packaged save, fresh-process reload, and a blocked replacement with the prior card preserved. Frame-time impact remains unmeasured.

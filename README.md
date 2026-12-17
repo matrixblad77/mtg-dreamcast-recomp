@@ -8,9 +8,9 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.6-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.6-beta) · [Previous Beta (v0.9.5)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.5-beta)
+[**Download v0.9.7-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.7-beta) · [Previous Beta (v0.9.6)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.6-beta)
 
-**EARLY BETA — TESTING IN PROGRESS.** Standalone Setup and optional RecompLauncher are available in the same ZIP. The release was tested on Windows 10 with hardware Vulkan. A separate Windows 11 test of the latest build is planned. Earlier development builds showed slowdown on a Windows 11 PC with its **AMD Radeon RX 9070 XT**; it is not yet known whether the latest build has resolved this. Results will be added here after testing.
+**WINDOWS 10 X64 QUALIFIED BETA.** Standalone Setup and RecompLauncher Easy Setup passed. Actual RecompLauncher Play reached the title screen using NVIDIA hardware Vulkan. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately. Windows 11 testing of this release is pending.
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
@@ -20,7 +20,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 Play requires a Vulkan-capable graphics driver. Setup builds the native game on your PC from your disc files.
 
-1. Extract the entire ZIP and open **MTG-Player.exe**.
+1. Install the Microsoft x64 runtime, then extract the entire ZIP and open **MTG-Player.exe**.
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
@@ -30,7 +30,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Beta features
 
-- **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress.
+- **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress. This beta guards VMU writes against failed replacements and concurrent writers.
 - **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
 - **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.

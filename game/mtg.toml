@@ -1,6 +1,6 @@
 # Magic: The Gathering (Japan-origin English fan translation), HDR-0116 V1.011.
 # The English patch's IP.BIN advertises Japan, USA, and Europe.
-# SHA-1 measured from the owner's English-patched 1ST_READ.BIN on 2026-11-28.
+# SHA-1 identifies the supported English v1.2 boot executable.
 
 [game]
 id = "mtg"

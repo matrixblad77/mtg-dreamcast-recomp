@@ -1,8 +1,11 @@
 # Changelog
 
-## VMU integrity (unreleased)
+## Windows v0.9.7-beta
 
-Stage changed VMU images before replacement and prevent simultaneous writers to the same card. [Write safeguards and tests](docs/VMU-INTEGRITY.md)
+- Stage changed VMU images before replacement and prevent simultaneous writers to the same card, including tested Windows path aliases. [Write safeguards and tests](docs/VMU-INTEGRITY.md)
+- Fix mouse-wheel selection in the About Magic exit prompt.
+- Qualified standalone and RecompLauncher Easy Setup on Windows 10 x64, including actual RecompLauncher Play on NVIDIA Vulkan. Verified VMU writes and reload, upgrade and incomplete-package rejection, rollback, and v0.9.6-beta compatibility.
+- Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately. Qualification of this ZIP on Windows 11 remains pending.
 
 ## Windows v0.9.6-beta
 
