@@ -124,6 +124,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 - [Dreamcomp](https://github.com/danielgomesvieira2000/dreamcomp) and [dream-recomp](https://github.com/phobos665/dream-recomp) provide the porting framework, translator and runtime.
 - [SDL](https://github.com/libsdl-org/SDL), [RmlUi](https://github.com/mikke89/RmlUi) and [libchdr](https://github.com/rtissera/libchdr) provide framework components.
 - [Universal Dreamcast Patcher](https://github.com/DerekPascarella/UniversalDreamcastPatcher) is a separate tool for applying the translation. [Flycast](https://github.com/flyinghead/flycast) supplied a reference for visual comparisons.
+- **English fan translation:** [AstralLee (AstraleAmalthea)](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG) created the English fan translation and v1.2 patch used as this project’s baseline. This recompilation project would not have been possible without that foundational work.
 
 The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial and AI-assisted.
 
