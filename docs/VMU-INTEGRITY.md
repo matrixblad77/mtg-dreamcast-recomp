@@ -10,9 +10,24 @@ The image stays a raw 131,072-byte Dreamcast card. The runtime locks a sibling
 file ending in .lock before reading a card and holds it until the card closes.
 The file can remain after exit. The OS releases the lock even after a crash.
 Leave the lock file in place. If opening fails, close other sessions and check
-folder permissions. A different card can open independently. Older players,
-external editors, path aliases and network or cloud storage are outside this
+folder permissions. A different card can open independently. Older players, external editors and network or cloud storage are outside this
 cooperative locking guarantee.
+
+On Windows the previous caller-derived sidecar allowed a second writer through
+trailing periods, spaces and NTFS short names. The runtime now queries filesystem
+metadata with GetFinalPathNameByHandleW before reading card contents. It locks
+the resolved long name and uses it for each replacement. A new card uses its
+resolved parent and an unambiguous leaf. Ordinary ancestor junctions resolve
+to their target. Final reparse entries, multiply linked files, trailing spaces
+or periods, alternate streams, missing names containing a tilde and unsupported
+namespace paths are refused. Use ordinary local drive paths within Win32 length
+limits. Keep the profile directory stable during play.
+
+Windows 10 separate-process checks passed for trailing periods and spaces,
+both directions of a real 8.3 alias, lock retention through replacement,
+byte preservation and reopening after release. No alias case was skipped.
+The seven upstream card tests passed. On volumes without short names the
+harness reports an explicit skip.
 
 A missing card follows the existing creation policy. Creation cannot replace
 an existing file. A wrong size, unreadable card or nonregular path stops loading.

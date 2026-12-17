@@ -21,7 +21,7 @@ index ec4ceee..c7dfcdc 100644
 
  class Bus final : public mem::MmioHandler {
 diff --git a/engine/runtime/src/maple/maple.cpp b/engine/runtime/src/maple/maple.cpp
-index c1402c1..fd49016 100644
+index c1402c1..2a0afb6 100644
 --- a/engine/runtime/src/maple/maple.cpp
 +++ b/engine/runtime/src/maple/maple.cpp
 @@ -5,6 +5,19 @@
@@ -44,7 +44,7 @@ index c1402c1..fd49016 100644
 
  namespace dream::maple {
  namespace {
-@@ -31,12 +44,122 @@ std::uint8_t trigger_byte(float v) noexcept {
+@@ -31,12 +44,180 @@ std::uint8_t trigger_byte(float v) noexcept {
      return static_cast<std::uint8_t>(std::lround(std::clamp(v, 0.0f, 1.0f) * 255.0f));
  }
 
@@ -79,6 +79,64 @@ index c1402c1..fd49016 100644
 +#else
 +constexpr bool vmu_fault(const char*) { return false; }
 +#endif
++
++// Only metadata is queried before locking. Use the resolved directory entry
++// for both the sidecar and publication, even after replacement changes the file ID.
++fs::path card_path(const std::string& input, std::error_code& ec) {
++    auto path = fs::absolute(input, ec);
++#ifdef _WIN32
++    auto reject = [&]() {
++        ec = std::make_error_code(std::errc::invalid_argument);
++        std::fprintf(stderr, "Unsafe or unresolved VMU path: %s\n", input.c_str());
++        return fs::path{};
++    };
++    const auto leaf = path.filename().wstring();
++    if (ec || input.find('\0') != std::string::npos || leaf.empty() ||
++        leaf.back() == L'.' || leaf.back() == L' ' ||
++        path.relative_path().native().find(L':') != std::wstring::npos ||
++        path.root_name().native().size() != 2 || path.root_name().native()[1] != L':')
++        return reject();
++
++    auto open_entry = [](const fs::path& name) {
++        return CreateFileW(name.c_str(), FILE_READ_ATTRIBUTES,
++                           FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
++                           nullptr, OPEN_EXISTING,
++                           FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS, nullptr);
++    };
++    HANDLE handle = open_entry(path);
++    const bool missing = handle == INVALID_HANDLE_VALUE;
++    if (missing) {
++        // Never recreate a stale short alias as a second card.
++        if (GetLastError() != ERROR_FILE_NOT_FOUND || leaf.find(L'~') != std::wstring::npos)
++            return reject();
++        handle = open_entry(path.parent_path());
++        if (handle == INVALID_HANDLE_VALUE) return reject();
++    }
++    BY_HANDLE_FILE_INFORMATION info{};
++    std::vector<wchar_t> name(32768);
++    const bool disk = GetFileType(handle) == FILE_TYPE_DISK &&
++                      GetFileInformationByHandle(handle, &info);
++    const DWORD count = GetFinalPathNameByHandleW(handle, name.data(),
++                                                  static_cast<DWORD>(name.size()),
++                                                  FILE_NAME_NORMALIZED | VOLUME_NAME_DOS);
++    CloseHandle(handle);
++    if (!disk || count < 7 || count >= name.size() ||
++        (info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) ||
++        bool(info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != missing ||
++        (!missing && info.nNumberOfLinks != 1))
++        return reject();
++    std::wstring resolved(name.data(), count);
++    if (resolved.compare(0, 4, L"\\\\?\\") != 0 || resolved[5] != L':' ||
++        resolved[6] != L'\\' || resolved.find(L':', 6) != std::wstring::npos)
++        return reject();
++    path = resolved.substr(4);
++    if (missing) path /= leaf;
++    if (path.native().size() >= MAX_PATH || path.native().back() == L'.' ||
++        path.native().back() == L' ' || fs::path(path.string()) != path)
++        return reject();
++#endif
++    return path;
++}
 +
 +bool persist(const std::string& path, const std::vector<std::uint8_t>& image, bool create) {
 +    const fs::path live(path);
@@ -152,7 +210,7 @@ index c1402c1..fd49016 100644
 +    lock_.reset();
      std::error_code ec;
 -    if (!std::filesystem::exists(path, ec))
-+    const auto live = fs::absolute(path, ec);
++    const auto live = card_path(path, ec);
 +    if (ec) return CardStatus::Unreadable;
 +    auto guard = std::make_shared<CardLock>();
 +    if (!guard->acquire(live)) {
@@ -170,7 +228,7 @@ index c1402c1..fd49016 100644
      if (ec)
          return CardStatus::Unreadable;
      // Exact size or nothing. A card with a stray newline is not a card, and writing it back would
-@@ -44,30 +167,38 @@ CardStatus MemoryCard::load(const std::string& path) {
+@@ -44,30 +225,38 @@ CardStatus MemoryCard::load(const std::string& path) {
      // next block write would rewrite it end to end.
      if (size != kImageSize)
          return CardStatus::WrongSize;
@@ -203,7 +261,7 @@ index c1402c1..fd49016 100644
 -    path_ = path;
 -    return save();
 +    std::error_code ec;
-+    auto live = fs::absolute(path, ec);
++    auto live = card_path(path, ec);
 +    auto guard = std::make_shared<CardLock>();
 +    if (ec || !guard->acquire(live)) {
 +        std::fprintf(stderr, "Cannot lock new VMU: %s\n", path.c_str());
@@ -221,7 +279,7 @@ index c1402c1..fd49016 100644
  }
 
  // docs/vmu-creation-study.md has the provenance of every value here: each was read out of two real
-@@ -217,10 +348,17 @@ Reply MemoryCard::handle(std::uint8_t command, const std::uint32_t* args, std::s
+@@ -217,10 +406,17 @@ Reply MemoryCard::handle(std::uint8_t command, const std::uint32_t* args, std::s
              const std::size_t length = (nwords - 2) * 4;
              if (offset + length > kImageSize)
                  return kFileError;

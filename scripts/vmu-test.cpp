@@ -40,10 +40,20 @@ static Reply write_phase(MemoryCard& card, unsigned value) {
 }
 
 int main(int argc, char** argv) {
-    assert(argc == 2 && fs::exists("disposable-test"));
+    assert((argc == 2 || argc == 3) && fs::exists("disposable-test"));
     std::string mode(argv[1]);
     MemoryCard card;
-    constexpr auto path = "test.bin";
+    const char* path = argc == 3 ? argv[2] : "test.bin";
+    if (mode == "deny") {
+        assert(card.load(path) == CardStatus::Unreadable);
+        assert(!card.save_as(path));
+        assert(write_phase(card, 99) == kFileError);
+        return 0;
+    }
+    if (mode == "open") {
+        assert(card.load(path) == CardStatus::Ok && card.formatted());
+        return 0;
+    }
     if (mode == "create") {
         assert(card.load(path) == CardStatus::Missing && !fs::exists(path));
         card.format();
@@ -71,7 +81,8 @@ int main(int argc, char** argv) {
         return 0;
     }
     assert(card.load(path) == CardStatus::Ok && card.formatted());
-    if (mode == "hold") {
+    if (mode == "hold" || mode == "replace-hold") {
+        if (mode == "replace-hold") assert(card.save());
         std::puts("ready");
         std::fflush(stdout);
         std::getchar();
