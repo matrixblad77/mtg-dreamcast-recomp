@@ -1,8 +1,18 @@
 # Development status
 
-## VMU integrity (unreleased)
+## v0.9.7-beta Windows qualification
 
-Windows 10 disposable VMU checks passed. Packaged gameplay and POSIX remain unverified. Release checklist counts are unchanged. [Write safeguards and tests](VMU-INTEGRITY.md)
+Windows 10 x64 qualification is complete for this beta's supported setup and Play paths. Standalone first import, build, and launch passed. RecompLauncher Easy Setup passed and actual Play rendered the title screen on NVIDIA hardware Vulkan. Separate clean Windows 10 offline launches passed through both paths with software Vulkan. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately.
+
+- **VMU and profiles.** Save and fresh-process reload passed. A forced replacement failure preserved the prior card and cleaned up staged data. The Windows lock rejected simultaneous access through normal, trailing-period, trailing-space and 8.3 paths in the tested cases. A disposable upgrade, rejection of an incomplete package, rollback and reopening on v0.9.6-beta passed. A new save from the candidate also loaded in v0.9.6-beta. [Write safeguards and tests](VMU-INTEGRITY.md)
+- **Controls.** Mouse-wheel selection and confirmation work in the About Magic exit prompt.
+- **Remaining coverage.** Windows 11 qualification of this build is pending. Ordinary Vice victory rewards, post-win reload and unlock verification, later campaign areas and the ending remain open. Multi-write logical-save interruption and physical power loss were outside the VMU qualification.
+
+[Windows installation](INSTALL-WINDOWS.md) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.7-beta)
+
+## VMU integrity
+
+Windows 10 disposable VMU checks and packaged save and reload passed. POSIX remains unverified. Release checklist counts are unchanged. [Write safeguards and tests](VMU-INTEGRITY.md)
 
 ![Windows Beta progress dashboard](assets/progress.svg)
 
@@ -66,7 +76,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.6-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.7-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 

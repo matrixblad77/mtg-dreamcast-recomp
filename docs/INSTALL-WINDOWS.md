@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.6-beta**. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.7-beta**. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately before opening Setup. Play requires a Vulkan-capable graphics driver. Windows 10 x64 qualification passed. Windows 11 qualification is pending. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.6-beta'
-Start-Process -FilePath '.\MTG-Player-v0.9.6-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.7-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.7-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.6-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip" -C "MTG-Player-v0.9.6-beta" && start "" "MTG-Player-v0.9.6-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.7-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip" -C "MTG-Player-v0.9.7-beta" && start "" "MTG-Player-v0.9.7-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.6-beta/Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.9.6-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.6-beta' &&
-./MTG-Player-v0.9.6-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.7-beta' &&
+./MTG-Player-v0.9.7-beta/MTG-Player.exe
 ```
 
 ## Finish setup

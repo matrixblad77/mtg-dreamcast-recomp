@@ -25,7 +25,7 @@ Verify the rebuilt Windows kit with disposable cards and test POSIX replacement 
 
 ## Beta qualification and coverage
 
-The published Beta passed first import, build, play and reopen on Windows 10. Campaign playtest matches are paused. Existing evidence remains available for focused checks. Later campaign areas, the ending and a separate Windows 11 compatibility check remain outside current coverage.
+Windows 10 x64 qualification passed for v0.9.7-beta. Standalone setup and optional RecompLauncher Easy Setup passed, including actual NVIDIA hardware Vulkan Play. VMU save and reload, write protection, locking, upgrade, failed-package protection, rollback and v0.9.6-beta save compatibility passed. Windows 11 qualification of v0.9.7-beta remains pending. [Windows test scope](STATUS.md#v097-beta-windows-qualification) Campaign playtest matches are paused. Existing evidence remains available for focused checks. Later campaign areas, the ending and a separate Windows 11 compatibility check remain outside current coverage.
 
 ### Recorded tests
 

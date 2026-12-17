@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-16",
+  "subtitle": "Dreamcast recompilation · v0.9.7-beta",
+  "updated": "2026-12-17",
   "areas": [
     {
       "id": "core",
@@ -56,20 +56,20 @@
     {
       "id": "owner-session",
       "label": "Campaign and Windows 11 checks",
-      "status": "Deferred",
-      "detail": "Campaign matches paused. Windows 11 check deferred."
+      "status": "Windows 11 pending",
+      "detail": "Campaign paused. Latest Windows 11 test pending."
     },
     {
       "id": "setup",
       "label": "Windows packaging",
-      "status": "Published Windows Beta",
-      "detail": "Standalone import, build, play and reopen."
+      "status": "Windows 10 x64 qualified",
+      "detail": "Standalone import, build, Play and VMU checks."
     },
     {
       "id": "easy-setup",
       "label": "Optional RecompLauncher",
-      "status": "Released in v0.4.0-beta",
-      "detail": "First import, Play and disc-free update.",
+      "status": "Verified on NVIDIA Vulkan",
+      "detail": "Easy Setup, real client Play and disc-free update.",
       "required": [
         "first-import",
         "play",
