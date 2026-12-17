@@ -83,6 +83,10 @@ The dashboard percentages measure individual test checklists. Core startup, save
 
 **Possible future work — native translation of the seven external `.BIN` modules:** These modules are loaded from the game data and currently run through the interpreter fallback. Translating them for native dispatch would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources. Whether that work is undertaken depends on whether those resources are available. The interpreter fallback remains supported; this is not a committed milestone or release requirement.
 
+## Testing and verification
+
+Windows 10 tests cover building from retained game data, launching the player, and saving and reloading campaign progress in verified earlier encounters. A separate v0.9.4-beta test resumed the live Vice duel at Murg with FSR 1 Off and reached the game’s defeat screen. Vice’s win rewards and post-win reload remain unverified. [Verification history](docs/STATUS.md#murg-vice-live-duel-resume)
+
 ## What’s in the Windows download
 
 - **`MTG-Player.exe`** gives you a graphical disc import, local build and launch.

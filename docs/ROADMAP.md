@@ -28,6 +28,7 @@ The published Beta passed first import, build, play and reopen on Windows 10. Wi
 1. **Passed on Windows 10.** Alpha 4 setup rebuilt from an Alpha 3 profile and preserved the import, save, settings and bindings. The same save reloaded and reached playable Training.
 2. **PASS for the scripted Yeluk save-and-reload route.** Harkoon reached the rewards screen, the committed VMU reloaded into Magic Heart, and Vestas reached playable gameplay. **PASS** for the assisted Harkoon victory, save reload, post-victory dialogue and the newly unlocked Mana Stones rematch. **PASS** for an unassisted Vestas win, VMU save and Ashuza opening after reload. **PASS** for the assisted Ashuza win, reward reload and Element opening. A pre-win comparison already opened the same Forest route. **NEEDS MANUAL TEST** for later campaign gates.
 3. Confirm install, upgrade, reload, and the advertised controls and display modes on another supported Windows PC. Windows 11 testing remains deferred.
+4. **Completed with a player loss.** The live Vice duel at Murg resumed in place and reached the game’s defeat screen on Windows 10 with FSR 1 Off. Victory rewards and post-win persistence still need direct evidence. [Vice verification](STATUS.md#murg-vice-live-duel-resume)
 
 Optional upscaling, trophies, and mods can continue during beta. Each distributed Beta update increments the main version. Use a patch increment for fixes and a minor increment for feature releases while the project remains in Beta.
 

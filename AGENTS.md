@@ -29,6 +29,9 @@ The project has limited AI-assisted development capacity and limited Codex usage
 - Do not repeat a passed test unless relevant code changed, the environment changed materially, or a reproducible regression gives a clear reason.
 - Before an expensive test, explain what risk it covers and why a smaller test is insufficient.
 - Avoid unnecessary parallel agents, repeated repository-wide scans, repeated builds and repeated gameplay runs.
+- Use full AI-opponent playthroughs only when a focused test cannot answer the assigned question. Record meaningful checkpoints with the build, profile type, scene or turn, last result and remaining checks. Preserve disposable test progress and document interruptions. Inspect any surviving session before deciding whether to replay it.
+- Give plain-English updates when the result or next action changes. Always summarize the completed tests and their limits. Mark a mission or feature passed only when the stated outcome was verified.
+- For owner desktop gameplay, keep one game window on the left and Codex visible on the right. Preserve the existing window size and arrangement when resuming a live match.
 - If work becomes a large framework change or appears disproportionate to the benefit, stop after a useful investigation, report findings and recommend deferring it.
 
 ## Next owner-authorized testing session

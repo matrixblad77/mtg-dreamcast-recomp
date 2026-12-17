@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "areas": [
     {
       "id": "core",
@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Vice mission completed and next mission reached after display settings were restored. Campaign continuation is planned from the existing checkpoint."
+      "detail": "Camat rewards reloaded. Live Vice duel ended in defeat."
     },
     {
       "id": "freeze",
