@@ -63,7 +63,10 @@ An owner-led AI tutorial-video experiment is underway outside the current Beta. 
 
 ## Back up and restore saves
 
-Close the game and setup before backing up or restoring. In File Explorer, open `%LOCALAPPDATA%\MTG Dreamcast Recomp` and copy the profile folder to a dated backup. It includes `vmu_a1.bin`, settings and the imported game. Use your actual profile path if you configured a different one. To restore, keep a separate copy of the current profile first, then copy the backed-up profile back before launching. Keep the previous Beta ZIP available for recovery.
+1. Close the game and Setup. In File Explorer, copy the entire `%LOCALAPPDATA%\MTG Dreamcast Recomp` folder to a dated backup. If you use a different profile location, copy that folder instead. Keep the VMU, settings, controller bindings, imported game, and any `Local trophies` subfolders together.
+2. To restore, copy the backup into a new folder beside the current profile while the game and Setup are still closed. Wait for the copy to finish and compare it with the backup. If the copy reports an error, leave the current profile in place.
+3. Rename the current profile to a different name so you can roll back. Rename the finished copy to the original profile name. If that rename fails, put the original profile name back before starting the game.
+4. Launch the player and use **Continue** to check the restored VMU. Keep the backup and the previous profile until you confirm the restore. Keep the previous Beta ZIP available for recovery.
 
 Normal VMU saving is independent of trophy eligibility. Back up the whole profile to preserve locally earned trophies as well as VMU saves. Cheat eligibility and save states are planned. The project excludes rewind.
 
