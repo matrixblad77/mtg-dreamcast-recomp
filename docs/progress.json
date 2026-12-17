@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · Windows Beta",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "areas": [
     {
       "id": "core",
@@ -23,7 +23,7 @@
       "id": "gameplay",
       "label": "Gameplay coverage",
       "status": "Partially verified",
-      "detail": "Vice mission completed and next mission reached after display settings were restored. Campaign continuation is planned from the existing checkpoint."
+      "detail": "Camat rewards reloaded. Vice resumed to a turn 16 defeat."
     },
     {
       "id": "freeze",
@@ -55,9 +55,9 @@
     },
     {
       "id": "owner-session",
-      "label": "Upcoming owner testing",
-      "status": "Planned",
-      "detail": "Controller-led campaign continuation, candidate trophy-event observations, and a separate Windows 11 compatibility check."
+      "label": "Campaign and Windows 11 checks",
+      "status": "Deferred",
+      "detail": "Campaign matches paused. Windows 11 check deferred."
     },
     {
       "id": "setup",

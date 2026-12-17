@@ -44,6 +44,8 @@ Use ordinary game progress for most unlocks. Challenges must be retryable. A mis
 
 In the normal campaign test record, note the opponent, whether the win was assisted, the result and rewards, and what changed after save and reload. Keep one-time story or Mana Stone trophies as proposals until the event is confirmed through eligible gameplay. Reuse verified game events for optional launcher achievements after checking the current RecompLauncher SDK and metadata format. Keep trophy eligibility and ordinary VMU saving independent.
 
+The Murg replay against Vice observed unblocked combat damage and a successful block during normal play. The duel ended in defeat. Win-dependent trophy conditions and unlocks remain unverified. [Vice verification](STATUS.md#murg-vice-live-duel-resume)
+
 ## In-game trophy notification
 
 When **Practice Pays Off** is earned, briefly show an original badge and trophy name in a screen corner that clears life totals, card text and menus. Play a short original chime at a comfortable level. Let the player mute the chime or hide popups independently. Use the same verified result for the optional launcher award, and check that using both systems only produces one notice.

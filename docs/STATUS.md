@@ -288,3 +288,13 @@ The exact Windows 10 ZIP rebuilt from a retained import and preserved the dispos
 ## v0.9.6-beta trophy settings verification
 
 The exact Windows x64 ZIP rebuilt from retained game data on Windows 10. At 640×480 the popup and sound switches sat above Practice Pays Off and stayed off after restart. Trophies and Quit had separate click targets, and Quit opened its confirmation. The disposable VMU, imported data and controller bindings kept their checksums. This was a focused settings and upgrade check.
+
+## Murg Vice live duel resume
+
+The Windows 10 v0.9.4-beta player loaded a disposable post-Camat VMU and entered Murg with FSR 1 Off. Vice and Balooz were both available before combat. The player used normal keyboard and mouse inputs against the game AI. On turn twelve, Armored Pegasus attacked and the built-in Skip command advanced through combat. Vice dropped to 9 life and the game remained responsive.
+
+After an interruption, the same running process still showed the player at 11 life and Vice at 8 with Reckless Embermage’s ability pending. Resolving the ability reduced the player to 10, which confirmed that the original duel could continue in place. On Vice’s sixteenth turn, an unblocked attack reduced the player from 6 to 0. The game displayed **YOU LOSE** with Vice still at 8. The one duel is complete. No further gameplay followed the loss screen.
+
+The disposable VMU matched the source checkpoint byte for byte after the loss. The test covered an initial VMU load, combat, ability and damage resolution, and the defeat screen. Vice’s win rewards, post-win save and reload, and any campaign unlock remain unverified by this run. Windows 11 was outside its scope.
+
+In an earlier owner-led run, Vice was defeated and the next mission was reached after the display settings were restored. The live resume check above used a disposable copy of the earlier post-Camat checkpoint. [Owner testing record](../AGENTS.md#display-settings-and-test-interruptions)
