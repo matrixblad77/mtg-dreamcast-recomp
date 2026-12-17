@@ -1,5 +1,9 @@
 # Changelog
 
+## VMU integrity (unreleased)
+
+Stage changed VMU images before replacement and prevent simultaneous writers to the same card. [Write safeguards and tests](docs/VMU-INTEGRITY.md)
+
 ## Windows v0.9.6-beta
 
 - Added a dedicated Trophies tab with popup and sound switches above the Practice Pays Off list.

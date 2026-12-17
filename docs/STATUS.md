@@ -1,5 +1,9 @@
 # Development status
 
+## VMU integrity (unreleased)
+
+Windows 10 disposable VMU checks passed. Packaged gameplay and POSIX remain unverified. Release checklist counts are unchanged. [Write safeguards and tests](VMU-INTEGRITY.md)
+
 ![Windows Beta progress dashboard](assets/progress.svg)
 
 ## How progress is counted

@@ -1,5 +1,9 @@
 # Player roadmap
 
+## VMU integrity (unreleased)
+
+Verify the rebuilt Windows kit with disposable cards and test POSIX replacement before extending platform claims. [Write safeguards and tests](VMU-INTEGRITY.md)
+
 ## What works today
 
 - Trophies has a dedicated settings tab with separate popup and sound switches and a Locked or Earned status for Practice Pays Off.
