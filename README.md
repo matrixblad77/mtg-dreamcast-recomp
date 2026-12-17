@@ -10,7 +10,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 [**Download v0.9.7-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.7-beta/Magic-The-Gathering-Recomp-v0.9.7-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.7-beta) · [Previous Beta (v0.9.6)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.6-beta)
 
-**WINDOWS 10 X64 QUALIFIED BETA.** Standalone Setup and RecompLauncher Easy Setup passed. Actual RecompLauncher Play reached the title screen using NVIDIA hardware Vulkan. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately. Windows 11 testing of this release is pending.
+**WINDOWS 10 X64 QUALIFIED BETA.** Standalone Setup and RecompLauncher Easy Setup passed. Actual RecompLauncher Play reached the title screen using NVIDIA hardware Vulkan. Windows 11 testing of this release is pending. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
@@ -20,11 +20,11 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 Play requires a Vulkan-capable graphics driver. Setup builds the native game on your PC from your disc files.
 
-1. Install the Microsoft x64 runtime, then extract the entire ZIP and open **MTG-Player.exe**.
+1. Extract the entire ZIP and open **MTG-Player.exe**.
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. **RecompLauncher artwork:** The [SteamGridDB submission](https://www.steamgriddb.com/grid/889278) is awaiting verified review and, if approved, will be available for this project in RecompLauncher. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. Artwork review and RecompLauncher catalog submission are upcoming steps. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
