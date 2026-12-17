@@ -14,7 +14,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try direct mouse pointing, turn on **Free blue cursor (experimental)** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-enhancement) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
