@@ -74,19 +74,21 @@ if (!$RunOnly) {
     }
     Invoke-Checked git @('-C', $framework, 'submodule', 'update', '--init', '--recursive')
 
-    $patch = Join-Path $root 'patches/dreamcomp/linear-texture-stride.patch'
-    # The reverse check is expected to fail on an unpatched checkout.
-    $checkErrorPreference = $ErrorActionPreference
-    try {
-        $ErrorActionPreference = 'Continue'
-        & git -C $framework apply --ignore-space-change --reverse --check $patch 2>$null
-        $alreadyApplied = $LASTEXITCODE -eq 0
-    } finally {
-        $ErrorActionPreference = $checkErrorPreference
-    }
-    if (!$alreadyApplied) {
-        Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', '--check', $patch)
-        Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', $patch)
+    foreach ($name in 'linear-texture-stride.patch', 'vmu-integrity.patch') {
+        $patch = Join-Path $root "patches/dreamcomp/$name"
+        # The reverse check is expected to fail on an unpatched checkout.
+        $checkErrorPreference = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            & git -C $framework apply --ignore-space-change --reverse --check $patch 2>$null
+            $alreadyApplied = $LASTEXITCODE -eq 0
+        } finally {
+            $ErrorActionPreference = $checkErrorPreference
+        }
+        if (!$alreadyApplied) {
+            Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', '--check', $patch)
+            Invoke-Checked git @('-C', $framework, 'apply', '--ignore-space-change', $patch)
+        }
     }
 
     $dc = Join-Path $framework 'tools/dc.py'

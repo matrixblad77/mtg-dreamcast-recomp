@@ -1,0 +1,261 @@
+diff --git a/engine/runtime/include/dream/runtime/maple/maple.h b/engine/runtime/include/dream/runtime/maple/maple.h
+index ec4ceee..c7dfcdc 100644
+--- a/engine/runtime/include/dream/runtime/maple/maple.h
++++ b/engine/runtime/include/dream/runtime/maple/maple.h
+@@ -147,6 +147,9 @@ enum class CardStatus { Ok, Missing, WrongSize, Unreadable };
+
+ class MemoryCard final : public Device {
+ public:
++    MemoryCard() = default;
++    MemoryCard(const MemoryCard&) = delete;
++    MemoryCard& operator=(const MemoryCard&) = delete;
+     static constexpr std::size_t kBlocks = 256, kBlockSize = 512;
+     static constexpr std::size_t kImageSize = kBlocks * kBlockSize;
+
+@@ -179,6 +182,7 @@ public:
+ private:
+     std::vector<std::uint8_t> flash_ = std::vector<std::uint8_t>(kImageSize, 0);
+     std::string path_;
++    std::shared_ptr<struct CardLock> lock_;
+ };
+
+ class Bus final : public mem::MmioHandler {
+diff --git a/engine/runtime/src/maple/maple.cpp b/engine/runtime/src/maple/maple.cpp
+index c1402c1..fd49016 100644
+--- a/engine/runtime/src/maple/maple.cpp
++++ b/engine/runtime/src/maple/maple.cpp
+@@ -5,6 +5,19 @@
+ #include <cstring>
+ #include <filesystem>
+ #include <fstream>
++#include <cstdio>
++#include <cerrno>
++#ifdef _WIN32
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#else
++#include <fcntl.h>
++#include <sys/file.h>
++#include <unistd.h>
++#endif
++
+
+ namespace dream::maple {
+ namespace {
+@@ -31,12 +44,122 @@ std::uint8_t trigger_byte(float v) noexcept {
+     return static_cast<std::uint8_t>(std::lround(std::clamp(v, 0.0f, 1.0f) * 255.0f));
+ }
+
++namespace fs = std::filesystem;
++
++// The sidecar stays in place across image replacements. Never unlink a lock
++// file: a waiter could otherwise lock a different inode for the same card.
++struct CardLock {
++#ifdef _WIN32
++    HANDLE file = INVALID_HANDLE_VALUE;
++    ~CardLock() { if (file != INVALID_HANDLE_VALUE) CloseHandle(file); }
++#else
++    int file = -1;
++    ~CardLock() { if (file >= 0) close(file); }
++#endif
++    bool acquire(fs::path path) {
++        path += ".lock";
++#ifdef _WIN32
++        file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS,
++                           FILE_ATTRIBUTE_NORMAL, nullptr);
++        return file != INVALID_HANDLE_VALUE;
++#else
++        file = open(path.c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0600);
++        return file >= 0 && flock(file, LOCK_EX | LOCK_NB) == 0;
++#endif
++    }
++};
++
++namespace {
++#ifdef DREAM_VMU_TEST
++extern "C" bool vmu_fault(const char*);
++#else
++constexpr bool vmu_fault(const char*) { return false; }
++#endif
++
++bool persist(const std::string& path, const std::vector<std::uint8_t>& image, bool create) {
++    const fs::path live(path);
++    std::error_code ec;
++    if (!create && (!fs::is_regular_file(fs::symlink_status(live, ec)) || ec ||
++                    fs::file_size(live, ec) != image.size() || ec ||
++                    !std::ifstream(live, std::ios::binary))) {
++        std::fprintf(stderr, "VMU missing, inaccessible or resized: %s\n", path.c_str());
++        return false;
++    }
++    fs::path temp = live;
++    const auto length = vmu_fault("short") ? image.size() / 2 : image.size();
++    auto failed = [&](const char* operation, unsigned long code, bool owned) {
++        std::fprintf(stderr, "VMU %s failed for %s", operation, path.c_str());
++        if (code) std::fprintf(stderr, " (OS error %lu)", code);
++        std::fprintf(stderr, ". Save not committed. Check free space and permissions.\n");
++        if (owned && !fs::remove(temp, ec) && ec)
++            std::fprintf(stderr, "VMU temporary cleanup failed: %s\n", ec.message().c_str());
++        return false;
++    };
++#ifdef _WIN32
++    temp += ".tmp." + std::to_string(GetCurrentProcessId()) + "." +
++            std::to_string(GetTickCount64());
++    HANDLE file = CreateFileW(temp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
++                              FILE_ATTRIBUTE_NORMAL, nullptr);
++    if (file == INVALID_HANDLE_VALUE)
++        return failed("temporary creation", GetLastError(), false);
++    DWORD written = 0;
++    LARGE_INTEGER size{};
++    bool ok = WriteFile(file, image.data(), static_cast<DWORD>(length), &written, nullptr) &&
++              written == image.size() && !vmu_fault("flush") && FlushFileBuffers(file) &&
++              GetFileSizeEx(file, &size) && size.QuadPart == static_cast<LONGLONG>(image.size());
++    DWORD error = ok ? ERROR_SUCCESS : GetLastError();
++    if (!CloseHandle(file) || !ok)
++        return failed("write/flush/size/close", ok ? GetLastError() : error, true);
++    if (vmu_fault("replace") ||
++        !MoveFileExW(temp.c_str(), live.c_str(), MOVEFILE_WRITE_THROUGH |
++                     (create ? 0 : MOVEFILE_REPLACE_EXISTING)))
++        return failed("replacement", GetLastError(), true);
++#else
++    temp += ".tmp.XXXXXX";
++    auto name = temp.string();
++    int file = mkstemp(name.data());
++    if (file < 0)
++        return failed("temporary creation", errno, false);
++    temp = name;
++    bool ok = write(file, image.data(), length) == static_cast<ssize_t>(image.size()) &&
++              !vmu_fault("flush") && fsync(file) == 0 &&
++              fs::file_size(temp, ec) == image.size() && !ec;
++    int error = errno;
++    if (close(file) != 0 || !ok)
++        return failed("write/flush/size/close", ok ? errno : error, true);
++    // link publishes a first card only if the destination still doesn't exist.
++    if (vmu_fault("replace") || (create ? link(temp.c_str(), live.c_str())
++                                      : rename(temp.c_str(), live.c_str())) != 0)
++        return failed("replacement", errno, true);
++    if (create && unlink(temp.c_str()) != 0)
++        std::fprintf(stderr, "VMU created but temporary cleanup failed: %s\n", path.c_str());
++    int dir = open(live.parent_path().c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++    if (dir < 0 || fsync(dir) != 0)
++        std::fprintf(stderr, "VMU committed but directory sync uncertain: %s\n", path.c_str());
++    if (dir >= 0) close(dir);
++#endif
++    return true;
++}
++}  // namespace
++
+ CardStatus MemoryCard::load(const std::string& path) {
+-    path_.clear();  // adopted only once the file is known to be a card
++    path_.clear();
++    lock_.reset();
+     std::error_code ec;
+-    if (!std::filesystem::exists(path, ec))
++    const auto live = fs::absolute(path, ec);
++    if (ec) return CardStatus::Unreadable;
++    auto guard = std::make_shared<CardLock>();
++    if (!guard->acquire(live)) {
++        std::fprintf(stderr, "Cannot lock VMU %s. Close other sessions and check folder permissions.\n",
++                     path.c_str());
++        return CardStatus::Unreadable;
++    }
++    auto status = fs::symlink_status(live, ec);
++    if (status.type() == fs::file_type::not_found)
+         return CardStatus::Missing;
+-    const auto size = std::filesystem::file_size(path, ec);
++    if (ec || !fs::is_regular_file(status))
++        return CardStatus::Unreadable;
++    const auto size = fs::file_size(live, ec);
+     if (ec)
+         return CardStatus::Unreadable;
+     // Exact size or nothing. A card with a stray newline is not a card, and writing it back would
+@@ -44,30 +167,38 @@ CardStatus MemoryCard::load(const std::string& path) {
+     // next block write would rewrite it end to end.
+     if (size != kImageSize)
+         return CardStatus::WrongSize;
+-    std::ifstream in(path, std::ios::binary);
++    std::ifstream in(live, std::ios::binary);
+     if (!in)
+         return CardStatus::Unreadable;
+     in.read(reinterpret_cast<char*>(flash_.data()), static_cast<std::streamsize>(kImageSize));
+     if (in.gcount() != static_cast<std::streamsize>(kImageSize))
+         return CardStatus::Unreadable;
+-    path_ = path;
++    path_ = live.string();
++    lock_ = std::move(guard);
+     return CardStatus::Ok;
+ }
+
+ bool MemoryCard::save() const {
+-    if (path_.empty())
+-        return false;
+-    std::ofstream out(path_, std::ios::binary);
+-    if (!out)
+-        return false;
+-    out.write(reinterpret_cast<const char*>(flash_.data()),
+-              static_cast<std::streamsize>(kImageSize));
+-    return static_cast<bool>(out);
++    return lock_ && persist(path_, flash_, false);
+ }
+
+ bool MemoryCard::save_as(const std::string& path) {
+-    path_ = path;
+-    return save();
++    std::error_code ec;
++    auto live = fs::absolute(path, ec);
++    auto guard = std::make_shared<CardLock>();
++    if (ec || !guard->acquire(live)) {
++        std::fprintf(stderr, "Cannot lock new VMU: %s\n", path.c_str());
++        return false;
++    }
++    if (fs::symlink_status(live, ec).type() != fs::file_type::not_found) {
++        std::fprintf(stderr, "Refusing to replace an existing or inaccessible VMU: %s\n",
++                     path.c_str());
++        return false;
++    }
++    if (!persist(live.string(), flash_, true)) return false;
++    path_ = live.string();
++    lock_ = std::move(guard);
++    return true;
+ }
+
+ // docs/vmu-creation-study.md has the provenance of every value here: each was read out of two real
+@@ -217,10 +348,17 @@ Reply MemoryCard::handle(std::uint8_t command, const std::uint32_t* args, std::s
+             const std::size_t length = (nwords - 2) * 4;
+             if (offset + length > kImageSize)
+                 return kFileError;
+-            std::memcpy(flash_.data() + offset, args + 2, length);
++            if (!lock_) return kFileError;
+             ++block_writes;
+-            if (!save())
+-                return kFileError;
++            auto* dest = flash_.data() + offset;
++            if (std::memcmp(dest, args + 2, length) != 0) {
++                std::vector<std::uint8_t> previous(dest, dest + length);
++                std::memcpy(dest, args + 2, length);
++                if (!save()) {
++                    std::memcpy(dest, previous.data(), length);
++                    return kFileError;
++                }
++            }
+             return kDeviceReply;
+         }
+         case kGetLastError:
+diff --git a/engine/runtime/tests/test_memcard.cpp b/engine/runtime/tests/test_memcard.cpp
+index f5e3923..2cf8b42 100644
+--- a/engine/runtime/tests/test_memcard.cpp
++++ b/engine/runtime/tests/test_memcard.cpp
+@@ -154,7 +154,11 @@ TEST_CASE("a formatted card survives the round trip through a file") {
+     const auto p = dir / "round.bin";
+     MemoryCard a;
+     a.format();
+-    CHECK(a.save_as(p.string()));
++    {
++        MemoryCard writer;
++        writer.format();
++        REQUIRE(writer.save_as(p.string()));
++    }
+     CHECK(std::filesystem::file_size(p) == MemoryCard::kImageSize);
+     MemoryCard b;
+     CHECK(b.load(p.string()) == CardStatus::Ok);
