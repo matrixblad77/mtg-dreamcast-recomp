@@ -14,14 +14,14 @@
 ## Next five milestones
 
 1. **Open the Beta to more players.** Keep the Windows ZIP, simple Setup, reporting instructions and RecompLauncher Easy Setup in sync. Prepare the catalog request and verify the artwork matches the 2001 Dreamcast game.
-2. **Play more of the campaign under normal rules.** Continue from the post-Camat checkpoint through later areas. Check the ending and representative saves, rewards and recovery. Use previous assisted checks as evidence for the result and save paths.
+2. **Protect saves and profiles through updates.** Automate checks for backup, migration, reload and recovery using disposable profiles and existing campaign evidence.
 3. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
 4. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
 5. **Expand trophies and content tools as gameplay stabilizes.** Verify eligible unlocks and build editable deck and localization formats in stages. [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage
 
-The published Beta passed first import, build, play and reopen on Windows 10. Wider Windows hardware and representative later campaign play remain open. Owners can contribute their normal gameplay tests while development focuses on controls and graphics. The separate Windows 11 check can wait until the owner is ready. Optional graphics upgrades, trophies and mods can continue after beta begins.
+The published Beta passed first import, build, play and reopen on Windows 10. Campaign playtest matches are paused. Existing evidence remains available for focused checks. Later campaign areas, the ending and a separate Windows 11 compatibility check remain outside current coverage.
 
 ### Recorded tests
 

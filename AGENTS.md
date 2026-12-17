@@ -36,6 +36,8 @@ The project has limited AI-assisted development capacity and limited Codex usage
 
 ## Next owner-authorized testing session
 
+Campaign playtest matches are paused. Reuse existing evidence and prefer focused non-match checks. The campaign plan below requires a new owner request before any match starts.
+
 The owner plans a future return session. Do not assume this session has happened. Begin only when the owner is available and explicitly authorizes the run.
 
 The planned session has two separate parts:
