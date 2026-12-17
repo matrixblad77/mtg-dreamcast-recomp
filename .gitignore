@@ -57,3 +57,11 @@ traces/
 *.vmi
 *.vms
 .regress/
+
+# VMU lock and interrupted staging files
+*.bin.lock
+*.vmu.lock
+*.bin.tmp.*
+*.vmu.tmp.*
+*.sav.tmp.*
+*.sav.lock
