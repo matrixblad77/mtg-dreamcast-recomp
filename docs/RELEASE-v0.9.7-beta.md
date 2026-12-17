@@ -1,6 +1,6 @@
 # Magic: The Gathering Dreamcast Recomp v0.9.7-beta
 
-Windows x64 testing prerelease. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) first. Playing requires a Vulkan-capable driver. Windows 10 x64 qualification is complete for the tested setup, startup and save paths. Windows 11 qualification of this build is pending.
+Windows x64 testing prerelease. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Playing requires a Vulkan-capable driver. Windows 10 x64 qualification is complete for the tested setup, startup and save paths. Windows 11 qualification of this build is pending.
 
 ## Install or update
 
@@ -23,4 +23,4 @@ Later campaign areas, the ending, Windows 11 qualification, physical power-loss 
 - `Magic-The-Gathering-Recomp-v0.9.7-beta-Corresponding-Source.zip` for the matching source and rebuild instructions
 - `SHA256SUMS.txt` to verify both ZIPs
 
-The release requires your own disc data. The English translation patch and Microsoft runtime are supplied separately by their respective distributors.
+The release requires your own disc data. The English translation patch is supplied separately by its creator.

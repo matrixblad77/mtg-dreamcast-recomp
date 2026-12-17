@@ -1,6 +1,6 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.7-beta**. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately before opening Setup. Play requires a Vulkan-capable graphics driver. Windows 10 x64 qualification passed. Windows 11 qualification is pending. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.7-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Windows 10 x64 qualification passed. Windows 11 qualification is pending. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
@@ -51,7 +51,7 @@ RecompLauncher keeps its own import, save and settings in `recompdata` inside it
 
 ### Catalog and artwork
 
-The project can be added manually while the public catalog listing is pending. A catalog submission should use **Magic: The Gathering (Sega Dreamcast, 2001, Japan)** as the original game and the Windows Beta release from this repository. RecompLauncher’s published Beta procedure lets its maintainers enable an open Beta for a specified GitHub prerelease. [Catalog submission](https://recomplauncher.com/submit?platform=pc) · [RecompLauncher Beta guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
+For a future catalog submission, use **Magic: The Gathering (Sega Dreamcast, 2001, Japan)** as the original game and the Windows Beta release from this repository. RecompLauncher’s published Beta procedure lets its maintainers enable an open Beta for a specified GitHub prerelease. [Catalog submission](https://recomplauncher.com/submit?platform=pc) · [RecompLauncher Beta guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
 
 Use artwork for the 2001 Dreamcast release. If automatic lookup gives a different game, use the correct image manually. The catalog form asks for a square icon and at least one actual gameplay screenshot, with optional wide grid, backdrop and transparent logo. Use original or cleared files. The project’s existing [Training gameplay screenshot](../assets/screenshots/training.png) illustrates the type of in-game capture. [Artwork requirements](https://recomplauncher.com/submit?platform=pc)
 

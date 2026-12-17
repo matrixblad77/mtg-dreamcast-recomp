@@ -45,7 +45,7 @@
       "id": "import",
       "label": "Game-data importer",
       "status": "Verified on independent Windows 11 PC",
-      "detail": "First import passed on Windows 11 and Radeon."
+      "detail": "Earlier development ZIP passed first import."
     },
     {
       "id": "disc",
@@ -57,7 +57,7 @@
       "id": "owner-session",
       "label": "Campaign and Windows 11 checks",
       "status": "Windows 11 pending",
-      "detail": "Campaign paused. Latest Windows 11 test pending."
+      "detail": "Campaign paused. v0.9.7-beta Windows 11 pending."
     },
     {
       "id": "setup",
