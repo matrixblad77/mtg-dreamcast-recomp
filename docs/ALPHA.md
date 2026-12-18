@@ -1,4 +1,6 @@
-# Windows source Alpha 0.1.0-alpha.1
+# Archived Windows source Alpha 0.1.0-alpha.1
+
+This guide records the original direct-GDI source workflow. See [Get the source on Windows](INSTALL-SOURCE.md) for the current beta source and rebuild instructions.
 
 Build the port locally from your own English-patched v1.2 Dreamcast GDI for HDR-0116. Keep the GDI and all its track files together. The game reads that image at runtime. If you start with the Japanese disc, apply your own compatible v1.2 patch to a separate copy with Universal Dreamcast Patcher before setup. A separate Japanese native build profile is still in development.
 
@@ -41,7 +43,7 @@ Use the built-in Dreamcomp launcher. Keep the development interpreter enabled fo
 
 ## Test coverage and known issues
 
-Owner test system was Windows 10 Pro 64-bit (build 19045), Core i5-7600K, GeForce RTX 2080 Super, 32 GB RAM. Native tests exercised the title menu, new VMU creation and reload, Deck Building, Training, and the automatic demo. The owner separately reported testing multiple modes, settings, and navigation without another loading freeze. The Digiplanet video was checked at three previously corrupted frames. These checks cover the recorded routes. A full campaign, broader hardware coverage, Japanese builds, and native compilation of every overlay remain open.
+Historical Windows 10 tests exercised the title menu, new VMU creation and reload, Deck Building, Training, and the automatic demo. The owner separately reported testing multiple modes, settings, and navigation without another loading freeze. The Digiplanet video was checked at three previously corrupted frames. These checks cover the recorded routes. A full campaign, broader hardware coverage, Japanese builds, and native compilation of every overlay remain open.
 
 Before filing a bug, record the source revision, Windows and GPU model, game version, exact menu or card, and whether the issue repeats. Use the local gameplay capture script for repeatable captures. Share a short redacted log excerpt. Keep disc data, save images, captured game art, and personal paths out of public reports.
 

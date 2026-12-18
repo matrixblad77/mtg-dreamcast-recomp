@@ -1,6 +1,6 @@
 # Get the source on Windows
 
-The download for playing, the version tag and the development source are listed separately on [GitHub Releases](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases). A source checkout or source ZIP requires a local build. The existing published graphical setup wizard builds the source Alpha with the developer prerequisites.
+For ordinary play, follow the [Windows beta setup guide](INSTALL-WINDOWS.md). For the exact source and rebuild instructions matching the Windows beta, use the **Corresponding Source** ZIP on that [release page](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta). Use a checkout or a source ZIP from the repository to inspect ongoing development.
 
 ## Git for Windows
 
@@ -23,7 +23,7 @@ git pull --ff-only
 If a pull stops because you have edits, check `git status`. Commit your work on a separate branch or copy it elsewhere before updating. To inspect a release without changing your existing checkout, use a separate folder:
 
 ```text
-git clone --branch v0.1.0-alpha.1 https://github.com/matrixblad77/mtg-dreamcast-recomp.git mtg-alpha1-source
+git clone --branch v0.9.10-beta https://github.com/matrixblad77/mtg-dreamcast-recomp.git mtg-v0.9.10-beta-source
 ```
 
 A checkout at a tag stays at that version. Use `main` in your usual checkout for subsequent updates.
@@ -34,11 +34,15 @@ Install and open [GitHub Desktop](https://desktop.github.com/). If asked to sign
 
 ## GitHub source ZIP
 
-On the [repository page](https://github.com/matrixblad77/mtg-dreamcast-recomp), use **Code → Download ZIP**. Extract the full ZIP to a writable folder using **Extract All** or 7-Zip. Read the extracted README. To update, download a fresh ZIP and extract it to a different folder to preserve any edits. This ZIP has no Git history to pull. For a fixed version, use **Source code (zip)** on the release page. For the published setup wizard, use the specifically named **Windows Setup Preview 2** asset.
+On the [repository page](https://github.com/matrixblad77/mtg-dreamcast-recomp), use **Code → Download ZIP**. Extract the full ZIP to a writable folder using **Extract All** or 7-Zip. Read the extracted README. To update, download a fresh ZIP and extract it to a different folder to preserve any edits. This ZIP has no Git history to pull. For a fixed Git snapshot, use **Source code (zip)** on the release page. For a release rebuild, use the separately named **Corresponding Source** ZIP when available.
 
-## Build and use a development checkout
+## Rebuild a Windows beta release
 
-Use x64 Windows, Git, Python, CMake, Ninja, Visual Studio C++ Build Tools with Clang and `llvm-rc`, and the Vulkan SDK with `glslc`. After installing the tools, open an **x64 Visual Studio Developer PowerShell** in the source root and follow [Build and run](ALPHA.md#build-and-run). The helper fetches the pinned framework. Run the helper with `-BuildOnly` to check a build before launching, or `-RunOnly` to reopen it. To use Command Prompt or Git Bash for downloads or source updates, see [Windows shell examples](INSTALL-WINDOWS.md). Open the Developer PowerShell for the build. If you see a missing-tool error, check `Get-Command clang-cl,llvm-rc,glslc,cmake,ninja,python,git` in that developer shell. For runtime graphics, use a working Vulkan driver.
+Extract the **Corresponding Source** package and follow its build instructions. Keep the source and build output in a writable development folder. Build against your own supported English v1.2 game data and keep the resulting executable and generated files local.
+
+## Legacy source-build helper
+
+The direct-GDI helper is documented in the [archived Alpha build guide](ALPHA.md#build-and-run). It requires x64 Windows, Git, Python, CMake, Ninja, Visual Studio C++ Build Tools with Clang and `llvm-rc`, and the Vulkan SDK. Run it from an x64 Visual Studio Developer PowerShell. Use `-BuildOnly` to check a build without starting the launcher or `-RunOnly` to reopen an existing build. The matching beta source package above is the starting point for reproducing a Windows beta release.
 
 ## Check setup and startup
 

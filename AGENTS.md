@@ -82,7 +82,7 @@ After this session, update `docs/TROPHY-IDEAS.md`, `docs/STATUS.md`, `docs/ROADM
 - For display/settings testing, change one variable at a time, record the starting values and restore the normal baseline.
 - If a run stops while the owner is experimenting with display/window settings, do not classify it as a game defect without reproducing it under a stable baseline.
 - Distinguish owner actions, environment changes and test-harness failures from defects in the game or runtime.
-- The owner clarified that the apparent rendering interruption during the Vice campaign test was caused by manual window-size/display-setting experimentation. Testing resumed after the settings were restored, completed the Vice mission and reached the next campaign mission. Do not reopen that incident as an unresolved Vulkan defect without new reproducible evidence.
+- The Vice duel resumed after restoring the display settings and ended in a player defeat. Use a stable display configuration to reproduce any rendering issue before classifying it as a Vulkan defect.
 
 ## Owner-side tutorial video side project
 
@@ -94,7 +94,7 @@ Current owner-side status:
 - The owner is using the English-patched Dreamcast tutorial videos as the source because their English subtitles are already hard-coded into the picture.
 - AI has translated/converted the Japanese narration to English. The English audio is currently being cleaned; it has **not yet been added to the video files**.
 - The owner is also working on AI video enhancement/upscaling for `TUTOR A1.SFD` through `TUTOR A5.SFD`. Do not claim that five finished replacement files exist until the owner supplies them.
-- The owner does not speak Japanese. The translation is AI-generated and has not been independently verified by a Japanese speaker; wording or meaning may be inaccurate. The burned-in English subtitles will not match the English narration exactly. The owner accepts that mismatch.
+- The AI-assisted narration has not been independently verified. The existing subtitles may differ from the new narration.
 
 When the owner explicitly says the media is ready and asks for integration:
 - Inspect the delivered files and actual game-media loading/import path first. Do not assume codecs, dimensions, frame rates, audio layout or filenames.
@@ -122,7 +122,7 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
 - The README may mention native-module translation only as an uncertain possibility that requires substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Never present it as a planned or promised feature.
-- Keep the tutorial video work framed as an owner-side side project, not a near-term milestone or current Beta feature. Keep the README concise and point to `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` for the later Codex handoff.
+- Keep the tutorial video work framed as an owner-side side project, not a near-term milestone or current Beta feature. Keep the README concise and point to `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` for a public summary.
 - Keep checklist percentages tied to their actual required items. Do not invent an overall project-completion percentage.
 - Distinguish verified, partially verified, planned, deferred, optional and not tested work.
 - Include the tested release/build, operating system, scenario, save type and relevant settings when known.

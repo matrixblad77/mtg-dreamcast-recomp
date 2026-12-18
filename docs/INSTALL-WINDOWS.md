@@ -59,7 +59,7 @@ Use artwork for the 2001 Dreamcast release. If automatic lookup gives a differen
 
 From **v0.9.4-beta**, press **Esc** inside the running game and choose **General → Auto-skip startup → On**, then **Apply** and restart. The default is Off. In **v0.9.3-beta**, look under **Controls → Mouse options**, below **Free blue cursor**. About Magic is still available for the tutorial videos.
 
-An owner-led AI tutorial-video experiment is underway outside the current Beta. The English narration is being cleaned before it is added to the videos; no replacement videos or playback setting are integrated. See the [side-project notes and future Codex handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
+The beta plays the original tutorial videos from the English v1.2 patch. [Optional tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Back up and restore saves
 
@@ -90,17 +90,9 @@ Close the player and setup. Extract the new ZIP to a new folder and open its set
 
 [Setup Preview 2](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.1.0-alpha.1) remains available for the original source-build workflow. [Older setup instructions](WINDOWS-SETUP.md)
 
-## Git source checkout
+## Source and development builds
 
-After installing the build tools, run this in an x64 Visual Studio developer PowerShell. Change the example disc path to your own.
-
-```powershell
-git clone https://github.com/matrixblad77/mtg-dreamcast-recomp.git
-Set-Location mtg-dreamcast-recomp
-.\scripts\Setup-WindowsAlpha.ps1 -Disc 'D:\My Games\Magic English v1.2.gdi'
-```
-
-You can also [download the current source ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/archive/refs/heads/main.zip), extract it and run the same PowerShell helper inside it. Use the [manual build guide](ALPHA.md#manual-setup) for the individual commands. The source helper fetches the pinned Dreamcomp dependency during setup.
+See the [Windows source guide](INSTALL-SOURCE.md) for the matching beta source package, Git checkout and legacy build instructions.
 
 ## Controls and editable bindings
 
