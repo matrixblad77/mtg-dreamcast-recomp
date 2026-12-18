@@ -8,13 +8,13 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.9-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.9-beta) · [Previous beta (v0.9.8-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta)
+[**Download v0.9.10-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.10-beta/Magic-The-Gathering-Recomp-v0.9.10-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta) · [Previous beta (v0.9.9-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.9-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
-**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse settings](#mouse-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
@@ -24,7 +24,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. Artwork review and RecompLauncher catalog submission are upcoming steps. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. You can use this repository directly while catalog review is pending. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
@@ -41,7 +41,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
-**Keep the idle demo off.** **Settings → General → Attract Demo** defaults to Off. Set it to **On** and choose **Apply** if you want the demo to start while the title screen waits at **Press Start**. Left-click exits the demo.
+**Play title-screen demo.** Find it under **Settings → General**. It defaults to Off. Set it to **On** and choose **Apply** if you want the demo to start while the title screen waits at **Press Start**. Left-click exits the demo.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
@@ -51,19 +51,19 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 If the finished files prove compatible, the preferred approach would be a normal in-game setting—not a separate mod—to choose the enhanced English videos or the original English-patched Dreamcast-quality videos with their original Japanese audio and hard-coded English subtitles. The English patch added subtitles; it did not replace or dub the Japanese voice track. Codex must first check whether the existing game-data import and playback path can support that cleanly; this is not promised. Base-game stability, testing and other planned features take priority. The media and setting are not integrated, and release inclusion is not guaranteed. See the [video project handoff](docs/TUTORIAL-VIDEO-ENHANCEMENT.md).
 
-## Mouse settings
+## Mouse and controller settings
 
-Press **Esc** or **Select**, then open **Controls → Mouse & Cursor**.
+Open **Esc → Controls → Mouse & Cursor**. New Windows profiles start with **Mouse navigation** and **Animated game cursor** On and **Show Windows pointer** Off. Updating keeps your current choices. **Animated game cursor** is the new name for **Free blue cursor**.
 
-| Setting | How to use it |
+| Setting | What it does |
 | --- | --- |
-| **Mouse navigation** | Keep **On** for clicks and scrolling. Left-click confirms and right-click goes back with the default bindings. Apply and restart after changing navigation, wheel sensitivity or bindings. |
-| **Show Windows pointer** | Turn **Off** for blue-cursor play, or **On** if you prefer the Windows arrow. F9 temporarily switches the arrow during play. Settings uses the Windows arrow. |
-| **Free blue cursor (experimental)** | Turn **On** to move the original animated cursor in supported game screens. The cursor can disappear during some animations and results. |
-| **Point at town menu items** | Turn **On** to point at Yeluk Command rows. Combine it with **Free blue cursor** for free movement in town. |
-| **Point at deck actions (experimental)** | Turn **On** to highlight Edit, Rename and Delete by hovering in the action carousel. This switch is independent of town targeting. |
+| **Mouse navigation** | Enables left-click Confirm, right-click Back and wheel input with the default bindings. Changes to navigation and mouse bindings take effect after a restart. |
+| **Animated game cursor** | Uses the original animated blue cursor on supported game screens. The cursor can disappear briefly during animations. |
+| **Show Windows pointer** | Shows the Windows arrow during play. Use **F9** to toggle it temporarily. Settings uses the Windows arrow. |
 
-In **Deck Construction** and **Deck Building → Edit**, point and click to choose a deck or card. Scroll to move through the list or grid. In the opening hand and the hand during play, use the wheel or side arrows to change cards. [Mouse and controller guide](docs/INSTALL-WINDOWS.md#mouse-options)
+**Advanced pointing** contains **Point at town menu items**, On for new profiles, and **Point at deck actions (experimental)**, Off for new profiles. Town pointing follows the Command rows. Deck pointing highlights Edit, Rename or Delete when you hover.
+
+Controller input takes priority while held. Move the mouse again after releasing the controller to switch back. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
 
 ## Current milestones
 

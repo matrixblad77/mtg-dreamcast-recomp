@@ -1,5 +1,11 @@
 # Development status
 
+## v0.9.10-beta mouse and controller defaults
+
+New Windows profiles use the animated cursor and town pointing by default. Windows 10 hands-on testing confirmed the expected settings and D-pad priority while moving the mouse. Releasing the controller returned control to the mouse. The demo switch is now labeled Play title-screen demo.
+
+[Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta)
+
 ## v0.9.9-beta mouse follow-up
 
 Windows 10 hands-on checks covered mouse-only save loading, Training transitions and return to town after resigning, free cursor movement and arrow selection in the opening hand, and Deck Building. Attract Demo stayed off with the setting Off. With it On, the demo started unattended, the original cursor followed the mouse, and left-click exited. The Windows arrow remained hidden during the reported gameplay transitions. The game's cursor can disappear during animations.
@@ -88,7 +94,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.9-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.10-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
