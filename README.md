@@ -8,11 +8,11 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.8-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.8-beta/Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta) · [Previous Beta (v0.9.7)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.7-beta)
+[**Download v0.9.9-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.9-beta) · [Previous beta (v0.9.8-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
-**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. To try mouse controls, start with **Mouse navigation On** and **Show Windows pointer On** in **Controls → Mouse & Cursor**. If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+**Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse settings](#mouse-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
 [Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse settings](#mouse-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
 
@@ -41,6 +41,8 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
+**Keep the idle demo off.** **Settings → General → Attract Demo** defaults to Off. Set it to **On** and choose **Apply** if you want the demo to start while the title screen waits at **Press Start**. Left-click exits the demo.
+
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
 ## Tutorial video project
@@ -51,13 +53,17 @@ If the finished files prove compatible, the preferred approach would be a normal
 
 ## Mouse settings
 
-Press **Esc** or **Select** in-game, then open **Controls → Mouse & Cursor**.
+Press **Esc** or **Select**, then open **Controls → Mouse & Cursor**.
 
-- **Mouse navigation** enables game clicks and scrolling. Keep it On for mouse play. Left click confirms and right click goes back with the default bindings. Apply and restart after changing navigation, wheel sensitivity or mouse bindings.
-- **Show Windows pointer** displays the arrow during play. Turn it On for visible aiming. The other mouse controls work with it Off. F9 temporarily switches the arrow during play. Settings and supported save prompts can show it automatically.
-- **Mouse targeting** has independent switches for town row highlighting and experimental Edit, Rename and Delete carousel highlighting. Both require Mouse navigation. Turn **Free blue cursor** On as well to move the blue cursor directly in Yeluk. Hover to highlight and confirm to open the choice.
+| Setting | How to use it |
+| --- | --- |
+| **Mouse navigation** | Keep **On** for clicks and scrolling. Left-click confirms and right-click goes back with the default bindings. Apply and restart after changing navigation, wheel sensitivity or bindings. |
+| **Show Windows pointer** | Turn **Off** for blue-cursor play, or **On** if you prefer the Windows arrow. F9 temporarily switches the arrow during play. Settings uses the Windows arrow. |
+| **Free blue cursor (experimental)** | Turn **On** to move the original animated cursor in supported game screens. The cursor can disappear during some animations and results. |
+| **Point at town menu items** | Turn **On** to point at Yeluk Command rows. Combine it with **Free blue cursor** for free movement in town. |
+| **Point at deck actions (experimental)** | Turn **On** to highlight Edit, Rename and Delete by hovering in the action carousel. This switch is independent of town targeting. |
 
-In **Deck Building → Edit**, scroll between rows and click a visible card to open its menu. In **Player's Hand**, use the wheel or click the side arrows to browse, then click the center card for its commands. **Free blue cursor (experimental)** remains a separate option. [Mouse and controller guide](docs/INSTALL-WINDOWS.md#mouse-options)
+In **Deck Construction** and **Deck Building → Edit**, point and click to choose a deck or card. Scroll to move through the list or grid. In the opening hand and the hand during play, use the wheel or side arrows to change cards. [Mouse and controller guide](docs/INSTALL-WINDOWS.md#mouse-options)
 
 ## Current milestones
 

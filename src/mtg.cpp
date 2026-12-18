@@ -5,6 +5,7 @@
 
 #include "dreamcomp/hook.h"
 #include "dreamcomp/port.h"
+#include "dreamcomp/settings.h"
 #include "dream/runtime/system.h"
 #include "dream/runtime/mouse_context.h"
 #include "mtg_button_prompts.h"
@@ -224,6 +225,27 @@ bool start_menu_mode(dream::System& system) {
     return mode == 1 || mode == 2; // First title visit or return from About Magic.
 }
 
+void apply_attract_demo_setting(dream::System& system, const dreamcomp::Settings& settings) {
+    if (!english_start_overlay(system) || !start_menu_mode(system))
+        return;
+
+    auto& ram = system.memory;
+    constexpr std::uint32_t idle_countdown = 0x8C27A212;
+    constexpr std::uint16_t decrement = 0x7EFF;  // ADD #-1,R14
+    constexpr std::uint16_t paused = 0x0009;     // NOP
+    const auto current = ram.read16(idle_countdown);
+    // START's wait loop polls the pad before decrementing the demo timer.
+    // Leave its frame wait and Start branch intact when pausing the timer.
+    if ((current != decrement && current != paused) ||
+        ram.read32(0x8C279CF4) != 0x8C27A1A8 ||
+        ram.read16(idle_countdown + 2) != 0x2EE8 || ram.read16(idle_countdown + 4) != 0x8BEF)
+        return;
+
+    const auto desired = settings.get_bool("attract_demo", false) ? decrement : paused;
+    if (current != desired)
+        ram.write16(idle_countdown, desired);
+}
+
 // START registers the blinking prompt's object and callback at 0x8C27A358
 // and 0x8C27A364, then clears the object before opening the title choices.
 bool press_start_screen(dream::System& system) {
@@ -280,6 +302,39 @@ void set_press_start_cursor(dream::System& system, bool visible) {
     }
 }
 
+void enable_native_cursor(dream::System& system, bool uses_native_cursor) {
+    // These screens keep BOOT's UI enabled and its cursor loaded, but turn
+    // off the cursor gate while showing a non-choice message or the demo.
+    constexpr std::uint32_t cursor_gate = 0x8C1A564D;
+    static bool enabled_by_port = false;
+    auto& ram = system.memory;
+    if (!uses_native_cursor) {
+        enabled_by_port = false;
+        return;
+    }
+    if (dream::mouse::free_blue_cursor && ram.read8(cursor_gate) == 0) {
+        ram.write8(cursor_gate, 1);
+        enabled_by_port = true;
+    } else if (!dream::mouse::free_blue_cursor && enabled_by_port) {
+        ram.write8(cursor_gate, 0);
+        enabled_by_port = false;
+    }
+}
+
+bool vmu_load_notice(dream::System& system) {
+    auto& ram = system.memory;
+    if (ram.read8(0x8C1A0FD8) != 1)
+        return false;
+    const auto begins_with = [&](std::string_view message) {
+        for (std::uint32_t i = 0; i < message.size(); ++i) {
+            if (ram.read8(0x8C1A0FDA + i) != static_cast<std::uint8_t>(message[i]))
+                return false;
+        }
+        return true;
+    };
+    return begins_with("Load successful") || begins_with("This card will");
+}
+
 std::uint32_t vmu_choice_dialog(dream::System& system) {
     auto& memory = system.memory;
     constexpr std::uint32_t dialog_text = 0x8C1A0FDA;
@@ -332,6 +387,58 @@ bool move_guest_cursor(dream::System& system, int x, int y) {
     return true;
 }
 
+struct InlineChoice {
+    std::uint32_t dialog = 0;
+    unsigned count = 0;
+    int width = 0;
+};
+
+InlineChoice inline_choice(dream::System& system) {
+    auto& ram = system.memory;
+    if (ram.read8(0x8C1A0FD8) != 1 || ram.read8(0x8C1A2CA4) != 1 ||
+        ram.read8(0x8C1A564D) != 1)
+        return {};
+
+    // BOOT links its menu highlight task into this renderer list. The task
+    // records the active dialog and option width used by the native hit test.
+    const auto valid_node = [](std::uint32_t address) {
+        return address >= 0x8C000000 && address <= 0x8CFFFF00 && !(address & 3u);
+    };
+    auto node = ram.read32(0x8C1A2CB8);
+    for (unsigned i = 0; i < 32 && valid_node(node); ++i) {
+        node = ram.read32(node + 4);
+        if (!valid_node(node))
+            break;
+        if (ram.read32(node + 8) != 0x8C015278)
+            continue;
+        const auto dialog = ram.read32(node + 12);
+        const auto columns = ram.read32(node + 20);
+        if (!valid_node(dialog) || columns == 0 || columns > 26)
+            return {};
+        const auto count = ram.read16(dialog + 40);
+        if (count == 0 || count > 32)
+            return {};
+        return {dialog, count, static_cast<int>(columns) * 24};
+    }
+    return {};
+}
+
+dream::mouse::ChoiceClick click_inline_choice(dream::System& system, int x, int y) {
+    using dream::mouse::ChoiceClick;
+    const auto choice = inline_choice(system);
+    if (!choice.dialog)
+        return ChoiceClick::Inactive;
+    auto& ram = system.memory;
+    for (unsigned i = 0; i < choice.count; ++i) {
+        const auto position = choice.dialog + 44 + i * 4;
+        const auto left = static_cast<std::int16_t>(ram.read16(position));
+        const auto top = static_cast<std::int16_t>(ram.read16(position + 2));
+        if (x >= left && x < left + choice.width && y >= top && y < top + 24 && x >= 0 && y >= 0)
+            return move_guest_cursor(system, x, y) ? ChoiceClick::Confirm : ChoiceClick::Miss;
+    }
+    return ChoiceClick::Miss;
+}
+
 void focus_duel_hand_for_wheel(dream::System& system) {
     // The native D-pad path only scrolls the hand while BOOT hits the center
     // card (17). An earlier arrow click can leave the blue cursor on 13 or 15.
@@ -369,6 +476,10 @@ dream::mouse::ChoiceClick click_startup_choice(dream::System& system, int x, int
     auto& ram = system.memory;
     if (dream::mouse::opening_movie || press_start_screen(system))
         return x >= 0 && y >= 0 ? ChoiceClick::Start : ChoiceClick::Miss;
+    // START leaves the memory-card hit list alive under both notices.
+    // They wait for native Back. Let a normal left-click acknowledge either.
+    if (vmu_load_notice(system))
+        return x >= 0 && y >= 0 ? ChoiceClick::Dismiss : ChoiceClick::Miss;
     const auto dialog = click_vmu_choice(system, x, y);
     if (dialog != ChoiceClick::Inactive)
         return dialog;
@@ -416,8 +527,49 @@ bool inside_town_command(int x, int y) {
 
 bool town_command_menu(dream::System& system);
 
+dream::mouse::ChoiceClick click_deck_picker(dream::System& system, int x, int y) {
+    using dream::mouse::ChoiceClick;
+    auto& ram = system.memory;
+    if (!english_deck_overlay(system) || ram.read32(0x8C283384) != 1 ||
+        ram.read8(0x8C1A0FD8) != 0)
+        return ChoiceClick::Inactive;
+
+    // Deck Construction's initial picker registers five slanted rows in BOOT.
+    // Use their live hit rectangles so a click in a gap never opens a deck.
+    const auto valid_node = [](std::uint32_t address) {
+        return address >= 0x8C000000 && address <= 0x8CFFFFDC && !(address & 3u);
+    };
+    auto node = ram.read32(0x8C1A5644);
+    bool hit = false;
+    for (unsigned row = 0; row < 5; ++row) {
+        if (!valid_node(node))
+            return ChoiceClick::Inactive;
+        node = ram.read32(node + 4);
+        const int left = 18 + static_cast<int>(row) * 14;
+        const int top = 146 + static_cast<int>(row) * 64;
+        if (!valid_node(node) || ram.read16(node + 30) != 0xFFFFu - row ||
+            ram.read16(node + 12) != left || ram.read16(node + 14) != top ||
+            ram.read16(node + 20) != left + 428 || ram.read16(node + 22) != top + 43)
+            return ChoiceClick::Inactive;
+        hit |= x >= left && x < left + 428 && y >= top && y < top + 43;
+    }
+    if (ram.read32(node + 4) != 0)
+        return ChoiceClick::Inactive;
+    if (x < 0 && y < 0)
+        return ChoiceClick::OptionalPointer;
+    return hit && move_guest_cursor(system, x, y) ? ChoiceClick::Confirm : ChoiceClick::Miss;
+}
+
 dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y) {
     using dream::mouse::ChoiceClick;
+    if (dream::mouse::free_blue_cursor && !english_start_overlay(system)) {
+        const auto choice = click_inline_choice(system, x, y);
+        if (choice != ChoiceClick::Inactive)
+            return choice;
+        const auto deck = click_deck_picker(system, x, y);
+        if (deck != ChoiceClick::Inactive)
+            return deck;
+    }
     if (deck_card_grid(system)) {
         if (x < 0 && y < 0)
             return ChoiceClick::OptionalPointer;
@@ -434,7 +586,10 @@ dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y
     // The attract duel uses mode 0x24, separate from the player's duels.
     if (system.memory.read16(0x8C273E60) == 0x24)
         return x >= 0 && y >= 0 ? ChoiceClick::Start : ChoiceClick::OptionalPointer;
-    const bool hand = duel_hand_selector(system);
+    // The opening-hand viewer and Main Phase hand share the same three
+    // live targets. Only the Main Phase path has the usual stack marker.
+    const bool hand_carousel = hand_card_targets(system);
+    const bool hand = hand_carousel || duel_hand_selector(system);
     if (!hand && dream::mouse::free_blue_cursor && battlefield_card_view(system)) {
         // Motion only updates the cursor. A deliberate click sends native Confirm,
         // and the guest's live hit test decides whether a card was under it.
@@ -442,7 +597,7 @@ dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y
             ? ChoiceClick::Confirm : ChoiceClick::Miss;
     }
     const bool commands = hand ? hand_command_rows(system) != 0 : main_duel_command_rows(system);
-    if (hand && !commands && hand_card_targets(system)) {
+    if (hand_carousel) {
         if (x < 0 && y < 0)
             return ChoiceClick::OptionalPointer;
         for (const auto& target : hand_targets)
@@ -466,9 +621,13 @@ dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y
 // Match the live list, since QUEST reuses its selector and hit list for other menus.
 bool town_command_menu(dream::System& system) {
     auto& ram = system.memory;
+    // QUEST keeps the same Command menu after loading, after a Training loss,
+    // and after closing Deck Building. The result screen also uses 0x43,
+    // so verify the live six-row hit list before allowing town pointing.
+    const auto mode = ram.read16(0x8C273E60);
     if (ram.read32(0x8C27CA44) != 0x8C017D7A ||
         ram.read32(0x8C2870D4) != 0x8C273E60 ||
-        ram.read16(0x8C273E60) != 0x41 ||
+        (mode != 0x41 && mode != 0x43 && mode != 0x45) ||
         ram.read8(0x8C1A0FD8) != 0)
         return false;
 
@@ -545,10 +704,7 @@ dream::mouse::PointerStep point_at_deck_action(
 dream::mouse::PointerStep highlight_guest_menu(
     dream::System& system, float x, float y, float previous_x, float previous_y) {
     if (dream::mouse::guest_pointer_active) {
-        if (deck_card_grid(system))
-            point_at_deck_card(system, static_cast<int>(x), static_cast<int>(y));
-        else
-            move_guest_cursor(system, static_cast<int>(x), static_cast<int>(y));
+        move_guest_cursor(system, static_cast<int>(x), static_cast<int>(y));
         return dream::mouse::PointerStep::None;
     }
     if (dream::mouse::point_at_town_menu)
@@ -590,6 +746,7 @@ bool training_entry_prompt(dream::System& system) {
 
 void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
     space_duel_hand_label(system, settings);
+    apply_attract_demo_setting(system, settings);
     dream::mouse::choice_picker = click_guest_choice;
     dream::mouse::highlight_at_pointer = highlight_guest_menu;
     button_prompts.deck_active = deck_action_selector(system);
@@ -600,9 +757,10 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
         system.memory.read32(0x8C280A54) == 0x8C2D6A70
         ? system.memory.read32(0x8C2D6A78) : 0;
     dream::mouse::hold_back = skip_mode >= 1 && skip_mode <= 3;
-    const bool hand = button_prompts.duel_active && duel_hand_selector(system);
+    const bool hand_carousel = button_prompts.duel_active && hand_card_targets(system);
+    const bool hand = hand_carousel || (button_prompts.duel_active && duel_hand_selector(system));
     const bool hand_commands = hand && hand_command_rows(system);
-    const bool hand_carousel = hand && !hand_commands && hand_card_targets(system);
+    const bool demo = button_prompts.duel_active && system.memory.read16(0x8C273E60) == 0x24;
     dream::mouse::prepare_wheel_direction = hand_carousel ? focus_duel_hand_for_wheel : nullptr;
     const bool press_start = press_start_screen(system);
     static bool opening_finished = false;
@@ -618,13 +776,16 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
     // later trips through the title screen.
     dream::mouse::opening_movie = !opening_finished && english_start_overlay(system) &&
         system.memory.read16(0x8C273E60) == 1 && system.memory.read8(0x8C1A56D4) != 0;
+    const bool title_navigation = english_start_overlay(system) && start_menu_mode(system) &&
+        !dream::mouse::opening_movie;
     set_press_start_cursor(system, press_start && dream::mouse::free_blue_cursor);
+    enable_native_cursor(system, demo || (title_navigation && vmu_load_notice(system)));
     dream::mouse::guest_pointer_active = dream::mouse::free_blue_cursor &&
-        (button_prompts.duel_active
+        (demo || inline_choice(system).dialog || (button_prompts.duel_active
             ? (hand_commands || hand_carousel || dream::mouse::wide_guest_pointer_active ||
                (!hand && main_duel_command_rows(system)))
             : (deck_card_grid(system) || (!dream::mouse::opening_movie &&
-               click_guest_choice(system, -1, -1) != dream::mouse::ChoiceClick::Inactive)));
+               click_guest_choice(system, -1, -1) != dream::mouse::ChoiceClick::Inactive))));
     const auto vmu_dialog = english_start_overlay(system) ? vmu_choice_dialog(system) : 0;
     const bool vmu_choices_side_by_side = vmu_dialog &&
         system.memory.read16(vmu_dialog + 44) != system.memory.read16(vmu_dialog + 48) &&

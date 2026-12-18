@@ -1,0 +1,70 @@
+--- a/engine/runtime/include/dream/runtime/mouse_context.h
++++ b/engine/runtime/include/dream/runtime/mouse_context.h
+@@ -6,7 +6,7 @@
+ 
+ // A probe with negative coordinates can return OptionalPointer for a screen
+ // that accepts direct clicks while honoring the player's arrow preference.
+-enum class ChoiceClick { Inactive, Miss, Confirm, Start, OptionalPointer };
++enum class ChoiceClick { Inactive, Miss, Confirm, Start, OptionalPointer, Dismiss };
+ using ChoicePicker = ChoiceClick (*)(System&, int x, int y);
+ inline ChoicePicker choice_picker = nullptr;
+ 
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -661,12 +661,10 @@
+     }
+ 
+     bool show_gameplay_pointer() const {
+-        // Mouse players still have a visible pointer on screens that lack a blue cursor.
+-        const bool fallback = dream::mouse::free_blue_cursor && mouse_navigation.enabled &&
+-                              !dream::mouse::guest_pointer_active &&
+-                              (free_cursor_tracks_mouse ||
+-                               dream::prompt::input.device == dream::prompt::Device::Mouse);
+-        return pointer_override.value_or(dream::mouse::show_system_cursor || fallback || direct_pointer_prompt);
++        // Guest scenes may temporarily drop the animated cursor. Blue-cursor
++        // play still honors the player's Windows-arrow preference then.
++        return pointer_override.value_or(dream::mouse::show_system_cursor ||
++                                         (!dream::mouse::free_blue_cursor && direct_pointer_prompt));
+     }
+ 
+     // Vertical blank: show what the video hardware would be scanning out, and read the keyboard.
+@@ -2647,11 +2645,13 @@
+                         const auto pick = dream::mouse::choice_picker(
+                             sys, x >= 0 && x < 640 ? static_cast<int>(x) : -1,
+                             y >= 0 && y < 480 ? static_cast<int>(y) : -1);
+-                        if (pick == dream::mouse::ChoiceClick::Confirm || pick == dream::mouse::ChoiceClick::Start) {
++                        using Choice = dream::mouse::ChoiceClick;
++                        if (pick == Choice::Confirm || pick == Choice::Start || pick == Choice::Dismiss) {
+                             dream::prompt::input.device = dream::prompt::Device::Mouse;
+                             lp->free_cursor_tracks_mouse = true;
+-                            lp->mouse_navigation.confirm_at_pointer(pick == dream::mouse::ChoiceClick::Start
+-                                ? dream::maple::kStart : dream::maple::kA);
++                            const auto button = pick == Choice::Dismiss ? dream::maple::kB :
++                                pick == Choice::Start ? dream::maple::kStart : dream::maple::kA;
++                            lp->mouse_navigation.confirm_at_pointer(button);
+                         }
+                         if (pick != dream::mouse::ChoiceClick::Inactive)
+                             return true;
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -688,6 +688,9 @@
+         s += row_onoff("skip_opening_movies", "Auto-skip startup",
+                        draft_.get_bool("skip_opening_movies", false),
+                        "On the next start, skip opening logos and movies and go to Press Start.", false);
++        s += row_onoff("attract_demo", "Attract Demo", draft_.get_bool("attract_demo", false),
++                       "On plays a demo battle if you leave Press Start idle. Off keeps Press Start on screen.",
++                       true);
+     }
+     s += row_button("r-about", "readme", "About", "Read me", kAboutText);
+     return s;
+@@ -759,8 +762,8 @@
+         s += "<div class=\"mouse-section\">Free blue cursor</div>";
+         s += row_onoff("free_blue_cursor", "Free blue cursor (experimental)",
+                        draft_.get_bool("free_blue_cursor", false),
+-                       "Moves the blue cursor on supported title, save, and duel screens. "
+-                       "Off by default. Requires Mouse navigation.", true);
++                       "Moves the game's animated blue cursor on supported screens. "
++                       "Turn Mouse navigation On and Show Windows pointer Off to use it.", true);
+     }
+     if (mtg) s += "<div class=\"mouse-section\">Mouse buttons and wheel</div>";
+     s += row_cycle("mouse_scroll_percent", "Wheel sensitivity",
