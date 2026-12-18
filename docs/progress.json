@@ -69,7 +69,7 @@
       "id": "easy-setup",
       "label": "Optional RecompLauncher",
       "status": "Verified on NVIDIA Vulkan",
-      "detail": "Easy Setup verified. Catalog application pending.",
+      "detail": "Easy Setup verified. Catalog listing pending.",
       "required": [
         "first-import",
         "play",
