@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.8-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.9-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.8-beta/Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.8-beta/Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.8-beta'
-Start-Process -FilePath '.\MTG-Player-v0.9.8-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.9-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.9-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.8-beta/Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.8-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip" -C "MTG-Player-v0.9.8-beta" && start "" "MTG-Player-v0.9.8-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.9-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip" -C "MTG-Player-v0.9.9-beta" && start "" "MTG-Player-v0.9.9-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.8-beta/Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.9.8-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.8-beta' &&
-./MTG-Player-v0.9.8-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.9-beta/Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.9-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.9-beta' &&
+./MTG-Player-v0.9.9-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -116,29 +116,24 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 
 ### Mouse options
 
-Open **Controls → Mouse & Cursor**. For mouse play, keep **Mouse navigation** On and turn **Show Windows pointer** On for visible aiming. The pointer preference applies immediately after Apply. Mouse navigation, sensitivity and bindings require Apply and a restart.
+Open **Controls → Mouse & Cursor**. Keep **Mouse navigation** On for left-click Confirm, right-click Back and scrolling. Apply and restart after changing mouse navigation, sensitivity or bindings.
 
-Under **Mouse targeting**, independently enable **Point at town menu items** for Yeluk or **Point at deck actions (experimental)** for the Edit, Rename and Delete carousel. Both require Mouse navigation. Hover highlights an item and Confirm opens it. These targeting switches apply immediately. In **Deck Building → Edit**, scroll to other rows and click a visible card with the default left-click Confirm mapping. Use the wheel and Confirm in the card action menu. At the Training sparring prompt, scroll between Yes and No, then click to confirm.
+For the original animated cursor, turn **Free blue cursor (experimental)** On and **Show Windows pointer** Off. During play, **F9** temporarily toggles the Windows arrow. The toggle resets when Settings opens or the game restarts. Some animations and result screens temporarily have no visible blue cursor. Settings uses the Windows arrow.
 
-For blue-cursor play, set **Mouse navigation** and **Free blue cursor (experimental)** On and **Show Windows pointer** Off. Some screens show a fallback arrow after mouse activity. Press **F9** in play to show or hide the arrow temporarily without disabling mouse input. The temporary choice lasts until you open Settings or restart.
+**Point at town menu items** adds pointing at the Command menu. Turn it On with **Free blue cursor** for free movement in Yeluk. **Point at deck actions (experimental)** independently controls hovering over Edit, Rename and Delete. Use the wheel or side arrows in the opening hand and regular hand. In the Deck Construction picker and deck editor, point at the deck or card you want and left-click.
 
-Close the game before editing the profile settings file. The default values are:
+Close the game before editing the profile settings file. Relevant defaults are:
 
 ```ini
 mouse_navigation = true
 show_system_cursor = false
+free_blue_cursor = false
 point_at_town_menu = false
 point_at_deck_actions = false
-free_blue_cursor = false
-mouse_scroll_percent = 100
-mouse_left = confirm
-mouse_right = back
-mouse_middle = off
-mouse_wheel_up = up
-mouse_wheel_down = down
+attract_demo = false
 ```
 
-Mouse action values include `confirm`, `back`, `skip`, `up`, `down`, `left`, `right`, `start` and `off`.
+In **Settings → General**, turn **Attract Demo** On and apply to restore the idle title-screen match. **Auto-skip startup** separately controls opening logos and movies.
 
 ## Game view and window size
 

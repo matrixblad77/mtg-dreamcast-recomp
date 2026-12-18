@@ -1,5 +1,11 @@
 # Development status
 
+## v0.9.9-beta mouse follow-up
+
+Windows 10 hands-on checks covered mouse-only save loading, Training transitions and return to town after resigning, free cursor movement and arrow selection in the opening hand, and Deck Building. Attract Demo stayed off with the setting Off. With it On, the demo started unattended, the original cursor followed the mouse, and left-click exited. The Windows arrow remained hidden during the reported gameplay transitions. The game's cursor can disappear during animations.
+
+[Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.9-beta)
+
 ## v0.9.8-beta mouse navigation
 
 The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. Town and deck carousel pointing remain independently configurable. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Yeluk, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
@@ -82,7 +88,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.8-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.9-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 

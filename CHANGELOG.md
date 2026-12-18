@@ -1,5 +1,12 @@
 # Changelog
 
+## Windows v0.9.9-beta
+
+- Add **General → Attract Demo**, Off by default and independent of Auto-skip startup. The animated cursor follows the mouse in the demo, and left-click exits.
+- Let left-click acknowledge both notices after loading a save and proceed to town.
+- Restore free cursor movement in town after Training, the opening hand, the Deck Construction picker and the deck editor.
+- Keep the Windows arrow hidden during gameplay when using the animated blue cursor. Retain the Windows arrow in Settings and the F9 toggle.
+
 ## Windows v0.9.8-beta
 
 - Group mouse controls and independent targeting options in Mouse & Cursor. Widen settings tab hit areas and wrap the tab row when space is tight.
