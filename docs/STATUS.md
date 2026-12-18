@@ -1,8 +1,5 @@
 # Development status
 
-## RecompLauncher catalog
-
-The developer account application has been submitted. Players can add the public repository manually in RecompLauncher while the catalog request is pending. The requested listing is an open beta for v0.9.10-beta. [Submission guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
 
 ## v0.9.10-beta mouse and controller defaults
 

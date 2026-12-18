@@ -24,7 +24,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. You can add the repository directly today. A developer account application has been submitted for a future catalog listing. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
@@ -47,9 +47,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Tutorial video project
 
-**Side project in progress — not part of the current Beta or a near-term game milestone.** I’m working on AI enhancement for the five in-game tutorials (`TUTOR A1.SFD`–`A5.SFD`). The AI-generated English narration has been converted from the Japanese recordings and is being cleaned up; it has not yet been added to the videos. I’m also working on the video enhancement/upscaling. Because I don’t speak Japanese and the translation was done by AI, its accuracy is not guaranteed. The source videos already have hard-coded English subtitles from the English patch, so they will not match the new English narration exactly; that is expected.
-
-If the finished files prove compatible, the preferred approach would be a normal in-game setting—not a separate mod—to choose the enhanced English videos or the original English-patched Dreamcast-quality videos with their original Japanese audio and hard-coded English subtitles. The English patch added subtitles; it did not replace or dub the Japanese voice track. Codex must first check whether the existing game-data import and playback path can support that cleanly; this is not promised. Base-game stability, testing and other planned features take priority. The media and setting are not integrated, and release inclusion is not guaranteed. See the [video project handoff](docs/TUTORIAL-VIDEO-ENHANCEMENT.md).
+An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Mouse and controller settings
 
