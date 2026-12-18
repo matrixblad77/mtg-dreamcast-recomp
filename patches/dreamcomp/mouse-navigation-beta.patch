@@ -1,0 +1,309 @@
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -22,6 +22,7 @@
+ #include <ctime>
+ #include <fstream>
+ #include <iterator>
++#include <optional>
+ #include <set>
+ #include <string>
+ #include <unordered_map>
+@@ -651,10 +652,21 @@
+         input_polled = true;
+         mouse_navigation.set_horizontal(dream::mouse::horizontal_wheel);
+         window_open = window.poll();
+-        if (menu.is_open() || overlay_open() || !window_open)
++        if (menu.is_open() || overlay_open() || !window_open || !window.has_input_focus()) {
+             mouse_navigation.clear();
++            free_cursor_tracks_mouse = false;
++        }
+         mouse_buttons = mouse_navigation.advance();
+         return window_open;
++    }
++
++    bool show_gameplay_pointer() const {
++        // Mouse players still have a visible pointer on screens that lack a blue cursor.
++        const bool fallback = dream::mouse::free_blue_cursor && mouse_navigation.enabled &&
++                              !dream::mouse::guest_pointer_active &&
++                              (free_cursor_tracks_mouse ||
++                               dream::prompt::input.device == dream::prompt::Device::Mouse);
++        return pointer_override.value_or(dream::mouse::show_system_cursor || fallback || direct_pointer_prompt);
+     }
+ 
+     // Vertical blank: show what the video hardware would be scanning out, and read the keyboard.
+@@ -678,12 +690,9 @@
+             update_counter(guest_cycles);
+         const bool overlay_up = overlay_open();
+         window.set_game_input_blocked(overlay_up);
+-        // Give mouse players a visible pointer on screens without direct blue
+-        // cursor support, such as the hand carousel. This only changes visibility.
+-        const bool pointer_fallback = dream::mouse::free_blue_cursor && mouse_navigation.enabled &&
+-                                      !dream::mouse::guest_pointer_active;
+-        window.set_hide_gameplay_pointer(!dream::mouse::show_system_cursor && !pointer_fallback &&
+-                                         !menu.is_open() && !overlay_up && !direct_pointer_prompt);
++        if (overlay_up || menu.is_open())
++            pointer_override.reset();
++        window.set_hide_gameplay_pointer(!show_gameplay_pointer() && !menu.is_open() && !overlay_up);
+         // Let BOOT initialize and run its startup tasks while keeping the game
+         // window blank until the first interactive screen or a modal.
+         if (dream::mouse::hide_startup_presentation && !menu.is_open() && !overlay_up)
+@@ -1260,6 +1269,7 @@
+     MouseNavigation mouse_navigation;
+     bool direct_pointer_prompt = false;
+     bool free_cursor_tracks_mouse = false;
++    std::optional<bool> pointer_override;
+     std::uint16_t mouse_buttons = 0;
+     // The binding screen (F1, or a pad's select button). The guest is stopped while it is up, so
+     // nobody rebinds a control mid-corner.
+@@ -2569,9 +2579,12 @@
+         dream::prompt::input.bindings = &lp->window.bindings();
+         for (unsigned i = 0; i < dream::prompt::input.mouse_buttons.size(); ++i)
+             dream::prompt::input.mouse_buttons[i] = lp->mouse_navigation.prompt_mouse_button(i);
+-        live->window.event_filter = [lp, &sys](const void* ev) {
++        live->window.event_filter = [lp, &sys, mtg_viewport](const void* ev) {
+             const auto& event = *static_cast<const SDL_Event*>(ev);
+             lp->mouse_navigation.update_focus(event);
++            if (event.type == SDL_EVENT_WINDOW_FOCUS_LOST || event.type == SDL_EVENT_WINDOW_MOUSE_LEAVE ||
++                event.type == SDL_EVENT_WINDOW_MINIMIZED || event.type == SDL_EVENT_WINDOW_HIDDEN)
++                lp->free_cursor_tracks_mouse = false;
+             if (lp->menu.is_open())
+                 return false;  // the binding screen keeps its own keys
+             for (auto* e : lp->overlays)
+@@ -2579,6 +2592,14 @@
+                     return true;
+             if (lp->overlay_open())
+                 return false;
++            if (mtg_viewport && event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_F9 &&
++                lp->window.has_input_focus()) {
++                if (!event.key.repeat) {
++                    lp->pointer_override = !lp->show_gameplay_pointer();
++                    std::printf("Windows pointer (F9): %s\n", *lp->pointer_override ? "on" : "off");
++                }
++                return true;
++            }
+             lp->observe_prompt_input(event);
+             if (event.type == SDL_EVENT_MOUSE_MOTION && event.motion.which != SDL_TOUCH_MOUSEID &&
+                 lp->mouse_navigation.enabled && lp->window.has_input_focus())
+@@ -2587,7 +2608,7 @@
+                 lp->free_cursor_tracks_mouse = false;  // Let native directional navigation take over.
+             if (event.type == SDL_EVENT_MOUSE_MOTION && event.motion.which != SDL_TOUCH_MOUSEID &&
+                 lp->mouse_navigation.enabled && lp->window.has_input_focus() &&
+-                !dream::mouse::guest_pointer_active &&
++                !dream::mouse::guest_pointer_active && lp->mouse_navigation.pointer_motion_ready() &&
+                 (dream::mouse::point_at_town_menu || dream::mouse::point_at_deck_actions) &&
+                 dream::mouse::highlight_at_pointer) {
+                 auto* window = SDL_GetWindowFromID(event.motion.windowID);
+@@ -2647,6 +2668,9 @@
+                     dream::prompt::input.device = dream::prompt::Device::Mouse;
+             } else if (handled && event.type == SDL_EVENT_MOUSE_WHEEL) {
+                 dream::prompt::input.device = dream::prompt::Device::Mouse;
++                if (dream::mouse::prepare_wheel_direction && lp->mouse_navigation.pointer_motion_ready() &&
++                    lp->mouse_navigation.has_queued_wheel())
++                    dream::mouse::prepare_wheel_direction(sys);
+             }
+             return handled;
+         };
+@@ -2794,11 +2818,11 @@
+             auto read_pads = [&] {
+                 // A negative coordinate is a read-only probe of the current choice prompt.
+                 // Keep the Windows pointer visible where the save/load dialogs accept direct clicks.
++                if (!live->poll_input())
++                    throw StopRun{"the window was closed"};
+                 live->direct_pointer_prompt = !dream::mouse::show_system_cursor && !dream::mouse::guest_pointer_active &&
+                     dream::mouse::choice_picker && live->mouse_navigation.left_click_confirms() &&
+-                    dream::mouse::choice_picker(sys, -1, -1) != dream::mouse::ChoiceClick::Inactive;
+-                if (!live->poll_input())
+-                    throw StopRun{"the window was closed"};
++                    dream::mouse::choice_picker(sys, -1, -1) == dream::mouse::ChoiceClick::Miss;
+                 // Sample the absolute position even without a motion event. START and BOOT
+                 // can recenter the guest cursor when they open a new menu.
+                 if (dream::mouse::guest_pointer_active && live->free_cursor_tracks_mouse &&
+--- a/engine/runtime/boot/mouse_navigation.h
++++ b/engine/runtime/boot/mouse_navigation.h
+@@ -4,6 +4,7 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <deque>
++#include <iterator>
+ 
+ #include <SDL3/SDL_events.h>
+ 
+@@ -37,6 +38,9 @@
+             clear();
+         } else if (event.type == SDL_EVENT_WINDOW_FOCUS_GAINED) {
+             focused_ = true;
++        } else if (event.type == SDL_EVENT_WINDOW_MOUSE_LEAVE ||
++                   event.type == SDL_EVENT_WINDOW_MINIMIZED || event.type == SDL_EVENT_WINDOW_HIDDEN) {
++            clear();
+         }
+     }
+ 
+@@ -64,6 +68,10 @@
+     }
+ 
+     bool pointer_motion_ready() const { return !pointer_confirm_; }
++
++    bool has_queued_wheel() const {
++        return std::any_of(pending_.begin(), pending_.end(), [](const Action& action) { return action.wheel; });
++    }
+ 
+     void confirm_at_pointer(std::uint16_t button = dream::maple::kA) {
+         // Earlier scroll pulses could move the guest cursor away from the clicked choice.
+@@ -172,7 +180,16 @@
+     };
+ 
+     void enqueue(std::uint16_t button, bool wheel = false) {
+-        if (button != 0 && pending_.size() < kMaxQueued)
++        if (!button)
++            return;
++        if (!wheel && pending_.size() == kMaxQueued) {
++            // A fast wheel burst must leave room for an explicit button press.
++            const auto stale = std::find_if(pending_.rbegin(), pending_.rend(),
++                [](const Action& action) { return action.wheel; });
++            if (stale != pending_.rend())
++                pending_.erase(std::prev(stale.base()));
++        }
++        if (pending_.size() < kMaxQueued)
+             pending_.push_back({button, wheel});
+     }
+ 
+--- a/engine/runtime/include/dream/runtime/mouse_context.h
++++ b/engine/runtime/include/dream/runtime/mouse_context.h
+@@ -4,13 +4,17 @@
+ 
+ namespace dream::mouse {
+ 
+-enum class ChoiceClick { Inactive, Miss, Confirm, Start };
++// A probe with negative coordinates can return OptionalPointer for a screen
++// that accepts direct clicks while honoring the player's arrow preference.
++enum class ChoiceClick { Inactive, Miss, Confirm, Start, OptionalPointer };
+ using ChoicePicker = ChoiceClick (*)(System&, int x, int y);
+ inline ChoicePicker choice_picker = nullptr;
+ 
+ // The port reports which direction the active guest screen accepts. The launcher reads
+ // this on the same guest thread when it polls SDL, immediately after the vblank callback.
+ inline bool horizontal_wheel = false;
++// Optional guest cursor adjustment before a queued wheel direction is delivered.
++inline void (*prepare_wheel_direction)(System&) = nullptr;
+ // Battle skipping tests a held Back input rather than a button edge.
+ inline bool hold_back = false;
+ // Applied on the guest thread alongside the existing port mouse settings.
+--- a/frontend/dreamcomp.rcss
++++ b/frontend/dreamcomp.rcss
+@@ -170,6 +170,24 @@
+ .ptab:hover { color: #e3e8f1; }
+ .ptab.active { color: #ffffff; border-bottom-color: #4fb3ff; }
+ .ptab:focus { color: #ffffff; background-color: rgba(79, 179, 255, 30); }
++#ptabs.six-tabs {
++	height: auto;
++	min-height: 66dp;
++	flex: 0 0 auto;
++	flex-wrap: wrap;
++	padding: 0 12dp;
++}
++.six-tabs .ptab {
++	flex: 0 0 auto;
++	height: 50dp;
++	line-height: 48dp;
++	padding: 0 12dp;
++	margin: 2dp;
++	font-size: 22dp;
++	letter-spacing: 0;
++	text-align: center;
++	white-space: nowrap;
++}
+ .pspacer { flex: 1 1 auto; }
+ .pclose {
+ 	width: 44dp;
+@@ -526,6 +544,18 @@
+ .cdev2 { font-size: 13dp; color: #7d8aa3; padding: 0 12dp; }
+ .ccard-wrap .button { display: block; margin-top: 14dp; }
+ .cnote { text-align: center; margin-top: 30dp; font-size: 15dp; color: #7d8aa3; }
++.mouse-section {
++	margin: 12dp 18dp 0 26dp;
++	padding-bottom: 6dp;
++	border-bottom: 1dp #222b3d;
++	font-size: 17dp;
++	font-weight: 600;
++	color: #b3bdcf;
++}
++.mouse-section ~ .orow {
++	padding-top: 6dp;
++	padding-bottom: 6dp;
++}
+ .chead {
+ 	display: flex;
+ 	flex-direction: row;
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -738,31 +738,31 @@
+ std::string MenuUi::controls_mouse() {
+     std::string s = "<div id=\"c-mouse-back\" class=\"button focusable\" act=\"ctl-back\">Go back</div>";
+     const bool mtg = cfg_.port && cfg_.port->id && std::strcmp(cfg_.port->id, "mtg") == 0;
+-    if (mtg) s += "<div class=\"cnote\">Basic mouse settings</div>";
++    if (mtg) s += "<div class=\"mouse-section\">Mouse navigation</div>";
+     s += row_onoff("mouse_navigation", "Mouse navigation",
+                    draft_.get_bool("mouse_navigation", true),
+-                   "Use mouse buttons and the wheel for Dreamcast menu actions. Applies next start.", false);
+-    if (mtg)
++                   "Turn On to use mouse buttons and the wheel in the game. Applies next start.", false);
++    if (mtg) {
+         s += row_onoff("show_system_cursor", "Show Windows pointer",
+                        draft_.get_bool("show_system_cursor", false),
+-                       "Turn Off to hide the Windows arrow where supported. "
+-                       "Settings and directly clickable save prompts still show the Windows pointer.", true);
+-    if (mtg) {
+-        s += "<div class=\"cnote\">Experimental pointing</div>";
+-            s += row_onoff("free_blue_cursor", "Free blue cursor (experimental)",
+-                           draft_.get_bool("free_blue_cursor", false),
+-                           "Let the mouse move the blue cursor on supported title, save and duel screens. "
+-                           "Keep Mouse navigation On. Try this option by itself first.", true);
+-            s += row_onoff("point_at_town_menu", "Point at town menu items (experimental)",
+-                           draft_.get_bool("point_at_town_menu", false),
+-                           "Move the blue cursor by pointing at a supported town menu item. "
+-                           "Requires mouse navigation. Pointing highlights an item without opening it.", true);
+-            s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
+-                           draft_.get_bool("point_at_deck_actions", false),
+-                           "Point at a side card to highlight Edit, Rename, or Delete. "
+-                           "Requires mouse navigation. Use Confirm to open the highlighted action.", true);
+-    }
+-    if (mtg) s += "<div class=\"cnote\">Mouse buttons and wheel</div>";
++                       "Displays the Windows arrow during play. Mouse controls still work with it Off. "
++                       "F9 toggles the arrow until you open settings or restart.", true);
++        s += "<div class=\"mouse-section\">Mouse targeting</div>";
++        s += row_onoff("point_at_town_menu", "Point at town menu items",
++                       draft_.get_bool("point_at_town_menu", false),
++                       "Hover to highlight supported town menu items. Use Confirm to open one. "
++                       "Requires Mouse navigation.", true);
++        s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
++                       draft_.get_bool("point_at_deck_actions", false),
++                       "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
++                       "Requires Mouse navigation.", true);
++        s += "<div class=\"mouse-section\">Free blue cursor</div>";
++        s += row_onoff("free_blue_cursor", "Free blue cursor (experimental)",
++                       draft_.get_bool("free_blue_cursor", false),
++                       "Moves the blue cursor on supported title, save, and duel screens. "
++                       "Off by default. Requires Mouse navigation.", true);
++    }
++    if (mtg) s += "<div class=\"mouse-section\">Mouse buttons and wheel</div>";
+     s += row_cycle("mouse_scroll_percent", "Wheel sensitivity",
+                    std::to_string(dream::mouse::scroll_percent(
+                        draft_.get_int("mouse_scroll_percent", 100))) + "%",
+@@ -1115,10 +1115,14 @@
+ 
+ std::string MenuUi::page_panel() {
+     descs_.clear();
+-    std::string s = "<div id=\"shade\"></div><div id=\"panel\"><div id=\"ptabs\">";
+-    for (int i = 0; i < tab_count(cfg_.port); ++i)
++    const int tabs = tab_count(cfg_.port);
++    std::string s = "<div id=\"shade\"></div><div id=\"panel\"><div id=\"ptabs\"";
++    if (tabs == 6)
++        s += " class=\"six-tabs\"";
++    s += ">";
++    for (int i = 0; i < tabs; ++i)
+         s += std::string("<div id=\"tab-") + kTabs[i][0] + "\" class=\"ptab focusable" +
+-             (i == tab_ ? " active" : "") + "\"" + (tab_count(cfg_.port) == 6 ? " style=\"padding-left: 4px; padding-right: 4px;\"" : "") +
++             (i == tab_ ? " active" : "") + "\"" +
+              " act=\"tab:" + std::to_string(i) + "\">" +
+              kTabs[i][1] + "</div>";
+     s += "<div class=\"pspacer\"></div><div id=\"p-quit\" class=\"pquit focusable\" "

@@ -1,5 +1,11 @@
 # Development status
 
+## v0.9.8-beta mouse navigation
+
+The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. Town and deck carousel pointing remain independently configurable. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Yeluk, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
+
+[Windows installation and controls](INSTALL-WINDOWS.md#mouse-options) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta)
+
 ## v0.9.7-beta Windows qualification
 
 Windows 10 x64 qualification is complete for this beta's supported setup and Play paths. Standalone first import, build, and launch passed. RecompLauncher Easy Setup passed and actual Play rendered the title screen on NVIDIA hardware Vulkan. Separate clean Windows 10 offline launches passed through both paths with software Vulkan. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
@@ -76,7 +82,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.7-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.8-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
