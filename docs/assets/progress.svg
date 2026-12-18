@@ -51,7 +51,7 @@
 <g transform="translate(509 334)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Campaign and Windows 11 checks</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Campaign paused. v0.9.7-beta Windows 11 pending.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Campaign paused. GitHub beta available for testing.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Windows 11 pending</text>
 <rect x="16" y="82" width="432" height="4" rx="2" fill="#3f5066"/>
 <rect x="16" y="82" width="0" height="4" rx="2" fill="#79dbba"/>
@@ -66,7 +66,7 @@
 <g transform="translate(509 445)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Optional RecompLauncher</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Easy Setup, real client Play and disc-free update.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Easy Setup verified. Catalog application pending.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Verified on NVIDIA Vulkan</text>
 <text x="448" y="74" text-anchor="end" fill="#a6eed6" font-size="13" font-weight="bold">3/3 · 100%</text>
 <rect x="16" y="82" width="432" height="4" rx="2" fill="#3f5066"/>
@@ -75,14 +75,14 @@
 <g transform="translate(27 556)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Graphics and widescreen</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">4:3 default, 16:9, FPS and optional FSR 1.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">4:3 default. Expanded 16:9 and optional FSR 1.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Partially verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>
 <g transform="translate(509 556)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Settings and input</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Blue mouse cursor. Controller priority.</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">Animated cursor and controller handoff verified.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Partially verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
 </g>

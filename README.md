@@ -14,7 +14,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Screenshots](#screenshots) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
@@ -24,7 +24,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. You can use this repository directly while catalog review is pending. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. You can add the repository directly today. A developer account application has been submitted for a future catalog listing. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
 <p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
 
@@ -73,6 +73,7 @@ Controller input takes priority while held. Move the mouse again after releasing
 | **Original loading freeze fixed** | **3 of 3 checks passed.** Deck Building reaches Edit, Training reaches a playable duel, and the title-screen demo starts unattended. |
 | **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and reload passed. Training reached playable matches, and an assisted win verified saving and reloading all seven reward cards. In campaign testing, a Vestas win under normal duel rules survived save and reload, and Ashuza reached its opening hand on Alpha 4. An assisted Ashuza win on Beta 0.8 saved and reloaded all 14 rewards. Assisted Element and Fellores wins on Beta 0.9.3 verified saving both Forest stones and the rewards. Reloading after Fellores opened the Forest boss duel. A separate assisted boss win verified all 14 rewards after a restart and confirmed the rematch. On Camat Island, assisted wins against Saji and Kasheem saved ten rewards each and both blue stones. The Camat boss reached its opening hand after reload. A separate assisted boss win verified all 14 rewards and the rematch after restart. |
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
+| **Mouse and controller** | Verified mouse-only save loading, animated cursor movement in the opening hand and after Training, deck picking and editing, and D-pad priority while moving the mouse. New Windows profiles enable the animated cursor and town pointing. |
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
 | **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 | **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for Practice Pays Off. Popup and sound switches sit above the list. |
@@ -103,7 +104,8 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
-| **Graphics and input** | Extend 16:9 scene coverage and validate more aspect ratios. The Windows pointer visibility option shipped in v0.8.1-beta. Experimental Yeluk pointing shipped in v0.9.0-beta and defaults to Off. Deck Building pointing, Training Info clicks, and the free blue cursor from Press Start through the title and memory-card menus passed development tests. Development also adds optional opening-movie skip and mouse pointing in Training’s Field view, tested at 4:3 and 16:9, including Field inspection during combat. A click opens the card separately, and the wheel still scrolls the hand. Select Attackers and Declare Blockers passed Windows 10 hover checks in 4:3 Original and 16:9 Expanded. In Expanded Training’s Field view, hover now reaches the widened sides. Keep clicks in the original play area. Extend adaptive prompts. Compare experimental FSR 1 across more display sizes. Investigate a reported slowdown on one Windows 11 PC. Temporal FSR and DLSS are research items. [Quick FPS and game-speed check](docs/INSTALL-WINDOWS.md#quick-fps-and-game-speed-check) |
+| **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view) |
+| **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
@@ -111,13 +113,31 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 ## Screenshots
 
+**Animated game cursor.** Move through town and point at commands with the original blue cursor. Switch to the controller whenever you need it.
+
+<p><img src="assets/screenshots/animated-cursor-town.gif" width="680" alt="The original animated blue cursor moving across Yeluk and back to the Command menu"></p>
+
+**Graphics and controls.** Expanded 16:9 and FSR 1 are optional. Start with Original 4:3 for a first playtest, then try the graphics options from Settings.
+
+<table>
+<tr>
+<td><img src="assets/screenshots/training-fsr1-16x9.png" width="470" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training hand in 16:9 with FSR 1</td>
+<td><img src="assets/screenshots/settings-mouse-cursor.png" width="470" alt="Controls tab showing the animated game cursor and Windows pointer settings"><br>Mouse &amp; Cursor settings</td>
+</tr>
+</table>
+
+<details>
+<summary>More gameplay screens</summary>
+
 <table>
 <tr>
 <td><img src="assets/screenshots/training.png" width="300" alt="Training match in the main phase with a Mountain on the battlefield"><br>Training match</td>
-<td><img src="assets/screenshots/town-menu.png" width="300" alt="Town menu with Deck Building, Card Collection, Training and Options"><br>Town menu</td>
+<td><img src="assets/screenshots/town-menu.png" width="300" alt="Town command menu with Deck Building, Card Collection, and Training"><br>Town menu</td>
 <td><img src="assets/screenshots/deck-building.png" width="300" alt="Deck construction screen with the Edit action selected"><br>Deck Building</td>
 </tr>
 </table>
+
+</details>
 
 ## Credits
 

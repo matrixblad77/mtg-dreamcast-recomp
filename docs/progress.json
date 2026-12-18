@@ -57,7 +57,7 @@
       "id": "owner-session",
       "label": "Campaign and Windows 11 checks",
       "status": "Windows 11 pending",
-      "detail": "Campaign paused. v0.9.7-beta Windows 11 pending."
+      "detail": "Campaign paused. GitHub beta available for testing."
     },
     {
       "id": "setup",
@@ -69,7 +69,7 @@
       "id": "easy-setup",
       "label": "Optional RecompLauncher",
       "status": "Verified on NVIDIA Vulkan",
-      "detail": "Easy Setup, real client Play and disc-free update.",
+      "detail": "Easy Setup verified. Catalog application pending.",
       "required": [
         "first-import",
         "play",
@@ -85,13 +85,13 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "4:3 default, 16:9, FPS and optional FSR 1."
+      "detail": "4:3 default. Expanded 16:9 and optional FSR 1."
     },
     {
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Blue mouse cursor. Controller priority."
+      "detail": "Animated cursor and controller handoff verified."
     },
     {
       "id": "achievements",

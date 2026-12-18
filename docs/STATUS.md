@@ -1,5 +1,9 @@
 # Development status
 
+## RecompLauncher catalog
+
+The developer account application has been submitted. Players can add the public repository manually in RecompLauncher while the catalog request is pending. The requested listing is an open beta for v0.9.10-beta. [Submission guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
+
 ## v0.9.10-beta mouse and controller defaults
 
 New Windows profiles use the animated cursor and town pointing by default. Windows 10 hands-on testing confirmed the expected settings and D-pad priority while moving the mouse. Releasing the controller returned control to the mouse. The demo switch is now labeled Play title-screen demo.
