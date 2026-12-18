@@ -12,6 +12,18 @@ from runpy import run_path
 verify_boot = run_path(str(Path(__file__).with_name('Verify-AlphaGdi.py')))["main"]
 
 
+def seed_mouse_settings(profile):
+    # Exclusive creation preserves a settings file created by another setup
+    # or restored while the disc verification was running.
+    try:
+        with (profile / "settings.ini").open("x", encoding="utf-8") as settings:
+            settings.write("free_blue_cursor = true\n"
+                           "point_at_town_menu = true\n"
+                           "show_system_cursor = false\n")
+    except FileExistsError:
+        pass
+
+
 def descriptor_tracks(path):
     path = path.resolve(strict=True)
     if path.suffix.lower() != ".gdi":
@@ -53,6 +65,8 @@ def main(action, gdi, *args):
     framework, config = root / "dreamcomp", root / "mtg.toml"
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("A local import already exists.")
+    profile = destination.parent
+    fresh_profile = destination.name == "Imported Game" and not any(profile.iterdir())
 
     with tempfile.TemporaryDirectory(prefix=".gui-import-", dir=destination.parent) as temporary:
         staging = Path(temporary)
@@ -72,6 +86,8 @@ def main(action, gdi, *args):
         package = bundle / "game.mtgdisc"
         verify_package(framework, package, bundle / "game.mtgdisc.inventory.json")
         verify_boot(framework, package, config)
+        if fresh_profile:
+            seed_mouse_settings(profile)
         bundle.rename(destination)
     print("Import verified. Ready to play.", flush=True)
 

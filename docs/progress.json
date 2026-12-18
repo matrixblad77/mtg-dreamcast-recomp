@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · v0.9.9-beta",
+  "subtitle": "Dreamcast recompilation · v0.9.10-beta",
   "updated": "2026-12-18",
   "areas": [
     {
@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Blue cursor in town and hand. Idle demo toggle."
+      "detail": "Blue mouse cursor. Controller priority."
     },
     {
       "id": "achievements",

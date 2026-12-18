@@ -1,0 +1,118 @@
+--- a/engine/render/include/dream/render/vk/window.h
++++ b/engine/render/include/dream/render/vk/window.h
+@@ -179,6 +179,7 @@
+     // "KEYBOARD" first, then one row per connected pad. Rebuilt on hot-plug.
+     const std::vector<std::string>& devices() const noexcept { return devices_; }
+     std::uint32_t primary_gamepad_id() const noexcept;
++    bool primary_gamepad_in_use() const noexcept;
+     bool gamepad_connected() const noexcept { return !pads_.empty(); }
+ 
+     // Rebinding: the next physical input becomes a Binding rather than reaching the game. Escape
+--- a/engine/render/src/vk/window.cpp
++++ b/engine/render/src/vk/window.cpp
+@@ -765,6 +765,26 @@
+     return !game_input_blocked_ && pad_held_[0][static_cast<unsigned>(c)];
+ }
+ 
++bool Window::primary_gamepad_in_use() const noexcept {
++    if (game_input_blocked_ || capturing_ || pads_.empty() || !pads_.front())
++        return false;
++    auto* pad = pads_.front();
++    const float dead = static_cast<float>(bindings_.deadzone_percent) / 100.0f;
++    for (const auto& slot : gpad_) {
++        for (unsigned i = 0; i < static_cast<unsigned>(PadControl::FastForward); ++i) {
++            const auto& binding = slot[i];
++            if (binding.source == BindSource::Button &&
++                SDL_GetGamepadButton(pad, static_cast<SDL_GamepadButton>(binding.code)))
++                return true;
++            if (binding.source == BindSource::Axis &&
++                static_cast<float>(SDL_GetGamepadAxis(pad, static_cast<SDL_GamepadAxis>(binding.code))) *
++                        static_cast<float>(binding.sign) > dead * 32767.0f)
++                return true;
++        }
++    }
++    return false;
++}
++
+ bool Window::pad_pressed(PadControl c) const noexcept {
+     return !game_input_blocked_ && pad_pressed_[0][static_cast<unsigned>(c)];
+ }
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -632,6 +632,7 @@
+                      !button && event.gaxis.value < 0 ? -1 : 1}))
+                 return;
+             if (auto* pad = SDL_GetGamepadFromID(id)) {
++                mouse_navigation.clear();
+                 free_cursor_tracks_mouse = false;
+                 const auto type = SDL_GetGamepadType(pad);
+                 input.device = (type == SDL_GAMEPAD_TYPE_XBOX360 || type == SDL_GAMEPAD_TYPE_XBOXONE)
+@@ -652,7 +653,8 @@
+         input_polled = true;
+         mouse_navigation.set_horizontal(dream::mouse::horizontal_wheel);
+         window_open = window.poll();
+-        if (menu.is_open() || overlay_open() || !window_open || !window.has_input_focus()) {
++        if (menu.is_open() || overlay_open() || !window_open || !window.has_input_focus() ||
++            window.primary_gamepad_in_use()) {
+             mouse_navigation.clear();
+             free_cursor_tracks_mouse = false;
+         }
+@@ -2599,7 +2601,12 @@
+                 return true;
+             }
+             lp->observe_prompt_input(event);
++            const bool mouse_input = event.type == SDL_EVENT_MOUSE_MOTION ||
++                event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_WHEEL;
++            if (mouse_input && lp->window.primary_gamepad_in_use())
++                return true;
+             if (event.type == SDL_EVENT_MOUSE_MOTION && event.motion.which != SDL_TOUCH_MOUSEID &&
++                (event.motion.xrel != 0.0f || event.motion.yrel != 0.0f) &&
+                 lp->mouse_navigation.enabled && lp->window.has_input_focus())
+                 lp->free_cursor_tracks_mouse = true;
+             if (event.type == SDL_EVENT_MOUSE_WHEEL && event.wheel.which != SDL_TOUCH_MOUSEID)
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -688,8 +688,8 @@
+         s += row_onoff("skip_opening_movies", "Auto-skip startup",
+                        draft_.get_bool("skip_opening_movies", false),
+                        "On the next start, skip opening logos and movies and go to Press Start.", false);
+-        s += row_onoff("attract_demo", "Attract Demo", draft_.get_bool("attract_demo", false),
+-                       "On plays a demo battle if you leave Press Start idle. Off keeps Press Start on screen.",
++        s += row_onoff("attract_demo", "Play title-screen demo", draft_.get_bool("attract_demo", false),
++                       "Off by default. Turn On for a demo battle when you leave Press Start idle.",
+                        true);
+     }
+     s += row_button("r-about", "readme", "About", "Read me", kAboutText);
+@@ -746,24 +746,23 @@
+                    draft_.get_bool("mouse_navigation", true),
+                    "Turn On to use mouse buttons and the wheel in the game. Applies next start.", false);
+     if (mtg) {
++        s += "<div class=\"mouse-section\">Cursor</div>";
++        s += row_onoff("free_blue_cursor", "Animated game cursor",
++                       draft_.get_bool("free_blue_cursor", false),
++                       "On in new profiles. Follows the mouse on supported game screens. "
++                       "Controller input takes over automatically.", true);
+         s += row_onoff("show_system_cursor", "Show Windows pointer",
+                        draft_.get_bool("show_system_cursor", false),
+-                       "Displays the Windows arrow during play. Mouse controls still work with it Off. "
++                       "Off in new profiles. Shows the Windows arrow during play. "
+                        "F9 toggles the arrow until you open settings or restart.", true);
+-        s += "<div class=\"mouse-section\">Mouse targeting</div>";
++        s += "<div class=\"mouse-section\">Advanced pointing</div>";
+         s += row_onoff("point_at_town_menu", "Point at town menu items",
+                        draft_.get_bool("point_at_town_menu", false),
+-                       "Hover to highlight supported town menu items. Use Confirm to open one. "
+-                       "Requires Mouse navigation.", true);
++                       "On in new profiles. Point to highlight a town command.", true);
+         s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
+                        draft_.get_bool("point_at_deck_actions", false),
+                        "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
+                        "Requires Mouse navigation.", true);
+-        s += "<div class=\"mouse-section\">Free blue cursor</div>";
+-        s += row_onoff("free_blue_cursor", "Free blue cursor (experimental)",
+-                       draft_.get_bool("free_blue_cursor", false),
+-                       "Moves the game's animated blue cursor on supported screens. "
+-                       "Turn Mouse navigation On and Show Windows pointer Off to use it.", true);
+     }
+     if (mtg) s += "<div class=\"mouse-section\">Mouse buttons and wheel</div>";
+     s += row_cycle("mouse_scroll_percent", "Wheel sensitivity",

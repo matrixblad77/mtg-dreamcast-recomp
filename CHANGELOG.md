@@ -1,5 +1,12 @@
 # Changelog
 
+## Windows v0.9.10-beta
+
+- Put the main mouse and cursor controls first and move town and experimental deck pointing under Advanced pointing.
+- Enable the animated cursor and town pointing for new profiles. Keep the Windows arrow Off and preserve existing profiles.
+- Give held controller input priority over mouse movement, clicks and the wheel. Release it and move the mouse to switch back.
+- Rename Attract Demo to Play title-screen demo. It still defaults to Off and keeps the same saved setting.
+
 ## Windows v0.9.9-beta
 
 - Add **General → Attract Demo**, Off by default and independent of Auto-skip startup. The animated cursor follows the mouse in the demo, and left-click exits.

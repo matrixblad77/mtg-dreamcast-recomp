@@ -2,6 +2,8 @@
 
 ## What works today
 
+- [v0.9.10-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta) simplifies mouse settings and gives held controller input priority. New profiles use the animated game cursor by default.
+
 - [v0.9.9-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.9-beta) adds the optional idle demo setting and fixes mouse-only loading and animated-cursor movement in town after Training, the opening hand and Deck Building.
 
 - The [Windows v0.9.8-beta mouse update](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta) groups settings and supports direct card clicks in Deck Building → Edit. Expanded mouse targeting remains specific to supported screens.
