@@ -48,9 +48,9 @@ Each percentage is the number of verified passing items divided by the number of
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
 
-**Owner-side side project — tutorial videos, not a near-term milestone:** The owner has AI-converted the Japanese narration to English and is cleaning the audio; it has not yet been added to the videos. AI video enhancement/upscaling is also being worked on for `TUTOR A1.SFD`–`A5.SFD`. The English subtitles are hard-coded in the English-patched source videos, which retain the original Japanese voice-over/audio, and will not match the AI narration exactly. The owner does not speak Japanese, so the AI translation may contain inaccuracies. Nothing is integrated or tested in-game. See [the handoff](TUTORIAL-VIDEO-ENHANCEMENT.md).
+The beta uses the original tutorial videos from the English v1.2 patch. [Tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
 
-## Milestones and to-do
+## Historical verification and open work
 
 | Status | Milestone |
 |---|---|
@@ -66,7 +66,7 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Verified on one Windows PC | The first subtitled tutorial played at normal speed and returned to its menu with zero audio drops or underruns. Both checks ran with the original disc files locked. |
 | Verified in a fresh Windows Sandbox | A local prebuilt ZIP opened Dreamcomp and booted from imported data without compilers, with the GDI and all six tracks locked. The Sandbox could not open the Vulkan game window. |
 | Verified on one Windows PC | The same portable ZIP opened a game window from imported data with the GDI and six tracks locked. Startup reached 1,024 frames with clean audio at 15% volume. |
-| Verified on a second Windows PC | On an earlier development package, first import and game-window startup passed on a separate compiler-free Windows 11 PC with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. The PC used Windows 11 Home 26200.9974, a Core i7-9700K, 32 GB RAM and a Radeon RX 9070 XT with driver 32.0.32029.2010. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. |
+| Verified on a second Windows PC | On an earlier development package, first import and game-window startup passed on a separate compiler-free Windows 11 PC with the GDI and all six tracks locked after import. Dreamcomp Start Game reached 1,024 guest frames and read 892 sectors, with zero guest traps, VMU writes, audio drops or underruns. This qualifies import and startup. Full campaign, every game mode and broader hardware compatibility remain open. |
 | Verified on one Windows PC | The local portable development ZIP created its first verified import and opened the game window with the GDI and six tracks locked. Its repeat import left the existing copy in place. |
 | Verified on one Windows PC | Replacing the player-only ZIP with the import-capable ZIP kept the verified import, reloaded the same disposable save and preserved settings with the GDI and tracks locked. Both ZIPs used the same executable. |
 | Upcoming | Check a separate Windows PC and future updates that change the executable. Broader campaign and tutorial coverage remains open. |
@@ -157,7 +157,7 @@ The published Alpha 3 and Alpha 4 packages were tested in separate folders with 
 | Vestas victory and VMU save | **PASS**. The White starter won through normal combat using an input-only test build. The disposable VMU recorded the second Yeluk stone. |
 | Ashuza unlock after restart | **PASS**. The published Alpha 4 player reloaded the Vestas save, let the player challenge Ashuza, and reached the opening hand. |
 | Ashuza rewards and onward play | **PASS** on v0.8.0-beta for the assisted win, 14-card reload and Lydar Forest's Element opening. Further campaign gates remain open. |
-| Alpha 4 Windows 11 campaign path | **NOT TESTED**. The owner handles Windows 11 verification. |
+| Alpha 4 Windows 11 campaign path | **NOT TESTED**. Campaign compatibility was outside this test. |
 
 The Windows 10 checks used one game window at a time, scripted inputs and disposable saves. A local test build lowered Harkoon's life before the finishing hit. The published Alpha 4 player verified the resulting save, dialogue and rematch. Release files and existing player data were unchanged.
 

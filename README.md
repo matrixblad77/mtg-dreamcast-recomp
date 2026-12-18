@@ -102,7 +102,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
-| **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view) |
+| **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view-and-window-size) |
 | **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
@@ -111,17 +111,11 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 ## Gameplay and settings previews
 
-**Free-roam cursor in town.** The original animated blue cursor moves across Yeluk and back to the Command menu.
+**Animated game cursor.** See it roam across Yeluk, then click both arrows in Player’s Hand to change the selected card.
 
-<p><img src="assets/screenshots/animated-cursor-town.gif" width="640" alt="Animated blue cursor glides from the Command menu across town and back"></p>
+<p><img src="assets/screenshots/mouse-navigation.gif" width="560" alt="The blue cursor moves across Yeluk, then clicks the right and left arrows to switch cards in the opening hand"></p>
 
-[Watch or download the town clip as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/animated-cursor-town.mp4)
-
-**Browse the opening hand.** The blue cursor moves freely between the arrows. Clicking either arrow changes the selected card.
-
-<p><img src="assets/screenshots/opening-hand-cursor.gif" width="640" alt="The animated blue cursor clicks the right arrow to select Sunweb and the left arrow to return to Plains"></p>
-
-[Watch or download the opening-hand clip as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/opening-hand-cursor.mp4)
+[Watch or download the full mouse demo as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/mouse-navigation.mp4)
 
 <details>
 <summary>Deck editing and settings in motion</summary>

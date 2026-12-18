@@ -21,7 +21,7 @@
 
 ## Next five milestones
 
-1. **Continue community Beta testing.** Collect reports from standalone and RecompLauncher Easy Setup users. Prepare the RecompLauncher catalog submission and follow the artwork review for the 2001 Dreamcast game.
+1. **Continue community Beta testing.** Collect reports from standalone and RecompLauncher Easy Setup users. The RecompLauncher developer application has been submitted. A catalog listing is pending.
 2. **Protect saves and profiles through updates.** Automate checks for backup, migration, reload and recovery using disposable profiles and existing campaign evidence.
 3. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
 4. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
@@ -42,15 +42,15 @@ Optional upscaling, trophies, and mods can continue during beta. Each distribute
 
 Use a plain version tag such as `v1.0.0` and a clear asset name such as `MTG-Dreamcast-Recomp_Windows-x64_v1.0.0.zip` for the stable release.
 
-## Owner-side side project: tutorial video experiment
+## Tutorial video research
 
-The owner is separately working on AI enhancement of `TUTOR A1.SFD`–`A5.SFD`. The English narration has been AI-converted from Japanese and is currently being cleaned; it has not yet been added to the video. The video enhancement/upscaling is also in progress. The source English-patched videos retain the original Japanese audio and have hard-coded English subtitles, so they will not exactly match the new English narration. Since the owner does not speak Japanese, the AI translation may not be fully accurate. This is not a near-term roadmap item; base-game stability, campaign testing and other planned features take priority. Nothing is integrated or promised for a release. The [handoff](TUTORIAL-VIDEO-ENHANCEMENT.md) records what Codex should inspect if the owner later supplies the finished files and requests integration.
+Optional enhancements to the tutorial videos are being explored separately. The beta continues to use the tutorial videos from the English v1.2 patch. [Tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Now
 
 1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building, including saving remaps through Controls and restarting the player. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone Beta.** Keep the setup guide aligned with the published v0.9.7-beta ZIP. Qualification of this release on Windows 11 remains pending.
+3. **Standalone Beta.** Keep the [setup guide](INSTALL-WINDOWS.md) aligned with the current v0.9.10-beta download and verify upgrade paths as reports come in.
 
 **Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. The gameplay visibility switch passed Windows 10 testing for both settings and Alt+Tab in the published v0.8.1-beta ZIP. Experimental mouse-motion highlighting passed in Yeluk’s Command menu after resizing and in 16:9 Expanded. Lydar Forest and Camat Island kept their encounter controls. Yeluk pointing shipped as an opt-in setting in v0.9.0-beta after exact-package tests. A second town Command layout remains unverified. A separate Deck Building action-carousel pointer preference passed targeted Windows 10 checks in development. Training hand Command now has direct Info clicks. The free blue cursor prototype covers the title menu, the active memory-card slot, and verified duel and save confirmation menus. Press Start supports the experimental cursor and the opening movies can be skipped. Training Field inspection uses the live battlefield card targets. Training Field pointing and hand scrolling passed in 16:9 Expanded, including Field inspection during Beginning of Combat. Attacker and blocker hover passed in 4:3 Original and 16:9 Expanded on Windows 10. Expanded Field hover reaches the sides. Collect feedback from more physical controllers and target the remaining mouse gaps that testers encounter. Keep wheel navigation for cards in hand and show the Windows pointer where native pointing is still being added.
 
