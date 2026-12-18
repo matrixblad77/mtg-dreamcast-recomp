@@ -1,5 +1,13 @@
 # Changelog
 
+## Windows v0.9.8-beta
+
+- Group mouse controls and independent targeting options in Mouse & Cursor. Widen settings tab hit areas and wrap the tab row when space is tight.
+- Scroll between card rows and click cards directly in Deck Building → Edit. Route the wheel across side-by-side save choices and protect mouse clicks from a full scroll queue.
+- Click to leave the attract demo or open the title menu after About Magic. Browse the supported hand carousel with the wheel or side arrows. F9 temporarily switches the Windows arrow.
+- Use the blue cursor in Yeluk when Free blue cursor and town targeting are both enabled. Fix the blue-cursor memory-card picker and wheel movement between Yes and No at the Training invitation.
+- Clear pending mouse actions when the pointer leaves the game or the window loses focus. Keep the optional Windows pointer available in Settings and supported prompts.
+
 ## Windows v0.9.7-beta
 
 - Stage changed VMU images before replacement and prevent simultaneous writers to the same card, including tested Windows path aliases. [Write safeguards and tests](docs/VMU-INTEGRITY.md)

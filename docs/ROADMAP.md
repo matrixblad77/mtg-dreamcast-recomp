@@ -2,6 +2,8 @@
 
 ## What works today
 
+- The [Windows v0.9.8-beta mouse update](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta) groups settings and supports direct card clicks in Deck Building → Edit. Expanded mouse targeting remains specific to supported screens.
+
 - The [public Windows v0.9.7-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.7-beta) includes staged VMU writes and per-card locking. Windows 10 checks passed for save and reload, blocked replacement and Windows alias locking. POSIX support, physical power-loss recovery and interruption across a logical multi-write save remain unverified. [Write safeguards and tests](VMU-INTEGRITY.md)
 
 - Trophies has a dedicated settings tab with separate popup and sound switches and a Locked or Earned status for Practice Pays Off.
