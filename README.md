@@ -26,7 +26,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
 
-<p><img src="assets/screenshots/yeluk-16x9.png" width="760" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel with 16:9 Expanded enabled.</p>
+<p><img src="assets/screenshots/training-fsr1-16x9.png" width="760" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training opening hand with Expanded 16:9 and experimental FSR 1.</p>
 
 ## Beta features
 
@@ -117,6 +117,12 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 [Watch or download the town clip as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/animated-cursor-town.mp4)
 
+**Browse the opening hand.** The blue cursor moves freely between the arrows. Clicking either arrow changes the selected card.
+
+<p><img src="assets/screenshots/opening-hand-cursor.gif" width="640" alt="The animated blue cursor clicks the right arrow to select Sunweb and the left arrow to return to Plains"></p>
+
+[Watch or download the opening-hand clip as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/opening-hand-cursor.mp4)
+
 <details>
 <summary>Deck editing and settings in motion</summary>
 
@@ -133,7 +139,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 <table>
 <tr>
-<td><img src="assets/screenshots/training-fsr1-16x9.png" width="470" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training hand in 16:9 with FSR 1</td>
+<td><img src="assets/screenshots/yeluk-16x9.png" width="470" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel in Expanded 16:9</td>
 <td><img src="assets/screenshots/settings-mouse-cursor.png" width="470" alt="Controls tab showing the animated game cursor and Windows pointer settings"><br>Mouse &amp; Cursor settings</td>
 </tr>
 </table>
