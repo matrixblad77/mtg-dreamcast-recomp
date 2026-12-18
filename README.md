@@ -14,7 +14,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Screenshots](#screenshots) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
@@ -109,13 +109,27 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 [Next five milestones](docs/ROADMAP.md#next-five-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
 
-## Screenshots
+## Gameplay and settings previews
 
-**Animated game cursor.** Move through town and point at commands with the original blue cursor. Switch to the controller whenever you need it.
+**Free-roam cursor in town.** The original animated blue cursor moves across Yeluk and back to the Command menu.
 
-<p><img src="assets/screenshots/animated-cursor-town.gif" width="680" alt="The original animated blue cursor moving across Yeluk and back to the Command menu"></p>
+<p><img src="assets/screenshots/animated-cursor-town.gif" width="640" alt="Animated blue cursor glides from the Command menu across town and back"></p>
 
-**Graphics and controls.** Expanded 16:9 and FSR 1 are optional. Start with Original 4:3 for a first playtest, then try the graphics options from Settings.
+[Watch or download the town clip as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/animated-cursor-town.mp4)
+
+<details>
+<summary>Deck editing and settings in motion</summary>
+
+<table>
+<tr>
+<td><img src="assets/screenshots/deck-editor-cursor.gif" width="470" alt="The blue cursor crosses the card grid and selects a card, opening its action menu"><br>Deck editor cursor and card selection</td>
+<td><img src="assets/screenshots/settings-tour.gif" width="470" alt="The Mouse and Cursor, General and Graphics settings pages"><br>Mouse, General and Graphics settings</td>
+</tr>
+</table>
+
+</details>
+
+**Graphics and controls.** Expanded 16:9 and FSR 1 are optional. Start with Original 4:3 for a first playtest.
 
 <table>
 <tr>
