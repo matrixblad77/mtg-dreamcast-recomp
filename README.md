@@ -1,6 +1,6 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-DONT INSTALL ON AMD UNTILL I FIX. MY GPU DRIVERS CRASHED
+$\color{red}{\textsf{\textbf{DONT INSTALL ON AMD UNTILL I FIX. MY GPU DRIVERS CRASHED}}}$
 
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
