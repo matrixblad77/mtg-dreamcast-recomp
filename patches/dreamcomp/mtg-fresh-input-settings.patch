@@ -1,0 +1,18 @@
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -266,6 +266,15 @@
+         if (file.empty())
+             file = default_config_dir(id) / "settings.ini";
+         g_settings.load(file);
++
++        // Imports seed fresh profiles, but a settings reset skips the importer.
++        // Preserve both explicit values and legacy defaults in existing files.
++        std::error_code settings_error;
++        if (id == "mtg" && !std::filesystem::exists(file, settings_error) && !settings_error) {
++            g_settings.set("free_blue_cursor", "true");
++            g_settings.set("point_at_town_menu", "true");
++            g_settings.set("show_system_cursor", "false");
++        }
+         // The launcher checks this choice before Play and can still change it.
+         if (!launcher_disc.empty())
+             g_settings.set("disc", launcher_disc);

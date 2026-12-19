@@ -1,0 +1,68 @@
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -542,7 +542,7 @@
+ }
+ 
+ void MenuUi::select(const std::string& key, const std::string& value) {
+-    if (key == "texture_pack")
++    if (key == "texture_pack" || key == "mtg_mouse_controls")
+         toggle(key, value == "true" ? 1 : -1);
+     else
+         draft_.set(key, value);
+@@ -741,28 +741,23 @@
+ std::string MenuUi::controls_mouse() {
+     std::string s = "<div id=\"c-mouse-back\" class=\"button focusable\" act=\"ctl-back\">Go back</div>";
+     const bool mtg = cfg_.port && cfg_.port->id && std::strcmp(cfg_.port->id, "mtg") == 0;
+-    if (mtg) s += "<div class=\"mouse-section\">Mouse navigation</div>";
+-    s += row_onoff("mouse_navigation", "Mouse navigation",
+-                   draft_.get_bool("mouse_navigation", true),
+-                   "Turn On to use mouse buttons and the wheel in the game. Applies next start.", false);
+     if (mtg) {
+-        s += "<div class=\"mouse-section\">Cursor</div>";
+-        s += row_onoff("free_blue_cursor", "Animated game cursor",
+-                       draft_.get_bool("free_blue_cursor", false),
+-                       "On in new profiles. Follows the mouse on supported game screens. "
+-                       "Controller input takes over automatically.", true);
+-        s += row_onoff("show_system_cursor", "Show Windows pointer",
++        const bool mouse_controls = draft_.get_bool("mouse_navigation", true) &&
++            draft_.get_bool("free_blue_cursor", false) && draft_.get_bool("point_at_town_menu", false);
++        s += row_onoff("mtg_mouse_controls", "In-game mouse controls", mouse_controls,
++                       "Enables clicks, the wheel, the blue cursor, and town pointing. "
++                       "Controller input takes priority. Applies next start.", false);
++        s += row_onoff("show_system_cursor", "Show Windows arrow",
+                        draft_.get_bool("show_system_cursor", false),
+-                       "Off in new profiles. Shows the Windows arrow during play. "
+-                       "F9 toggles the arrow until you open settings or restart.", true);
+-        s += "<div class=\"mouse-section\">Advanced pointing</div>";
+-        s += row_onoff("point_at_town_menu", "Point at town menu items",
+-                       draft_.get_bool("point_at_town_menu", false),
+-                       "On in new profiles. Point to highlight a town command.", true);
++                       "Off by default. F9 toggles the arrow temporarily.", true);
+         s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
+                        draft_.get_bool("point_at_deck_actions", false),
+                        "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
+-                       "Requires Mouse navigation.", true);
++                       "Requires in-game mouse controls.", true);
++    } else {
++        s += row_onoff("mouse_navigation", "Mouse navigation",
++                       draft_.get_bool("mouse_navigation", true),
++                       "Turn On to use mouse buttons and the wheel in the game. Applies next start.", false);
+     }
+     if (mtg) s += "<div class=\"mouse-section\">Mouse buttons and wheel</div>";
+     s += row_cycle("mouse_scroll_percent", "Wheel sensitivity",
+@@ -1324,7 +1319,14 @@
+ }
+ 
+ void MenuUi::toggle(const std::string& key, int dir) {  // dir: 0 flip, -1 off, +1 on
+-    if (key == "texture_pack") {
++    if (key == "mtg_mouse_controls") {
++        const bool on = draft_.get_bool("mouse_navigation", true) &&
++            draft_.get_bool("free_blue_cursor", false) && draft_.get_bool("point_at_town_menu", false);
++        const char* value = (dir == 0 ? !on : dir > 0) ? "true" : "false";
++        draft_.set("mouse_navigation", value);
++        draft_.set("free_blue_cursor", value);
++        draft_.set("point_at_town_menu", value);
++    } else if (key == "texture_pack") {
+         const bool on = texture_pack_on(draft_.get("texture_pack"));
+         const bool want = dir == 0 ? !on : dir > 0;
+         if (want != on) {

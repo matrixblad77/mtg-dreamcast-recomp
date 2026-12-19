@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows v0.9.11-beta
+
+- Combine mouse navigation, the blue cursor and town pointing. Use those defaults when the settings file is missing and preserve existing files.
+- Add mouse targeting to the world map from Yeluk and the Field card Command menu. Fix the opening hand's Info-only Command menu and route the wheel to card commands.
+
 ## Windows v0.9.10-beta
 
 - Put the main mouse and cursor controls first and move town and experimental deck pointing under Advanced pointing.

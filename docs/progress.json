@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · v0.9.10-beta",
+  "subtitle": "Dreamcast recompilation · v0.9.11-beta",
   "updated": "2026-12-18",
   "areas": [
     {
@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Animated cursor and controller handoff verified."
+      "detail": "Mouse controls, map and card menus checked."
     },
     {
       "id": "achievements",
