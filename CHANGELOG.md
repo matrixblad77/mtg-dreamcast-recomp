@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows v0.9.12-beta
+
+- Fix free cursor movement and preserve wheel selection in the opening-hand, Hand and Field Info menus.
+- Add a confirmed settings reset under General. Keep the imported game, saves, trophies, mods and custom button bindings.
+
 ## Windows v0.9.11-beta
 
 - Combine mouse navigation, the blue cursor and town pointing. Use those defaults when the settings file is missing and preserve existing files.

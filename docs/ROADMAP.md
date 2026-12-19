@@ -2,6 +2,8 @@
 
 ## What works today
 
+- [v0.9.12-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta) fixes card Info navigation and adds a confirmed settings reset.
+
 - [v0.9.11-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.11-beta) combines the mouse settings and adds map and card Command cursor coverage.
 
 - [v0.9.10-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta) simplifies mouse settings and gives held controller input priority. New profiles use the animated game cursor by default.
@@ -52,7 +54,7 @@ Optional enhancements to the tutorial videos are being explored separately. The 
 
 1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building, including saving remaps through Controls and restarting the player. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
-3. **Standalone Beta.** Keep the [setup guide](INSTALL-WINDOWS.md) aligned with the current v0.9.11-beta download and verify upgrade paths as reports come in.
+3. **Standalone Beta.** Keep the [setup guide](INSTALL-WINDOWS.md) aligned with the current v0.9.12-beta download and verify upgrade paths as reports come in.
 
 **Mouse cursor visibility.** The Windows pointer can appear alongside the blue game cursor. The gameplay visibility switch passed Windows 10 testing for both settings and Alt+Tab in the published v0.8.1-beta ZIP. Experimental mouse-motion highlighting passed in Magic Heart’s Command menu after resizing and in 16:9 Expanded. Lydar Forest and Camat Island kept their encounter controls. Town pointing shipped as an opt-in setting in v0.9.0-beta after exact-package tests. A second town Command layout remains unverified. A separate Deck Building action-carousel pointer preference passed targeted Windows 10 checks in development. Training hand Command now has direct Info clicks. The free blue cursor prototype covers the title menu, the active memory-card slot, and verified duel and save confirmation menus. Press Start supports the experimental cursor and the opening movies can be skipped. Training Field inspection uses the live battlefield card targets. Training Field pointing and hand scrolling passed in 16:9 Expanded, including Field inspection during Beginning of Combat. Attacker and blocker hover passed in 4:3 Original and 16:9 Expanded on Windows 10. Expanded Field hover reaches the sides. Collect feedback from more physical controllers and target the remaining mouse gaps that testers encounter. Keep wheel navigation for cards in hand and show the Windows pointer where native pointing is still being added.
 

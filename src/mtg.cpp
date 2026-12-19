@@ -110,8 +110,16 @@ bool contains_hit(dream::System& system, std::uint32_t node, int x, int y) {
     return positive != negative;
 }
 
-// The opening hand can offer Info alone. During play the hand offers Play
-// or Spell above Info, and a Field land offers its action above Info.
+bool hit_row(dream::System& system, std::uint32_t node,
+             unsigned left, unsigned top, unsigned width) {
+    auto& ram = system.memory;
+    return valid_hit_node(node) && ram.read16(node + 12) == left &&
+           ram.read16(node + 14) == top && ram.read16(node + 20) == left + width &&
+           ram.read16(node + 22) == top + 32;
+}
+
+// BOOT registers compact Command rows at the selected card's position.
+// The opening hand can expose Info alone, while play and Field add an action.
 std::uint32_t duel_card_commands(dream::System& system) {
     auto& ram = system.memory;
     if (ram.read16(0x8C273E60) != 0x21 || ram.read8(0x8C1A0FD8) != 0)
@@ -121,24 +129,47 @@ std::uint32_t duel_card_commands(dream::System& system) {
         return 0;
     const auto left = ram.read16(first + 12);
     const auto top = ram.read16(first + 14);
-    const auto is_row = [&](std::uint32_t node, unsigned y) {
-        return valid_hit_node(node) && ram.read16(node + 12) == left &&
-               ram.read16(node + 14) == y && ram.read16(node + 20) == left + 84 &&
-               ram.read16(node + 22) == y + 32;
-    };
-    if (!is_row(first, top))
+    if (left > 556 || top > 448 || !hit_row(system, first, left, top, 84))
         return 0;
-
     const auto action = ram.read16(first + 30);
     const auto next = ram.read32(first + 4);
-    const bool hand_layout = left == 278 && top == 210;
-    if (hand_layout && action == 22 && next == 0)
+    if (action == 22 && next == 0)
         return first;
-    const bool hand_action = hand_layout && (action == 23 || action == 25);
-    // The Field popup follows the card's current position.
-    const bool field_action = action == 24 && left <= 556 && top <= 416;
-    if (!(hand_action || field_action) || !is_row(next, top + 32) ||
+    if ((action != 23 && action != 24 && action != 25) || top > 416 ||
+        !hit_row(system, next, left, top + 32, 84) ||
         ram.read16(next + 30) != 22 || ram.read32(next + 4) != 0)
+        return 0;
+    return first;
+}
+
+// The card detail selector is separate from Command. The opening hand can
+// show only Card Text and Flavor Text. Field can show an Info row above both.
+std::uint32_t card_detail_rows(dream::System& system) {
+    auto& ram = system.memory;
+    if (ram.read8(0x8C1A0FD8) != 0 || ram.read8(0x8C1A2CA4) != 1 ||
+        ram.read8(0x8C1A564D) != 1)
+        return 0;
+    const auto mode = ram.read16(0x8C273E60);
+    if (mode != 0x21 && mode != 0x11)
+        return 0;
+    const auto first = first_hit(system);
+    if (!first)
+        return 0;
+    auto row = first;
+    const auto action = ram.read16(row + 30);
+    if (action == 1) {
+        if (!hit_row(system, row, 320, 188, 256))
+            return 0;
+        row = ram.read32(row + 4);
+    } else if (action != 2) {
+        return 0;
+    }
+    const unsigned top = action == 1 ? 236 : 188;
+    if (!hit_row(system, row, 320, top, 256) || ram.read16(row + 30) != 2)
+        return 0;
+    row = ram.read32(row + 4);
+    if (!hit_row(system, row, 320, top + 48, 256) || ram.read16(row + 30) != 3 ||
+        ram.read32(row + 4) != 0)
         return 0;
     return first;
 }
@@ -628,23 +659,29 @@ dream::mouse::ChoiceClick click_native_rows(
     return ChoiceClick::Miss;
 }
 
-void focus_card_commands_for_wheel(dream::System& system) {
+void focus_card_menu_for_wheel(dream::System& system) {
     auto& ram = system.memory;
-    const auto first = duel_card_commands(system);
+    auto first = card_detail_rows(system);
+    if (!first)
+        first = duel_card_commands(system);
     const auto input = ram.read32(0x8C188044);
     if (!first || !valid_hit_node(input))
         return;
     const int x = static_cast<std::int16_t>(ram.read16(input + 20));
     const int y = static_cast<std::int16_t>(ram.read16(input + 22));
-    const auto second = ram.read32(first + 4);
-    if (!contains_hit(system, first, x, y) &&
-        (!valid_hit_node(second) || !contains_hit(system, second, x, y)))
-        move_guest_cursor(system, ram.read16(first + 12) + 42, ram.read16(first + 14) + 16);
+    for (auto node = first; valid_hit_node(node); node = ram.read32(node + 4))
+        if (contains_hit(system, node, x, y))
+            return;
+    // Re-enter the live selection list if the mouse is in empty space.
+    const int center = (ram.read16(first + 12) + ram.read16(first + 20)) / 2;
+    move_guest_cursor(system, center, ram.read16(first + 14) + 16);
 }
 
 dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y) {
     using dream::mouse::ChoiceClick;
     if (dream::mouse::free_blue_cursor && !english_start_overlay(system)) {
+        if (const auto details = card_detail_rows(system))
+            return click_native_rows(system, details, x, y);
         const auto choice = click_inline_choice(system, x, y);
         if (choice != ChoiceClick::Inactive)
             return choice;
@@ -838,8 +875,9 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
     const bool hand_carousel = button_prompts.duel_active && hand_card_targets(system);
     const bool hand = hand_carousel || (button_prompts.duel_active && duel_hand_selector(system));
     const bool card_commands = button_prompts.duel_active && duel_card_commands(system);
+    const bool card_details = card_detail_rows(system);
     const bool demo = button_prompts.duel_active && system.memory.read16(0x8C273E60) == 0x24;
-    dream::mouse::prepare_wheel_direction = card_commands ? focus_card_commands_for_wheel :
+    dream::mouse::prepare_wheel_direction = card_commands || card_details ? focus_card_menu_for_wheel :
         hand_carousel ? focus_duel_hand_for_wheel : nullptr;
     const bool press_start = press_start_screen(system);
     static bool opening_finished = false;
@@ -860,7 +898,7 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
     set_press_start_cursor(system, press_start && dream::mouse::free_blue_cursor);
     enable_native_cursor(system, demo || (title_navigation && vmu_load_notice(system)));
     dream::mouse::guest_pointer_active = dream::mouse::free_blue_cursor &&
-        (demo || inline_choice(system).dialog || (button_prompts.duel_active
+        (demo || card_details || inline_choice(system).dialog || (button_prompts.duel_active
             ? (card_commands || hand_carousel || dream::mouse::wide_guest_pointer_active ||
                (!hand && main_duel_command_rows(system)))
             : (deck_card_grid(system) || (!dream::mouse::opening_movie &&
@@ -869,7 +907,7 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
     const bool vmu_choices_side_by_side = vmu_dialog &&
         system.memory.read16(vmu_dialog + 44) != system.memory.read16(vmu_dialog + 48) &&
         system.memory.read16(vmu_dialog + 46) == system.memory.read16(vmu_dialog + 50);
-    dream::mouse::horizontal_wheel = button_prompts.deck_active || (hand && !card_commands) ||
+    dream::mouse::horizontal_wheel = button_prompts.deck_active || (hand && !card_commands && !card_details) ||
         about_magic_exit_prompt(system) || training_entry_prompt(system) || vmu_choices_side_by_side;
 }
 
