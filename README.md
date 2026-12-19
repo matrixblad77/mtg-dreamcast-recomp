@@ -1,5 +1,7 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
+DONT INSTALL ON AMD UNTILL I FIX. MY GPU DRIVERS CRASHED
+
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
 On my Win11 AMD PC(w/FreeSync) the sound is messed up(slow/cracking) and few other issues so Im working on that now. Could be me or something else Im looking into. Works great on my Win10 PC. 
