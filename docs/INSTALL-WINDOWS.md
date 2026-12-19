@@ -72,7 +72,16 @@ Normal VMU saving is independent of trophy eligibility. Back up the whole profil
 
 ## Reporting problems
 
-Include the release tag, Windows version, GPU, and the step that failed. A short error message or a cropped screenshot is usually enough. Keep game files, saves and generated code private.
+Include the release tag and the steps to reproduce the problem.
+
+Windows beta v0.9.13 and later keep a small text report in the profile's **Support Reports** folder.
+
+- Standalone player: paste `%LOCALAPPDATA%\MTG Dreamcast Recomp\Support Reports` into File Explorer.
+- RecompLauncher: open the installed game folder, then `recompdata\Support Reports`.
+
+For a crash, attach `last-failed-play-report.txt` to a [GitHub issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues). For audio or input problems, attach `last-play-report.txt` from the relevant session. If the game and launcher both closed or had to be stopped, copy `last-play-report.txt` before launching again.
+
+The report contains the release version, launch route, last checkpoint, aggregate frame and audio counters, and exit category when available. The game keeps reports locally until you choose to share them. For a public report, attach the text report and include only the reproduction steps and details you choose to share.
 
 ## Updating an earlier Windows Player Preview
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased Windows changes
+
+- Add small, shareable play and failure reports with predefined fields, including the last game checkpoint and aggregate audio counters. The Windows player no longer creates a Dreamcomp memory dump when it crashes.
+
 ## Windows v0.9.12-beta
 
 - Fix free cursor movement and preserve wheel selection in the opening-hand, Hand and Field Info menus.
