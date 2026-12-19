@@ -2,6 +2,8 @@
 
 ## Unreleased Windows changes
 
+- Stop playback and record a graphics error when Vulkan reports device loss or a failed frame submission. Normal swapchain resize recovery remains available.
+
 - Add small, shareable play and failure reports with predefined fields, including the last game checkpoint and aggregate audio counters. The Windows player no longer creates a Dreamcomp memory dump when it crashes.
 
 ## Windows v0.9.12-beta
