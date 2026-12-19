@@ -103,9 +103,9 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 
 ## Gameplay and settings previews
 
-**Animated game cursor.** See it roam across Yeluk, then click both arrows in Player’s Hand to change the selected card.
+**Animated game cursor.** See it roam around Magic Heart, then click both arrows in Player’s Hand to change the selected card.
 
-<p><img src="assets/screenshots/mouse-navigation.gif" width="560" alt="The blue cursor moves across Yeluk, then clicks the right and left arrows to switch cards in the opening hand"></p>
+<p><img src="assets/screenshots/mouse-navigation.gif" width="560" alt="The blue cursor moves around Magic Heart, then clicks the right and left arrows to switch cards in the opening hand"></p>
 
 [Watch or download the full mouse demo as MP4](https://raw.githubusercontent.com/matrixblad77/mtg-dreamcast-recomp/main/assets/screenshots/mouse-navigation.mp4)
 

@@ -695,7 +695,7 @@ dream::mouse::ChoiceClick click_guest_choice(dream::System& system, int x, int y
         : ChoiceClick::Inactive;
 }
 
-// Yeluk's six-row Command menu uses the original BOOT hit list and cursor.
+// Magic Heart's six-row Command menu uses the original BOOT hit list and cursor.
 // Match the live list, since QUEST reuses its selector and hit list for other menus.
 bool town_command_menu(dream::System& system) {
     auto& ram = system.memory;

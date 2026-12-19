@@ -3,7 +3,7 @@
 ## Windows v0.9.11-beta
 
 - Combine mouse navigation, the blue cursor and town pointing. Use those defaults when the settings file is missing and preserve existing files.
-- Add mouse targeting to the world map from Yeluk and the Field card Command menu. Fix the opening hand's Info-only Command menu and route the wheel to card commands.
+- Add mouse targeting to the world map from Magic Heart and the Field card Command menu. Fix the opening hand's Info-only Command menu and route the wheel to card commands.
 
 ## Windows v0.9.10-beta
 
@@ -24,7 +24,7 @@
 - Group mouse controls and independent targeting options in Mouse & Cursor. Widen settings tab hit areas and wrap the tab row when space is tight.
 - Scroll between card rows and click cards directly in Deck Building → Edit. Route the wheel across side-by-side save choices and protect mouse clicks from a full scroll queue.
 - Click to leave the attract demo or open the title menu after About Magic. Browse the supported hand carousel with the wheel or side arrows. F9 temporarily switches the Windows arrow.
-- Use the blue cursor in Yeluk when Free blue cursor and town targeting are both enabled. Fix the blue-cursor memory-card picker and wheel movement between Yes and No at the Training invitation.
+- Use the blue cursor in Magic Heart when Free blue cursor and town targeting are both enabled. Fix the blue-cursor memory-card picker and wheel movement between Yes and No at the Training invitation.
 - Clear pending mouse actions when the pointer leaves the game or the window loses focus. Keep the optional Windows pointer available in Settings and supported prompts.
 
 ## Windows v0.9.7-beta
@@ -92,7 +92,7 @@
 
 ## Windows v0.9.0-beta
 
-- Prototyped optional mouse-motion highlighting in Yeluk’s Command menu. The option defaults to Off. Verified after a live resize and in 16:9 Expanded on Windows 10. The published ZIP passed default-Off and live Apply checks. Confirmed the Lydar Forest and Camat Island encounter choices stay independent of mouse motion.
+- Prototyped optional mouse-motion highlighting in Magic Heart’s Command menu. The option defaults to Off. Verified after a live resize and in 16:9 Expanded on Windows 10. The published ZIP passed default-Off and live Apply checks. Confirmed the Lydar Forest and Camat Island encounter choices stay independent of mouse motion.
 
 ## Windows v0.8.1-beta
 
