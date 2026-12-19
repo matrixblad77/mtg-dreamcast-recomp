@@ -1,0 +1,63 @@
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -2607,7 +2607,8 @@
+                 return true;
+             if (event.type == SDL_EVENT_MOUSE_MOTION && event.motion.which != SDL_TOUCH_MOUSEID &&
+                 (event.motion.xrel != 0.0f || event.motion.yrel != 0.0f) &&
+-                lp->mouse_navigation.enabled && lp->window.has_input_focus())
++                lp->mouse_navigation.enabled && lp->window.has_input_focus() &&
++                !lp->mouse_navigation.wheel_in_progress())
+                 lp->free_cursor_tracks_mouse = true;
+             if (event.type == SDL_EVENT_MOUSE_WHEEL && event.wheel.which != SDL_TOUCH_MOUSEID)
+                 lp->free_cursor_tracks_mouse = false;  // Let native directional navigation take over.
+@@ -2834,7 +2835,7 @@
+                 // can recenter the guest cursor when they open a new menu.
+                 if (dream::mouse::guest_pointer_active && live->free_cursor_tracks_mouse &&
+                     live->mouse_navigation.enabled && live->mouse_navigation.pointer_motion_ready() &&
+-                    live->window.has_input_focus() && !live->overlay_open() && !live->menu.is_open() &&
++                    !live->mouse_navigation.wheel_in_progress() && live->window.has_input_focus() && !live->overlay_open() && !live->menu.is_open() &&
+                     dream::mouse::highlight_at_pointer) {
+                     int width = 0, height = 0;
+                     auto* window = SDL_GetMouseFocus();
+--- a/engine/runtime/boot/mouse_navigation.h
++++ b/engine/runtime/boot/mouse_navigation.h
+@@ -72,6 +72,8 @@
+     bool has_queued_wheel() const {
+         return std::any_of(pending_.begin(), pending_.end(), [](const Action& action) { return action.wheel; });
+     }
++
++    bool wheel_in_progress() const { return held_wheel_ || has_queued_wheel(); }
+ 
+     void confirm_at_pointer(std::uint16_t button = dream::maple::kA) {
+         // Earlier scroll pulses could move the guest cursor away from the clicked choice.
+@@ -149,6 +151,7 @@
+         wheel_ = 0.0f;
+         wheel_direction_ = 0;
+         held_ = 0;
++        held_wheel_ = false;
+         frames_left_ = 0;
+         back_buttons_ = 0;
+         pointer_confirm_ = false;
+@@ -162,12 +165,14 @@
+         }
+         if (held_ != 0) {
+             held_ = 0;
++            held_wheel_ = false;
+             pointer_confirm_ = false;
+             return 0;
+         }
+         if (pending_.empty())
+             return 0;
+         held_ = pending_.front().button;
++        held_wheel_ = pending_.front().wheel;
+         pending_.pop_front();
+         frames_left_ = 2;  // This frame plus two more for the guest's pad polling.
+         return held_;
+@@ -201,6 +206,7 @@
+     float wheel_ = 0.0f;
+     int wheel_direction_ = 0;
+     std::uint16_t held_ = 0;
++    bool held_wheel_ = false;
+     unsigned frames_left_ = 0;
+     unsigned back_buttons_ = 0;
+ };

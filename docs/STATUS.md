@@ -1,6 +1,12 @@
 # Development status
 
 
+## v0.9.12-beta card menus and settings reset
+
+Windows 10 hands-on testing passed Info selection, free cursor movement and scrolling in the opening hand, Hand and Field. The earlier hands-on checks also passed map movement, return to Magic Heart and the reset confirmation. Scripted checks exercised the card-detail routes with an unchanged disposable VMU and covered cancel, confirm and write failure for the settings reset.
+
+[Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta)
+
 ## v0.9.11-beta mouse follow-up
 
 Windows 10 scripted checks reached the world map after leaving Magic Heart, the opening hand's Info-only menu, the Hand Command menu and the Field Command menu. Live navigation checks covered native pointer positioning, direct hit targets and wheel routing. SDL virtual gamepad checks covered held D-pad and stick input, release, and idle drift. Broader map and campaign layouts remain open.
@@ -101,7 +107,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.11-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.12-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 

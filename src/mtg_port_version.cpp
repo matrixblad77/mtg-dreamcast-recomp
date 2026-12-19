@@ -2,7 +2,7 @@
 
 namespace {
 struct PortVersion {
-    PortVersion() { dreamcomp::set_port_version("0.9.11-beta"); }
+    PortVersion() { dreamcomp::set_port_version("0.9.12-beta"); }
 };
 
 PortVersion version;

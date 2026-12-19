@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.11-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.11-beta/Magic-The-Gathering-Recomp-v0.9.11-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.11-beta) · [Previous beta (v0.9.10-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta)
+[**Download v0.9.12-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.12-beta/Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta) · [Previous beta (v0.9.11-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.11-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -52,6 +52,8 @@ An optional project is exploring higher-resolution versions of all five tutorial
 ## Mouse and controller settings
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original blue cursor and town pointing. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
+
+Use **Esc → General → Restore default settings** to reset game preferences in one step. Confirm and restart. Saves, imports, trophies, mods, and custom button bindings stay in place.
 
 **Show Windows arrow** and **Point at deck actions (experimental)** are separate and start Off. **F9** temporarily toggles the Windows arrow. Controller input takes priority while held. Move the mouse after releasing the controller to switch back. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
 

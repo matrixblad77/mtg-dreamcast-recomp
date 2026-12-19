@@ -1,0 +1,203 @@
+--- a/include/dreamcomp/settings.h
++++ b/include/dreamcomp/settings.h
+@@ -5,7 +5,10 @@
+ #pragma once
+ 
+ #include <filesystem>
++#include <initializer_list>
+ #include <map>
++#include <utility>
++
+ #include <string>
+ 
+ namespace dreamcomp {
+@@ -16,6 +19,10 @@
+     void load(const std::filesystem::path& file);
+     // Writes back atomically (temp file + rename). False if the directory cannot be written.
+     bool save() const;
++
++    // Reset selected preferences and commit them together. A failed write leaves them unchanged.
++    bool restore_defaults(std::initializer_list<const char*> keys,
++                          std::initializer_list<std::pair<const char*, const char*>> overrides);
+ 
+     std::string get(const std::string& key, const std::string& def = {}) const;
+     bool get_bool(const std::string& key, bool def) const;
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -86,6 +86,22 @@
+     return !ec;
+ }
+ 
++bool Settings::restore_defaults(std::initializer_list<const char*> keys,
++                                std::initializer_list<std::pair<const char*, const char*>> overrides) {
++    std::lock_guard<std::recursive_mutex> lock(settings_mutex());
++    auto previous = values_;
++    for (const auto* key : keys)
++        values_.erase(key);
++    for (const auto& [key, value] : overrides)
++        values_[key] = value;
++    if (!save()) {
++        values_.swap(previous);
++        return false;
++    }
++    dirty_ = false;
++    return true;
++}
++
+ std::string Settings::get(const std::string& key, const std::string& def) const {
+     std::lock_guard<std::recursive_mutex> lock(settings_mutex());
+     const auto it = values_.find(key);
+--- a/src/frontend/menu_ui.h
++++ b/src/frontend/menu_ui.h
+@@ -140,6 +140,7 @@
+     void toggle(const std::string& key, int dir);
+     void mod_action(const std::string& kind, const std::string& name);
+     void apply();
++    void restore_defaults();
+     void close_panel();
+     void back();
+     void set_tab(int t);
+@@ -178,9 +179,10 @@
+     std::map<std::string, Desc> descs_;
+     std::string desc_shown_;
+ 
++    enum class ModalAction : unsigned char { Message, Quit, RestoreDefaults };
+     struct Modal {
+         std::string title, text, extra;
+-        bool confirm_quit = false;  // "Quit <game>?" with Quit / Cancel
++        ModalAction action = ModalAction::Message;
+     };
+     bool modal_open_ = false;
+     Modal modal_;
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -400,7 +400,7 @@
+ }
+ 
+ void MenuUi::close_panel() {
+-    if (modal_open_ && modal_.confirm_quit) {
++    if (modal_open_ && modal_.action != ModalAction::Message) {
+         modal_open_ = false;
+         dirty_ = true;
+     }
+@@ -691,6 +691,9 @@
+         s += row_onoff("attract_demo", "Play title-screen demo", draft_.get_bool("attract_demo", false),
+                        "Off by default. Turn On for a demo battle when you leave Press Start idle.",
+                        true);
++        s += row_button("r-restore-defaults", "ask-restore-defaults", "Game settings",
++                        "Restore default settings",
++                        "Reset gameplay, mouse, graphics, audio and trophy preferences.");
+     }
+     s += row_button("r-about", "readme", "About", "Read me", kAboutText);
+     return s;
+@@ -1177,15 +1180,19 @@
+ 
+ std::string MenuUi::page_modal() const {
+     std::string s = std::string("<div id=\"mshade\"></div><div id=\"modal\"") +
+-                    (modal_.confirm_quit ? " class=\"confirm\"" : "") +
++                    (modal_.action != ModalAction::Message ? " class=\"confirm\"" : "") +
+                     "><div class=\"mtitle\">" + esc(modal_.title) + "</div><div class=\"mtext\">" +
+                     esc(modal_.text) + "</div>" +
+                     (modal_.extra.empty() ? std::string()
+                                           : "<div class=\"hashes\">" + modal_.extra + "</div>") +
+                     "<div class=\"mbuttons\">";
+-    if (modal_.confirm_quit)
+-        s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">Quit</div>"
+-             "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";
++    if (modal_.action == ModalAction::Quit)
++        s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">Quit</div>";
++    else if (modal_.action == ModalAction::RestoreDefaults)
++        s += "<div id=\"modal-restore-defaults\" class=\"button warning focusable\" "
++             "act=\"restore-defaults\">Restore defaults</div>";
++    if (modal_.action != ModalAction::Message)
++        s += "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";
+     else
+         s += "<div id=\"modal-ok\" class=\"button focusable\" act=\"modal-ok\">OK</div>";
+     return s + "</div></div>";
+@@ -1377,10 +1384,34 @@
+     dirty_ = true;
+ }
+ 
++void MenuUi::restore_defaults() {
++    // Preserve the selected disc, VMU path, mods and any player bindings.
++    const bool saved = cfg_.settings->restore_defaults(
++        {"rumble", "fps", "frame_timing", "skip_opening_movies", "attract_demo",
++         "button_prompts", "mouse_scroll_percent", "point_at_deck_actions",
++         "scale", "aspect", "widescreen", "fit", "experimental_fsr1", "show_fps",
++         "fullscreen", "window_size", "latency", "hud_layout", "sharp_2d",
++         "volume", "clip", "texture_pack", "dump_textures", "trophy_popups", "trophy_chime"},
++        {{"mouse_navigation", "true"}, {"free_blue_cursor", "true"},
++         {"point_at_town_menu", "true"}, {"show_system_cursor", "false"}});
++    if (saved) {
++        draft_.revert();
++        if (host_.applied)
++            host_.applied();
++    }
++    toast_ = saved ? "Defaults restored. Restart for all changes." : "Could not restore defaults. Settings kept.";
++    toast_until_ = SDL_GetTicks() + 4000;
++    std::printf("launcher: %s\n", toast_.c_str());
++    back();
++}
++
+ void MenuUi::back() {
+     if (modal_open_) {  // OK on a message, Cancel on the quit question
+         modal_open_ = false;
+-        want_focus_ = modal_.confirm_quit && panel_ ? "p-quit" : "l-start";
++        if (modal_.action == ModalAction::RestoreDefaults)
++            want_focus_ = "r-restore-defaults";
++        else
++            want_focus_ = modal_.action == ModalAction::Quit && panel_ ? "p-quit" : "l-start";
+         dirty_ = true;
+         return;
+     }
+@@ -1404,6 +1435,15 @@
+     const auto colon = act.find(':');
+     const std::string kind = act.substr(0, colon);
+     const std::string arg = colon == std::string::npos ? std::string() : act.substr(colon + 1);
++    if (modal_open_) {
++        if (kind == "modal-ok")
++            back();
++        else if (kind == "exit" && modal_.action == ModalAction::Quit && host_.exit_game)
++            host_.exit_game();
++        else if (kind == "restore-defaults" && modal_.action == ModalAction::RestoreDefaults)
++            restore_defaults();
++        return;
++    }
+     if (kind == "start") {
+         if (playable() && host_.start)
+             host_.start();
+@@ -1413,8 +1453,6 @@
+             dirty_ = true;
+             host_.pick_disc();
+         }
+-    } else if (modal_open_ && kind != "exit" && kind != "modal-ok") {
+-        return;  // a dialog is up: only its own buttons act
+     } else if (kind == "panel") {
+         open_panel(arg);
+     } else if (kind == "close") {
+@@ -1422,8 +1460,14 @@
+     } else if (kind == "exit") {
+         if (host_.exit_game)
+             host_.exit_game();
+-    } else if (kind == "modal-ok") {
+-        back();
++    } else if (kind == "ask-restore-defaults") {
++        modal_open_ = true;
++        modal_ = {"Restore default settings?",
++                  "This resets game settings and clears unapplied changes. Saves, imported game data, "
++                  "trophies, mods and custom button bindings are kept. Restart for all changes.",
++                  "", ModalAction::RestoreDefaults};
++        want_focus_ = "modal-cancel";
++        dirty_ = true;
+     } else if (kind == "ask-quit") {
+         modal_open_ = true;
+         modal_ = {"Quit " + title() + "?",
+@@ -1431,7 +1475,7 @@
+                       ? "The game closes. Your memory card is saved as you play; settings you have "
+                         "not applied are not kept."
+                       : "The launcher closes.",
+-                  "", true};
++                  "", ModalAction::Quit};
+         want_focus_ = "modal-cancel";
+         dirty_ = true;
+     } else if (kind == "tab") {
