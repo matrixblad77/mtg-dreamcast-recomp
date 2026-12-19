@@ -1,0 +1,252 @@
+diff --git a/engine/render/include/dream/render/vk/window.h b/engine/render/include/dream/render/vk/window.h
+--- a/engine/render/include/dream/render/vk/window.h
++++ b/engine/render/include/dream/render/vk/window.h
+@@ -89,11 +89,12 @@
+     bool create(const char* title, int width, int height, bool want_validation);
+     void destroy();
+ 
+-    // Acquires the next image. Returns false when the swapchain needs rebuilding (a resize), in
+-    // which case the caller should call recreate_swapchain() and try again.
++    // A failed frame may need a swapchain rebuild. If frame_failure() is set,
++    // the caller must stop rendering instead.
+     bool begin_frame(std::uint32_t& image_index, VkCommandBuffer& cmd);
+     bool end_frame(std::uint32_t image_index);
+     bool recreate_swapchain();
++    VkResult frame_failure() const noexcept { return frame_failure_; }
+ 
+     // True while the user has not closed the window; pumps the event queue and refreshes the
+     // control state below.
+@@ -207,6 +208,7 @@
+     bool create_vulkan_swapchain(std::uint32_t& count);
+     bool create_targets(std::uint32_t count);
+     void destroy_swapchain();
++    bool check_frame(VkResult result, const char* operation);
+ 
+     SDL_Window* window_ = nullptr;
+     Context ctx_;
+@@ -235,6 +237,7 @@
+     std::shared_ptr<EventQueue> queue_;  // events pumped for poll() in threaded mode
+     bool fullscreen_ = false;
+     std::string error_;
++    VkResult frame_failure_ = VK_SUCCESS;
+ 
+     // One binding resolved to the codes SDL actually compares against.
+     struct Resolved {
+diff --git a/engine/render/src/vk/window.cpp b/engine/render/src/vk/window.cpp
+--- a/engine/render/src/vk/window.cpp
++++ b/engine/render/src/vk/window.cpp
+@@ -93,6 +93,7 @@
+ }
+ 
+ bool Window::create(const char* title, int width, int height, bool want_validation) {
++    frame_failure_ = VK_SUCCESS;
+     // Gamepads are optional: a machine with none, or an SDL built without the subsystem, still
+     // gets a window and a keyboard. Failing the whole launch over a missing joystick driver would
+     // be a poor trade.
+@@ -392,7 +393,6 @@
+ void Window::destroy_swapchain() {
+     if (!ctx_.device())
+         return;
+-    vkDeviceWaitIdle(ctx_.device());
+     for (VkFramebuffer f : framebuffers_) vkDestroyFramebuffer(ctx_.device(), f, nullptr);
+     for (VkImageView v : views_) vkDestroyImageView(ctx_.device(), v, nullptr);
+     framebuffers_.clear();
+@@ -412,6 +412,9 @@
+ }
+ 
+ bool Window::recreate_swapchain() {
++    if (!ctx_.device() || frame_failure_ != VK_SUCCESS ||
++        !check_frame(vkDeviceWaitIdle(ctx_.device()), "vkDeviceWaitIdle failed"))
++        return false;
+     destroy_swapchain();
+     return create_swapchain();
+ }
+@@ -818,8 +821,16 @@
+     return pressed_[static_cast<unsigned>(c)];
+ }
+ 
++bool Window::check_frame(VkResult result, const char* operation) {
++    if (result == VK_SUCCESS)
++        return true;
++    frame_failure_ = result;
++    error_ = operation;
++    return false;
++}
++
+ bool Window::begin_frame(std::uint32_t& image_index, VkCommandBuffer& cmd) {
+-    if (!swapchain_ && !(dxgi_ && !images_.empty()))
++    if (frame_failure_ != VK_SUCCESS || (!swapchain_ && !(dxgi_ && !images_.empty())))
+         return false;
+     // A resized window (dreamcomp): some drivers keep presenting the old size without ever
+     // reporting the swapchain out of date, and the picture then lands offset and smeared. Rebuild
+@@ -830,51 +841,49 @@
+         if (w > 0 && h > 0 &&
+             (static_cast<std::uint32_t>(w) != extent_.width ||
+              static_cast<std::uint32_t>(h) != extent_.height)) {
+-            recreate_swapchain();
+-            if (!swapchain_ && !(dxgi_ && !images_.empty()))
++            if (!recreate_swapchain())
+                 return false;
+         }
+     }
++    if (!check_frame(vkWaitForFences(ctx_.device(), 1, &fences_[frame_], VK_TRUE, 2'000'000'000ull),
++                     "vkWaitForFences failed"))
++        return false;
+     if (dxgi_) {
+         // DXGI: one shared image per frame in flight; its fence says Vulkan is done with it, its
+         // keyed mutex (in the submit) that D3D11 is.
+         // (The latency object is checked by present(), never waited on here.)
+-        vkWaitForFences(ctx_.device(), 1, &fences_[frame_], VK_TRUE, UINT64_MAX);
+         image_index = frame_;
+     } else {
+-    vkWaitForFences(ctx_.device(), 1, &fences_[frame_], VK_TRUE, UINT64_MAX);
+-    const VkResult r = vkAcquireNextImageKHR(ctx_.device(), swapchain_, UINT64_MAX,
+-                                             acquired_[frame_], VK_NULL_HANDLE, &image_index);
+-    // SUBOPTIMAL still acquired the image and will signal the semaphore: carry on with this frame
+-    // (vkQueuePresentKHR reports it again and the swapchain is rebuilt then). Returning here left
+-    // the semaphore signalled with nobody waiting, and its next use was a validation error.
+-    if (r == VK_ERROR_OUT_OF_DATE_KHR)
+-        return false;
+-    if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) {
+-        error_ = "vkAcquireNextImageKHR failed";
+-        return false;
+-    }
+-    }
+-    vkResetFences(ctx_.device(), 1, &fences_[frame_]);
++        const VkResult result = vkAcquireNextImageKHR(ctx_.device(), swapchain_, UINT64_MAX,
++                                                      acquired_[frame_], VK_NULL_HANDLE, &image_index);
++        if (result == VK_ERROR_OUT_OF_DATE_KHR)
++            return false;
++        // SUBOPTIMAL still acquires the image and signals its semaphore.
++        if (result != VK_SUBOPTIMAL_KHR && !check_frame(result, "vkAcquireNextImageKHR failed"))
++            return false;
++    }
+     cmd = cmds_[frame_];
+-    vkResetCommandBuffer(cmd, 0);
++    if (!check_frame(vkResetCommandBuffer(cmd, 0), "vkResetCommandBuffer failed"))
++        return false;
+     VkCommandBufferBeginInfo bi{};
+     bi.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+     bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+-    vkBeginCommandBuffer(cmd, &bi);
+-    return true;
++    return check_frame(vkBeginCommandBuffer(cmd, &bi), "vkBeginCommandBuffer failed");
+ }
+ 
+ bool Window::end_frame(std::uint32_t image_index) {
+     VkCommandBuffer cmd = cmds_[frame_];
+-    vkEndCommandBuffer(cmd);
++    if (!check_frame(vkEndCommandBuffer(cmd), "vkEndCommandBuffer failed") ||
++        !check_frame(vkResetFences(ctx_.device(), 1, &fences_[frame_]), "vkResetFences failed"))
++        return false;
+     if (dxgi_) {
+         VkSubmitInfo si{};
+         si.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+         si.pNext = dxgi_->submit_chain(image_index);
+         si.commandBufferCount = 1;
+         si.pCommandBuffers = &cmd;
+-        vkQueueSubmit(ctx_.queue(), 1, &si, fences_[frame_]);
++        if (!check_frame(vkQueueSubmit(ctx_.queue(), 1, &si, fences_[frame_]), "vkQueueSubmit failed"))
++            return false;
+         // In order, at most one frame waiting (Queued) by default; DREAM_DXGI_LATEST=1 for the
+         // mailbox-style mode, for comparison.
+         static const bool latest = [] {
+@@ -899,7 +908,8 @@
+     si.pCommandBuffers = &cmd;
+     si.signalSemaphoreCount = 1;
+     si.pSignalSemaphores = &rendered_[image_index % kMaxSwapchainImages];
+-    vkQueueSubmit(ctx_.queue(), 1, &si, fences_[frame_]);
++    if (!check_frame(vkQueueSubmit(ctx_.queue(), 1, &si, fences_[frame_]), "vkQueueSubmit failed"))
++        return false;
+ 
+     VkPresentInfoKHR pi{};
+     pi.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+@@ -909,6 +919,9 @@
+     pi.pSwapchains = &swapchain_;
+     pi.pImageIndices = &image_index;
+     const VkResult r = vkQueuePresentKHR(ctx_.queue(), &pi);
++    if (r != VK_ERROR_OUT_OF_DATE_KHR && r != VK_SUBOPTIMAL_KHR &&
++        !check_frame(r, "vkQueuePresentKHR failed"))
++        return false;
+     last_presented_ = image_index;
+     frame_ = (frame_ + 1) % kFramesInFlight;
+     return r == VK_SUCCESS;
+diff --git a/engine/runtime/boot/boot_main.cpp b/engine/runtime/boot/boot_main.cpp
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -724,8 +724,7 @@
+         if (!have_frame)
+             return true;  // nothing displayable yet: the window keeps its cleared background
+ 
+-        // The in-between frame goes first, before the real frame's swapchain image is acquired
+-        // (acquiring twice would wait on a fence the first acquire just reset).
++        // Submit the in-between frame before acquiring the real frame's swapchain image.
+         if (speed == 1 && interpolate && interp_ready && from_renderer && !offscreen.readback &&
+             !menu.is_open() && !overlay_up) {
+             interp_ready = false;
+@@ -752,10 +751,13 @@
+                                     interp_off.height(), window.extent());
+                 draw_counter(icmd);
+                 vkCmdEndRenderPass(icmd);
+-                if (!window.end_frame(iimage))
++                if (!window.end_frame(iimage)) {
+                     window.recreate_swapchain();
+-                else
++                    if (window.frame_failure() != VK_SUCCESS)
++                        return false;
++                } else {
+                     ++fps_presented;
++                }
+                 ++interp_presented;
+                 // Half a guest frame (59.94 Hz) before the real one.
+                 if (pace_interpolation) {
+@@ -769,7 +771,7 @@
+         VkCommandBuffer cmd = VK_NULL_HANDLE;
+         if (!window.begin_frame(image, cmd)) {
+             window.recreate_swapchain();
+-            return true;
++            return window.frame_failure() == VK_SUCCESS;
+         }
+         // Direct present (dreamcomp): a rendered frame nothing needs on the host is sampled where it
+         // is, on the GPU. Overlays drawn on the CPU and framebuffer write-back still take the copy.
+@@ -858,10 +860,13 @@
+             overlay_presenter.draw(cmd, window.extent());
+         draw_counter(cmd);
+         vkCmdEndRenderPass(cmd);
+-        if (!window.end_frame(image))
++        if (!window.end_frame(image)) {
+             window.recreate_swapchain();
+-        else
++            if (window.frame_failure() != VK_SUCCESS)
++                return false;
++        } else {
+             ++fps_presented;
++        }
+         last_present = std::chrono::steady_clock::now();
+         ++presented;
+         if (window.pressed(dream::render::vk::Control::ToggleFps)) {
+@@ -3346,6 +3351,24 @@
+     } else
+ #endif
+         run_title();
++#ifdef DREAM_WITH_RENDERER
++    if (live && live->window.frame_failure() != VK_SUCCESS) {
++        const auto failure = live->window.frame_failure();
++        stop = "graphics presentation failed";
++        if (failure == VK_ERROR_DEVICE_LOST) {
++            rc = 5;
++            support_checkpoint("graphics device lost");
++        } else if (failure == VK_TIMEOUT) {
++            rc = 6;
++            support_checkpoint("graphics wait timed out");
++        } else {
++            rc = 7;
++            support_checkpoint("graphics presentation failed");
++        }
++        std::fprintf(stderr, "graphics: %s (%d)\n", live->window.error().c_str(),
++                     static_cast<int>(failure));
++    }
++#endif
+     for (auto* e : dream::host::extensions()) e->on_stop(sys, stop);
+     const double host_s =
+         std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();

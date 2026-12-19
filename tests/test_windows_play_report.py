@@ -69,6 +69,22 @@ ctypes.windll.kernel32.ExitProcess(0xC0000005)
             self.assertEqual(self.run_child(profile, 'print("mtg-support: runtime")'), 0)
             self.assertEqual(blocked.read_bytes(), b"existing user file")
 
+    def test_graphics_failure_survives_a_shutdown_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            profile = Path(temporary)
+            child = """
+print("mtg-support: guest")
+print("mtg-support: graphics device lost")
+print("mtg-support: shutdown")
+raise SystemExit(5)
+"""
+            self.assertEqual(self.run_child(profile, child), 1)
+            failure = profile / "Support Reports" / self.logger.FAILURE
+            report = json.loads(failure.read_text(encoding="ascii"))
+            self.assertEqual(report["checkpoint"], "guest_stopped")
+            self.assertEqual(report["graphics_failure"], "graphics_device_lost")
+            self.assertEqual(report["outcome"], "graphics_device_lost")
+
 
 if __name__ == "__main__":
     unittest.main()
