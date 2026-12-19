@@ -112,7 +112,7 @@ Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** enables
 
 **Show Windows arrow** starts Off. Settings still uses the Windows arrow, and **F9** temporarily toggles it during play. **Point at deck actions (experimental)** starts Off and only affects hover on Edit, Rename and Delete.
 
-In the opening hand, use the wheel or side arrows to change cards. Click Info in Hand and Field card menus, or scroll between their commands. Click a location on the world map after leaving Yeluk. Held controller input takes priority. Move the mouse after releasing the controller to switch back.
+In the opening hand, use the wheel or side arrows to change cards. Click Info in Hand and Field card menus, or scroll between their commands. Click a location on the world map after leaving Magic Heart. Click **Magic Heart** to return to town. Held controller input takes priority. Move the mouse after releasing the controller to switch back.
 
 Under **Settings → General**, turn **Play title-screen demo** On and apply to restore the idle title-screen match. It defaults to Off. **Auto-skip startup** separately controls opening logos and movies.
 

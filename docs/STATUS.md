@@ -3,7 +3,7 @@
 
 ## v0.9.11-beta mouse follow-up
 
-Windows 10 scripted checks reached the world map after leaving Yeluk, the opening hand's Info-only menu, the Hand Command menu and the Field Command menu. Live navigation checks covered native pointer positioning, direct hit targets and wheel routing. SDL virtual gamepad checks covered held D-pad and stick input, release, and idle drift. Broader map and campaign layouts remain open.
+Windows 10 scripted checks reached the world map after leaving Magic Heart, the opening hand's Info-only menu, the Hand Command menu and the Field Command menu. Live navigation checks covered native pointer positioning, direct hit targets and wheel routing. SDL virtual gamepad checks covered held D-pad and stick input, release, and idle drift. Broader map and campaign layouts remain open.
 
 [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.11-beta)
 
@@ -21,7 +21,7 @@ Windows 10 hands-on checks covered mouse-only save loading, Training transitions
 
 ## v0.9.8-beta mouse navigation
 
-The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. Town and deck carousel pointing remain independently configurable. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Yeluk, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
+The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. Town and deck carousel pointing remain independently configurable. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Magic Heart, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
 
 [Windows installation and controls](INSTALL-WINDOWS.md#mouse-options) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta)
 
@@ -225,7 +225,7 @@ The released v0.8.0-beta player registered an assisted Ashuza win on Windows 10.
 
 The development build adds **Controls → Mouse options → Show Windows pointer**. It defaults to Off during gameplay. The blue game cursor still appears, and the Windows pointer returns for the settings overlay and directly clickable save dialogs. Direct blue-cursor movement remains a separate experiment.
 
-**PASS on Windows 10 in the development build.** Alt+Tab restores the Windows pointer on the desktop and reapplies the selected gameplay preference on return. Both Off and On passed with a disposable VMU. The blue game cursor remained visible in Yeluk with either setting. One wheel step after Alt+Tab moved it from Leave Town to Options. The corrected test checks that the focused window belongs to the running game. v0.8.0-beta was the public download at the time of this test.
+**PASS on Windows 10 in the development build.** Alt+Tab restores the Windows pointer on the desktop and reapplies the selected gameplay preference on return. Both Off and On passed with a disposable VMU. The blue game cursor remained visible in Magic Heart with either setting. One wheel step after Alt+Tab moved it from Leave Town to Options. The corrected test checks that the focused window belongs to the running game. v0.8.0-beta was the public download at the time of this test.
 
 ## v0.8.1-beta cursor release
 
@@ -233,22 +233,22 @@ The development build adds **Controls → Mouse options → Show Windows pointer
 
 ## Experimental town mouse pointing
 
-**Experimental — development build.** Turn on **Controls → Mouse options → Point at town menu items** to move the blue cursor by pointing at a row in Yeluk’s Command menu. Mouse navigation must be enabled. The option defaults to Off. Pointing highlights a row without opening it, and the mouse wheel still moves the highlight.
+**Experimental — development build.** Turn on **Controls → Mouse options → Point at town menu items** to move the blue cursor by pointing at a row in Magic Heart’s Command menu. Mouse navigation must be enabled. The option defaults to Off. Pointing highlights a row without opening it, and the mouse wheel still moves the highlight.
 
 **PASS on Windows 10 in the original 4:3 view.** With the option On, pointing moved the highlight from Leave Town to Deck Building and Training. Moving outside the menu left Training highlighted, and the wheel then moved to Mana Stones. With the option Off, pointing left Leave Town selected and the wheel still moved to Options. The switch was also enabled from Mouse options, applied immediately and saved. v0.8.1-beta was the public prerelease at the time of this test.
 
 | Windows 10 check | Result |
 | --- | --- |
-| Yeluk after a live resize to a 901×602 client | **PASS.** Pointing highlighted the intended rows in the fitted 4:3 picture. Pointing away left the highlight in place and the wheel still moved it. |
-| Yeluk in 16:9 Expanded, 960×540 client | **PASS.** The centered town menu kept its original shape and used the same mouse positions as the displayed rows. The wheel still worked. |
+| Magic Heart after a live resize to a 901×602 client | **PASS.** Pointing highlighted the intended rows in the fitted 4:3 picture. Pointing away left the highlight in place and the wheel still moved it. |
+| Magic Heart in 16:9 Expanded, 960×540 client | **PASS.** The centered town menu kept its original shape and used the same mouse positions as the displayed rows. The wheel still worked. |
 | Lydar Forest and Camat Island encounter menus | **PASS for isolation.** Mouse motion left each encounter choice unchanged. In Lydar Forest, keyboard navigation still changed the selection. |
-| A second town Command menu | **NOT TESTED.** The two destinations reached from the campaign map had encounter menus. Pointing remains scoped to Yeluk’s Command layout. |
+| A second town Command menu | **NOT TESTED.** The two destinations reached from the campaign map had encounter menus. Pointing remains scoped to Magic Heart’s Command layout. |
 
 Each run used one game window and a disposable save. The saves retained their checksums. Windows 11 was skipped.
 
 ## v0.9.0-beta exact-package verification
 
-**PASS on Windows 10.** A fresh extraction of the v0.9.0-beta release ZIP built its native player from a copied import. In Yeluk, with the pointing setting at its default Off, mouse motion left the highlight alone and the wheel still moved it. Turning the setting On in Mouse options and choosing Apply saved the preference and enabled pointing immediately. In 16:9 Expanded, pointing highlighted the intended rows, moving away left the selection in place, and the wheel still moved it. The checks used one window and disposable saves with no VMU writes. Windows 11 was skipped. [v0.9.0-beta prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta)
+**PASS on Windows 10.** A fresh extraction of the v0.9.0-beta release ZIP built its native player from a copied import. In Magic Heart, with the pointing setting at its default Off, mouse motion left the highlight alone and the wheel still moved it. Turning the setting On in Mouse options and choosing Apply saved the preference and enabled pointing immediately. In 16:9 Expanded, pointing highlighted the intended rows, moving away left the selection in place, and the wheel still moved it. The checks used one window and disposable saves with no VMU writes. Windows 11 was skipped. [v0.9.0-beta prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta)
 
 ## Experimental Deck Building pointing
 
@@ -304,7 +304,7 @@ On Windows 10, the exact v0.9.3-beta player saved and reloaded an assisted win a
 
 ### Camat Island’s first duel
 
-On Windows 10, v0.9.3-beta saved and reloaded an assisted win against Saji. All ten reward cards and Camat Island’s first blue Mana Stone persisted. New dialogue in Yeluk discussed combining cards. Saji cleared from the island’s choices. Kasheem was already available before the win and reached the opening hand after reload. No new map area was verified.
+On Windows 10, v0.9.3-beta saved and reloaded an assisted win against Saji. All ten reward cards and Camat Island’s first blue Mana Stone persisted. New dialogue discussed combining cards. Saji cleared from the island’s choices. Kasheem was already available before the win and reached the opening hand after reload. No new map area was verified.
 
 ### Kasheem and the Camat Island boss
 
