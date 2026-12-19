@@ -7,7 +7,7 @@ if(WIN32 AND CMAKE_C_COMPILER MATCHES "clang-cl")
   set(CMAKE_RC_COMPILER_INIT llvm-rc)
 endif()
 
-project(magic_the_gathering_recomp VERSION 0.9.12 LANGUAGES C CXX)
+project(magic_the_gathering_recomp VERSION 0.9.13 LANGUAGES C CXX)
 
 # Magic: The Gathering (Dreamcast) as a native PC port, built with dreamcomp.
 # The framework checkout is local and is not vendored into this repository.

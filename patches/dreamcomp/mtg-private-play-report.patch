@@ -1,0 +1,186 @@
+diff --git a/engine/runtime/boot/boot_main.cpp b/engine/runtime/boot/boot_main.cpp
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -1830,10 +1830,20 @@
+ 
+ int main(int argc, char** argv) {
+     install_crash_handler();
+-    if (std::getenv("DREAM_CRASH_TEST")) {  // checks the crash report itself
++#if !defined(_WIN32)
++    if (std::getenv("DREAM_CRASH_TEST")) {  // developer crash test on other platforms
+         volatile int* nowhere = nullptr;
+         *nowhere = 1;
+     }
++#endif
++    const bool support_report = std::getenv("MTG_SUPPORT_REPORT") != nullptr;
++    const auto support_checkpoint = [support_report](const char* checkpoint) {
++        if (support_report) {
++            std::printf("mtg-support: %s\n", checkpoint);
++            std::fflush(stdout);
++        }
++    };
++    support_checkpoint("runtime");
+     // Extensions may rewrite the command line before it is parsed (host_ext.h). The rewritten
+     // strings must outlive every pointer taken into them below, hence the statics.
+     static std::vector<std::string> ext_args;
+@@ -2540,6 +2550,7 @@
+             std::fprintf(stderr, "window: %s\n", live->error.c_str());
+             return 2;
+         }
++        support_checkpoint("window");
+         auto& replacer = live->renderer.textures().replacer();
+         if (!texture_pack.empty()) {
+             std::string err;
+@@ -2987,6 +2998,8 @@
+         else
+             std::fprintf(stderr, "audio: %s\n", sink.error().c_str());
+     }
++    support_checkpoint(want_audio ? (sink.is_open() ? "audio opened" : "audio unavailable")
++                                 : "audio disabled");
+ #else
+     // Asking for sound from a build that cannot make any should say so, but it is not worth
+     // refusing the run over: --window implies audio, and a build without SDL3 should still show a
+@@ -2996,7 +3009,25 @@
+                      "audio: this build has no playback (SDL3 was not found); --wav still records "
+                      "the mixer's output\n");
+     (void)no_audio;
++    support_checkpoint("audio unavailable");
+ #endif
++    // Only aggregate counters are sent to the parent. No device names or raw audio.
++    const auto support_counters = [&] {
++        if (!support_report)
++            return;
++#ifdef DREAM_WITH_AUDIO
++        const auto dropped = sink.dropped;
++        const auto underruns = sink.underruns;
++#else
++        const unsigned long long dropped = 0;
++        const unsigned long long underruns = 0;
++#endif
++        std::printf("mtg-support: counters %llu %llu %llu\n",
++                    static_cast<unsigned long long>(sys.spg.frames()),
++                    static_cast<unsigned long long>(dropped),
++                    static_cast<unsigned long long>(underruns));
++        std::fflush(stdout);
++    };
+     aica.on_sample = [&](std::int16_t l, std::int16_t r) {
+         ++arm_pcs[(aica.arm.next_pc() & dream::aica::Arm7::kAramMask) >> 2];
+ #ifdef DREAM_WITH_AUDIO
+@@ -3088,7 +3119,13 @@
+                          static_cast<unsigned long long>(value), sys.ctx.pc, sys.ctx.pr);
+         };
+     }
++    std::uint64_t next_support_frame = 600;
++    support_checkpoint("guest");
+     tick = sys.sched.add("watchdog", [&](std::uint64_t now, std::uint64_t) {
++        if (support_report && sys.spg.frames() >= next_support_frame) {
++            support_counters();
++            next_support_frame = sys.spg.frames() + 600;
++        }
+         if (hash_file && sys.spg.frames() != hashed_frame) {
+             hashed_frame = sys.spg.frames();
+             std::fprintf(hash_file, "%llu %llu %016llx %llu\n",
+@@ -3374,6 +3411,8 @@
+                     static_cast<double>(sink.ratio));
+     }
+ #endif
++    support_counters();
++    support_checkpoint("shutdown");
+     if (hash_file) {
+         std::fprintf(hash_file, "%llu %llu %016llx %llu\n",
+                      static_cast<unsigned long long>(sys.spg.frames()),
+@@ -3597,11 +3636,8 @@
+     return rc;
+ }
+ 
+-// ---- crash reports (dreamcomp) ------------------------------------------------------------------
+-// A player's crash used to leave an empty log: stdout is buffered and dies with the process. Now
+-// stdout is unbuffered, and an unhandled exception on any thread prints what, where (module and
+-// offset, for the map file) and on which thread, and writes a minidump beside the bindings file
+-// (%APPDATA%/dream-recomp/dream-recomp/crash-<time>.dmp) for a debugger.
++// Windows play reports are maintained by the parent process. The native player
++// does not install a crash filter which captures process memory or module paths.
+ #if defined(_WIN32)
+ #ifndef NOMINMAX
+ #define NOMINMAX
+@@ -3611,76 +3647,11 @@
+ #endif
+ #include <windows.h>
+ 
+-namespace {
+-
+-#pragma pack(push, 4)  // as dbghelp.h declares MINIDUMP_EXCEPTION_INFORMATION
+-struct MiniDumpExceptionInfo {
+-    DWORD ThreadId;
+-    EXCEPTION_POINTERS* ExceptionPointers;
+-    BOOL ClientPointers;
+-};
+-#pragma pack(pop)
+-using MiniDumpWriteDumpFn = BOOL(WINAPI*)(HANDLE, DWORD, HANDLE, int, MiniDumpExceptionInfo*,
+-                                          void*, void*);
+-
+-LONG WINAPI on_crash(EXCEPTION_POINTERS* ep) {
+-    static volatile LONG once = 0;
+-    if (InterlockedExchange(&once, 1) != 0)
+-        return EXCEPTION_CONTINUE_SEARCH;
+-    const EXCEPTION_RECORD* r = ep->ExceptionRecord;
+-    void* addr = r->ExceptionAddress;
+-    char module[MAX_PATH] = "?";
+-    HMODULE mod = nullptr;
+-    std::uintptr_t offset = 0;
+-    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+-                               GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+-                           static_cast<LPCSTR>(addr), &mod)) {
+-        GetModuleFileNameA(mod, module, sizeof module);
+-        offset = reinterpret_cast<std::uintptr_t>(addr) - reinterpret_cast<std::uintptr_t>(mod);
+-    }
+-    std::fprintf(stderr,
+-                 "\ncrash: exception 0x%08lX at %p (%s + 0x%llx) on thread %lu",
+-                 static_cast<unsigned long>(r->ExceptionCode), addr, module,
+-                 static_cast<unsigned long long>(offset),
+-                 static_cast<unsigned long>(GetCurrentThreadId()));
+-    if (r->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && r->NumberParameters >= 2)
+-        std::fprintf(stderr, ", %s of %p", r->ExceptionInformation[0] == 1 ? "write" : "read",
+-                     reinterpret_cast<void*>(r->ExceptionInformation[1]));
+-    std::fprintf(stderr, "\n");
+-    // The dump: where the bindings live, which every port has and the player can find.
+-    std::string dir = dream::render::vk::default_bindings_path();
+-    const auto slash = dir.find_last_of("/\\");
+-    dir = slash == std::string::npos ? std::string() : dir.substr(0, slash + 1);
+-    char name[64];
+-    std::snprintf(name, sizeof name, "crash-%llu.dmp",
+-                  static_cast<unsigned long long>(std::time(nullptr)));
+-    const std::string path = dir + name;
+-    if (HMODULE dbghelp = LoadLibraryA("dbghelp.dll")) {
+-        auto write = reinterpret_cast<MiniDumpWriteDumpFn>(
+-            reinterpret_cast<void*>(GetProcAddress(dbghelp, "MiniDumpWriteDump")));
+-        HANDLE file = CreateFileA(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+-                                  FILE_ATTRIBUTE_NORMAL, nullptr);
+-        if (write && file != INVALID_HANDLE_VALUE) {
+-            MiniDumpExceptionInfo info{GetCurrentThreadId(), ep, FALSE};
+-            // MiniDumpWithIndirectlyReferencedMemory | MiniDumpWithThreadInfo: small, with stacks.
+-            if (write(GetCurrentProcess(), GetCurrentProcessId(), file, 0x40 | 0x1000, &info,
+-                      nullptr, nullptr))
+-                std::fprintf(stderr, "crash: minidump written to %s\n", path.c_str());
+-        }
+-        if (file != INVALID_HANDLE_VALUE)
+-            CloseHandle(file);
+-    }
+-    std::fflush(stderr);
+-    std::fflush(stdout);
+-    return EXCEPTION_EXECUTE_HANDLER;
+-}
+-
+-}  // namespace
+-
+ void install_crash_handler() {
+-    // Unbuffered: what was printed before a crash is in the log after it.
+-    std::setvbuf(stdout, nullptr, _IONBF, 0);
+-    SetUnhandledExceptionFilter(on_crash);
++    // Developer runs retain immediate console output. The supervised player
++    // flushes its typed checkpoints explicitly.
++    if (!std::getenv("MTG_SUPPORT_REPORT"))
++        std::setvbuf(stdout, nullptr, _IONBF, 0);
+ }
+ 
+ __declspec(noinline) void precise_sleep_until(std::chrono::steady_clock::time_point t) {

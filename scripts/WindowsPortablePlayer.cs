@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -238,13 +238,13 @@ internal sealed class PlayerSetup : Form
                 ShowMessage("Build complete. Opening the game launcher…");
             }
             var info = new ProcessStartInfo {
-                FileName = player,
+                FileName = Path.Combine(application, "python", "python.exe"),
                 WorkingDirectory = application,
-                Arguments = "--launcher --config " + Quote(Path.Combine(application, "mtg.toml")) +
-                    " --launcher-disc " + Quote(Disc) + " --vmu " + Quote(Path.Combine(profile, "vmu_a1.bin")),
+                Arguments = "-X utf8 -B -u " + Quote(Path.Combine(application, "scripts", "Prepare-WindowsLauncher.py")) +
+                    " --standalone-play --install " + Quote(Path.Combine(application, ".")) +
+                    " --data " + Quote(Path.Combine(profile, ".")),
                 UseShellExecute = false, CreateNoWindow = true
             };
-            info.EnvironmentVariables["DREAMCOMP_SETTINGS"] = Path.Combine(profile, "settings.ini");
             using (Process.Start(info)) { }
         } catch (Exception error) { ShowMessage(error.Message); }
         finally {
@@ -259,12 +259,13 @@ internal sealed class PlayerSetup : Form
     {
         try {
             var root = AppDomain.CurrentDomain.BaseDirectory;
+            bool reportPlay = args[0] == "--launcher-play";
             var arguments = new List<string> {
                 "-X", "utf8", "-B", "-u", Quote(Path.Combine(root, "scripts", "Prepare-WindowsLauncher.py")),
                 // Add a dot so the quoted Windows base path never ends in a backslash.
                 Quote("--install=" + Path.Combine(root, "."))
             };
-            if (args[0] == "--launcher-play") arguments.Add("--play");
+            if (reportPlay) arguments.Add("--play");
             for (var i = 1; i < args.Length; i++) {
                 if (!args[i].StartsWith("--data=", StringComparison.Ordinal) &&
                     !args[i].StartsWith("--game=", StringComparison.Ordinal)) {
@@ -291,18 +292,24 @@ internal sealed class PlayerSetup : Form
                 // A windowed executable does not automatically forward the
                 // Python process's streams to the caller's launcher pipes.
                 child.OutputDataReceived += delegate(object sender, DataReceivedEventArgs line) {
-                    if (line.Data != null) Console.Out.WriteLine(line.Data);
+                    if (!reportPlay && line.Data != null) Console.Out.WriteLine(line.Data);
                 };
                 child.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs line) {
-                    if (line.Data != null) Console.Error.WriteLine(line.Data);
+                    if (line.Data != null &&
+                        (!reportPlay || line.Data == "Run Easy Setup or Finish the Update before playing this version."))
+                        Console.Error.WriteLine(line.Data);
                 };
                 child.BeginOutputReadLine();
                 child.BeginErrorReadLine();
                 child.WaitForExit();
+                if (reportPlay && child.ExitCode != 0)
+                    Console.Error.WriteLine("Play ended unexpectedly. Check Support Reports in the game profile.");
                 return child.ExitCode;
             }
         } catch (Exception error) {
-            Console.Error.WriteLine(error.Message);
+            Console.Error.WriteLine(args[0] == "--launcher-play"
+                ? "Play could not start. Check setup and try again."
+                : error.Message);
             return 1;
         }
     }

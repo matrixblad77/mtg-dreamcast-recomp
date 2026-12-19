@@ -6,10 +6,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import NamedTemporaryFile
 
 from gdi_import_inventory import inventory
 from PortableGuiImport import descriptor_tracks
+from WindowsPlayReport import run_player
 
 
 def cached_player(installation, data):
@@ -82,20 +84,32 @@ def prepare(installation, data, game):
     print("progress 1 Windows player ready", flush=True)
 
 
-def play(installation, data):
-    player = cached_player(installation, data)
+def play(installation, data, *, standalone=False):
     package = data / "Imported Game/game.mtgdisc"
-    receipt = data / "launcher-ready.txt"
-    if (not receipt.is_file() or receipt.read_text(encoding="ascii").strip() != player.parent.name
-            or not package.is_file() or not package.with_suffix(".mtgdisc.inventory.json").is_file()
-            or not complete_player(player)):
-        raise ValueError("Run Easy Setup or Finish the Update before playing this version.")
+    if standalone:
+        player = (cached_player(installation, data) if (installation / "Native Kit/recipe.json").is_file()
+                  else installation / "magic-the-gathering-recomp.exe")
+        mode = ["--launcher", "--launcher-disc", package]
+    else:
+        player = cached_player(installation, data)
+        receipt = data / "launcher-ready.txt"
+        if (not receipt.is_file() or receipt.read_text(encoding="ascii").strip() != player.parent.name
+                or not package.is_file() or not package.with_suffix(".mtgdisc.inventory.json").is_file()
+                or not complete_player(player)):
+            print("Run Easy Setup or Finish the Update before playing this version.", file=sys.stderr)
+            return 1
+        mode = ["--no-launcher", "--window", "--disc", package]
 
     env = os.environ.copy()
     env["DREAMCOMP_SETTINGS"] = str(data / "settings.ini")
-    env["DREAMCOMP_BINDINGS_FILE"] = str(data / "bindings.ini")
-    subprocess.run([player, "--no-launcher", "--window", "--config", installation / "mtg.toml",
-                    "--disc", package, "--vmu", data / "vmu_a1.bin"], cwd=data, env=env, check=True)
+    if not standalone:
+        env["DREAMCOMP_BINDINGS_FILE"] = str(data / "bindings.ini")
+    status = run_player([player, *mode, "--config", installation / "mtg.toml",
+                         "--vmu", data / "vmu_a1.bin"],
+                        installation if standalone else data, data, env, standalone=standalone)
+    if status:
+        print("Play ended unexpectedly. Check Support Reports in the game profile.", file=sys.stderr)
+    return status
 
 
 def main():
@@ -103,21 +117,25 @@ def main():
     parser.add_argument("--install", type=Path, required=True, help="extracted Windows player package")
     parser.add_argument("--data", type=Path, required=True, help="persistent player profile directory")
     parser.add_argument("--game", type=Path, help="English v1.2 GDI descriptor for a first import")
-    parser.add_argument("--play", action="store_true", help="launch the prepared player")
+    launch = parser.add_mutually_exclusive_group()
+    launch.add_argument("--play", action="store_true", help="launch the prepared player")
+    launch.add_argument("--standalone-play", action="store_true", help="open the standalone game launcher")
     args = parser.parse_args()
     try:
         installation, data = args.install.resolve(), args.data.resolve()
         if installation == data or data in installation.parents:
             raise ValueError("Use a separate player profile directory.")
-        if args.play:
+        if args.play or args.standalone_play:
             if args.game is not None:
-                parser.error("--play uses the prepared copy and does not take --game")
-            play(installation, data)
+                parser.error("Play uses the prepared copy and does not take --game.")
+            return play(installation, data, standalone=args.standalone_play)
         else:
             prepare(installation, data, args.game)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        if args.play or args.standalone_play:
+            parser.exit(1, "Play could not open this profile. Check setup and try again.\n")
         parser.exit(1, f"Windows preparation failed: {error}\n")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
