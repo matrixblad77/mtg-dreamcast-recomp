@@ -1,6 +1,6 @@
 # Get the source on Windows
 
-For ordinary play, follow the [Windows beta setup guide](INSTALL-WINDOWS.md). For the exact source and rebuild instructions matching the Windows beta, use the **Corresponding Source** ZIP on that [release page](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta). Use a checkout or a source ZIP from the repository to inspect ongoing development.
+For ordinary play, follow the [Windows beta setup guide](INSTALL-WINDOWS.md). For the exact source and rebuild instructions matching the Windows beta, use the **Corresponding Source** ZIP on that [release page](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta). Use a checkout or a source ZIP from the repository to inspect ongoing development.
 
 ## Git for Windows
 
@@ -23,7 +23,7 @@ git pull --ff-only
 If a pull stops because you have edits, check `git status`. Commit your work on a separate branch or copy it elsewhere before updating. To inspect a release without changing your existing checkout, use a separate folder:
 
 ```text
-git clone --branch v0.9.12-beta https://github.com/matrixblad77/mtg-dreamcast-recomp.git mtg-v0.9.12-beta-source
+git clone --branch v0.9.13-beta https://github.com/matrixblad77/mtg-dreamcast-recomp.git mtg-v0.9.13-beta-source
 ```
 
 A checkout at a tag stays at that version. Use `main` in your usual checkout for subsequent updates.

@@ -1,6 +1,7 @@
 """Regression checks for the shareable Windows play report."""
 
 import importlib.util
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -40,8 +41,17 @@ print("mtg-support: counters 900 12 34 private-tail", file=sys.stderr)
 print("X" * 1024 + "mtg-support: counters 900 12 34", file=sys.stderr)
 ctypes.windll.kernel32.ExitProcess(0xC0000005)
 """
+            before = datetime.now(timezone.utc).replace(microsecond=0)
             self.assertEqual(self.run_child(profile, child), 1)
             failure = reports / self.logger.FAILURE
+            self.assertEqual(failure.name, "last-failed-play-report.log")
+            self.assertEqual(self.logger.LATEST, "last-play-report.log")
+            saved_failure = failure.read_bytes()
+            report = json.loads(saved_failure)
+            started = datetime.fromisoformat(report.pop("started_utc"))
+            self.assertEqual(started.utcoffset(), timedelta(0))
+            self.assertLessEqual(before, started)
+            self.assertLessEqual(started, datetime.now(timezone.utc))
             expected = {
                 "format": 1,
                 "launch": "recomplauncher",
@@ -53,13 +63,13 @@ ctypes.windll.kernel32.ExitProcess(0xC0000005)
                 "audio_samples_dropped": 512,
                 "audio_underruns": 2,
             }
-            self.assertEqual(json.loads(failure.read_text(encoding="ascii")), expected)
-            self.assertEqual((reports / self.logger.LATEST).read_bytes(), failure.read_bytes())
+            self.assertEqual(report, expected)
+            self.assertEqual((reports / self.logger.LATEST).read_bytes(), saved_failure)
             self.assertLess(failure.stat().st_size, 1024)
             self.assertEqual(self.run_child(profile, 'print("mtg-support: shutdown")'), 0)
             recent = json.loads((reports / self.logger.LATEST).read_text(encoding="ascii"))
             self.assertEqual(recent["outcome"], "closed")
-            self.assertEqual(json.loads(failure.read_text(encoding="ascii")), expected)
+            self.assertEqual(failure.read_bytes(), saved_failure)
 
     def test_unavailable_report_folder_allows_play(self):
         with tempfile.TemporaryDirectory() as temporary:

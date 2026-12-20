@@ -1,14 +1,15 @@
 """Write a bounded, shareable report from typed Windows player events."""
 
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import json
 import msvcrt
 import re
 import subprocess
 
 
-LATEST = "last-play-report.txt"
-FAILURE = "last-failed-play-report.txt"
+LATEST = "last-play-report.log"
+FAILURE = "last-failed-play-report.log"
 VERSION = re.compile(rb"mtg-support: version ([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}-beta)")
 COUNTERS = re.compile(rb"mtg-support: counters ([0-9]{1,15}) ([0-9]{1,15}) ([0-9]{1,15})")
 CHECKPOINTS = {
@@ -94,6 +95,7 @@ def apply_event(line, report):
 def run_player(command, cwd, profile, environment, *, standalone=False):
     report = {
         "format": 1,
+        "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "launch": "standalone" if standalone else "recomplauncher",
         "checkpoint": "launch_requested",
         "outcome": "running_or_interrupted",
