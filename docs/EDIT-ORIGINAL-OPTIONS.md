@@ -42,7 +42,7 @@ Launch in Windowed mode with `--dump-textures <local-folder>` and visit the orig
 
 ### Submenu caption rectangles
 
-In the 256×256 PNG, find these rectangles by their top-left pixel and size. Change the lettering inside each rectangle and keep the original button background, transparency and pixels outside the Options rectangles. Other town menus share this image.
+In the 256×256 PNG, find these rectangles by their top-left pixel and size. Change the lettering inside each rectangle and keep the original button background, transparency and pixels outside the Options rectangles. Other town menus share this image, including the heading rectangle used by the town Command screen.
 
 | Caption | Top-left pixel (x, y) | Size in pixels |
 | --- | --- | --- |

@@ -172,6 +172,6 @@ The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The 
 
 ## For modders
 
-Use the editable text files to correct English wording or write a text-only translation for the supported screens and scenes. English is the default. Start with the [PC menu guide](docs/EDIT-PC-MENU-TEXT.md), the [Training dialogue guide](docs/EDIT-TRAINING-DIALOGUE.md), or the [original Options guide](docs/EDIT-ORIGINAL-OPTIONS.md). Use the [startup and town guide](docs/EDIT-STARTUP-TOWN-MENUS.md) for captions drawn from images.
+Use the editable text files to correct English wording or write a text-only translation for the supported screens and scenes. English is the default. Start with the [PC menu guide](docs/EDIT-PC-MENU-TEXT.md), the [Training dialogue guide](docs/EDIT-TRAINING-DIALOGUE.md), or the [original Options guide](docs/EDIT-ORIGINAL-OPTIONS.md). For captions drawn from images, see [startup and town](docs/EDIT-STARTUP-TOWN-MENUS.md) and the [memory-card picker](docs/EDIT-MEMORY-CARD-PICKER.md). [Gameplay text mapping progress](docs/GAMEPLAY-TEXT-MAP.md)
 
 You can [fork the project on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/fork) to adapt the tools, add support for more text or propose improvements. A fork includes the project source and examples. Generate your editable game tables from your own English v1.2 import and keep game files, extracted text, textures and captures local.

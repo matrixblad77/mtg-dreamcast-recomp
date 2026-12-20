@@ -16,4 +16,4 @@ The title tiles correspond to New Game, Continue and About Magic. The six town t
 
 Save the copies in a single local folder. Keep the filename suffix after the final underscore. Launch the game with `--texture-pack <local-folder>`, or use the `textures` folder next to the profile's `settings.ini`. Disable the pack to return to the original captions. Keep the extracted textures and gameplay captures local. [Dreamcomp texture pack guide](https://github.com/danielgomesvieira2000/dreamcomp/blob/2f7b7c333e1600ba70c506b86ae1789edf8d5447/docs/TEXTURE-PACKS.md)
 
-The memory-card picker, Command heading and alternate town layouts are separate.
+The town Command heading uses the same rectangle as the [Options submenu heading](EDIT-ORIGINAL-OPTIONS.md) at x = 128, y = 168, width = 88 and height = 24. A replacement here can appear on both menus. The [memory-card picker](EDIT-MEMORY-CARD-PICKER.md) uses separate PNGs. Alternate town layouts still need their own checks.
