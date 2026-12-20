@@ -73,6 +73,16 @@ MISSION_FIELDS = {
     "vestas.briefing.3": Field(0x12929, 11),
     "vestas.briefing.4": Field(0x1293A, 28),
 }
+HARKOON_FIELDS = {
+    "mission.first_opponent": Field(0x139EE, 6),
+    "mission.second_opponent": Field(0x139F9, 6),
+    "mission.retreat": Field(0x13A04, 12),
+    "mission.confirm_selected": Field(0x13A16, 18),
+}
+MISSION_TABLES = {
+    "vestas": (MISSION_FILENAME, MISSION_FIELDS),
+    "harkoon": ("mission-harkoon.tsv", HARKOON_FIELDS),
+}
 
 
 def validate(text, field, options=False):
@@ -112,15 +122,15 @@ def read_quest(disc, tools):
     return quest
 
 
-def table_for(options=False, mission=False):
+def table_for(options=False, mission=None):
     if mission:
-        return MISSION_FILENAME, MISSION_FIELDS
+        return MISSION_TABLES[mission]
     if options:
         return OPTIONS_FILENAME, OPTIONS_FIELDS
     return BULK_FILENAME, FIELDS
 
 
-def read_bulk(profile, options=False, mission=False):
+def read_bulk(profile, options=False, mission=None):
     filename, fields = table_for(options, mission)
     rows = read_text(profile / filename, 4096 if options else BULK_MAX_BYTES).splitlines()
     if not rows or rows[0] != BULK_HEADER:
@@ -144,11 +154,11 @@ def read_bulk(profile, options=False, mission=False):
     return edits
 
 
-def read_profile(profile, bulk, options=False, mission=False):
+def read_profile(profile, bulk, options=False, mission=None):
     if options or mission:
         edits = read_bulk(profile, options=True) if options else {}
         if mission:
-            edits.update(read_bulk(profile, mission=True))
+            edits.update(read_bulk(profile, mission=mission))
         if bulk:
             edits.update(read_bulk(profile))
         return edits
@@ -169,7 +179,7 @@ def read_profile(profile, bulk, options=False, mission=False):
     return edits
 
 
-def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=False):
+def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=None):
     quest = read_quest(disc, tools)
     modules = profile / "mods" / "training-dialogue" / "MODULE"
     modules.mkdir(parents=True, exist_ok=True)
@@ -180,7 +190,7 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=Fa
     try:
         patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(quest)
         baseline = patched.copy()
-        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values(), *MISSION_FIELDS.values())
+        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values(), *MISSION_FIELDS.values(), *HARKOON_FIELDS.values())
         if len(baseline) != len(quest):
             raise ValueError("The existing replacement has a different size. Move it before rebuilding.")
         for field in fields:
@@ -206,7 +216,7 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=Fa
     return target
 
 
-def export_profile(profile, disc, tools, bulk, line, options=False, mission=False):
+def export_profile(profile, disc, tools, bulk, line, options=False, mission=None):
     quest = read_quest(disc, tools)
     if bulk or options or mission:
         filename, fields = table_for(options, mission)
@@ -241,16 +251,19 @@ def main():
             mode.add_argument("--line", choices=SINGLE_FIELDS, default="invitation")
             mode.add_argument("--bulk", action="store_true", help="export all seven dialogue lines as TSV")
             mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
-            mode.add_argument("--mission", action="store_true", help="export the Fort Vestas approach as TSV")
+            mode.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
+                              help="export a mission table (default: vestas)")
         else:
             command.add_argument("--bulk", action="store_true", help="build from the TSV instead of the single-line files")
             command.add_argument("--options", action="store_true", help="include the original Options TSV")
-            command.add_argument("--mission", action="store_true", help="include the Fort Vestas approach TSV")
+            command.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
+                                 help="include a mission table (default: vestas)")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
     check.add_argument("--options", action="store_true", help="validate the original Options TSV")
-    check.add_argument("--mission", action="store_true", help="validate the Fort Vestas approach TSV")
+    check.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
+                       help="validate a mission table (default: vestas)")
     args = parser.parse_args()
     try:
         if args.command == "export":

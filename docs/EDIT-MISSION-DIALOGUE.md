@@ -1,6 +1,6 @@
-# Edit Fort Vestas approach dialogue
+# Edit pre-match dialogue and choices
 
-The English v1.2 text tool exports the area-entry confirmation and the four segments of the opening Fort Vestas approach briefing into one Notepad-editable table. The area-entry question is shared with other locations. The briefing fields belong to the Fort Vestas route.
+The English v1.2 text tool has two Notepad-editable tables. Fort Vestas exports the shared area-entry question and four approach briefing segments. Harkoon exports four fields for the opponent choice menu, Retreat, and the confirmation after choosing an opponent. Opponent names continue to come from the game.
 
 ## Export, edit and load
 
@@ -18,6 +18,22 @@ Edit the last column and save as UTF-8. Keep the row IDs, tab separators and byt
 
 Enable that mod and restart. Use a save that can reach the Fort Vestas approach. The area-entry question appears before entering, and the edited briefing appears after confirming entry. Stop there to check the wording without starting a match. Keep the export, edited module, imports and captures local.
 
-The Windows 10 pass confirmed the edited entry question and one displayed briefing segment. All five TSV rows passed the field-boundary and control-code checks. Other mission routes and the remaining briefing segments still need individual scene checks.
+The Windows 10 pass confirmed the edited entry question and one displayed briefing segment. All five TSV rows passed the field-boundary and control-code checks. The remaining Fort Vestas briefing segments and other mission routes still need individual scene checks.
+
+## Harkoon opponent menu
+
+Use the same paths with the Harkoon selector.
+
+```powershell
+python $tool export $profile --imported-disc $disc --dcdisc $reader --mission harkoon
+notepad (Join-Path $profile 'mission-harkoon.tsv')
+python $tool check $profile --mission harkoon
+python $tool build $profile --imported-disc $disc --dcdisc $reader --mission harkoon
+```
+
+On the approach where the game offers Harkoon and Vestas, select Harkoon and stop at confirmation. The edited choice prefixes are short because their original fields are six bytes wide. The editor preserves the opponent-name placeholder, and the existing choice actions remain available. Building this table preserves previously generated Vestas, Training and Options edits in the same local mod.
+
+Windows 10 captures verified edits to both opponent choices, Retreat, and Harkoon's confirmation before the match.
 
 [Gameplay and mission text map](GAMEPLAY-TEXT-MAP.md)
+

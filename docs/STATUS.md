@@ -14,6 +14,8 @@ One further Windows 10 run verified the existing-save picker captions, load conf
 
 One Windows 10 Fort Vestas approach run displayed edits from the new five-row mission table before and after confirming entry. The run ended during the briefing, with no match, save writes or changes to the local import. [Edit mission dialogue](EDIT-MISSION-DIALOGUE.md)
 
+The Harkoon pre-match table has four fields. Windows 10 captured the edited menu choices and the separate confirmation after selecting Harkoon. The run stopped at confirmation and preserved the save and import. [Pre-match text guide](EDIT-MISSION-DIALOGUE.md)
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
