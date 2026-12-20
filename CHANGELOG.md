@@ -1,5 +1,11 @@
 # Changelog
 
+## Windows v0.9.13-beta
+
+- Stop playback and record a graphics error when Vulkan reports device loss or a failed frame submission. Normal swapchain resize recovery remains available.
+
+- Add small, shareable `.log` files that include the session start in UTC, the last game checkpoint and aggregate audio counters. The Windows player no longer creates a Dreamcomp memory dump when it crashes.
+
 ## Windows v0.9.12-beta
 
 - Fix free cursor movement and preserve wheel selection in the opening-hand, Hand and Field Info menus.
