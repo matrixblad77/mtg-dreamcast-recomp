@@ -24,9 +24,9 @@
 +    return text;
 +}
 +
-+std::string sound_text(const Settings& text, const char* key, const std::string& fallback,
++std::string frontend_caption(const Settings& text, const std::string& key, const std::string& fallback,
 +                       std::size_t max_bytes = 96) {
-+    auto value = text.get(std::string("sound.") + key);
++    auto value = text.get(key);
 +    if (value.empty() || value.size() > max_bytes)
 +        return fallback;
 +    for (Rml::StringIteratorU8 it(value); it; ++it) {
@@ -38,39 +38,164 @@
  }
  
  std::string id_safe(const std::string& s) {
-@@ -545,7 +571,7 @@
+@@ -282,6 +308,7 @@
+ MenuUi::MenuUi(const UiConfig& cfg, Mode mode, UiHost host)
+     : cfg_(cfg), mode_(mode), host_(std::move(host)), draft_(*cfg.settings) {
+     config_dir_ = cfg.settings->file().parent_path();
++    frontend_text_ = load_frontend_text(config_dir_, cfg.port);
+     if (!cfg.config.empty()) {
+         std::string err;
+         game_ok_ = dream::translator::load_game_config(cfg.config, game_, err);
+@@ -477,10 +504,25 @@
+ 
+ // ---- rows -------------------------------------------------------------------------------------------
+ 
++std::string MenuUi::caption(const std::string& key, const std::string& fallback,
++                            std::size_t max_bytes) const {
++    return frontend_caption(frontend_text_, key, fallback, max_bytes);
++}
++
++std::string MenuUi::row_caption(const std::string& key, const std::string& field,
++                                const std::string& fallback) const {
++    return caption(std::string(kTabs[tab_][0]) + "." + key + "." + field, fallback);
++}
++
++std::string MenuUi::row_help(const std::string& key, const std::string& fallback) const {
++    const auto custom = caption(std::string(kTabs[tab_][0]) + "." + key + ".help", "", 600);
++    return custom.empty() ? fallback : esc(custom);
++}
++
+ std::string MenuUi::name_html(const std::string& key, const std::string& name, bool live) const {
+     std::string s = esc(name);
+     if (mode_ == Mode::InGame && !live)
+-        s += "<span class=\"badge\">Next start</span>";
++        s += "<span class=\"badge\">" + esc(caption("panel.next_start", "Next start")) + "</span>";
+     (void)key;
+     return s;
+ }
+@@ -488,11 +530,12 @@
+ std::string MenuUi::row_cycle(const std::string& key, const std::string& name,
+                               const std::string& value, const std::string& help, bool live) {
+     const std::string id = "r-" + key;
+-    descs_[id] = {name, help, live};
++    const auto label = row_caption(key, "label", name);
++    descs_[id] = {label, row_help(key, help), live};
+     return "<div id=\"" + id + "\" class=\"prow focusable" + (draft_.pending(key) ? " pending" : "") +
+-           "\" act=\"cycle:" + key + "\"><div class=\"plabel\">" + name_html(key, name, live) +
++           "\" act=\"cycle:" + key + "\"><div class=\"plabel\">" + name_html(key, label, live) +
+            "</div><div class=\"pvalue\"><span class=\"chev\" act=\"prev:" + key +
+-           "\">\xE2\x80\xB9</span><span class=\"val\">" + esc(value) +
++           "\">\xE2\x80\xB9</span><span class=\"val\">" + esc(row_caption(key, "value." + id_safe(value), value)) +
+            "</span><span class=\"chev\" act=\"next:" + key +
+            "\">\xE2\x80\xBA</span></div><span class=\"pend\"></span></div>";
+ }
+@@ -500,10 +543,11 @@
+ std::string MenuUi::row_toggle(const std::string& key, const std::string& name, bool on,
+                                const std::string& help, bool live) {
+     const std::string id = "r-" + key;
+-    descs_[id] = {name, help, live};
++    const auto label = row_caption(key, "label", name);
++    descs_[id] = {label, row_help(key, help), live};
+     return "<div id=\"" + id + "\" class=\"prow focusable" + (draft_.pending(key) ? " pending" : "") +
+-           "\" act=\"toggle:" + key + "\"><div class=\"plabel\">" + name_html(key, name, live) +
+-           "</div><div class=\"pvalue\"><span class=\"switch-label\">" + (on ? "On" : "Off") +
++           "\" act=\"toggle:" + key + "\"><div class=\"plabel\">" + name_html(key, label, live) +
++           "</div><div class=\"pvalue\"><span class=\"switch-label\">" + esc(row_caption(key, on ? "option.true" : "option.false", on ? "On" : "Off")) +
+            "</span><span class=\"switch" + (on ? " on" : "") +
+            "\"><span class=\"knob\"></span></span></div><span class=\"pend\"></span></div>";
+ }
+@@ -513,10 +557,11 @@
+                               const std::string& help, bool live,
+                               const std::vector<bool>& enabled) {
+     const std::string id = "r-" + key;
+-    descs_[id] = {name, help, live};
++    const auto label = row_caption(key, "label", name);
++    descs_[id] = {label, row_help(key, help), live};
+     std::string r = "<div id=\"" + id + "\" class=\"orow" +
+                     (draft_.pending(key) ? " pending" : "") + "\"><div class=\"oname\">" +
+-                    name_html(key, name, live) + "<span class=\"pend\"></span></div><div "
++                    name_html(key, label, live) + "<span class=\"pend\"></span></div><div "
+                     "class=\"oopts\">";
+     for (std::size_t i = 0; i < choices.size(); ++i) {
+         const bool on = i >= enabled.size() || enabled[i];
+@@ -524,7 +569,7 @@
+         r += "<div id=\"o-" + key + "-" + id_safe(choices[i].value) + "\" class=\"opt" +
+              (sel ? " sel" : "") + (on ? " focusable" : " off") + "\" act=\"" +
+              (on ? "set:" + key + "=" + choices[i].value : std::string()) + "\">" +
+-             esc(choices[i].label) + "</div>";
++             esc(row_caption(key, "option." + id_safe(choices[i].value), choices[i].label)) + "</div>";
+     }
+     return r + "</div></div>";
+ }
+@@ -545,27 +590,30 @@
  }
  
  std::string MenuUi::row_slider(const std::string& key, const std::string& name, int percent,
 -                               const std::string& help, bool live) {
 +                               const std::string& help, bool live, const std::string& zero_label) {
      const std::string id = "r-" + key;
-     descs_[id] = {name, help, live};
+-    descs_[id] = {name, help, live};
++    const auto label = row_caption(key, "label", name);
++    descs_[id] = {label, row_help(key, help), live};
      return "<div id=\"" + id + "\" class=\"prow focusable" + (draft_.pending(key) ? " pending" : "") +
-@@ -553,7 +579,7 @@
+-           "\" act=\"slider:" + key + "\"><div class=\"plabel\">" + name_html(key, name, live) +
++           "\" act=\"slider:" + key + "\"><div class=\"plabel\">" + name_html(key, label, live) +
             "</div><div class=\"pvalue\"><div class=\"slider\" id=\"" + key +
             "-slider\"><div class=\"track\"><div class=\"fill\" style=\"width: " +
             std::to_string(percent) + "%;\"></div></div></div><span class=\"slider-val\">" +
 -           (percent == 0 ? std::string("Off") : std::to_string(percent) + " %") +
-+           (percent == 0 ? esc(zero_label) : std::to_string(percent) + " %") +
++           (percent == 0 ? esc(row_caption(key, "zero", zero_label)) : std::to_string(percent) + " %") +
             "</span></div><span class=\"pend\"></span></div>";
  }
  
-@@ -944,15 +970,23 @@
+ std::string MenuUi::row_button(const std::string& id, const std::string& act,
+                                const std::string& name, const std::string& button,
+                                const std::string& help, bool enabled) {
+-    descs_[id] = {name, help, true};
++    const auto key = id.starts_with("r-") ? id.substr(2) : id;
++    const auto label = row_caption(key, "label", name);
++    descs_[id] = {label, row_help(key, help), true};
+     std::string r = "<div id=\"" + id + "\" class=\"prow" + (enabled ? " focusable" : " dim") +
+                     "\" act=\"" + (enabled ? act : std::string()) + "\"><div class=\"plabel\">" +
+-                    esc(name) + "</div>";
++                    esc(label) + "</div>";
+     if (!button.empty())
+-        r += "<div class=\"pvalue\"><span class=\"inline-button\">" + esc(button) + "</span></div>";
++        r += "<div class=\"pvalue\"><span class=\"inline-button\">" + esc(row_caption(key, "button", button)) + "</span></div>";
+     r += "<span class=\"pend\"></span></div>";
+     return r;
+ }
+@@ -604,11 +652,11 @@
+          esc(sub) + "</div><div id=\"lmenu\">";
+     const bool ready = playable();
+     s += std::string("<div id=\"l-start\" class=\"litem focusable\" act=\"") +
+-         (ready ? "start" : "load") + "\">" + (ready ? "Start Game" : "Load Game") + "</div>";
+-    s += "<div id=\"l-controls\" class=\"litem focusable\" act=\"panel:controls\">Controls</div>";
+-    s += "<div id=\"l-settings\" class=\"litem focusable\" act=\"panel:general\">Settings</div>";
+-    s += "<div id=\"l-mods\" class=\"litem focusable\" act=\"panel:mods\">Mods</div>";
+-    s += "<div id=\"l-quit\" class=\"litem focusable\" act=\"exit\">Quit</div></div>";
++         (ready ? "start" : "load") + "\">" + esc(ready ? caption("launcher.start", "Start Game") : caption("launcher.load", "Load Game")) + "</div>";
++    s += "<div id=\"l-controls\" class=\"litem focusable\" act=\"panel:controls\">" + esc(caption("launcher.controls", "Controls")) + "</div>";
++    s += "<div id=\"l-settings\" class=\"litem focusable\" act=\"panel:general\">" + esc(caption("launcher.settings", "Settings")) + "</div>";
++    s += "<div id=\"l-mods\" class=\"litem focusable\" act=\"panel:mods\">" + esc(caption("launcher.mods", "Mods")) + "</div>";
++    s += "<div id=\"l-quit\" class=\"litem focusable\" act=\"exit\">" + esc(caption("launcher.quit", "Quit")) + "</div></div>";
+ 
+     // The disc, discreetly, under the list.
+     std::string cls, text;
+@@ -944,15 +992,22 @@
  }
  
  std::string MenuUi::tab_sound() {
 -    std::string s = row_slider("volume", "Master volume",
-+    const auto text = load_frontend_text(config_dir_, cfg_.port);
-+    const auto original = sound_text(text, "original", "Original");
-+    const auto softened = sound_text(text, "softened", "Softened");
-+    const auto custom_help = sound_text(text, "clip_help", "", 600);
++    const auto original = caption("sound.original", "Original");
++    const auto softened = caption("sound.softened", "Softened");
++    const auto custom_help = caption("sound.clip_help", "", 600);
 +    const auto help = custom_help.empty()
 +        ? "<b>" + esc(original) + "</b> is the console's own output: its mix is loud, and the loudest "
 +          "hits clip, which you hear as crackle.<br/><br/><b>" + esc(softened) + "</b> rounds those "
 +          "peaks off smoothly instead. Everything below them is unchanged."
 +        : esc(custom_help);
-+    std::string s = row_slider("volume", sound_text(text, "volume", "Master volume"),
++    std::string s = row_slider("volume", caption("sound.volume", "Master volume"),
                                 std::clamp(draft_.get_int("volume", 100), 0, 100),
 -                               "The level of everything the game plays.", true);
 -    s += row_radio("clip", "Loud sounds", {{"hard", "Original"}, {"soft", "Softened"}},
@@ -78,34 +203,65 @@
 -                   "<b>Original</b> is the console's own output: its mix is loud, and the loudest "
 -                   "hits clip, which you hear as crackle.<br/><br/><b>Softened</b> rounds those "
 -                   "peaks off smoothly instead. Everything below them is unchanged.",
-+                               esc(sound_text(text, "volume_help", "The level of everything the game plays.", 600)),
-+                               true, sound_text(text, "muted", "Off"));
-+    s += row_radio("clip", sound_text(text, "clip", "Loud sounds"),
++                               esc(caption("sound.volume_help", "The level of everything the game plays.", 600)),
++                               true, caption("sound.muted", "Off"));
++    s += row_radio("clip", caption("sound.clip", "Loud sounds"),
 +                   {{"hard", original}, {"soft", softened}}, draft_.get("clip", "hard"), help,
                     true);
 +
      return s;
  }
  
-@@ -1006,12 +1040,14 @@
- }
- 
- std::string MenuUi::page_panel() {
-+    const auto text = load_frontend_text(config_dir_, cfg_.port);
-     descs_.clear();
-     std::string s = "<div id=\"shade\"></div><div id=\"panel\"><div id=\"ptabs\">";
+@@ -1011,7 +1066,7 @@
      for (int i = 0; i < kTabCount; ++i)
          s += std::string("<div id=\"tab-") + kTabs[i][0] + "\" class=\"ptab focusable" +
               (i == tab_ ? " active" : "") + "\" act=\"tab:" + std::to_string(i) + "\">" +
 -             kTabs[i][1] + "</div>";
-+             (std::strcmp(kTabs[i][0], "sound") == 0
-+                  ? esc(sound_text(text, "tab", kTabs[i][1])) : kTabs[i][1]) + "</div>";
++             esc(caption(std::string(kTabs[i][0]) + ".tab", kTabs[i][1])) + "</div>";
      s += "<div class=\"pspacer\"></div><div id=\"p-quit\" class=\"pquit focusable\" "
           "act=\"ask-quit\">Quit Game</div><div id=\"p-close\" class=\"pclose focusable\" "
           "act=\"close\">\xC3\x97</div></div><div id=\"pbody\"" +
+@@ -1043,22 +1098,25 @@
+     s += "</div>";
+     if (tab_has_settings(tab_))
+         s += std::string("<div id=\"btn-apply\" class=\"button focusable") +
+-             (draft_.any_pending() ? " attention" : "") + "\" act=\"apply\">Apply</div>";
++             (draft_.any_pending() ? " attention" : "") + "\" act=\"apply\">" + esc(caption("panel.apply", "Apply")) + "</div>";
+     s += "</div></div>";
+     return s;
+ }
+ 
+ std::string MenuUi::page_modal() const {
++    const bool restore = modal_.title == "Restore default settings?";
++    const auto title = restore ? caption("general.restore_confirm_title", modal_.title) : modal_.title;
++    const auto message = restore ? caption("general.restore_confirm_text", modal_.text, 600) : modal_.text;
+     std::string s = std::string("<div id=\"mshade\"></div><div id=\"modal\"") +
+                     (modal_.confirm_quit ? " class=\"confirm\"" : "") +
+-                    "><div class=\"mtitle\">" + esc(modal_.title) + "</div><div class=\"mtext\">" +
+-                    esc(modal_.text) + "</div>" +
++                    "><div class=\"mtitle\">" + esc(title) + "</div><div class=\"mtext\">" +
++                    esc(message) + "</div>" +
+                     (modal_.extra.empty() ? std::string()
+                                           : "<div class=\"hashes\">" + modal_.extra + "</div>") +
+                     "<div class=\"mbuttons\">";
+     if (modal_.confirm_quit)
+         s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">Quit</div>"
+-             "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";
++             "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">" + esc(caption("panel.cancel", "Cancel")) + "</div>";
+     else
+         s += "<div id=\"modal-ok\" class=\"button focusable\" act=\"modal-ok\">OK</div>";
+     return s + "</div></div>";
 --- a/src/frontend/menu_ui.h
 +++ b/src/frontend/menu_ui.h
-@@ -125,7 +125,7 @@
+@@ -24,6 +24,7 @@
+ #include "dream/render/input.h"
+ #include "dream/translator/config/game_config.h"
+ #include "launcher_model.h"
++#include "dreamcomp/settings.h"
+ 
+ union SDL_Event;
+ 
+@@ -125,10 +126,15 @@
      std::string row_toggle(const std::string& key, const std::string& name, bool on,
                             const std::string& help, bool live);
      std::string row_slider(const std::string& key, const std::string& name, int percent,
@@ -114,6 +270,22 @@
      std::string row_button(const std::string& id, const std::string& act, const std::string& name,
                             const std::string& button, const std::string& help,
                             bool enabled = true);
++    std::string caption(const std::string& key, const std::string& fallback,
++                        std::size_t max_bytes = 96) const;
++    std::string row_caption(const std::string& key, const std::string& field,
++                            const std::string& fallback) const;
++    std::string row_help(const std::string& key, const std::string& fallback) const;
+     std::string name_html(const std::string& key, const std::string& name, bool live) const;
+     void describe(Rml::Element* e);
+     float draft_aspect() const;
+@@ -164,6 +170,7 @@
+     Mode mode_;
+     UiHost host_;
+     Draft draft_;
++    Settings frontend_text_;
+     std::filesystem::path config_dir_;
+     dream::translator::GameConfig game_;
+     bool game_ok_ = false;
 --- a/src/settings.cpp
 +++ b/src/settings.cpp
 @@ -54,7 +54,11 @@

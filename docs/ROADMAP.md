@@ -31,7 +31,7 @@
 2. **Protect saves and profiles through updates.** Automate checks for backup, migration, reload and recovery using disposable profiles and existing campaign evidence.
 3. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
 4. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
-5. **Expand trophies and content tools as gameplay stabilizes.** The first [dialogue tool release milestone](DIALOGUE-EDITOR-MILESTONE.md) covers the seven-line Training introduction. The shared PC [Sound tab](EDIT-PC-MENU-TEXT.md) has editable text in the development build. Boss and mission dialogue, image-based title text, wider language support and card Info, notes, rules text and stats need their own format checks. [Starter deck label tool](EDIT-STARTER-DECK-LABELS.md) · [Trophy ideas](TROPHY-IDEAS.md)
+5. **Expand trophies and content tools as gameplay stabilizes.** The [dialogue tool release milestone](DIALOGUE-EDITOR-MILESTONE.md) covers the seven-line Training introduction. The PC [General and Sound tabs](EDIT-PC-MENU-TEXT.md) have verified editable text in the launcher and overlay. Continue checking the other PC tabs and map the original Dreamcast Options screen separately. Boss and mission dialogue, image-based title text, wider language support and card Info, notes, rules text and stats need their own format checks. [Starter deck label tool](EDIT-STARTER-DECK-LABELS.md) · [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage
 

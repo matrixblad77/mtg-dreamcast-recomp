@@ -55,9 +55,9 @@ The editable text tools cover five starter-deck labels and all seven dialogue li
 
 [Edit the Training dialogue](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md) · [Text editing progress](docs/DIALOGUE-EDITOR-MILESTONE.md)
 
-The development build also reads editable **Sound** tab text from the PC profile. The same file works in the launcher and the in-game settings overlay. [Edit PC settings text](docs/EDIT-PC-MENU-TEXT.md)
+The development build reads editable **General** and **Sound** tab text from the PC profile. The same file works in Dreamcomp's launcher and the in-game Esc overlay. [Edit PC settings text](docs/EDIT-PC-MENU-TEXT.md)
 
-![Text editing progress. Dialogue release checklist 83 percent, PC settings tabs 1 of 6 verified](docs/assets/dialogue-editor-progress.svg)
+![Text editing progress. Dialogue release checklist 83 percent, PC settings tabs 2 of 6 verified in both menus](docs/assets/dialogue-editor-progress.svg)
 
 ## Tutorial video project
 

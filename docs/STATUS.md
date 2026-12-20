@@ -4,7 +4,7 @@
 
 Windows 10 checks covered bulk export, editing and rendering seven Training dialogue lines across three pages. The earlier starter-deck label check remains recorded. The tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
 
-The editable **Sound** tab was verified with the same UTF-8 profile file in the PC launcher and in-game overlay on Windows 10. This covers one of the six settings tabs. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
+Editable **General** and **Sound** text was verified in the PC launcher and in-game overlay on Windows 10. The General reset confirmation was translated and cancelled with the settings and save preserved. Representative Graphics, Mods and Trophies option rows rendered edited text in the launcher. The original Dreamcast Options screen remains a separate game-text task. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
 
 ## v0.9.13-beta stability and support logs
 
