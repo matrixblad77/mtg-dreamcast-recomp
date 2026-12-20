@@ -1,37 +1,39 @@
 # Edit the Training dialogue
 
-This tool turns two editable lines into one local Dreamcomp mod for English v1.2. The **Training** greeting and the later invitation each have one verified editable line. The other lines and menu choices keep their existing behavior.
+This tool turns the seven dialogue lines in the English v1.2 **Training** introduction into one local Dreamcomp mod. The group covers the greeting, explanation and invitation before the Yes and No choices. The game keeps its existing line breaks, format commands, invitation glyph and choices.
 
 ## Export and edit
 
 1. Use a Windows build with Dreamcomp's **Mods** tab and get the editor from the editable text source branch. Find the profile folder with its `settings.ini` and your imported `game.mtgdisc`. Use the Dreamcomp source supplied with the player for `--dcdisc`.
 
    You can run the examples with the Windows player's bundled Python. Replace `python` with `& "PATH-TO-WINDOWS-PLAYER\python\python.exe"` in PowerShell. Extract the matching **Corresponding Source** ZIP to find its `dreamcomp\engine\tools\dcdisc` folder.
-2. Export the greeting into that profile. The tool reads it from your local import and checks that the QUEST module matches English v1.2. Use `--line invitation` to export the later prompt, or run both commands to edit both lines.
+2. Export the full introduction to `training-dialogue.tsv` in that profile. The tool reads the text from your local import and checks that the QUEST module matches English v1.2.
 
    ```powershell
-   python scripts/Edit-TrainingDialogue.py export "PATH-TO-PROFILE" --line greeting `
+   python scripts/Edit-TrainingDialogue.py export "PATH-TO-PROFILE" --bulk `
      --imported-disc "PATH-TO-PROFILE\Imported Game\game.mtgdisc" `
      --dcdisc "PATH-TO-DREAMCOMP\engine\tools\dcdisc"
    ```
 
-3. Open `training-greeting.txt` or `training-invitation.txt` in Notepad. Keep one line per file with up to 18 ASCII characters. Use letters, digits, internal spaces and `. , ! ? '`. For example, try `here for practice` in the greeting or `Ready to learn?` in the invitation. Save as UTF-8.
+3. Open `training-dialogue.tsv` in Notepad. Keep the header, the IDs in the first column, the byte limits in the second column and the tabs between them. Edit the text in the third column only. The seven rows have limits from 8 to 26 bytes. Use ASCII letters, digits, internal spaces and `. , ! ? '`. Save as UTF-8.
 4. Close the game if it is open. Run `build` to validate the edit and write a private replacement to `mods\training-dialogue\MODULE\QUEST.BIN` under your profile.
 
    ```powershell
-   python scripts/Edit-TrainingDialogue.py build "PATH-TO-PROFILE" `
+   python scripts/Edit-TrainingDialogue.py build "PATH-TO-PROFILE" --bulk `
      --imported-disc "PATH-TO-PROFILE\Imported Game\game.mtgdisc" `
      --dcdisc "PATH-TO-DREAMCOMP\engine\tools\dcdisc"
    ```
 
-5. Open the Dreamcomp **Mods** tab, enable `training-dialogue`, then save the setting and relaunch Play. If you already use a mod that replaces `MODULE/QUEST.BIN`, the first enabled one wins. Choose **Training** in town. Stop at the greeting to check the first edit, or advance to the invitation to check the second. You can leave without starting a match.
+5. Open the Dreamcomp **Mods** tab, enable `training-dialogue`, then save the setting and relaunch Play. If you already use a mod that replaces `MODULE/QUEST.BIN`, the first enabled one wins. Choose **Training** in town and advance through the introduction. You can leave at the invitation without starting a match.
 
-Run `check "PATH-TO-PROFILE"` if you only want to validate the text. Export preserves existing edits. Build reads both files when present and preserves the last valid replacement if either edit fails validation. Rename one text file and rebuild to restore that line while keeping the other edit. Disable the mod to restore both. This workflow preserves the imported disc and uses the same local game build. Keep the exported text, generated module and captures on your PC.
+Run `check "PATH-TO-PROFILE" --bulk` if you only want to validate the table. Export preserves existing edits. Build preserves the last valid replacement if any row fails validation. To restore a single row, export a stock copy into a different folder and copy that row's text back before rebuilding. Disable the mod to restore all stock text. The earlier one-line files still work with `--line greeting` or `--line invitation` during export and the commands without `--bulk`. Pick one input format when building. Keep the exported text, generated module and captures on your PC.
 
 ## Writing another language
 
-You can write your own translation of the two supported lines with the permitted characters. For example, `Hora de practicar.` fits the 18-character limit without requiring another font. Check the result in the scene, since an 18-character line can still look different in a proportional font.
+You can translate the supported rows within the permitted characters and each row's byte limit. For example, `Hora de practicar.` fits an 18-byte row. Check the result in the scene. Character count and rendered width can differ.
 
-An entire language pack needs more verified dialogue and menu fields, an encoding and font that can display its characters, and checks for line breaks, control codes, text box widths and image-based text. Accents and other scripts need glyph and encoding work before they can be supported. The current guide covers two fixed dialogue fields. Card rules text and card stats have their own formats and need separate verification.
+The planned layout is one Dreamcomp mod per translation pack, with tables grouped by scene or resource. The build for that pack would combine all edits to the same game file before Dreamcomp loads it. That gives a Spanish translation or an English fix pack one entry in **Mods**, even when it contains many tables. The Training preview already combines all seven rows in one entry.
+
+Boss and mission dialogue can use this workflow once their resource, field limits and controls are verified. Spanish accents, `ñ`, and inverted punctuation need verified font and encoding support. The title's **Press Start** lettering was found in a texture and needs a texture workflow. Card Info, notes, rules text and stats need their own format checks.
 
 For the exported five-color table, see [Edit the starter deck labels](EDIT-STARTER-DECK-LABELS.md).

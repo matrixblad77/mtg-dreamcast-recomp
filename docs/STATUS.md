@@ -2,7 +2,7 @@
 
 ## Editable text development preview
 
-Windows 10 checks covered export, editing and rendering two Training dialogue lines and one starter-deck label. Both tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
+Windows 10 checks covered bulk export, editing and rendering seven Training dialogue lines across three pages. The earlier starter-deck label check remains recorded. The tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
 
 
 ## v0.9.13-beta stability and support logs
