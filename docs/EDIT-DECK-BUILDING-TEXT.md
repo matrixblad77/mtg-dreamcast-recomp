@@ -1,6 +1,6 @@
 # Edit original Deck Building text
 
-The English v1.2 text editor exports eight fields to `deck-building.tsv`. Five have rendered with edits on Windows 10: both Delete confirmation lines, the Exit question, and both Register Deck question lines. The three mapped deck-name fields cover the naming instructions and finish question. They passed field-boundary checks. A direct Rename run reached the name editor, but the three prompts still need an in-game render check.
+The English v1.2 text editor exports eight fields to `deck-building.tsv`. Six have rendered with edits on Windows 10: both Delete confirmation lines, the Exit question, both Register Deck question lines, and the Rename finish question. Two separate naming instruction lines passed field-boundary checks and still need an in-game trigger check.
 
 ```powershell
 $tool = '.\scripts\Edit-TrainingDialogue.py'
@@ -16,4 +16,4 @@ Enable **training-dialogue** in Dreamcomp Mods and restart. Deck Building and th
 
 Some labels are drawn from art or supplied by the player, including the decorated header and button hints. The TSV workflow covers plain game text. Keep imports, exports, replacement modules and captures local.
 
-The Windows 10 checks canceled Delete and canceled Register Deck from an unused slot. Both left the disposable save intact. The test also displayed the edited Exit question. The direct Rename run ended without any save writes. Other menu actions and prompts still need their own checks.
+The Windows 10 checks canceled Delete and canceled Register Deck from an unused slot. The Rename check navigated to Finish and used Back to dismiss the edited question. The disposable save stayed intact. The two naming instruction lines did not appear on that route.
