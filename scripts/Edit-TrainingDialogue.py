@@ -1,4 +1,4 @@
-"""Export, check or build local replacements for verified Training dialogue lines."""
+"""Export, check or build local English v1.2 Training and Options text."""
 
 import argparse
 from dataclasses import dataclass
@@ -11,8 +11,10 @@ from tempfile import NamedTemporaryFile
 
 
 LINE = re.compile(r"[ .,!?'A-Za-z0-9]+")
+OPTION_LINE = re.compile(r"[ A-Za-z0-9.,!?'&/():-]+")
 QUEST_SHA256 = "b56f89daae6932b9e7d882aedfa820df39147526b41e464a1b38f715871d8f56"
 BULK_FILENAME = "training-dialogue.tsv"
+OPTIONS_FILENAME = "original-options.tsv"
 BULK_HEADER = "line_id\tmax_bytes\ttext"
 BULK_MAX_BYTES = 1024
 
@@ -38,12 +40,38 @@ FIELDS = {
     "invitation.2": Field(0x147F7, 18),
 }
 SINGLE_FIELDS = {"invitation": "invitation.2", "greeting": "greeting.2"}
+OPTIONS_FIELDS = {
+    "entry.title": Field(0x1408A, 32),
+    "entry.subtitle": Field(0x140AB, 30),
+    "intro.1": Field(0x144A4, 24),
+    "intro.2": Field(0x144BD, 22),
+    "intro.3": Field(0x144D4, 12),  # Preserve the wait command and trailing spaces.
+    "audio.label": Field(0x13F2E, 12),
+    "audio.mono": Field(0x13F3D, 7),
+    "audio.stereo": Field(0x13F4A, 7),
+    "audio.help.1": Field(0x140EE, 20),
+    "audio.help.2": Field(0x14103, 22),
+    "effects.label": Field(0x13F56, 12),
+    "effects.off": Field(0x13F65, 6),
+    "effects.on": Field(0x13F70, 5),
+    "effects.help.1": Field(0x14156, 22),
+    "effects.help.2": Field(0x1416D, 26),
+    "music.label": Field(0x13F7A, 14),
+    "music.off": Field(0x13F8B, 6),
+    "music.on": Field(0x13F96, 5),
+    "music.help.1": Field(0x1418A, 18),
+    "music.help.2": Field(0x1419D, 26),
+    "test.label": Field(0x13FA4, 14),
+    "test.help.1": Field(0x1411E, 24),
+    "test.help.2": Field(0x14137, 28),
+}
 
 
-def validate(text, field):
-    if (len(text) > field.width or not LINE.fullmatch(text)
+def validate(text, field, options=False):
+    allowed = OPTION_LINE if options else LINE
+    if (len(text) > field.width or not allowed.fullmatch(text)
             or text.startswith(" ") or text.endswith(" ")):
-        raise ValueError(f"Use 1–{field.width} ASCII letters, digits, internal spaces or . , ! ? '")
+        raise ValueError(f"Use 1–{field.width} English-font characters without control codes or outer spaces.")
     return text
 
 
@@ -51,7 +79,7 @@ def read_text(path, limit):
     with path.open("rb") as file:
         raw = file.read(limit + 1)
     if len(raw) > limit:
-        raise ValueError("The dialogue file is too large for its verified fields.")
+        raise ValueError("The text file is too large for its supported fields.")
     return raw.decode("utf-8-sig")
 
 
@@ -76,9 +104,10 @@ def read_quest(disc, tools):
     return quest
 
 
-def read_bulk(profile):
-    rows = [row.removesuffix("\r") for row in read_text(profile / BULK_FILENAME, BULK_MAX_BYTES).removesuffix("\n").split("\n")]
-    if rows[0] != BULK_HEADER:
+def read_bulk(profile, options=False):
+    filename, fields = (OPTIONS_FILENAME, OPTIONS_FIELDS) if options else (BULK_FILENAME, FIELDS)
+    rows = read_text(profile / filename, 4096 if options else BULK_MAX_BYTES).splitlines()
+    if not rows or rows[0] != BULK_HEADER:
         raise ValueError("Keep the TSV header from the export unchanged.")
     edits = {}
     for number, row in enumerate(rows[1:], 2):
@@ -86,20 +115,25 @@ def read_bulk(profile):
         if len(cells) != 3:
             raise ValueError(f"Row {number}: keep the three tab-separated columns.")
         line_id, width, text = cells
-        field = FIELDS.get(line_id)
+        field = fields.get(line_id)
         if field is None or field in edits or width != str(field.width):
             raise ValueError(f"Row {number}: the ID or maximum byte count changed, or the ID is repeated.")
         try:
-            edits[field] = validate(text, field)
+            edits[field] = validate(text, field, options)
         except ValueError as error:
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
-    if len(edits) != len(FIELDS):
-        missing = [line_id for line_id, field in FIELDS.items() if field not in edits]
-        raise ValueError("Missing dialogue rows: " + ", ".join(missing))
+    if len(edits) != len(fields):
+        missing = [line_id for line_id, field in fields.items() if field not in edits]
+        raise ValueError("Missing text rows: " + ", ".join(missing))
     return edits
 
 
-def read_profile(profile, bulk):
+def read_profile(profile, bulk, options=False):
+    if options:
+        edits = read_bulk(profile, options=True)
+        if bulk:
+            edits.update(read_bulk(profile))
+        return edits
     if bulk:
         return read_bulk(profile)
     edits = {}
@@ -117,43 +151,51 @@ def read_profile(profile, bulk):
     return edits
 
 
-def build_mod(profile, disc, tools, edits):
+def build_mod(profile, disc, tools, edits, options=False, bulk=False):
     quest = read_quest(disc, tools)
-    patched = bytearray(quest)
-    for field, text in edits.items():
-        patched[field.span] = text.encode("ascii").ljust(field.width, b" ")
     modules = profile / "mods" / "training-dialogue" / "MODULE"
     modules.mkdir(parents=True, exist_ok=True)
     target = modules / "QUEST.BIN"
-    if target.exists():
-        previous = bytearray(target.read_bytes())
-        original_size = len(previous)
-        for field in FIELDS.values():
-            previous[field.span] = quest[field.span]
-        if original_size != len(quest) or previous != quest:
-            raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
-    with NamedTemporaryFile(dir=modules, delete=False) as file:
-        pending = Path(file.name)
-        try:
-            file.write(patched)
-        except OSError:
-            file.close()
-            pending.unlink(missing_ok=True)
-            raise
+    lock = profile / ".quest-text-build.lock"
+    with lock.open("x"):
+        pass
     try:
-        os.replace(pending, target)
+        patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(quest)
+        baseline = patched.copy()
+        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values())
+        if len(baseline) != len(quest):
+            raise ValueError("The existing replacement has a different size. Move it before rebuilding.")
+        for field in fields:
+            baseline[field.span] = quest[field.span]
+        if baseline != quest:
+            raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
+        if not options or bulk:
+            for field in FIELDS.values():
+                patched[field.span] = quest[field.span]
+        for field, text in edits.items():
+            patched[field.span] = text.encode("ascii").ljust(field.width, b" ")
+        pending = None
+        try:
+            with NamedTemporaryFile(dir=modules, delete=False) as file:
+                pending = Path(file.name)
+                file.write(patched)
+            os.replace(pending, target)
+        finally:
+            if pending is not None:
+                pending.unlink(missing_ok=True)
     finally:
-        pending.unlink(missing_ok=True)
+        lock.unlink(missing_ok=True)
     return target
 
 
-def export_profile(profile, disc, tools, bulk, line):
+def export_profile(profile, disc, tools, bulk, line, options=False):
     quest = read_quest(disc, tools)
-    if bulk:
-        path = profile / BULK_FILENAME
+    if bulk or options:
+        filename, fields = (OPTIONS_FILENAME, OPTIONS_FIELDS) if options else (BULK_FILENAME, FIELDS)
+        path = profile / filename
         rows = [BULK_HEADER]
-        for line_id, field in FIELDS.items():
-            text = validate(quest[field.span].decode("ascii").rstrip(" "), field)
+        for line_id, field in fields.items():
+            text = validate(quest[field.span].decode("ascii").rstrip(" "), field, options)
             rows.append(f"{line_id}\t{field.width}\t{text}")
         contents = "\n".join(rows) + "\n"
     else:
@@ -180,28 +222,31 @@ def main():
             mode = command.add_mutually_exclusive_group()
             mode.add_argument("--line", choices=SINGLE_FIELDS, default="invitation")
             mode.add_argument("--bulk", action="store_true", help="export all seven dialogue lines as TSV")
+            mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
         else:
             command.add_argument("--bulk", action="store_true", help="build from the TSV instead of the single-line files")
+            command.add_argument("--options", action="store_true", help="include the original Options TSV")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
+    check.add_argument("--options", action="store_true", help="validate the original Options TSV")
     args = parser.parse_args()
     try:
         if args.command == "export":
             try:
-                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line)
+                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line, args.options)
             except FileExistsError:
                 parser.exit(1, "The exported file already exists. Your edit was kept.\n")
-            print(f"Exported Training dialogue to {path}")
+            print(f"Exported local text to {path}")
         elif args.command == "check":
-            edits = read_profile(args.profile, args.bulk)
-            print(f"Verified {len(edits)} Training dialogue line(s) in {args.profile}")
+            edits = read_profile(args.profile, args.bulk, args.options)
+            print(f"Verified {len(edits)} text row(s) in {args.profile}")
         else:
-            edits = read_profile(args.profile, args.bulk)
-            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits)
-            print(f"Built the local Training dialogue mod at {target.parent.parent}")
+            edits = read_profile(args.profile, args.bulk, args.options)
+            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits, args.options, args.bulk)
+            print(f"Built the local text mod at {target.parent.parent}")
     except (OSError, ValueError) as error:
-        parser.exit(1, f"Training dialogue: {error}\n")
+        parser.exit(1, f"Local text: {error}\n")
 
 
 if __name__ == "__main__":

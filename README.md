@@ -55,7 +55,7 @@ The editable text tools cover five starter-deck labels and all seven dialogue li
 
 [Edit the Training dialogue](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md) · [Text editing progress](docs/DIALOGUE-EDITOR-MILESTONE.md)
 
-The development build reads editable captions for all six Dreamcomp settings tabs from one profile file. It works in the PC launcher and the in-game Esc/Select overlay. The original Dreamcast **Options** screen uses its own assets. [Edit PC settings text](docs/EDIT-PC-MENU-TEXT.md) · [Original game menu text and textures](docs/EDIT-ORIGINAL-OPTIONS.md)
+The development build reads editable captions for all six Dreamcomp settings tabs from one profile file. It works in the PC launcher and the in-game Esc/Select overlay. A separate Notepad table covers the original Dreamcast **Options** entry, its audio fields and its help. [Edit PC settings text](docs/EDIT-PC-MENU-TEXT.md) · [Original game menu text and textures](docs/EDIT-ORIGINAL-OPTIONS.md)
 
 ![Text editing progress. Dialogue release checklist 83 percent, PC settings captions verified on all six tabs in both Dreamcomp menus](docs/assets/dialogue-editor-progress.svg)
 
@@ -172,6 +172,6 @@ The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The 
 
 ## For modders
 
-Use the editable text files to correct English wording or write a text-only translation for the supported screens and scenes. English is the default. Start with the [PC menu guide](docs/EDIT-PC-MENU-TEXT.md) or the [Training dialogue guide](docs/EDIT-TRAINING-DIALOGUE.md). The [original game menu notes](docs/EDIT-ORIGINAL-OPTIONS.md) show which confirmed captions are part of images.
+Use the editable text files to correct English wording or write a text-only translation for the supported screens and scenes. English is the default. Start with the [PC menu guide](docs/EDIT-PC-MENU-TEXT.md), the [Training dialogue guide](docs/EDIT-TRAINING-DIALOGUE.md), or the [original Options and texture guide](docs/EDIT-ORIGINAL-OPTIONS.md).
 
 You can [fork the project on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/fork) to adapt the tools, add support for more text or propose improvements. A fork includes the project source and examples. Generate your editable game tables from your own English v1.2 import and keep game files, extracted text, textures and captures local.

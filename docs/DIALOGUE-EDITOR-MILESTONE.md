@@ -17,6 +17,6 @@
 
 ## Original game menus and other text
 
-The original Dreamcast Options heading and Sound label appear in locally dumped textures. Press Start is also part of a title texture. The [original menu notes](EDIT-ORIGINAL-OPTIONS.md) identify the Options texture dumps and explain the separate image format.
+**4 of 4 original Options audio rows have verified editable help.** The local Notepad table exports 23 fields for the Options entry, the audio introduction and the four audio rows. Windows 10 checks confirmed the help edits, the sound-mode choice and text edits on the entry screen. The texture pack test loaded both replacements and displayed edited audio help. Some outer menu list captions still need mapping. Press Start is part of a title texture. [Edit the original Options screen](EDIT-ORIGINAL-OPTIONS.md)
 
 Boss and mission dialogue, the remaining original game menus and prompts, additional font coverage, and card Info, notes, rules text and stats still need format mapping. The planned structure is one mod per translation pack with multiple scene tables, building each replacement game file once from all edits. Local mods apply after import and preserve the English fan patch used as the baseline. The reusable tool and instructions can be shared. Exports, replacement modules, saves and captures stay local.

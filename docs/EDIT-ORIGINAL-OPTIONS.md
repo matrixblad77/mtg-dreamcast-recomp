@@ -1,18 +1,42 @@
-# Original Dreamcast Options textures
+# Edit the original Dreamcast Options screen
 
-The original game's **Options** heading and **Sound** label are part of the image the game draws. Changing `frontend-text.ini` or exporting a dialogue table cannot change those captions. **Press Start** on the title screen is also part of a texture.
+The original game's **Options** screen is separate from Dreamcomp's PC menus. The English v1.2 game draws several captions and help messages from text at runtime. You can edit these in Notepad or repaint the corresponding textures. **Press Start** on the title screen is also part of a texture and has its own asset.
 
-## Locate the local dumps
+## Edit Options text in Notepad
 
-In a development build with Dreamcomp texture dumping, launch with `--dump-textures <local-folder>` and visit the original Options screen. The Windows 10 check on English v1.2 produced these PNGs.
+Use the same player profile, imported disc, Python and Dreamcomp tools folder described in the [Training dialogue guide](EDIT-TRAINING-DIALOGUE.md). From PowerShell, set these paths to the files on your PC and run the text tool.
+
+```powershell
+$profile = 'C:\path\to\profile'
+$disc = 'C:\path\to\game.mtgdisc'
+$reader = 'C:\path\to\dreamcomp\engine\tools\dcdisc'
+$tool = '.\scripts\Edit-TrainingDialogue.py'
+python $tool export $profile --imported-disc $disc --dcdisc $reader --options
+notepad (Join-Path $profile 'original-options.tsv')
+python $tool check $profile --options
+python $tool build $profile --imported-disc $disc --dcdisc $reader --options
+```
+
+The table carries 23 text fields for the Options entry, audio introduction, sound mode, sound test, battle effects and battle music. Edit the last column. Keep the ID, tab separators and byte limit from the export. Save as UTF-8 and use the supported ASCII letters, numbers and punctuation. Keep wording short enough for the screen.
+
+Windows 10 checks verified edited help on all four audio rows, the Options entry, and the sound-mode choice. Some short captions on the outer menu list still use their original wording. The table covers the mapped fields, and other copies of those captions still need mapping.
+
+Enable **training-dialogue** in Dreamcomp's Mods tab and restart the game. This is the same local mod the Training dialogue tool uses. Building one table preserves edits in the other. To build both TSVs together, pass `--bulk --options` to build. Disable the mod to restore the original game strings. The import and saves stay in place.
+
+For the PC launcher or Esc/Select overlay, use [the profile's menu text file](EDIT-PC-MENU-TEXT.md).
+
+## Replace artwork or a rendered caption
+
+Launch in Windowed mode with `--dump-textures <local-folder>` and visit the original Options screen. The English v1.2 check on Windows 10 produced these files from the original wording.
 
 | Captions visible in the texture | Local PNG |
 | --- | --- |
-| Options and Sound | `512x512_vq1555_c274e527ea91a6d0.png` |
-| Sound | `512x512_vq1555_434f8ec05e3e6b69.png` |
+| Options entry heading and audio subtitle | `512x512_vq1555_c274e527ea91a6d0.png` |
+| Audio introduction and sound-effects help | `512x512_vq1555_434f8ec05e3e6b69.png` |
 
-Open your own dumps in an image editor to inspect the lettering. The files and captures stay local. Names depend on the game texture contents. The rest of the original menu and the exact source archive entries still need mapping.
+1. Copy the PNGs you want to change into a dedicated local folder. Keep the filename suffix after the last underscore.
+2. Edit the copy in an image editor. Keep the aspect ratio, alpha channel and position of the lettering. Save as PNG.
+3. Start the game with `--texture-pack <local-folder>`. A `textures` folder beside `settings.ini` also works when texture packs are enabled.
+4. Open Options. Check the heading or help at the same point where you saw it when dumping. To restore the original art, launch with `--set texture_pack=off` or point the profile to a different pack.
 
-Dreamcomp has a local texture pack loader. A later texture modding check can verify that edited Options art loads and keeps the button art, transparency and alignment correct. [Dreamcomp texture pack guide](https://github.com/danielgomesvieira2000/dreamcomp/blob/2f7b7c333e1600ba70c506b86ae1789edf8d5447/docs/TEXTURE-PACKS.md)
-
-For captions in the PC launcher or Esc/Select overlay, edit [the profile's menu text file](EDIT-PC-MENU-TEXT.md).
+The Win10 test loaded both PNGs and showed the edited audio help in game. Start with the text table for wording changes. A text edit can change the texture's content identifier, so dump again if you want to repaint the edited caption too. Keep the exported text, textures, modified game files and captures local. [Dreamcomp texture pack guide](https://github.com/danielgomesvieira2000/dreamcomp/blob/2f7b7c333e1600ba70c506b86ae1789edf8d5447/docs/TEXTURE-PACKS.md)
