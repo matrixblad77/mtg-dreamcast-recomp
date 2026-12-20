@@ -1,14 +1,15 @@
 """Write a bounded, shareable report from typed Windows player events."""
 
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import json
 import msvcrt
 import re
 import subprocess
 
 
-LATEST = "last-play-report.txt"
-FAILURE = "last-failed-play-report.txt"
+LATEST = "last-play-report.log"
+FAILURE = "last-failed-play-report.log"
 VERSION = re.compile(rb"mtg-support: version ([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}-beta)")
 COUNTERS = re.compile(rb"mtg-support: counters ([0-9]{1,15}) ([0-9]{1,15}) ([0-9]{1,15})")
 CHECKPOINTS = {
@@ -22,10 +23,18 @@ AUDIO_STATES = {
     b"mtg-support: audio unavailable": "unavailable",
     b"mtg-support: audio disabled": "disabled",
 }
+GRAPHICS_FAILURES = {
+    b"mtg-support: graphics device lost": "graphics_device_lost",
+    b"mtg-support: graphics wait timed out": "graphics_wait_timeout",
+    b"mtg-support: graphics presentation failed": "graphics_presentation_failed",
+}
 EXIT_STATES = {
     0: "closed",
     1: "runtime_error",
     2: "startup_error",
+    5: "graphics_device_lost",
+    6: "graphics_wait_timeout",
+    7: "graphics_presentation_failed",
     0xC0000005: "access_violation",
     0xC00000FD: "stack_overflow",
     0xC000013A: "interrupted",
@@ -70,6 +79,8 @@ def apply_event(line, report):
         report["checkpoint"] = CHECKPOINTS[line]
     elif line in AUDIO_STATES:
         report["audio"] = AUDIO_STATES[line]
+    elif line in GRAPHICS_FAILURES:
+        report["graphics_failure"] = GRAPHICS_FAILURES[line]
     elif match := VERSION.fullmatch(line):
         report["version"] = match[1].decode("ascii")
     elif match := COUNTERS.fullmatch(line):
@@ -84,6 +95,7 @@ def apply_event(line, report):
 def run_player(command, cwd, profile, environment, *, standalone=False):
     report = {
         "format": 1,
+        "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "launch": "standalone" if standalone else "recomplauncher",
         "checkpoint": "launch_requested",
         "outcome": "running_or_interrupted",
