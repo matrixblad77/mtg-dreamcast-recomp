@@ -11,4 +11,8 @@
 
 [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
+## PC settings text
+
+**1 of 6 shared settings tabs verified (17%).** The Sound tab reads `frontend-text.ini` from the profile in the PC launcher and in-game overlay. Windows 10 checks covered editable labels, option names, mute text and help with a UTF-8 file. This count covers settings tabs. The launcher home screen and common controls are outside the count. [Edit PC menu text](EDIT-PC-MENU-TEXT.md)
+
 Bosses, missions, title art, other language glyphs and menus, and card Info, notes, rules text and stats need separately verified formats. **Press Start** was found in a title texture. The planned structure is one mod per translation pack with multiple scene tables, building each replacement game file once from all edits. Local mods apply after import and preserve the English fan patch used as the baseline. The reusable tool and instructions can be shared. Exports, replacement modules, saves and captures stay local.

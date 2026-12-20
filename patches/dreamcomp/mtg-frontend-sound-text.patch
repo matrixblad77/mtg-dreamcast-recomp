@@ -1,0 +1,130 @@
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -1,4 +1,6 @@
+ #include "menu_ui.h"
++
++#include <RmlUi/Core/StringUtilities.h>
+ 
+ #include <SDL3/SDL.h>
+ 
+@@ -53,6 +55,30 @@
+         }
+     }
+     return out;
++}
++
++Settings load_frontend_text(const std::filesystem::path& profile, const PortInfo* port) {
++    Settings text;
++    if (!port || !port->id || std::strcmp(port->id, "mtg") != 0)
++        return text;
++    const auto path = profile / "frontend-text.ini";
++    std::error_code error;
++    if (std::filesystem::file_size(path, error) <= 8192 && !error)
++        text.load(path);
++    return text;
++}
++
++std::string sound_text(const Settings& text, const char* key, const std::string& fallback,
++                       std::size_t max_bytes = 96) {
++    auto value = text.get(std::string("sound.") + key);
++    if (value.empty() || value.size() > max_bytes)
++        return fallback;
++    for (Rml::StringIteratorU8 it(value); it; ++it) {
++        const auto c = static_cast<char32_t>(*it);
++        if (c < 0x20 || (c >= 0x7f && c <= 0x9f) || *it == Rml::Character::Replacement)
++            return fallback;
++    }
++    return value;
+ }
+ 
+ std::string id_safe(const std::string& s) {
+@@ -545,7 +571,7 @@
+ }
+ 
+ std::string MenuUi::row_slider(const std::string& key, const std::string& name, int percent,
+-                               const std::string& help, bool live) {
++                               const std::string& help, bool live, const std::string& zero_label) {
+     const std::string id = "r-" + key;
+     descs_[id] = {name, help, live};
+     return "<div id=\"" + id + "\" class=\"prow focusable" + (draft_.pending(key) ? " pending" : "") +
+@@ -553,7 +579,7 @@
+            "</div><div class=\"pvalue\"><div class=\"slider\" id=\"" + key +
+            "-slider\"><div class=\"track\"><div class=\"fill\" style=\"width: " +
+            std::to_string(percent) + "%;\"></div></div></div><span class=\"slider-val\">" +
+-           (percent == 0 ? std::string("Off") : std::to_string(percent) + " %") +
++           (percent == 0 ? esc(zero_label) : std::to_string(percent) + " %") +
+            "</span></div><span class=\"pend\"></span></div>";
+ }
+ 
+@@ -944,15 +970,23 @@
+ }
+ 
+ std::string MenuUi::tab_sound() {
+-    std::string s = row_slider("volume", "Master volume",
++    const auto text = load_frontend_text(config_dir_, cfg_.port);
++    const auto original = sound_text(text, "original", "Original");
++    const auto softened = sound_text(text, "softened", "Softened");
++    const auto custom_help = sound_text(text, "clip_help", "", 600);
++    const auto help = custom_help.empty()
++        ? "<b>" + esc(original) + "</b> is the console's own output: its mix is loud, and the loudest "
++          "hits clip, which you hear as crackle.<br/><br/><b>" + esc(softened) + "</b> rounds those "
++          "peaks off smoothly instead. Everything below them is unchanged."
++        : esc(custom_help);
++    std::string s = row_slider("volume", sound_text(text, "volume", "Master volume"),
+                                std::clamp(draft_.get_int("volume", 100), 0, 100),
+-                               "The level of everything the game plays.", true);
+-    s += row_radio("clip", "Loud sounds", {{"hard", "Original"}, {"soft", "Softened"}},
+-                   draft_.get("clip", "hard"),
+-                   "<b>Original</b> is the console's own output: its mix is loud, and the loudest "
+-                   "hits clip, which you hear as crackle.<br/><br/><b>Softened</b> rounds those "
+-                   "peaks off smoothly instead. Everything below them is unchanged.",
++                               esc(sound_text(text, "volume_help", "The level of everything the game plays.", 600)),
++                               true, sound_text(text, "muted", "Off"));
++    s += row_radio("clip", sound_text(text, "clip", "Loud sounds"),
++                   {{"hard", original}, {"soft", softened}}, draft_.get("clip", "hard"), help,
+                    true);
++
+     return s;
+ }
+ 
+@@ -1006,12 +1040,14 @@
+ }
+ 
+ std::string MenuUi::page_panel() {
++    const auto text = load_frontend_text(config_dir_, cfg_.port);
+     descs_.clear();
+     std::string s = "<div id=\"shade\"></div><div id=\"panel\"><div id=\"ptabs\">";
+     for (int i = 0; i < kTabCount; ++i)
+         s += std::string("<div id=\"tab-") + kTabs[i][0] + "\" class=\"ptab focusable" +
+              (i == tab_ ? " active" : "") + "\" act=\"tab:" + std::to_string(i) + "\">" +
+-             kTabs[i][1] + "</div>";
++             (std::strcmp(kTabs[i][0], "sound") == 0
++                  ? esc(sound_text(text, "tab", kTabs[i][1])) : kTabs[i][1]) + "</div>";
+     s += "<div class=\"pspacer\"></div><div id=\"p-quit\" class=\"pquit focusable\" "
+          "act=\"ask-quit\">Quit Game</div><div id=\"p-close\" class=\"pclose focusable\" "
+          "act=\"close\">\xC3\x97</div></div><div id=\"pbody\"" +
+--- a/src/frontend/menu_ui.h
++++ b/src/frontend/menu_ui.h
+@@ -125,7 +125,7 @@
+     std::string row_toggle(const std::string& key, const std::string& name, bool on,
+                            const std::string& help, bool live);
+     std::string row_slider(const std::string& key, const std::string& name, int percent,
+-                           const std::string& help, bool live);
++                           const std::string& help, bool live, const std::string& zero_label = "Off");
+     std::string row_button(const std::string& id, const std::string& act, const std::string& name,
+                            const std::string& button, const std::string& help,
+                            bool enabled = true);
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -54,7 +54,11 @@
+     dirty_ = false;
+     std::ifstream in(file);
+     std::string line;
++    bool first_line = true;
+     while (std::getline(in, line)) {
++        if (first_line && line.compare(0, 3, "\xef\xbb\xbf") == 0)
++            line.erase(0, 3);
++        first_line = false;
+         line = trim(line);
+         if (line.empty() || line[0] == '#')
+             continue;

@@ -74,7 +74,7 @@ if (!$RunOnly) {
     }
     Invoke-Checked git @('-C', $framework, 'submodule', 'update', '--init', '--recursive')
 
-    foreach ($name in 'linear-texture-stride.patch', 'vmu-integrity.patch') {
+    foreach ($name in 'linear-texture-stride.patch', 'vmu-integrity.patch', 'mtg-frontend-sound-text.patch') {
         $patch = Join-Path $root "patches/dreamcomp/$name"
         # The reverse check is expected to fail on an unpatched checkout.
         $checkErrorPreference = $ErrorActionPreference
