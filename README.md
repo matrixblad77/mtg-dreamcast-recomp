@@ -49,6 +49,12 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
+## Editable game text
+
+The editable text tools cover five starter-deck labels and one line of the English v1.2 Training invitation. Edit the exported text in Notepad. The dialogue tool builds a local Dreamcomp mod from your edit. The starter-label tool uses a development build that reads the table from your profile.
+
+[Edit the Training invitation](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md)
+
 ## Tutorial video project
 
 An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
