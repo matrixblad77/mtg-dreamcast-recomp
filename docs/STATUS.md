@@ -8,6 +8,8 @@ Editable captions were verified on **all six main Dreamcomp settings tabs** in t
 
 The original Dreamcast Options tool exports **23 text fields**. On Windows 10, the edited table changed the entry text, audio introduction, sound-mode choice and help for all four audio rows. Local texture pack checks showed edited audio help, the submenu heading and all four visible row captions. The runs preserved the profile settings, import and disposable save. [Original Options modder guide](EDIT-ORIGINAL-OPTIONS.md)
 
+One Windows 10 pass verified local replacement lettering on Press Start, all three title choices and six town Command entries. The route loaded into town and stopped before a match. [Startup and town modder guide](EDIT-STARTUP-TOWN-MENUS.md)
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
