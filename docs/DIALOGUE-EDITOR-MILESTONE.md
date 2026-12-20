@@ -27,4 +27,4 @@ The [Harkoon table](EDIT-MISSION-DIALOGUE.md#harkoon-opponent-menu) exports four
 
 The [Yeluk table](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) exports seven rows. The Win10 pass displayed edits both before entering and during the briefing. The [local source inventory](GAMEPLAY-TEXT-MAP.md#index-your-local-import) groups candidate text across the whole disc.
 
-The [Deck Building table](EDIT-DECK-BUILDING-TEXT.md) exports eight fields. Six were verified in the Delete, Exit, Register Deck and Rename finish prompts. The finish question was canceled without saving. The other two lines are tied to confirming an empty name on the name-review screen and still need visual verification. Image-based captions are outside this table.
+All eight fields in the [Deck Building table](EDIT-DECK-BUILDING-TEXT.md) rendered with edits on Windows 10. The last pass confirmed a blank name in the original name-review screen, showed both edited instructions and backed out without saving.

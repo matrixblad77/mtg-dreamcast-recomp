@@ -18,7 +18,7 @@ The Harkoon pre-match table has four fields. Windows 10 captured the edited menu
 
 One Windows 10 Yeluk pass showed the edited map entry question and two edited Dragon Palace briefing segments. It stopped before the opponent menu. The local inventory lists 300 disc files and 509 tagged text candidates. [Yeluk guide](EDIT-MISSION-DIALOGUE.md) · [Source inventory](GAMEPLAY-TEXT-MAP.md)
 
-The Deck Building text table has six Win10-verified fields covering Delete, Exit, Register Deck and the Rename finish question. The latest Win10 pass reached the character keyboard from an unused slot and closed with no save writes. The last two lines belong to the separate name-review screen and are still pending visual verification. [Deck Building text guide](EDIT-DECK-BUILDING-TEXT.md)
+The Deck Building text table is eight of eight verified on Windows 10. The latest pass opened the original name-review screen using a local fixture, displayed both edited blank-name instructions and backed out with zero save writes. [Deck Building text guide](EDIT-DECK-BUILDING-TEXT.md)
 
 ## v0.9.13-beta stability and support logs
 

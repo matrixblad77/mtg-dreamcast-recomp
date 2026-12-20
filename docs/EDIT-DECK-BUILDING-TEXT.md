@@ -1,6 +1,6 @@
 # Edit original Deck Building text
 
-The English v1.2 text editor exports eight fields to `deck-building.tsv`. Six have rendered with edits on Windows 10: both Delete confirmation lines, the Exit question, both Register Deck question lines, and the Rename finish question. Source inspection located the last two lines in the separate name-review step. They are used when confirming an empty name there. The two edits still need visual verification in that step.
+The English v1.2 text editor exports eight fields to `deck-building.tsv`. All eight rendered with edits on Windows 10 across the Delete, Exit, Register Deck, Rename finish and blank-name prompts.
 
 ```powershell
 $tool = '.\scripts\Edit-TrainingDialogue.py'
@@ -16,4 +16,4 @@ Enable **training-dialogue** in Dreamcomp Mods and restart. Deck Building and th
 
 Some labels are drawn from art or supplied by the player, including the decorated header and button hints. The TSV workflow covers plain game text. Keep imports, exports, replacement modules and captures local.
 
-The Windows 10 checks canceled Delete and canceled Register Deck from an unused slot. The Rename check navigated to Finish and used Back to dismiss the edited question. A further test entered the character keyboard from an unused slot and closed with the name blank. These checks preserved the disposable save. The two instruction lines did not appear in the character keyboard.
+The Windows 10 checks canceled Delete, Register Deck and the Rename finish question. A local test fixture opened the original name-review screen directly. Confirming an empty name there displayed both edited instruction lines. The test backed out without saving.
