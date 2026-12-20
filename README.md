@@ -51,9 +51,11 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Editable game text
 
-The editable text tools cover five starter-deck labels and one line of the English v1.2 Training invitation. Edit the exported text in Notepad. The dialogue tool builds a local Dreamcomp mod from your edit. The starter-label tool uses a development build that reads the table from your profile.
+The editable text tools cover five starter-deck labels and two English v1.2 Training dialogue lines. Edit the exported text in Notepad. The dialogue tool builds one local Dreamcomp mod from your edits. The starter-label tool uses a development build that reads the table from your profile.
 
-[Edit the Training invitation](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md)
+[Edit the Training dialogue](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md) · [Dialogue tool progress](docs/DIALOGUE-EDITOR-MILESTONE.md)
+
+![Dialogue tool release checklist, five of six steps complete, 83 percent](docs/assets/dialogue-editor-progress.svg)
 
 ## Tutorial video project
 

@@ -2,7 +2,7 @@
 
 ## Editable text development preview
 
-Windows 10 checks covered export, editing and rendering one line of the Training invitation and one starter-deck label. Both use a local profile and keep game files and saves intact. The preview is in the editable text source draft. [Training invitation guide](EDIT-TRAINING-DIALOGUE.md) · [Starter deck label guide](EDIT-STARTER-DECK-LABELS.md)
+Windows 10 checks covered export, editing and rendering two Training dialogue lines and one starter-deck label. Both tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
 
 
 ## v0.9.13-beta stability and support logs

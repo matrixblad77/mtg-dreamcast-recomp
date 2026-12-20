@@ -1,4 +1,4 @@
-"""Export, check or build a local replacement for one Training invitation line."""
+"""Export, check or build local replacements for verified Training dialogue lines."""
 
 import argparse
 from hashlib import sha256
@@ -9,12 +9,14 @@ import sys
 from tempfile import NamedTemporaryFile
 
 
-FILENAME = "training-invitation.txt"
 WIDTH = 18
 MAX_BYTES = 3 + WIDTH + 2  # UTF-8 BOM, text and CRLF.
 LINE = re.compile(r"[ .,!?'A-Za-z0-9]{1,18}")
 QUEST_SHA256 = "b56f89daae6932b9e7d882aedfa820df39147526b41e464a1b38f715871d8f56"
-OFFSET = 0x147F7
+FIELDS = {
+    "invitation": ("training-invitation.txt", 0x147F7),
+    "greeting": ("training-greeting.txt", 0x14441),
+}
 
 
 def validate(text):
@@ -48,17 +50,34 @@ def read_quest(disc, tools):
     return quest
 
 
-def build_mod(profile, disc, tools, text):
+def read_profile(profile):
+    edits = {}
+    for filename, offset in FIELDS.values():
+        try:
+            edits[offset] = read_edited(profile / filename)
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError) as error:
+            raise ValueError(f"{filename}: {error}") from error
+    if not edits:
+        raise ValueError("Export a Training line into this profile before checking or building.")
+    return edits
+
+
+def build_mod(profile, disc, tools, edits):
     quest = read_quest(disc, tools)
-    replacement = text.encode("ascii").ljust(WIDTH, b" ")
-    patched = quest[:OFFSET] + replacement + quest[OFFSET + WIDTH:]
+    patched = bytearray(quest)
+    for offset, text in edits.items():
+        patched[offset:offset + WIDTH] = text.encode("ascii").ljust(WIDTH, b" ")
     modules = profile / "mods" / "training-dialogue" / "MODULE"
     modules.mkdir(parents=True, exist_ok=True)
     target = modules / "QUEST.BIN"
     if target.exists():
-        previous = target.read_bytes()
-        if (len(previous) != len(quest) or previous[:OFFSET] != quest[:OFFSET]
-                or previous[OFFSET + WIDTH:] != quest[OFFSET + WIDTH:]):
+        previous = bytearray(target.read_bytes())
+        original_size = len(previous)
+        for _, offset in FIELDS.values():
+            previous[offset:offset + WIDTH] = quest[offset:offset + WIDTH]
+        if original_size != len(quest) or previous != quest:
             raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
     with NamedTemporaryFile(dir=modules, delete=False) as file:
         pending = Path(file.name)
@@ -86,26 +105,30 @@ def main():
         command.add_argument("profile", type=Path)
         command.add_argument("--imported-disc", type=Path, required=True)
         command.add_argument("--dcdisc", type=Path, required=True)
-    check = commands.add_parser("check", help="verify the edited line without opening the game data")
+        if action == "export":
+            command.add_argument("--line", choices=FIELDS, default="invitation")
+    check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     args = parser.parse_args()
-    path = args.profile / FILENAME
     try:
         if args.command == "export":
+            filename, offset = FIELDS[args.line]
+            path = args.profile / filename
             quest = read_quest(args.imported_disc, args.dcdisc)
-            text = validate(quest[OFFSET:OFFSET + WIDTH].decode("ascii").rstrip(" "))
-            with path.open("x", encoding="utf-8", newline="\n") as file:
-                file.write(text + "\n")
-            print(f"Exported the Training invitation line to {path}")
+            text = validate(quest[offset:offset + WIDTH].decode("ascii").rstrip(" "))
+            try:
+                with path.open("x", encoding="utf-8", newline="\n") as file:
+                    file.write(text + "\n")
+            except FileExistsError:
+                parser.exit(1, f"Already exists: {path}. Your edit was kept.\n")
+            print(f"Exported the Training {args.line} line to {path}")
         elif args.command == "check":
-            read_edited(path)
-            print(f"Verified the Training invitation line in {path}")
+            edits = read_profile(args.profile)
+            print(f"Verified {len(edits)} Training dialogue line(s) in {args.profile}")
         else:
-            text = read_edited(path)
-            target = build_mod(args.profile, args.imported_disc, args.dcdisc, text)
+            edits = read_profile(args.profile)
+            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits)
             print(f"Built the local Training dialogue mod at {target.parent.parent}")
-    except FileExistsError:
-        parser.exit(1, f"Already exists: {path}. Your edit was kept.\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Training dialogue: {error}\n")
 
