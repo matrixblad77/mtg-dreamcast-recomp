@@ -7,7 +7,8 @@ Record text by game state. A menu entry, its preview while highlighted, the mess
 | Continue to memory-card picker | Picker heading, socket labels and file label | Found-save confirmation, then successful-load message | Local texture replacements exercised on Windows 10 for an existing save |
 | Town Command to Options | Command menu and highlighted Options preview | Audio introduction, then submenu and row help | Entry, introduction and row text mapped in the local Options editor; static labels mapped in the shared town texture |
 | Training introduction | Training entry in town | Greeting, explanation and invitation | Seven lines have verified export and rendering |
-| Duel actions and mission dialogue | Selection prompt or mission briefing | Confirmation, next dialogue or result message | Candidate fields indexed from local modules. Screen and trigger matching remains open. |
+| Fort Vestas approach | Shared area-entry question | Opening briefing after confirming entry | Five editable rows. Win10 displayed the edited question and one briefing segment before the match. [Fort Vestas editor guide](EDIT-MISSION-DIALOGUE.md) |
+| Other missions and duel actions | Selection prompt or mission briefing | Confirmation, next dialogue or result message | Candidate fields indexed from local modules. Screen and trigger matching remains open. |
 
 For each remaining scene, log the action, before and after frame, module or texture name, field boundaries, and original control markers. Game strings, texture dumps and captures stay local. When campaign testing is paused, use existing captures or routes that stop before a match.
 

@@ -15,6 +15,7 @@ OPTION_LINE = re.compile(r"[ A-Za-z0-9.,!?'&/():-]+")
 QUEST_SHA256 = "b56f89daae6932b9e7d882aedfa820df39147526b41e464a1b38f715871d8f56"
 BULK_FILENAME = "training-dialogue.tsv"
 OPTIONS_FILENAME = "original-options.tsv"
+MISSION_FILENAME = "mission-vestas.tsv"
 BULK_HEADER = "line_id\tmax_bytes\ttext"
 BULK_MAX_BYTES = 1024
 
@@ -65,6 +66,13 @@ OPTIONS_FIELDS = {
     "test.help.1": Field(0x1411E, 24),
     "test.help.2": Field(0x14137, 28),
 }
+MISSION_FIELDS = {
+    "area.enter": Field(0x148D8, 18),
+    "vestas.briefing.1": Field(0x128EC, 26),
+    "vestas.briefing.2": Field(0x1290C, 23),
+    "vestas.briefing.3": Field(0x12929, 11),
+    "vestas.briefing.4": Field(0x1293A, 28),
+}
 
 
 def validate(text, field, options=False):
@@ -104,8 +112,16 @@ def read_quest(disc, tools):
     return quest
 
 
-def read_bulk(profile, options=False):
-    filename, fields = (OPTIONS_FILENAME, OPTIONS_FIELDS) if options else (BULK_FILENAME, FIELDS)
+def table_for(options=False, mission=False):
+    if mission:
+        return MISSION_FILENAME, MISSION_FIELDS
+    if options:
+        return OPTIONS_FILENAME, OPTIONS_FIELDS
+    return BULK_FILENAME, FIELDS
+
+
+def read_bulk(profile, options=False, mission=False):
+    filename, fields = table_for(options, mission)
     rows = read_text(profile / filename, 4096 if options else BULK_MAX_BYTES).splitlines()
     if not rows or rows[0] != BULK_HEADER:
         raise ValueError("Keep the TSV header from the export unchanged.")
@@ -119,7 +135,7 @@ def read_bulk(profile, options=False):
         if field is None or field in edits or width != str(field.width):
             raise ValueError(f"Row {number}: the ID or maximum byte count changed, or the ID is repeated.")
         try:
-            edits[field] = validate(text, field, options)
+            edits[field] = validate(text, field, options or mission)
         except ValueError as error:
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
     if len(edits) != len(fields):
@@ -128,9 +144,11 @@ def read_bulk(profile, options=False):
     return edits
 
 
-def read_profile(profile, bulk, options=False):
-    if options:
-        edits = read_bulk(profile, options=True)
+def read_profile(profile, bulk, options=False, mission=False):
+    if options or mission:
+        edits = read_bulk(profile, options=True) if options else {}
+        if mission:
+            edits.update(read_bulk(profile, mission=True))
         if bulk:
             edits.update(read_bulk(profile))
         return edits
@@ -151,7 +169,7 @@ def read_profile(profile, bulk, options=False):
     return edits
 
 
-def build_mod(profile, disc, tools, edits, options=False, bulk=False):
+def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=False):
     quest = read_quest(disc, tools)
     modules = profile / "mods" / "training-dialogue" / "MODULE"
     modules.mkdir(parents=True, exist_ok=True)
@@ -162,14 +180,14 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False):
     try:
         patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(quest)
         baseline = patched.copy()
-        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values())
+        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values(), *MISSION_FIELDS.values())
         if len(baseline) != len(quest):
             raise ValueError("The existing replacement has a different size. Move it before rebuilding.")
         for field in fields:
             baseline[field.span] = quest[field.span]
         if baseline != quest:
             raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
-        if not options or bulk:
+        if not (options or mission) or bulk:
             for field in FIELDS.values():
                 patched[field.span] = quest[field.span]
         for field, text in edits.items():
@@ -188,14 +206,14 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False):
     return target
 
 
-def export_profile(profile, disc, tools, bulk, line, options=False):
+def export_profile(profile, disc, tools, bulk, line, options=False, mission=False):
     quest = read_quest(disc, tools)
-    if bulk or options:
-        filename, fields = (OPTIONS_FILENAME, OPTIONS_FIELDS) if options else (BULK_FILENAME, FIELDS)
+    if bulk or options or mission:
+        filename, fields = table_for(options, mission)
         path = profile / filename
         rows = [BULK_HEADER]
         for line_id, field in fields.items():
-            text = validate(quest[field.span].decode("ascii").rstrip(" "), field, options)
+            text = validate(quest[field.span].decode("ascii").rstrip(" "), field, options or mission)
             rows.append(f"{line_id}\t{field.width}\t{text}")
         contents = "\n".join(rows) + "\n"
     else:
@@ -223,27 +241,30 @@ def main():
             mode.add_argument("--line", choices=SINGLE_FIELDS, default="invitation")
             mode.add_argument("--bulk", action="store_true", help="export all seven dialogue lines as TSV")
             mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
+            mode.add_argument("--mission", action="store_true", help="export the Fort Vestas approach as TSV")
         else:
             command.add_argument("--bulk", action="store_true", help="build from the TSV instead of the single-line files")
             command.add_argument("--options", action="store_true", help="include the original Options TSV")
+            command.add_argument("--mission", action="store_true", help="include the Fort Vestas approach TSV")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
     check.add_argument("--options", action="store_true", help="validate the original Options TSV")
+    check.add_argument("--mission", action="store_true", help="validate the Fort Vestas approach TSV")
     args = parser.parse_args()
     try:
         if args.command == "export":
             try:
-                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line, args.options)
+                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line, args.options, args.mission)
             except FileExistsError:
                 parser.exit(1, "The exported file already exists. Your edit was kept.\n")
             print(f"Exported local text to {path}")
         elif args.command == "check":
-            edits = read_profile(args.profile, args.bulk, args.options)
+            edits = read_profile(args.profile, args.bulk, args.options, args.mission)
             print(f"Verified {len(edits)} text row(s) in {args.profile}")
         else:
-            edits = read_profile(args.profile, args.bulk, args.options)
-            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits, args.options, args.bulk)
+            edits = read_profile(args.profile, args.bulk, args.options, args.mission)
+            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits, args.options, args.bulk, args.mission)
             print(f"Built the local text mod at {target.parent.parent}")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Local text: {error}\n")
