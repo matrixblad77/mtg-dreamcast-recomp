@@ -104,13 +104,16 @@
             "</span><span class=\"switch" + (on ? " on" : "") +
             "\"><span class=\"knob\"></span></span></div><span class=\"pend\"></span></div>";
  }
-@@ -513,10 +557,11 @@
+@@ -511,12 +555,13 @@
+ std::string MenuUi::row_radio(const std::string& key, const std::string& name,
+                               const std::vector<Choice>& choices, const std::string& current,
                                const std::string& help, bool live,
-                               const std::vector<bool>& enabled) {
+-                              const std::vector<bool>& enabled) {
++                              const std::vector<bool>& enabled, const std::string& help_detail) {
      const std::string id = "r-" + key;
 -    descs_[id] = {name, help, live};
 +    const auto label = row_caption(key, "label", name);
-+    descs_[id] = {label, row_help(key, help), live};
++    descs_[id] = {label, row_help(key, help) + help_detail, live};
      std::string r = "<div id=\"" + id + "\" class=\"orow" +
                      (draft_.pending(key) ? " pending" : "") + "\"><div class=\"oname\">" +
 -                    name_html(key, name, live) + "<span class=\"pend\"></span></div><div "
@@ -182,7 +185,162 @@
  
      // The disc, discreetly, under the list.
      std::string cls, text;
-@@ -944,15 +992,22 @@
+@@ -617,32 +665,32 @@
+         shown.empty() ? std::string() : u8(std::filesystem::u8path(shown).filename());
+     if (!game_ok_) {
+         cls = "bad";
+-        text = std::string(kCross) + "  This build cannot start: " + game_error_;
++        text = std::string(kCross) + "  " + caption("launcher.cannot_start", "This build cannot start:") + " " + game_error_;
+     } else if (verifying_) {
+-        text = "Checking disc" + std::string(kEllipsis);
++        text = caption("launcher.checking_disc", "Checking disc") + std::string(kEllipsis);
+     } else if (dialog_open_) {
+-        text = "Choose your disc image" + std::string(kEllipsis);
++        text = caption("launcher.choose_disc", "Choose your disc image") + std::string(kEllipsis);
+     } else if (disc_playable(disc_)) {
+         cls = "ok";
+-        text = std::string(kCheck) + "  " + file + "  \xE2\x80\x94  verified";
++        text = std::string(kCheck) + "  " + file + "  \xE2\x80\x94  " + caption("launcher.verified", "verified");
+     } else if (disc_.status == DiscStatus::None) {
+-        text = "Load Game: choose an image of your own disc (.cue, .gdi or .chd)";
++        text = caption("launcher.disc_hint", "Load Game: choose an image of your own disc (.cue, .gdi or .chd)");
+     } else {
+         cls = "bad";
+         text = std::string(kCross) + "  " + file + "  \xE2\x80\x94  " +
+-               (disc_.status == DiscStatus::WrongRevision ? "wrong release or revision"
+-                                                          : "cannot be read");
++               (disc_.status == DiscStatus::WrongRevision ? caption("launcher.wrong_revision", "wrong release or revision")
++                                                          : caption("launcher.cannot_read", "cannot be read"));
+     }
+     s += "<div id=\"l-disc\" class=\"" + cls + "\">" + esc(text) + "</div></div>";
+     if (ready)
+-        s += "<div id=\"l-change\" class=\"focusable\" act=\"load\">Change disc" +
++        s += "<div id=\"l-change\" class=\"focusable\" act=\"load\">" + esc(caption("launcher.change_disc", "Change disc")) +
+              std::string(kEllipsis) + "</div>";
+     s += "<div id=\"version\">" + esc(cfg_.version) + "</div>";
+     s += "<div id=\"l-hints\">";
+     if (!pads_.empty())
+-        s += glyph(kGlyphA) + hint("Select");
++        s += glyph(kGlyphA) + hint(esc(caption("panel.select", "Select")));
+     else
+-        s += glyph(kGlyphEnter) + hint("Select");
++        s += glyph(kGlyphEnter) + hint(esc(caption("panel.select", "Select")));
+     s += "</div>";
+     return s;
+ }
+@@ -686,9 +734,10 @@
+         const bool pad = p < pads_.size();
+         const bool usable = p == 0 || pad;
+         std::string icon = utf8(pad || p > 0 ? kDeviceGamepad : kDeviceKeyboard);
+-        std::string dev = pad ? pads_[p] : (p == 0 ? std::string("Keyboard") : "No controller");
+-        std::string dev2 = p == 0 && pad ? "+ Keyboard" : (p == 0 ? "Connect a controller at any time" : "");
+-        s += "<div class=\"ccard-wrap\"><div class=\"ccard-label\">Player " + std::to_string(p + 1) +
++        std::string dev = pad ? pads_[p] : (p == 0 ? caption("controls.keyboard", "Keyboard") : caption("controls.no_controller", "No controller"));
++        std::string dev2 = p == 0 && pad ? caption("controls.plus_keyboard", "+ Keyboard")
++                                    : (p == 0 ? caption("controls.connect", "Connect a controller at any time") : "");
++        s += "<div class=\"ccard-wrap\"><div class=\"ccard-label\">" + esc(caption("controls.player", "Player")) + " " + std::to_string(p + 1) +
+              "</div><div class=\"ccard" + std::string(usable ? "" : " empty") +
+              "\"><div class=\"cicon\">" + icon + "</div><div class=\"cdev\">" + esc(dev) +
+              "</div><div class=\"cdev2\">" + esc(dev2) + "</div></div>";
+@@ -696,10 +745,11 @@
+         s += "<div id=\"" + id + "\" class=\"button secondary" +
+              std::string(usable ? " focusable" : " off") + "\" act=\"" +
+              (usable ? "ctl-edit:" + std::to_string(p) : std::string()) +
+-             "\">Edit Profile</div></div>";
+-    }
+-    s += "</div><div class=\"cnote\">Controllers play in the order they are connected; the "
+-         "keyboard plays as player 1. Every controller uses the controller profile.</div>";
++             "\">" + esc(caption("controls.edit_profile", "Edit Profile")) + "</div></div>";
++    }
++    s += "</div><div class=\"cnote\">" + esc(caption("controls.devices_help",
++             "Controllers play in the order they are connected; the keyboard plays as player 1. "
++             "Every controller uses the controller profile.", 600)) + "</div>";
+     return s;
+ }
+ 
+@@ -708,14 +758,18 @@
+     std::string s = "<div class=\"chead\">";
+     if (capture_.active)
+         s += std::string("<div class=\"ctitle rec\">") +
+-             (kb ? "Press a key for " : "Press a button or move a stick for ") +
+-             ctl_label(capture_.control) + "</div><div class=\"pspacer\"></div><div "
+-             "class=\"chint\">" + (kb ? "Esc cancels" : "Select or Esc cancels") + "</div>";
++             esc(kb ? caption("controls.capture_key", "Press a key for")
++                     : caption("controls.capture_button", "Press a button or move a stick for")) +
++             " " + esc(caption("controls.binding." + id_safe(dream::render::pad_control_key(
++                 static_cast<dream::render::PadControl>(capture_.control))), ctl_label(capture_.control))) + "</div><div class=\"pspacer\"></div><div "
++             "class=\"chint\">" + esc(kb ? caption("controls.cancel_key", "Esc cancels")
++                    : caption("controls.cancel_button", "Select or Esc cancels")) + "</div>";
+     else
+-        s += std::string("<div class=\"ctitle\">Editing: ") +
+-             (kb ? "Keyboard profile" : "Controller profile") +
++        s += std::string("<div class=\"ctitle\">") + esc(caption("controls.editing", "Editing:")) + " " +
++             esc(kb ? caption("controls.keyboard_profile", "Keyboard profile")
++                    : caption("controls.controller_profile", "Controller profile")) +
+              "</div><div class=\"pspacer\"></div><div id=\"c-back\" class=\"button "
+-             "focusable\" act=\"ctl-back\">Go back</div>";
++             "focusable\" act=\"ctl-back\">" + esc(caption("controls.back", "Go back")) + "</div>";
+     s += "</div>";
+     const auto& dev = editing();
+     const std::string how =
+@@ -731,12 +785,14 @@
+         const unsigned i = static_cast<unsigned>(r.c);
+         const std::string key = id_safe(dream::render::pad_control_key(r.c));
+         const std::string row = "b-" + key;
+-        descs_[row] = {r.label,
++        const auto label = caption("controls.binding." + key, r.label);
++        const auto help = caption("controls.mapping_help", "", 600);
++        descs_[row] = {label, help.empty() ?
+                        std::string("Two boxes: either binding works.<br/><br/>") + how +
+                            "<br/><br/>" + glyph(utf8(kIconCross).c_str()) +
+-                           " clears both.<br/><br/>" + who,
++                           " clears both.<br/><br/>" + who : esc(help),
+                        true};
+-        s += "<div id=\"" + row + "\" class=\"crow\"><div class=\"clabel\">" + r.label +
++        s += "<div id=\"" + row + "\" class=\"crow\"><div class=\"clabel\">" + esc(label) +
+              "</div><div class=\"cslots\">";
+         for (unsigned slot = 0; slot < dream::render::kBindingSlots; ++slot) {
+             const auto& b = dev.slot(r.c, slot);
+@@ -761,11 +817,11 @@
+ 
+ std::string MenuUi::controls_footer() {
+     const bool kb = ctl_device_ == 0;
+-    descs_["c-dev"] = {"Controller / keyboard",
++    descs_["c-dev"] = {caption("controls.device", "Controller / keyboard"),
+                        "Which profile you are editing. Both are live at once: the keyboard "
+                        "still works with a controller plugged in.",
+                        true};
+-    descs_["c-reset"] = {"Reset to defaults",
++    descs_["c-reset"] = {caption("controls.reset", "Reset to defaults"),
+                          std::string("Puts every binding in the ") +
+                              (kb ? "keyboard" : "controller") +
+                              " profile back to the original layout.",
+@@ -775,7 +831,7 @@
+            (kb ? "" : " on") + "\">" + utf8(kDeviceGamepad) + "</span><span class=\"tg" +
+            (kb ? " on" : "") + "\">" + utf8(kDeviceKeyboard) +
+            "</span></div><div id=\"c-reset\" class=\"button warning focusable\" "
+-           "act=\"ctl-reset\">Reset to defaults</div>";
++           "act=\"ctl-reset\">" + esc(caption("controls.reset", "Reset to defaults")) + "</div>";
+ }
+ 
+ dream::render::DeviceBindings& MenuUi::editing() {
+@@ -900,10 +956,12 @@
+         scales.push_back({std::to_string(i), i == 1 ? std::string("Original") : std::to_string(i) + "x"});
+     s += row_radio("scale", "Resolution", scales, std::to_string(scale),
+                    "Draws the 3D scene at a multiple of the console's 640\xC3\x97" "480. Higher is "
+-                   "sharper and needs a faster graphics card.<br/><br/>Now: " +
++                   "sharper and needs a faster graphics card.", true, {},
++                   "<br/><br/>" + esc(caption("graphics.scale.current", "Now:")) + " " +
+                        esc(scale_label(scale, draft_aspect(), anam)) +
+-                       (draft_expanded() ? " at 16:9; the width follows the window" : ""),
+-                   true);  // live: the render target is rebuilt at the next vblank
++                       (draft_expanded() ? " " + esc(caption("graphics.scale.follows_window",
++                                                                    "at 16:9; the width follows the window"))
++                                         : ""));  // live: the render target is rebuilt at the next vblank
+     // As in the N64 recomps: the original 4:3 picture, or the view widened to the window.
+     s += row_radio("aspect", "Aspect ratio", {{"original", "Original"}, {"expanded", "Expanded"}},
+                    ws && draft_expanded() ? "expanded" : "original",
+@@ -944,15 +1002,22 @@
  }
  
  std::string MenuUi::tab_sound() {
@@ -212,16 +370,75 @@
      return s;
  }
  
-@@ -1011,7 +1066,7 @@
+@@ -968,7 +1033,7 @@
+                     "For pack authors: writes every new texture the game uses to<br/>" +
+                         esc(u8(config_dir_ / "texture_dump")),
+                     false);
+-    s += "<div class=\"psection\">Mods</div>";
++    s += "<div class=\"psection\">" + esc(caption("mods.section", "Mods")) + "</div>";
+     const auto mods_dir = config_dir_ / "mods";
+     const auto mods = list_mods(mods_dir, draft_.get("mods"));
+     const std::string mod_help =
+@@ -981,14 +1046,14 @@
+         const std::string id = id_safe(m.name);
+         const bool can_up = m.enabled && i > 0;
+         const bool can_down = m.enabled && i + 1 < mods.size() && mods[i + 1].enabled;
+-        descs_["m-" + id] = {m.name, mod_help, false};
++        descs_["m-" + id] = {m.name, row_help("item", mod_help), false};
+         s += "<div class=\"mod-row\"><span class=\"mod-order\">" +
+              (m.enabled ? std::to_string(++order) : std::string()) + "</span>";
+         s += "<div id=\"m-" + id + "\" class=\"prow focusable" +
+              std::string(draft_.pending("mods") ? " pending" : "") + "\" act=\"mod:" + esc(m.name) +
+              "\"><div class=\"plabel\">" + name_html("mods", m.name, false) +
+              "</div><div class=\"pvalue\"><span class=\"switch-label\">" +
+-             (m.enabled ? "On" : "Off") + "</span><span class=\"switch" + (m.enabled ? " on" : "") +
++             esc(caption(m.enabled ? "mods.enabled" : "mods.disabled", m.enabled ? "On" : "Off")) + "</span><span class=\"switch" + (m.enabled ? " on" : "") +
+              "\"><span class=\"knob\"></span></span></div></div>";
+         s += "<div id=\"mu-" + id + "\" class=\"mini" + std::string(can_up ? " focusable" : " off") +
+              "\" act=\"" + (can_up ? "modup:" + esc(m.name) : std::string()) +
+@@ -998,7 +1063,7 @@
+              (can_down ? "moddown:" + esc(m.name) : std::string()) + "\">\xE2\x96\xBC</div></div>";
+     }
+     if (mods.empty())
+-        s += "<div class=\"pnote\">No mods installed.</div>";
++        s += "<div class=\"pnote\">" + esc(caption("mods.empty", "No mods installed.")) + "</div>";
+     s += row_button("r-openmods", "open-mods", "Open mods folder", "Open",
+                     "Opens " + esc(u8(mods_dir)) + " (created if missing). Add each mod as a "
+                     "folder there.<br/><br/>" + mod_help);
+@@ -1011,9 +1076,9 @@
      for (int i = 0; i < kTabCount; ++i)
          s += std::string("<div id=\"tab-") + kTabs[i][0] + "\" class=\"ptab focusable" +
               (i == tab_ ? " active" : "") + "\" act=\"tab:" + std::to_string(i) + "\">" +
 -             kTabs[i][1] + "</div>";
 +             esc(caption(std::string(kTabs[i][0]) + ".tab", kTabs[i][1])) + "</div>";
      s += "<div class=\"pspacer\"></div><div id=\"p-quit\" class=\"pquit focusable\" "
-          "act=\"ask-quit\">Quit Game</div><div id=\"p-close\" class=\"pclose focusable\" "
+-         "act=\"ask-quit\">Quit Game</div><div id=\"p-close\" class=\"pclose focusable\" "
++         "act=\"ask-quit\">" + esc(caption("panel.quit", "Quit Game")) + "</div><div id=\"p-close\" class=\"pclose focusable\" "
           "act=\"close\">\xC3\x97</div></div><div id=\"pbody\"" +
-@@ -1043,22 +1098,25 @@
+          std::string(tab_ == 1 && ctl_view_ == 0 ? " class=\"wide\"" : "") +
+          "><div id=\"prows\">";
+@@ -1027,11 +1092,11 @@
+     s += "</div><div id=\"pdesc\"><div id=\"pdesc-title\"></div><div id=\"pdesc-text\"></div><div "
+          "id=\"pdesc-note\"></div></div></div><div id=\"pfoot\"><div id=\"phints\">";
+     if (!pads_.empty())
+-        s += glyph(kGlyphA) + hint("Select") + glyph(kGlyphB) + hint("Close") + glyph(kGlyphLB) +
+-             glyph(kGlyphRB) + hint("Tabs");
++        s += glyph(kGlyphA) + hint(esc(caption("panel.select", "Select"))) + glyph(kGlyphB) + hint(esc(caption("panel.close", "Close"))) + glyph(kGlyphLB) +
++             glyph(kGlyphRB) + hint(esc(caption("panel.tabs", "Tabs")));
+     else
+-        s += glyph(kGlyphEnter) + hint("Select") + glyph(kGlyphEsc) + hint("Close") +
+-             keycap("Q") + keycap("E") + hint("Tabs");
++        s += glyph(kGlyphEnter) + hint(esc(caption("panel.select", "Select"))) + glyph(kGlyphEsc) + hint(esc(caption("panel.close", "Close"))) +
++             keycap("Q") + keycap("E") + hint(esc(caption("panel.tabs", "Tabs")));
+     s += "</div>";
+     if (tab_ == 1 && ctl_view_ == 1)
+         s += controls_footer();
+@@ -1039,28 +1104,31 @@
+     if (!toast_.empty())
+         s += esc(toast_);
+     else if (draft_.any_pending())
+-        s += "\xE2\x97\x8F  Not applied yet";
++        s += "\xE2\x97\x8F  " + esc(caption("panel.pending", "Not applied yet"));
      s += "</div>";
      if (tab_has_settings(tab_))
          s += std::string("<div id=\"btn-apply\" class=\"button focusable") +
@@ -245,12 +462,35 @@
                                            : "<div class=\"hashes\">" + modal_.extra + "</div>") +
                      "<div class=\"mbuttons\">";
      if (modal_.confirm_quit)
-         s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">Quit</div>"
+-        s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">Quit</div>"
 -             "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";
++        s += "<div id=\"modal-quit\" class=\"button danger focusable\" act=\"exit\">" + esc(caption("panel.confirm_quit", "Quit")) + "</div>"
 +             "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">" + esc(caption("panel.cancel", "Cancel")) + "</div>";
      else
-         s += "<div id=\"modal-ok\" class=\"button focusable\" act=\"modal-ok\">OK</div>";
+-        s += "<div id=\"modal-ok\" class=\"button focusable\" act=\"modal-ok\">OK</div>";
++        s += "<div id=\"modal-ok\" class=\"button focusable\" act=\"modal-ok\">" + esc(caption("panel.ok", "OK")) + "</div>";
      return s + "</div></div>";
+ }
+ 
+@@ -1080,7 +1148,7 @@
+             t->SetInnerRML(it->second.text);
+         if (auto* t = doc_->GetElementById("pdesc-note"))
+             t->SetInnerRML(mode_ == Mode::InGame && !it->second.live
+-                               ? "Takes effect the next time the game starts."
++                               ? esc(caption("panel.restart_notice", "Takes effect the next time the game starts."))
+                                : "");
+         redraw_ = true;
+         return;
+@@ -1219,7 +1287,8 @@
+ void MenuUi::apply() {
+     if (!draft_.any_pending())
+         return;
+-    toast_ = draft_.apply() ? "Applied" : "Could not write the settings file";
++    toast_ = draft_.apply() ? caption("panel.applied", "Applied")
++                            : caption("panel.apply_failed", "Could not write the settings file");
+     toast_until_ = SDL_GetTicks() + 2500;
+     std::printf("launcher: apply: %s (%s)\n", toast_.c_str(), u8(cfg_.settings->file()).c_str());
+     if (host_.applied)
 --- a/src/frontend/menu_ui.h
 +++ b/src/frontend/menu_ui.h
 @@ -24,6 +24,7 @@
@@ -261,7 +501,15 @@
  
  union SDL_Event;
  
-@@ -125,10 +126,15 @@
+@@ -118,17 +119,22 @@
+     std::string row_radio(const std::string& key, const std::string& name,
+                           const std::vector<Choice>& choices, const std::string& current,
+                           const std::string& help, bool live,
+-                          const std::vector<bool>& enabled = {});
++                          const std::vector<bool>& enabled = {}, const std::string& help_detail = {});
+     std::string row_onoff(const std::string& key, const std::string& name, bool on,
+                           const std::string& help, bool live);
+     void select(const std::string& key, const std::string& value);
      std::string row_toggle(const std::string& key, const std::string& name, bool on,
                             const std::string& help, bool live);
      std::string row_slider(const std::string& key, const std::string& name, int percent,

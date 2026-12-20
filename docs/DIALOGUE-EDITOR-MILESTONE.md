@@ -13,6 +13,10 @@
 
 ## PC settings text
 
-**2 of 6 shared settings tabs verified in both menus (33%).** General and Sound read `frontend-text.ini` from the profile. Windows 10 checks covered edited General labels, options and the reset confirmation, plus Sound labels, options and help. Representative Graphics, Mods and Trophies rows were checked in the launcher only. Original Dreamcast Options, the remaining PC screens and full controls coverage are outside this count. [Edit PC menu text](EDIT-PC-MENU-TEXT.md)
+**6 of 6 main Dreamcomp settings tabs verified for editable captions (100%).** General, Controls, Graphics, Sound, Mods and Trophies read one profile `frontend-text.ini` in the PC launcher and the Esc/Select overlay. Windows 10 verification covered representative edits on every tab, including Graphics help and live resolution and the Controls profile heading in the overlay. This percentage measures main tabs with a verified caption edit. [Edit PC menu text](EDIT-PC-MENU-TEXT.md)
 
-Bosses, missions, title art, other language glyphs and menus, and card Info, notes, rules text and stats need separately verified formats. **Press Start** was found in a title texture. The planned structure is one mod per translation pack with multiple scene tables, building each replacement game file once from all edits. Local mods apply after import and preserve the English fan patch used as the baseline. The reusable tool and instructions can be shared. Exports, replacement modules, saves and captures stay local.
+## Original game menus and other text
+
+The original Dreamcast Options heading and Sound label appear in locally dumped textures. Press Start is also part of a title texture. The [original menu notes](EDIT-ORIGINAL-OPTIONS.md) identify the Options texture dumps and explain the separate image format.
+
+Boss and mission dialogue, the remaining original game menus and prompts, additional font coverage, and card Info, notes, rules text and stats still need format mapping. The planned structure is one mod per translation pack with multiple scene tables, building each replacement game file once from all edits. Local mods apply after import and preserve the English fan patch used as the baseline. The reusable tool and instructions can be shared. Exports, replacement modules, saves and captures stay local.
