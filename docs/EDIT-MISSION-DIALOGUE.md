@@ -1,6 +1,6 @@
 # Edit pre-match dialogue and choices
 
-The English v1.2 text tool has two Notepad-editable tables. Fort Vestas exports the shared area-entry question and four approach briefing segments. Harkoon exports four fields for the opponent choice menu, Retreat, and the confirmation after choosing an opponent. Opponent names continue to come from the game.
+The English v1.2 text tool has three Notepad-editable tables. Fort Vestas exports the shared area-entry question and four approach briefing segments. Harkoon exports four opponent menu and confirmation fields. Yeluk exports the shared area-entry question and six Dragon Palace briefing segments.
 
 ## Export, edit and load
 
@@ -34,6 +34,17 @@ python $tool build $profile --imported-disc $disc --dcdisc $reader --mission har
 On the approach where the game offers Harkoon and Vestas, select Harkoon and stop at confirmation. The edited choice prefixes are short because their original fields are six bytes wide. The editor preserves the opponent-name placeholder, and the existing choice actions remain available. Building this table preserves previously generated Vestas, Training and Options edits in the same local mod.
 
 Windows 10 captures verified edits to both opponent choices, Retreat, and Harkoon's confirmation before the match.
+
+## Yeluk Dragon Palace briefing
+
+```powershell
+python $tool export $profile --imported-disc $disc --dcdisc $reader --mission yeluk
+notepad (Join-Path $profile 'mission-yeluk.tsv')
+python $tool check $profile --mission yeluk
+python $tool build $profile --imported-disc $disc --dcdisc $reader --mission yeluk
+```
+
+The Windows 10 pass displayed the changed entry question on the map and two changed briefing segments inside the palace. All seven export fields passed the byte-boundary checks. Stop in the briefing before reaching the opponent menu. Yeluk and Fort Vestas share the entry-question field. The most recent build of either table supplies that wording.
 
 [Gameplay and mission text map](GAMEPLAY-TEXT-MAP.md)
 

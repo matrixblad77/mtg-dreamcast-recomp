@@ -79,9 +79,19 @@ HARKOON_FIELDS = {
     "mission.retreat": Field(0x13A04, 12),
     "mission.confirm_selected": Field(0x13A16, 18),
 }
+YELUK_FIELDS = {
+    "area.enter": MISSION_FIELDS["area.enter"],
+    "yeluk.welcome.1": Field(0x127C2, 12),
+    "yeluk.welcome.2": Field(0x127D4, 29),
+    "yeluk.welcome.3": Field(0x127F7, 43),
+    "yeluk.challenge.1": Field(0x12824, 20),
+    "yeluk.challenge.2": Field(0x1283E, 22),
+    "yeluk.challenge.3": Field(0x1285A, 28),
+}
 MISSION_TABLES = {
     "vestas": (MISSION_FILENAME, MISSION_FIELDS),
     "harkoon": ("mission-harkoon.tsv", HARKOON_FIELDS),
+    "yeluk": ("mission-yeluk.tsv", YELUK_FIELDS),
 }
 
 
@@ -190,7 +200,9 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=No
     try:
         patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(quest)
         baseline = patched.copy()
-        fields = (*FIELDS.values(), *OPTIONS_FIELDS.values(), *MISSION_FIELDS.values(), *HARKOON_FIELDS.values())
+        fields = list(FIELDS.values()) + list(OPTIONS_FIELDS.values())
+        for _, mission_fields in MISSION_TABLES.values():
+            fields.extend(mission_fields.values())
         if len(baseline) != len(quest):
             raise ValueError("The existing replacement has a different size. Move it before rebuilding.")
         for field in fields:

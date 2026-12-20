@@ -24,3 +24,5 @@ The [startup and town texture workflow](EDIT-STARTUP-TOWN-MENUS.md) covers Press
 **One mission approach verified before and after confirming entry.** The [Fort Vestas table](EDIT-MISSION-DIALOGUE.md) exports five rows. The Win10 check displayed the edited entry question and an edited briefing segment without starting the match.
 
 The [Harkoon table](EDIT-MISSION-DIALOGUE.md#harkoon-opponent-menu) exports four rows for the two opponent choices, Retreat, and the confirmation question. Windows 10 displayed all four edits before the match. The other briefing candidates are grouped by text layout while their scene triggers are still being mapped.
+
+The [Yeluk table](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) exports seven rows. The Win10 pass displayed edits both before entering and during the briefing. The [local source inventory](GAMEPLAY-TEXT-MAP.md#index-your-local-import) groups candidate text across the whole disc.

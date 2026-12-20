@@ -16,6 +16,8 @@ One Windows 10 Fort Vestas approach run displayed edits from the new five-row mi
 
 The Harkoon pre-match table has four fields. Windows 10 captured the edited menu choices and the separate confirmation after selecting Harkoon. The run stopped at confirmation and preserved the save and import. [Pre-match text guide](EDIT-MISSION-DIALOGUE.md)
 
+One Windows 10 Yeluk pass showed the edited map entry question and two edited Dragon Palace briefing segments. It stopped before the opponent menu. The local inventory lists 300 disc files and 509 tagged text candidates. [Yeluk guide](EDIT-MISSION-DIALOGUE.md) · [Source inventory](GAMEPLAY-TEXT-MAP.md)
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
