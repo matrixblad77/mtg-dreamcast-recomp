@@ -95,10 +95,16 @@ MISSION_TABLES = {
     "yeluk": ("mission-yeluk.tsv", YELUK_FIELDS),
 }
 DECK_FIELDS = {
+    "register.question.1": Field(0x84BC, 31),
+    "register.question.2": Field(0x84DC, 32),
+    "rename.help.1": Field(0x85C4, 14),
+    "rename.help.2": Field(0x85D3, 15),
+    "rename.finish": Field(0x8654, 28),
     "delete.question.1": Field(0x8560, 25),
     "delete.question.2": Field(0x857A, 28),
     "exit.question": Field(0x83C0, 28),
 }
+LEGACY_DECK_ROWS = ("delete.question.1", "delete.question.2", "exit.question")
 
 
 def validate(text, field, options=False):
@@ -171,7 +177,8 @@ def read_bulk(profile, options=False, mission=None, deck=False):
             edits[field] = validate(text, field, options or mission or deck)
         except ValueError as error:
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
-    if len(edits) != len(fields):
+    legacy_deck = deck and edits.keys() == {fields[row] for row in LEGACY_DECK_ROWS}
+    if len(edits) != len(fields) and not legacy_deck:
         missing = [line_id for line_id, field in fields.items() if field not in edits]
         raise ValueError("Missing text rows: " + ", ".join(missing))
     return edits
