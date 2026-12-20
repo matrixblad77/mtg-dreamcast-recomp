@@ -13,6 +13,7 @@ from tempfile import NamedTemporaryFile
 LINE = re.compile(r"[ .,!?'A-Za-z0-9]+")
 OPTION_LINE = re.compile(r"[ A-Za-z0-9.,!?'&/():-]+")
 QUEST_SHA256 = "b56f89daae6932b9e7d882aedfa820df39147526b41e464a1b38f715871d8f56"
+DECK_SHA256 = "763521e517843fde1c415d12ca89dcd034975f5f0c548a243669b1f145e4e623"
 BULK_FILENAME = "training-dialogue.tsv"
 OPTIONS_FILENAME = "original-options.tsv"
 MISSION_FILENAME = "mission-vestas.tsv"
@@ -93,6 +94,11 @@ MISSION_TABLES = {
     "harkoon": ("mission-harkoon.tsv", HARKOON_FIELDS),
     "yeluk": ("mission-yeluk.tsv", YELUK_FIELDS),
 }
+DECK_FIELDS = {
+    "delete.question.1": Field(0x8560, 25),
+    "delete.question.2": Field(0x857A, 28),
+    "exit.question": Field(0x83C0, 28),
+}
 
 
 def validate(text, field, options=False):
@@ -118,7 +124,7 @@ def read_edited(path, field):
     return validate(text, field)
 
 
-def read_quest(disc, tools):
+def read_module(disc, tools, module="QUEST.BIN"):
     if not (tools / "dcdisc" / "mtgdisc.py").is_file():
         raise ValueError("Point --dcdisc at the project's Dreamcomp engine/tools/dcdisc folder with MTG import support.")
     sys.path.insert(0, str(tools.resolve()))
@@ -126,13 +132,20 @@ def read_quest(disc, tools):
     from dcdisc.iso9660 import Iso9660
 
     with open_image(str(disc)) as image:
-        quest = Iso9660(image).read_path("MODULE/QUEST.BIN")
-    if sha256(quest).hexdigest() != QUEST_SHA256:
-        raise ValueError("The imported QUEST module does not match the verified English v1.2 revision.")
-    return quest
+        data = Iso9660(image).read_path(f"MODULE/{module}")
+    expected = DECK_SHA256 if module == "DECK.BIN" else QUEST_SHA256
+    if sha256(data).hexdigest() != expected:
+        raise ValueError(f"The imported {module} does not match the verified English v1.2 revision.")
+    return data
 
 
-def table_for(options=False, mission=None):
+def read_quest(disc, tools):
+    return read_module(disc, tools)
+
+
+def table_for(options=False, mission=None, deck=False):
+    if deck:
+        return "deck-building.tsv", DECK_FIELDS
     if mission:
         return MISSION_TABLES[mission]
     if options:
@@ -140,8 +153,8 @@ def table_for(options=False, mission=None):
     return BULK_FILENAME, FIELDS
 
 
-def read_bulk(profile, options=False, mission=None):
-    filename, fields = table_for(options, mission)
+def read_bulk(profile, options=False, mission=None, deck=False):
+    filename, fields = table_for(options, mission, deck)
     rows = read_text(profile / filename, 4096 if options else BULK_MAX_BYTES).splitlines()
     if not rows or rows[0] != BULK_HEADER:
         raise ValueError("Keep the TSV header from the export unchanged.")
@@ -155,7 +168,7 @@ def read_bulk(profile, options=False, mission=None):
         if field is None or field in edits or width != str(field.width):
             raise ValueError(f"Row {number}: the ID or maximum byte count changed, or the ID is repeated.")
         try:
-            edits[field] = validate(text, field, options or mission)
+            edits[field] = validate(text, field, options or mission or deck)
         except ValueError as error:
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
     if len(edits) != len(fields):
@@ -164,7 +177,9 @@ def read_bulk(profile, options=False, mission=None):
     return edits
 
 
-def read_profile(profile, bulk, options=False, mission=None):
+def read_profile(profile, bulk, options=False, mission=None, deck=False):
+    if deck:
+        return read_bulk(profile, deck=True)
     if options or mission:
         edits = read_bulk(profile, options=True) if options else {}
         if mission:
@@ -189,29 +204,30 @@ def read_profile(profile, bulk, options=False, mission=None):
     return edits
 
 
-def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=None):
-    quest = read_quest(disc, tools)
+def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=None, deck=False):
+    module = "DECK.BIN" if deck else "QUEST.BIN"
+    original = read_module(disc, tools, module)
     modules = profile / "mods" / "training-dialogue" / "MODULE"
     modules.mkdir(parents=True, exist_ok=True)
-    target = modules / "QUEST.BIN"
+    target = modules / module
     lock = profile / ".quest-text-build.lock"
     with lock.open("x"):
         pass
     try:
-        patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(quest)
+        patched = bytearray(target.read_bytes()) if target.is_file() else bytearray(original)
         baseline = patched.copy()
         fields = list(FIELDS.values()) + list(OPTIONS_FIELDS.values())
         for _, mission_fields in MISSION_TABLES.values():
             fields.extend(mission_fields.values())
-        if len(baseline) != len(quest):
+        if len(baseline) != len(original):
             raise ValueError("The existing replacement has a different size. Move it before rebuilding.")
-        for field in fields:
-            baseline[field.span] = quest[field.span]
-        if baseline != quest:
+        for field in DECK_FIELDS.values() if deck else fields:
+            baseline[field.span] = original[field.span]
+        if baseline != original:
             raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
-        if not (options or mission) or bulk:
+        if not deck and (not (options or mission) or bulk):
             for field in FIELDS.values():
-                patched[field.span] = quest[field.span]
+                patched[field.span] = original[field.span]
         for field, text in edits.items():
             patched[field.span] = text.encode("ascii").ljust(field.width, b" ")
         pending = None
@@ -228,20 +244,20 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=No
     return target
 
 
-def export_profile(profile, disc, tools, bulk, line, options=False, mission=None):
-    quest = read_quest(disc, tools)
-    if bulk or options or mission:
-        filename, fields = table_for(options, mission)
+def export_profile(profile, disc, tools, bulk, line, options=False, mission=None, deck=False):
+    original = read_module(disc, tools, "DECK.BIN" if deck else "QUEST.BIN")
+    if bulk or options or mission or deck:
+        filename, fields = table_for(options, mission, deck)
         path = profile / filename
         rows = [BULK_HEADER]
         for line_id, field in fields.items():
-            text = validate(quest[field.span].decode("ascii").rstrip(" "), field, options or mission)
+            text = validate(original[field.span].decode("ascii").rstrip(" "), field, options or mission or deck)
             rows.append(f"{line_id}\t{field.width}\t{text}")
         contents = "\n".join(rows) + "\n"
     else:
         path = profile / f"training-{line}.txt"
         field = FIELDS[SINGLE_FIELDS[line]]
-        contents = validate(quest[field.span].decode("ascii").rstrip(" "), field) + "\n"
+        contents = validate(original[field.span].decode("ascii").rstrip(" "), field) + "\n"
     with path.open("x", encoding="utf-8", newline="\n") as file:
         file.write(contents)
     return path
@@ -265,31 +281,36 @@ def main():
             mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
             mode.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
                               help="export a mission table (default: vestas)")
+            mode.add_argument("--deck", action="store_true", help="export the Deck Building TSV")
         else:
             command.add_argument("--bulk", action="store_true", help="build from the TSV instead of the single-line files")
             command.add_argument("--options", action="store_true", help="include the original Options TSV")
             command.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
                                  help="include a mission table (default: vestas)")
+            command.add_argument("--deck", action="store_true", help="build the Deck Building TSV")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
     check.add_argument("--options", action="store_true", help="validate the original Options TSV")
     check.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
                        help="validate a mission table (default: vestas)")
+    check.add_argument("--deck", action="store_true", help="validate the Deck Building TSV")
     args = parser.parse_args()
+    if args.deck and (args.bulk or args.options or args.mission):
+        parser.error("Use --deck separately from the Training, Options and mission table flags.")
     try:
         if args.command == "export":
             try:
-                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line, args.options, args.mission)
+                path = export_profile(args.profile, args.imported_disc, args.dcdisc, args.bulk, args.line, args.options, args.mission, args.deck)
             except FileExistsError:
                 parser.exit(1, "The exported file already exists. Your edit was kept.\n")
             print(f"Exported local text to {path}")
         elif args.command == "check":
-            edits = read_profile(args.profile, args.bulk, args.options, args.mission)
+            edits = read_profile(args.profile, args.bulk, args.options, args.mission, args.deck)
             print(f"Verified {len(edits)} text row(s) in {args.profile}")
         else:
-            edits = read_profile(args.profile, args.bulk, args.options, args.mission)
-            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits, args.options, args.bulk, args.mission)
+            edits = read_profile(args.profile, args.bulk, args.options, args.mission, args.deck)
+            target = build_mod(args.profile, args.imported_disc, args.dcdisc, edits, args.options, args.bulk, args.mission, args.deck)
             print(f"Built the local text mod at {target.parent.parent}")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Local text: {error}\n")

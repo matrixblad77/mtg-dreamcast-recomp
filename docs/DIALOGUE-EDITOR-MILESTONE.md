@@ -26,3 +26,5 @@ The [startup and town texture workflow](EDIT-STARTUP-TOWN-MENUS.md) covers Press
 The [Harkoon table](EDIT-MISSION-DIALOGUE.md#harkoon-opponent-menu) exports four rows for the two opponent choices, Retreat, and the confirmation question. Windows 10 displayed all four edits before the match. The other briefing candidates are grouped by text layout while their scene triggers are still being mapped.
 
 The [Yeluk table](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) exports seven rows. The Win10 pass displayed edits both before entering and during the briefing. The [local source inventory](GAMEPLAY-TEXT-MAP.md#index-your-local-import) groups candidate text across the whole disc.
+
+The [Deck Building table](EDIT-DECK-BUILDING-TEXT.md) exports three verified fields in the Delete and Exit questions. The Windows 10 check canceled Delete and preserved the save. Image-based captions are outside this table.
