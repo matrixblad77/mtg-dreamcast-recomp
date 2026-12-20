@@ -19,7 +19,7 @@ python $tool build $profile --imported-disc $disc --dcdisc $reader --options
 
 The table carries 23 text fields for the Options entry, audio introduction, sound mode, sound test, battle effects and battle music. Edit the last column. Keep the ID, tab separators and byte limit from the export. Save as UTF-8 and use the supported ASCII letters, numbers and punctuation. Keep wording short enough for the screen.
 
-Windows 10 checks verified edited help on all four audio rows, the Options entry, and the sound-mode choice. Some short captions on the outer menu list still use their original wording. The table covers the mapped fields, and other copies of those captions still need mapping.
+Windows 10 checks verified edited help on all four audio rows, the Options entry, and the sound-mode choice. Use the image workflow below to change the heading and short captions drawn on the submenu itself.
 
 Enable **training-dialogue** in Dreamcomp's Mods tab and restart the game. This is the same local mod the Training dialogue tool uses. Building one table preserves edits in the other. To build both TSVs together, pass `--bulk --options` to build. Disable the mod to restore the original game strings. The import and saves stay in place.
 
@@ -33,10 +33,23 @@ Launch in Windowed mode with `--dump-textures <local-folder>` and visit the orig
 | --- | --- |
 | Options entry heading and audio subtitle | `512x512_vq1555_c274e527ea91a6d0.png` |
 | Audio introduction and sound-effects help | `512x512_vq1555_434f8ec05e3e6b69.png` |
+| Original Options submenu heading and all four row captions | `256x256_1555_51409efef27087c9.png` |
 
 1. Copy the PNGs you want to change into a dedicated local folder. Keep the filename suffix after the last underscore.
 2. Edit the copy in an image editor. Keep the aspect ratio, alpha channel and position of the lettering. Save as PNG.
 3. Start the game with `--texture-pack <local-folder>`. A `textures` folder beside `settings.ini` also works when texture packs are enabled.
 4. Open Options. Check the heading or help at the same point where you saw it when dumping. To restore the original art, launch with `--set texture_pack=off` or point the profile to a different pack.
 
-The Win10 test loaded both PNGs and showed the edited audio help in game. Start with the text table for wording changes. A text edit can change the texture's content identifier, so dump again if you want to repaint the edited caption too. Keep the exported text, textures, modified game files and captures local. [Dreamcomp texture pack guide](https://github.com/danielgomesvieira2000/dreamcomp/blob/2f7b7c333e1600ba70c506b86ae1789edf8d5447/docs/TEXTURE-PACKS.md)
+### Submenu caption rectangles
+
+In the 256×256 PNG, find these rectangles by their top-left pixel and size. Change the lettering inside each rectangle and keep the original button background, transparency and pixels outside the Options rectangles. Other town menus share this image.
+
+| Caption | Top-left pixel (x, y) | Size in pixels |
+| --- | --- | --- |
+| Submenu heading | 128, 168 | 88 × 24 |
+| Sound mode | 0, 192 | 128 × 32 |
+| Sound test | 0, 224 | 128 × 32 |
+| Battle effects | 128, 0 | 128 × 32 |
+| Battle music | 128, 32 | 120 × 32 |
+
+The Win10 tests displayed the edited audio help and the edited submenu heading and row captions. Start with the text table for the descriptions and choices. A text edit can change the texture's content identifier, so dump again if you want to repaint a caption generated from that edited text. Keep the exported text, textures, modified game files and captures local. [Dreamcomp texture pack guide](https://github.com/danielgomesvieira2000/dreamcomp/blob/2f7b7c333e1600ba70c506b86ae1789edf8d5447/docs/TEXTURE-PACKS.md)

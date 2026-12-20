@@ -6,7 +6,7 @@ Windows 10 checks covered bulk export, editing and rendering seven Training dial
 
 Editable captions were verified on **all six main Dreamcomp settings tabs** in the PC launcher and Esc/Select overlay on Windows 10. Graphics kept its live resolution readout with edited help. Representative Controls, Mods and Trophies captions also rendered in both menus. Earlier General and Sound checks include the cancelled General reset. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
 
-The original Dreamcast Options tool exports **23 text fields**. On Windows 10, the edited table changed the entry text, audio introduction, sound-mode choice and help for all four audio rows. A separate texture pack loaded two edited PNGs and visibly changed the same audio help. Some outer menu list captions still need mapping. The runs preserved the profile settings, import and disposable save. [Original Options modder guide](EDIT-ORIGINAL-OPTIONS.md)
+The original Dreamcast Options tool exports **23 text fields**. On Windows 10, the edited table changed the entry text, audio introduction, sound-mode choice and help for all four audio rows. Local texture pack checks showed edited audio help, the submenu heading and all four visible row captions. The runs preserved the profile settings, import and disposable save. [Original Options modder guide](EDIT-ORIGINAL-OPTIONS.md)
 
 ## v0.9.13-beta stability and support logs
 
