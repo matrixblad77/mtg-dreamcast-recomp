@@ -1,0 +1,101 @@
+Magic: The Gathering Dreamcast Recompilation
+Windows x64 v0.9.14-beta
+
+Prerequisite: Install Microsoft's supported x64 Visual C++ v14 Redistributable,
+version 14.51.36247.0 or later, before importing or building. Use Microsoft's
+official installer: https://aka.ms/vc14/vc_redist.x64.exe
+The ZIP supplies Python. Python uses the separately installed Windows runtime.
+Install this prerelease into a fresh folder. Keep your existing profile separate.
+
+Standalone Setup
+
+1. Extract the entire ZIP and open MTG-Player.exe.
+2. Choose the .gdi descriptor for your English v1.2 disc. Keep all six tracks
+   beside it. If you have the original Japanese v1.011 disc, choose
+   I have a Japanese disc for help applying the official English patch.
+3. Select Build game. Local compilation can take several minutes.
+4. When the Dreamcomp launcher opens, select Start Game.
+
+Later, open MTG-Player.exe and select Open game launcher. You can put the
+disc files away after import. Windows Setup uses the MTG Dreamcast Recomp
+folder under your Windows Local AppData for the import, saves and settings.
+To update standalone, back up that folder, extract the new ZIP into a new
+folder, and open the new MTG-Player.exe.
+
+About Magic on the title menu opens the original video tutorials.
+
+Optional RecompLauncher
+
+In RecompLauncher, open Library and choose Add a Recomp. Paste this URL:
+
+  https://github.com/matrixblad77/mtg-dreamcast-recomp
+
+Choose the artwork and accept. Select the game from your library and use
+Easy Setup with your already-patched English v1.2 GDI and all six tracks.
+Select Update from the game entry when a newer version is available.
+For guided English patching, open MTG-Player.exe separately.
+
+RecompLauncher keeps its own profile in recompdata inside its game folder.
+Back up that folder before changing versions. Existing standalone saves
+and imports stay in their original locations.
+
+Requirements and help
+
+The Windows x64 package includes the tools used to build locally. Play
+and the Dreamcomp launcher need a Vulkan-capable graphics driver. Import
+and build work without Vulkan. A Vulkan SDK installation is unnecessary.
+
+Original 4:3 is the default. Select 16:9 Expanded in Graphics for
+supported battles, or use the separate Stretch picture fit option.
+In Graphics, turn on FPS counter to see frames per second and game
+speed. Experimental FSR 1 changes the scaling filter when the game is
+drawn larger than its internal resolution. Both options default to Off.
+Press Esc and open Controls > Mouse & Cursor. New Windows profiles have
+Mouse navigation and Animated game cursor On, the Windows pointer Off, and
+town pointing On. Updates keep your saved settings. The controller takes
+priority while held. Move the mouse after releasing the controller to aim
+again. By default left-click confirms and right-click goes back.
+Find town pointing and optional deck hover under Advanced pointing.
+
+General > Play title-screen demo is Off by default. Turn it On and Apply to
+restore the demo after waiting at Press Start. Left-click exits the demo.
+Auto-skip startup separately controls the opening logos and movies.
+
+In the game, press Esc and open Settings > General. Auto-skip startup
+is Off by default. Choose On and Apply, then restart to go directly to
+Press Start without showing the startup logos or movies. With left click
+mapped to Confirm, click an opening movie to skip it manually.
+In Controls, choose Button prompts
+to set Auto, Xbox, Keyboard & mouse, or original Dreamcast artwork.
+Training shows the assigned controls for Pass, Skip and the Skip menu's
+Cancel hint, plus Read text and Back on the card panel. Set a mouse
+button to Skip (X) in Mouse options. To stop an
+active skip, hold a button assigned to Back. Choose Dreamcast for the
+original in-game prompts.
+Open code folder shows the locally generated C++ for developers.
+
+Back up your profile before upgrading. Normal VMU saving is supported.
+Practice Pays Off is available as an offline trophy. Save states are planned. Rewind is excluded.
+Reporting a crash or audio problem
+
+Open the Support Reports folder inside your player profile. In RecompLauncher
+this is recompdata\Support Reports in the installed game folder. For standalone
+play paste %LOCALAPPDATA%\MTG Dreamcast Recomp\Support Reports into File Explorer.
+
+Attach last-failed-play-report.log for a crash or last-play-report.log for the
+most recent session, with the steps that reproduce the issue. If the game and
+launcher both stopped, attach last-play-report.log before playing again. An
+interrupted report keeps the last checkpoint the game reached.
+
+These plain-text files contain the session start date and time in UTC,
+release version, launch route, checkpoints,
+aggregate frame and audio counters, and an exit category when available. The
+game does not include paths, device names, player data, raw errors or memory
+in these files. Reports stay on your PC until you choose to share them.
+
+Report an issue: https://github.com/matrixblad77/mtg-dreamcast-recomp/issues
+
+Trophies has its own Settings tab. Popup and sound controls are above the
+list of Locked and Earned trophies.
+
+Includes the revised mouse settings and direct card selection in Deck Building > Edit.

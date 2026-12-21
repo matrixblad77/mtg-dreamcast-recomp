@@ -1,6 +1,10 @@
 # Development status
 
 
+## v0.9.14-beta media placeholders
+
+Dreamcomp shows disabled Off and On choices for HD textures in Graphics and AI-upscaled tutorials in General. The tutorial row describes possible English narration translated from Japanese. Original media is active. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.14-beta)
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
@@ -111,7 +115,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.13-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is `v0.9.14-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
