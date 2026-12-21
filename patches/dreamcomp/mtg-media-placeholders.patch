@@ -1,17 +1,17 @@
 --- a/src/frontend/menu_ui.cpp
 +++ b/src/frontend/menu_ui.cpp
-@@ -691,6 +691,11 @@
-         s += row_onoff("attract_demo", "Play title-screen demo", draft_.get_bool("attract_demo", false),
-                        "Off by default. Turn On for a demo battle when you leave Press Start idle.",
-                        true);
+@@ -688,6 +688,11 @@
+         s += row_onoff("skip_opening_movies", "Auto-skip startup",
+                        draft_.get_bool("skip_opening_movies", false),
+                        "On the next start, skip opening logos and movies and go to Press Start.", false);
 +        s += row_radio("tutorial_video_preview", "AI-upscaled tutorials (placeholder)",
 +                       {{"false", "Off (original)"}, {"true", "On (AI English audio)"}}, "",
 +                       "Possible later: AI-upscaled tutorial videos with English narration translated "
 +                       "from Japanese. About Magic still plays the original videos.",
-+                       false, {false, false});
-         s += row_button("r-restore-defaults", "ask-restore-defaults", "Game settings",
-                         "Restore default settings",
-                         "Reset gameplay, mouse, graphics, audio and trophy preferences.");
++                       true, {false, false});
+         s += row_onoff("attract_demo", "Play title-screen demo", draft_.get_bool("attract_demo", false),
+                        "Off by default. Turn On for a demo battle when you leave Press Start idle.",
+                        true);
 @@ -1016,6 +1021,11 @@
                         draft_.get_bool("experimental_fsr1", false),
                         "Smooths edges when the game is drawn larger than its internal resolution. "
@@ -20,7 +20,7 @@
 +        s += row_radio("hd_texture_preview", "HD textures (placeholder)",
 +                       {{"false", "Off"}, {"true", "On"}}, "",
 +                       "Possible later: enable an optional HD texture pack.",
-+                       false, {false, false});
++                       true, {false, false});
      s += row_onoff("show_fps", "FPS counter", draft_.get_bool("show_fps", false),
                     "Show presented frames per second and game speed. 1.00x means normal speed.",
                     true);
