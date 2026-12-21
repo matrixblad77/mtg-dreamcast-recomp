@@ -49,6 +49,12 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
+## Editable game text
+
+Use the source-only Dialogue Tools beta to edit supported English v1.2 dialogue and menu prompts in Notepad. The editor builds a local Dreamcomp mod from your own import. It covers Training, the world map, Deck Building, selected mission briefings and parts of the original Options menu.
+
+[Download Dialogue Tools beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/dialogue-tools-v0.1.0-beta) · [Modder guide](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/dialogue-tools-v0.1.0-beta/docs/EDIT-TRAINING-DIALOGUE.md) · [Progress SVG](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/f60573647fcdb84ad3848ffb82bc578ae8f62a2f/docs/assets/dialogue-editor-progress.svg)
+
 ## Tutorial video project
 
 An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
