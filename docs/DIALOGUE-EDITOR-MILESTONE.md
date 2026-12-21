@@ -11,7 +11,7 @@
 
 The Training table now has **11 of 11 exported fields visually verified on Windows 10**, including both invitation responses, the deck-selection question and the ready line. The setup check ended before the duel. [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
-The duel-opening table has **7 of 7 exported fields visually verified on Windows 10**, covering the mulligan question, first main-phase hints and three Skip menu choices. The checks stopped before playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-first-main-phase-prompts)
+The duel-opening table has **9 of 9 exported fields visually verified on Windows 10**, covering the mulligan question, both main phases, the Skip menu and the shared combat and end-phase step hint. The latest check stopped before card play or the opponent’s turn. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-combat-and-end-phase-prompts)
 
 ## PC settings text
 

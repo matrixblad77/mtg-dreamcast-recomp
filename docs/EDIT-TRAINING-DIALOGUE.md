@@ -32,7 +32,7 @@ All 11 exported fields have rendered with edits on Windows 10. The setup check d
 
 ## Edit the mulligan question
 
-The duel-opening table covers the original mulligan question, first main-phase hints and the three Skip menu choices. The coin-toss buttons **Go First** and **Go Second** use artwork. Turn-order and mulligan help strings were located in the module and did not appear on the verified Training path. The table covers the plain text used on the verified route.
+The duel-opening table covers the original mulligan question, first main-phase hints, the three Skip menu choices, the second main-phase Pass label and the shared step hint. The coin-toss buttons **Go First** and **Go Second** use artwork. Turn-order and mulligan help strings were located in the module and did not appear on the verified Training path. The table covers the plain text used on the verified route.
 
 Set `$profile`, `$disc` and `$reader` to the local profile, import and disc reader from the steps above.
 
@@ -48,9 +48,15 @@ Enable **training-dialogue** and relaunch. This writes a local `MODULE/DUEL.BIN`
 
 ## Edit the first main-phase prompts
 
-Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row mulligan tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
+Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row and seven-row tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
 
 After the coin toss, keep the opening hand and wait for the first main phase. Highlight Hand to see its hint. Open and dismiss the Skip menu to check its three edited choices without passing the turn. The original command tiles and phase banners use separate artwork.
+
+## Edit the combat and end-phase prompts
+
+Use the same `duel-opening.tsv` file. Edit `phase.step` to change the shared information-strip phrase shown when passing a combat or end-phase step. The same phrase can appear in other steps. Edit `main-phase.second` to change the phrase shown in the Pass hint during the second main phase. The phase banners and original command artwork are outside the table.
+
+To preview these rows, keep the opening hand in Training, pass through combat without playing or attacking with any cards, and stop at the first end phase before passing to the opponent.
 
 ## Writing another language
 
