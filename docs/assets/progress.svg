@@ -78,6 +78,7 @@
 <text x="16" y="50" fill="#c2cce2" font-size="13">4:3 default. Expanded 16:9 and optional FSR 1.</text>
 <text x="16" y="74" fill="#f0c67b" font-size="13">Partially verified</text>
 <text x="448" y="74" text-anchor="end" fill="#aebcd2" font-size="10">NOT YET MEASURED</text>
+<text x="16" y="90" fill="#f0c67b" font-size="11">1080p and 4K HD textures · planned</text>
 </g>
 <g transform="translate(509 556)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>

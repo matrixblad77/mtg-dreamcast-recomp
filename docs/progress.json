@@ -85,7 +85,7 @@
       "id": "display",
       "label": "Graphics and widescreen",
       "status": "Partially verified",
-      "detail": "4:3 default. Expanded 16:9 and optional FSR 1."
+      "detail": "4:3 default. Expanded 16:9 and optional FSR 1. 1080p and 4K HD textures are planned."
     },
     {
       "id": "input",
