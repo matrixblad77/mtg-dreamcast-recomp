@@ -6,7 +6,7 @@
 <rect x="27" y="30" width="5" height="62" rx="2" fill="#f0c67b"/>
 <g font-family="Verdana, Arial, sans-serif">
 <text x="49" y="56" fill="#f4f7ff" font-size="32" font-weight="bold">Magic: The Gathering</text>
-<text x="50" y="85" fill="#c2cce2" font-size="16">Dreamcast recompilation · v0.9.13-beta</text>
+<text x="50" y="85" fill="#c2cce2" font-size="16">Dreamcast recompilation · v0.9.14-beta</text>
 <text x="970" y="53" text-anchor="end" fill="#f0c67b" font-size="13" font-weight="bold">UPDATED 2026-12-18</text>
 <text x="970" y="79" text-anchor="end" fill="#c2cce2" font-size="13">Milestone status</text>
 <g transform="translate(27 112)">

@@ -1,5 +1,9 @@
 # Changelog
 
+## Windows v0.9.14-beta
+
+- Add disabled Dreamcomp settings for possible future HD textures and AI-upscaled tutorials with English narration. The original media remains active.
+
 ## Windows v0.9.13-beta
 
 - Stop playback and record a graphics error when Vulkan reports device loss or a failed frame submission. Normal swapchain resize recovery remains available.

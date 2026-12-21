@@ -12,7 +12,7 @@ On my Win11 AMD PC(w/FreeSync) the sound is messed up(slow/cracking) and few oth
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.13-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta) · [Previous beta (v0.9.12-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta)
+[**Download v0.9.14-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.14-beta/Magic-The-Gathering-Recomp-v0.9.14-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.14-beta) · [Previous beta (v0.9.13-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -48,6 +48,8 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 **Play title-screen demo.** Find it under **Settings → General**. It defaults to Off. Set it to **On** and choose **Apply** if you want the demo to start while the title screen waits at **Press Start**. Left-click exits the demo.
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
+
+Dreamcomp Settings show two disabled placeholders for possible future support. **Graphics → HD textures** and **General → AI-upscaled tutorials** show Off and On choices. The game continues to use its original textures and tutorial videos.
 
 ## Tutorial video project
 
