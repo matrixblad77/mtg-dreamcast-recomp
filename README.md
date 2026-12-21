@@ -49,6 +49,18 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 **Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
 
+## Editable game text
+
+The source-only Dialogue Tools beta exports supported English v1.2 dialogue and prompts to files you can edit in Notepad. It builds one local Dreamcomp mod from your own import. The published tool covers Training, the world map, Deck Building, selected mission briefings and parts of the original Options menu.
+
+[Download Dialogue Tools beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/dialogue-tools-v0.1.0-beta) · [Published modder guide](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/dialogue-tools-v0.1.0-beta/docs/EDIT-TRAINING-DIALOGUE.md)
+
+The development branch adds the editable Resign confirmation. On Windows 10, all 13 fields in the current duel table and all 11 Training introduction and setup fields have rendered with edits. All six main PC settings tabs have verified editable captions in the launcher and Esc/Select overlay.
+
+[Development text guide](docs/EDIT-TRAINING-DIALOGUE.md) · [PC settings guide](docs/EDIT-PC-MENU-TEXT.md) · [Coverage by scene](docs/GAMEPLAY-TEXT-MAP.md) · [Release checklist](docs/DIALOGUE-EDITOR-MILESTONE.md)
+
+![Text editing progress. First release checklist complete, six PC settings tabs verified, and 13 of 13 draft duel fields visually verified](docs/assets/dialogue-editor-progress.svg)
+
 ## Tutorial video project
 
 An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
@@ -159,3 +171,9 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial and AI-assisted.
 
 [Find the support logs](docs/INSTALL-WINDOWS.md#reporting-problems) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+
+## For modders
+
+Use the editable text files to correct English wording or write a text-only translation for the supported screens and scenes. English is the default. Start with the [PC menu guide](docs/EDIT-PC-MENU-TEXT.md), the [Training dialogue guide](docs/EDIT-TRAINING-DIALOGUE.md), the [pre-match dialogue guide](docs/EDIT-MISSION-DIALOGUE.md), or the [original Options guide](docs/EDIT-ORIGINAL-OPTIONS.md). For captions drawn from images, see [startup and town](docs/EDIT-STARTUP-TOWN-MENUS.md) and the [memory-card picker](docs/EDIT-MEMORY-CARD-PICKER.md). [Editable Deck Building text](docs/EDIT-DECK-BUILDING-TEXT.md) · [Gameplay text mapping progress](docs/GAMEPLAY-TEXT-MAP.md)
+
+You can [fork the project on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/fork) to adapt the tools, add support for more text or propose improvements. A fork includes the project source and examples. Generate your editable game tables from your own English v1.2 import and keep game files, extracted text, textures and captures local.

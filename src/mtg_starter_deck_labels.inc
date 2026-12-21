@@ -1,0 +1,5 @@
+MTG_STARTER_LABEL(white, 0x76, "White")
+MTG_STARTER_LABEL(blue, 0x74, "Blue")
+MTG_STARTER_LABEL(black, 0x61, "Black")
+MTG_STARTER_LABEL(red, 0x71, "Red")
+MTG_STARTER_LABEL(green, 0x66, "Green")

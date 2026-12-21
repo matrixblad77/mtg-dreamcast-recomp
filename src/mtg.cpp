@@ -9,9 +9,16 @@
 #include "dream/runtime/system.h"
 #include "dream/runtime/mouse_context.h"
 #include "mtg_button_prompts.h"
+#include "mtg_starter_deck_labels.h"
 #include "mtg_trophies.h"
 
 namespace {
+
+mtg::starter_labels::Labels starter_deck_labels;
+
+void load_starter_deck_labels(dream::System&, dreamcomp::Settings& settings) {
+    starter_deck_labels = mtg::starter_labels::read_profile(settings.file().parent_path());
+}
 
 void space_duel_hand_label(dream::System& system, dreamcomp::Settings&) {
     // DUEL is loaded into the shared module window at runtime. Match its
@@ -916,6 +923,7 @@ const dreamcomp::PortInfo kInfo = [] {
     p.id = "mtg";
     p.title = "Magic: The Gathering";
     p.on_vblank = on_vblank;
+    p.on_start = load_starter_deck_labels;
     return p;
 }();
 
@@ -934,18 +942,18 @@ DC_HOOK_ENTRY(starter_deck_label) {
     // The patched game uses the Shift-JIS fullwidth W, U, B, R and G here.
     // Expand those codes in QUEST's 32-byte display buffer. Keep the %C
     // layout command and leave the separately stored deck name alone.
-    const char* color;
-    switch (m.read8(label + 3)) {
-        case 0x76: color = "White"; break;
-        case 0x74: color = "Blue"; break;
-        case 0x61: color = "Black"; break;
-        case 0x71: color = "Red"; break;
-        case 0x66: color = "Green"; break;
-        default: return false;
+    const auto glyph = m.read8(label + 3);
+    for (std::size_t index = 0; index < mtg::starter_labels::count; ++index) {
+        const auto& row = mtg::starter_labels::defaults[index];
+        if (row.glyph != glyph) continue;
+        const std::string_view override = starter_deck_labels[index];
+        const auto text = override.empty() ? row.text : override;
+        for (std::uint32_t offset = 0; offset < text.size(); ++offset) {
+            m.write8(label + 2 + offset, static_cast<std::uint8_t>(text[offset]));
+        }
+        m.write8(label + 2 + static_cast<std::uint32_t>(text.size()), 0);
+        break;
     }
     // Leave the normal guest text routine in control after updating its input.
-    for (std::size_t i = 0; i <= std::strlen(color); ++i) {
-        m.write8(label + 2 + static_cast<std::uint32_t>(i), color[i]);
-    }
     return false;
 }
