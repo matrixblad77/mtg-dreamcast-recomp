@@ -27,15 +27,16 @@
 
 ## Completed milestone
 
-**Windows 10 profile and save baseline passed.** A disposable profile kept its import, VMU, settings and bindings through migration. Fresh-process save reload passed, including the recorded campaign checkpoints. A verified backup restored into a separate folder and loaded successfully in v0.9.6-beta. The restore check also rejected a corrupt backup before touching the target. v0.9.7-beta upgrade, incomplete-package rejection and rollback passed. [Verification details](STATUS.md#profile-and-save-verification)
+**Windows 10 profile and save baseline passed.** A disposable profile kept its import, VMU, settings and bindings through migration. Fresh-process save reload passed, including the recorded campaign checkpoints. A verified backup restored into a separate folder and loaded successfully in v0.9.6-beta. The restore check also rejected a corrupt backup before touching the target. v0.9.7-beta upgrade, incomplete-package rejection and rollback passed. A separate test stopped RecompLauncher Setup during compilation, retried successfully, and loaded the existing VMU. [Verification details](STATUS.md#profile-and-save-verification)
 
-## Next five milestones
+<a id="next-five-milestones"></a>
+
+## Next milestones
 
 1. **Continue community Beta testing.** Collect reports from standalone and RecompLauncher Easy Setup users. The RecompLauncher developer application has been submitted. A catalog listing is pending.
-2. **Verify interrupted-update recovery.** Stop an update in progress on a disposable Windows profile, then verify that restarting Setup recovers and the existing save still loads.
-3. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
-4. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
-5. **Expand trophies and content tools as gameplay stabilizes.** Verify eligible unlocks and build editable deck and localization formats in stages. [Trophy ideas](TROPHY-IDEAS.md)
+2. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
+3. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
+4. **Expand trophies and content tools as gameplay stabilizes.** Verify eligible unlocks and build editable deck and localization formats in stages. [Trophy ideas](TROPHY-IDEAS.md)
 
 ## Beta qualification and coverage
 
