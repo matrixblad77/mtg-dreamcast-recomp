@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation
+
+- Record the completed Windows 10 profile migration, VMU reload backup restore, and interrupted-update recovery checks. [Verification details](docs/STATUS.md#profile-and-save-verification)
+
 ## Windows v0.9.13-beta
 
 - Stop playback and record a graphics error when Vulkan reports device loss or a failed frame submission. Normal swapchain resize recovery remains available.

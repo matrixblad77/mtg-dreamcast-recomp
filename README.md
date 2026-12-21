@@ -68,6 +68,7 @@ Use **Esc → General → Restore default settings** to reset game preferences i
 | **Native Windows player** | The main game runs as a Windows executable generated locally from the Dreamcast program. Disc-loaded code uses interpreter fallback in the port. |
 | **Original loading freeze fixed** | **3 of 3 checks passed.** Deck Building reaches Edit, Training reaches a playable duel, and the title-screen demo starts unattended. |
 | **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and reload passed. Training reached playable matches, and an assisted win verified saving and reloading all seven reward cards. In campaign testing, a Vestas win under normal duel rules survived save and reload, and Ashuza reached its opening hand on Alpha 4. An assisted Ashuza win on Beta 0.8 saved and reloaded all 14 rewards. Assisted Element and Fellores wins on Beta 0.9.3 verified saving both Forest stones and the rewards. Reloading after Fellores opened the Forest boss duel. A separate assisted boss win verified all 14 rewards after a restart and confirmed the rematch. On Camat Island, assisted wins against Saji and Kasheem saved ten rewards each and both blue stones. The Camat boss reached its opening hand after reload. A separate assisted boss win verified all 14 rewards and the rematch after restart. |
+| **Profile and save protection** | Passed on Windows 10 with disposable profiles. An upgrade preserved the import, VMU, settings and bindings. A restored backup loaded successfully. Setup recovered after an interrupted build and loaded the existing VMU. [Verification details](docs/STATUS.md#profile-and-save-verification) |
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
 | **Mouse and controller** | Verified mouse-only save loading, animated cursor movement in the opening hand and after Training, deck picking and editing, and D-pad priority while moving the mouse. New Windows profiles enable the animated cursor and town pointing. |
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
@@ -105,7 +106,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
-[Next five milestones](docs/ROADMAP.md#next-five-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
+[Next milestones](docs/ROADMAP.md#next-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
 
 ## Gameplay and settings previews
 
