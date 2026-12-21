@@ -145,6 +145,7 @@ DUEL_OPENING_COMMAND_FIELDS = {
 DUEL_OPENING_FIELDS = {
     **DUEL_OPENING_COMMAND_FIELDS,
     "draw.resolve": Field(0x4AD88, 14),
+    "command.resign-confirm": Field(0x48F10, 14),
 }
 LEGACY_DECK_ROWS = ("delete.question.1", "delete.question.2", "exit.question")
 
@@ -228,6 +229,7 @@ def read_bulk(profile, options=False, mission=None, deck=False, opening=False):
         or edits.keys() == set(DUEL_OPENING_INITIAL_FIELDS.values())
         or edits.keys() == set(DUEL_OPENING_PHASE_FIELDS.values())
         or edits.keys() == set(DUEL_OPENING_COMMAND_FIELDS.values())
+        or edits.keys() == {f for key, f in DUEL_OPENING_FIELDS.items() if key != "command.resign-confirm"}
     )
     if len(edits) != len(fields) and not (legacy_deck or legacy_training or legacy_opening):
         missing = [line_id for line_id, field in fields.items() if field not in edits]

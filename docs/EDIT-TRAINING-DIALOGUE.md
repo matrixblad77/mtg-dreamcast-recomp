@@ -68,6 +68,10 @@ To preview the wording in Training, pass your first turn without playing a card.
 
 The `phase.step` row controls the shared Pass wording at Upkeep Step. The `draw.resolve` row controls the Resolve Stack information hint shown when the draw is pending in Draw Step. Edit both with the same export, check and build commands above. The upkeep edit rendered on Windows 10. The edited draw hint also rendered in the original information strip on Windows 10. The check stopped with the draw pending. The illustrated step headings and command tiles are outside the table.
 
+## Edit the resign confirmation
+
+The `command.resign-confirm` row edits the question shown when you select Resign in the original duel menu. The existing `command.resign` row edits the information hint shown while highlighting the action. Build with the same `--opening` commands. Open the confirmation in Training and use Back to dismiss it. The released twelve-row table still builds. Export a fresh table to get the new row in this draft.
+
 ## Writing another language
 
 You can translate the supported rows within the permitted characters and each row's byte limit. For example, `Hora de practicar.` fits an 18-byte row. Check the result in the scene. Character count and rendered width can differ.
