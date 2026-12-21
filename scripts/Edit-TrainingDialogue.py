@@ -121,8 +121,17 @@ DECK_FIELDS = {
     "delete.question.2": Field(0x857A, 28),
     "exit.question": Field(0x83C0, 28),
 }
-# The turn-order buttons are artwork. Export the active opening-hand question.
-DUEL_OPENING_FIELDS = {"mulligan.question": Field(0x49314, 18)}
+# The turn-order buttons are artwork. These fields are drawn from plain text.
+MULLIGAN_FIELD = Field(0x49314, 18)
+DUEL_OPENING_FIELDS = {
+    "mulligan.question": MULLIGAN_FIELD,
+    "main-phase.pass": Field(0x4AD1C, 4),  # Preserve the phase substitution and button glyph.
+    "main-phase.first": Field(0x4ACF2, 10),  # Preserve the leading dash and space.
+    "main-phase.hand": Field(0x4AD34, 10),
+    "skip.next-turn": Field(0x49562, 24),
+    "skip.opponent-end": Field(0x4957D, 28),
+    "skip.stack": Field(0x4959C, 25),
+}
 LEGACY_DECK_ROWS = ("delete.question.1", "delete.question.2", "exit.question")
 
 
@@ -200,7 +209,8 @@ def read_bulk(profile, options=False, mission=None, deck=False, opening=False):
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
     legacy_deck = deck and edits.keys() == {fields[row] for row in LEGACY_DECK_ROWS}
     legacy_training = fields is FIELDS and edits.keys() == set(INTRO_FIELDS.values())
-    if len(edits) != len(fields) and not (legacy_deck or legacy_training):
+    legacy_opening = opening and edits.keys() == {MULLIGAN_FIELD}
+    if len(edits) != len(fields) and not (legacy_deck or legacy_training or legacy_opening):
         missing = [line_id for line_id, field in fields.items() if field not in edits]
         raise ValueError("Missing text rows: " + ", ".join(missing))
     return edits

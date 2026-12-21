@@ -11,7 +11,7 @@
 
 The Training table now has **11 of 11 exported fields visually verified on Windows 10**, including both invitation responses, the deck-selection question and the ready line. The setup check ended before the duel. [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
-The duel-opening table exports one verified plain-text field for the Training mulligan question. The coin-toss buttons use artwork. The Windows 10 pass stopped at the edited question before playing a card. [Mulligan editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-mulligan-question)
+The duel-opening table has **7 of 7 exported fields visually verified on Windows 10**, covering the mulligan question, first main-phase hints and three Skip menu choices. The checks stopped before playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-first-main-phase-prompts)
 
 ## PC settings text
 
