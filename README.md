@@ -51,15 +51,15 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Editable game text
 
-[Download the source-only Dialogue Tools beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/dialogue-tools-v0.1.0-beta) to edit supported text using your local English v1.2 import.
+The source-only Dialogue Tools beta exports supported English v1.2 dialogue and prompts to files you can edit in Notepad. It builds one local Dreamcomp mod from your own import. The published tool covers Training, the world map, Deck Building, selected mission briefings and parts of the original Options menu.
 
-The editable text tools cover five starter-deck labels and all seven dialogue lines in the English v1.2 Training introduction. Export the greeting, explanation and invitation to one table, edit it in Notepad and build one local Dreamcomp mod. The starter-label tool uses a development build that reads its own table from your profile.
+[Download Dialogue Tools beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/dialogue-tools-v0.1.0-beta) · [Published modder guide](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/dialogue-tools-v0.1.0-beta/docs/EDIT-TRAINING-DIALOGUE.md)
 
-[Edit the Training dialogue](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md) · [Text editing progress](docs/DIALOGUE-EDITOR-MILESTONE.md)
+The development branch adds the editable Resign confirmation. On Windows 10, all 13 fields in the current duel table and all 11 Training introduction and setup fields have rendered with edits. All six main PC settings tabs have verified editable captions in the launcher and Esc/Select overlay.
 
-The development build reads editable captions for all six Dreamcomp settings tabs from one profile file. It works in the PC launcher and the in-game Esc/Select overlay. A separate Notepad table covers the original Dreamcast **Options** entry, its audio fields and its help. [Edit PC settings text](docs/EDIT-PC-MENU-TEXT.md) · [Original game menu text and textures](docs/EDIT-ORIGINAL-OPTIONS.md)
+[Development text guide](docs/EDIT-TRAINING-DIALOGUE.md) · [PC settings guide](docs/EDIT-PC-MENU-TEXT.md) · [Coverage by scene](docs/GAMEPLAY-TEXT-MAP.md) · [Release checklist](docs/DIALOGUE-EDITOR-MILESTONE.md)
 
-![Text editing progress. Dialogue release checklist 83 percent, PC settings captions verified on all six tabs in both Dreamcomp menus](docs/assets/dialogue-editor-progress.svg)
+![Text editing progress. First release checklist complete, six PC settings tabs verified, and 13 of 13 draft duel fields visually verified](docs/assets/dialogue-editor-progress.svg)
 
 ## Tutorial video project
 
