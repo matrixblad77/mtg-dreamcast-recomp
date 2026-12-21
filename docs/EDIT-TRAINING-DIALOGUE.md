@@ -48,7 +48,7 @@ Enable **training-dialogue** and relaunch. This writes a local `MODULE/DUEL.BIN`
 
 ## Edit the first main-phase prompts
 
-Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row, seven-row and nine-row tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
+Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row, seven-row, nine-row and eleven-row tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
 
 After the coin toss, keep the opening hand and wait for the first main phase. Highlight Hand to see its hint. Open and dismiss the Skip menu to check its three edited choices without passing the turn. The original command tiles and phase banners use separate artwork.
 
@@ -66,7 +66,7 @@ To preview the wording in Training, pass your first turn without playing a card.
 
 ## Edit upkeep and draw-step hints
 
-The `phase.step` row controls the shared Pass wording at Upkeep Step. The `draw.resolve` row controls the Resolve Stack information hint shown when the draw is pending in Draw Step. Edit both with the same export, check and build commands above. The upkeep edit rendered on Windows 10. The draw hint was observed in game and the replacement passed a byte check. The edited draw hint still needs a visual check. The illustrated step headings and command tiles are outside the table.
+The `phase.step` row controls the shared Pass wording at Upkeep Step. The `draw.resolve` row controls the Resolve Stack information hint shown when the draw is pending in Draw Step. Edit both with the same export, check and build commands above. The upkeep edit rendered on Windows 10. The edited draw hint also rendered in the original information strip on Windows 10. The check stopped with the draw pending. The illustrated step headings and command tiles are outside the table.
 
 ## Writing another language
 
