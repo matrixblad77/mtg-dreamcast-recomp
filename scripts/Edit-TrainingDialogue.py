@@ -1,4 +1,4 @@
-"""Export, check or build local English v1.2 Training and Options text."""
+"""Export, check or build local English v1.2 dialogue and menu text."""
 
 import argparse
 from dataclasses import dataclass
@@ -89,7 +89,15 @@ YELUK_FIELDS = {
     "yeluk.challenge.2": Field(0x1283E, 22),
     "yeluk.challenge.3": Field(0x1285A, 28),
 }
+WORLD_MAP_FIELDS = {
+    "area.return": Field(0x148B4, 14),
+    "area.visit": Field(0x148C4, 18),
+    "area.enter": MISSION_FIELDS["area.enter"],
+    "choice.yes": Field(0x14895, 5),  # Keep the choice markers, slash and separator spacing.
+    "choice.no": Field(0x148A0, 7),
+}
 MISSION_TABLES = {
+    "map": ("world-map.tsv", WORLD_MAP_FIELDS),
     "vestas": (MISSION_FILENAME, MISSION_FIELDS),
     "harkoon": ("mission-harkoon.tsv", HARKOON_FIELDS),
     "yeluk": ("mission-yeluk.tsv", YELUK_FIELDS),
@@ -111,7 +119,7 @@ def validate(text, field, options=False):
     allowed = OPTION_LINE if options else LINE
     if (len(text) > field.width or not allowed.fullmatch(text)
             or text.startswith(" ") or text.endswith(" ")):
-        raise ValueError(f"Use 1–{field.width} English-font characters without control codes or outer spaces.")
+        raise ValueError(f"Use 1â€“{field.width} English-font characters without control codes or outer spaces.")
     return text
 
 
@@ -287,20 +295,20 @@ def main():
             mode.add_argument("--bulk", action="store_true", help="export all seven dialogue lines as TSV")
             mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
             mode.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
-                              help="export a mission table (default: vestas)")
+                              help="export a mission or world map table (default: vestas)")
             mode.add_argument("--deck", action="store_true", help="export the Deck Building TSV")
         else:
             command.add_argument("--bulk", action="store_true", help="build from the TSV instead of the single-line files")
             command.add_argument("--options", action="store_true", help="include the original Options TSV")
             command.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
-                                 help="include a mission table (default: vestas)")
+                                 help="include a mission or world map table (default: vestas)")
             command.add_argument("--deck", action="store_true", help="build the Deck Building TSV")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
     check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
     check.add_argument("--options", action="store_true", help="validate the original Options TSV")
     check.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
-                       help="validate a mission table (default: vestas)")
+                       help="validate a mission or world map table (default: vestas)")
     check.add_argument("--deck", action="store_true", help="validate the Deck Building TSV")
     args = parser.parse_args()
     if args.deck and (args.bulk or args.options or args.mission):

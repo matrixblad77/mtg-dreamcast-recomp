@@ -20,6 +20,8 @@ One Windows 10 Yeluk pass showed the edited map entry question and two edited Dr
 
 The Deck Building text table is eight of eight verified on Windows 10. The latest pass opened the original name-review screen using a local fixture, displayed both edited blank-name instructions and backed out with zero save writes. [Deck Building text guide](EDIT-DECK-BUILDING-TEXT.md)
 
+The world map after Leave Town exports five prompt fields. Four rendered with edits on Windows 10 across Magic Heart, Yeluk and Lydar Forest. The visit prompt is mapped and awaiting a visual check. [World map text guide](EDIT-WORLD-MAP-TEXT.md)
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)

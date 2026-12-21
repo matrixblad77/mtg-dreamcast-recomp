@@ -28,3 +28,5 @@ The [Harkoon table](EDIT-MISSION-DIALOGUE.md#harkoon-opponent-menu) exports four
 The [Yeluk table](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) exports seven rows. The Win10 pass displayed edits both before entering and during the briefing. The [local source inventory](GAMEPLAY-TEXT-MAP.md#index-your-local-import) groups candidate text across the whole disc.
 
 All eight fields in the [Deck Building table](EDIT-DECK-BUILDING-TEXT.md) rendered with edits on Windows 10. The last pass confirmed a blank name in the original name-review screen, showed both edited instructions and backed out without saving.
+
+The world map after Leave Town exports five prompt fields. Four rendered with edits on Windows 10 across Magic Heart, Yeluk and Lydar Forest. The visit prompt is mapped and awaiting a visual check. [World map text guide](EDIT-WORLD-MAP-TEXT.md)
