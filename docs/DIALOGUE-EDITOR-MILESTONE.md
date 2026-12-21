@@ -29,4 +29,4 @@ The [Yeluk table](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) exports
 
 All eight fields in the [Deck Building table](EDIT-DECK-BUILDING-TEXT.md) rendered with edits on Windows 10. The last pass confirmed a blank name in the original name-review screen, showed both edited instructions and backed out without saving.
 
-The world map after Leave Town exports five prompt fields. Four rendered with edits on Windows 10 across Magic Heart, Yeluk and Lydar Forest. The visit prompt is mapped and awaiting a visual check. [World map text guide](EDIT-WORLD-MAP-TEXT.md)
+The world map after Leave Town exports five prompt fields. All five rendered with edits on Windows 10. The visit question was verified using a local test fixture that selected the visit branch. [World map text guide](EDIT-WORLD-MAP-TEXT.md)

@@ -16,4 +16,4 @@ Edit the last column in Notepad and save as UTF-8. Keep the row IDs, tabs and ma
 
 The map, Fort Vestas and Yeluk tables share the entry question. If you build from more than one of those tables, use the same entry wording across them. The last build supplies the shared line.
 
-A Windows 10 pass verified four of the five rows. The edited return question rendered at Magic Heart. The edited entry question rendered at Yeluk and Lydar Forest. Both edited responses rendered, and choosing the negative response dismissed the preview. The visit question is mapped in the editor and still needs an in-game check.
+A Windows 10 pass verified four of the five rows. The edited return question rendered at Magic Heart. The edited entry question rendered at Yeluk and Lydar Forest. Both edited responses rendered, and choosing the negative response dismissed the preview. A second Windows 10 pass displayed the edited visit question using a local test fixture that selected the visit branch. The test canceled at the prompt.
