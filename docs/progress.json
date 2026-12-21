@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · v0.9.13-beta",
-  "updated": "2026-12-18",
+  "updated": "2026-12-21",
   "areas": [
     {
       "id": "core",
@@ -116,6 +116,22 @@
       "label": "Possible future work",
       "status": "Uncommitted possibility",
       "detail": "Native translation may require substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Current development effort is prioritized for campaign coverage, trophy observations and Windows compatibility. The interpreter fallback remains supported; no commitment or release requirement."
+    },
+    {
+      "id": "profile-save",
+      "label": "Profile and save baseline",
+      "status": "Windows 10 baseline passed",
+      "detail": "Profile migration, save reload and backup restore",
+      "required": [
+        "profile-migration",
+        "save-reload",
+        "backup-restore"
+      ],
+      "passed": [
+        "profile-migration",
+        "save-reload",
+        "backup-restore"
+      ]
     }
   ]
 }
