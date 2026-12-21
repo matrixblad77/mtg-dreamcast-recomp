@@ -4,6 +4,8 @@
 
 Windows 10 checks covered export, editing and rendering all 11 fields in the Training table. The latest pass added the two invitation responses, the deck-selection question and the ready line, then stopped before the duel. The earlier starter-deck label check remains recorded. The tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
 
+The duel-opening TSV has one verified field, the Training mulligan question. The Windows 10 run reached it through the coin toss and ended without playing a card. Turn-order buttons are artwork. [Mulligan editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-mulligan-question)
+
 Editable captions were verified on **all six main Dreamcomp settings tabs** in the PC launcher and Esc/Select overlay on Windows 10. Graphics kept its live resolution readout with edited help. Representative Controls, Mods and Trophies captions also rendered in both menus. Earlier General and Sound checks include the cancelled General reset. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
 
 The original Dreamcast Options tool exports **23 text fields**. On Windows 10, the edited table changed the entry text, audio introduction, sound-mode choice and help for all four audio rows. Local texture pack checks showed edited audio help, the submenu heading and all four visible row captions. The runs preserved the profile settings, import and disposable save. [Original Options modder guide](EDIT-ORIGINAL-OPTIONS.md)

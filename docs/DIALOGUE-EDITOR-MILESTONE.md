@@ -11,6 +11,8 @@
 
 The Training table now has **11 of 11 exported fields visually verified on Windows 10**, including both invitation responses, the deck-selection question and the ready line. The setup check ended before the duel. [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
+The duel-opening table exports one verified plain-text field for the Training mulligan question. The coin-toss buttons use artwork. The Windows 10 pass stopped at the edited question before playing a card. [Mulligan editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-mulligan-question)
+
 ## PC settings text
 
 **6 of 6 main Dreamcomp settings tabs verified for editable captions (100%).** General, Controls, Graphics, Sound, Mods and Trophies read one profile `frontend-text.ini` in the PC launcher and the Esc/Select overlay. Windows 10 verification covered representative edits on every tab, including Graphics help and live resolution and the Controls profile heading in the overlay. This percentage measures main tabs with a verified caption edit. [Edit PC menu text](EDIT-PC-MENU-TEXT.md)

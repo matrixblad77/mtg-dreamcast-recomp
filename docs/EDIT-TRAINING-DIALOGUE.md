@@ -30,6 +30,22 @@ Run `check "PATH-TO-PROFILE" --bulk` if you only want to validate the table. Exp
 
 All 11 exported fields have rendered with edits on Windows 10. The setup check displayed both edited invitation responses, the deck-selection question and the ready line. It stopped at the ready line before starting the duel.
 
+## Edit the mulligan question
+
+The duel-opening table covers the original mulligan question. The coin-toss buttons **Go First** and **Go Second** use artwork. Turn-order and mulligan help strings were located in the module and did not appear on the verified Training path. The table exposes the question that appeared in game.
+
+Set `$profile`, `$disc` and `$reader` to the local profile, import and disc reader from the steps above.
+
+```powershell
+$tool = '.\scripts\Edit-TrainingDialogue.py'
+python $tool export $profile --imported-disc $disc --dcdisc $reader --opening
+notepad (Join-Path $profile 'duel-opening.tsv')
+python $tool check $profile --opening
+python $tool build $profile --imported-disc $disc --dcdisc $reader --opening
+```
+
+Enable **training-dialogue** and relaunch. This writes a local `MODULE/DUEL.BIN` replacement alongside the existing text mod. Training is the verified route through the shared duel module. Choose **Go First** after the toss and use the original Back action from the opening hand to see the question before playing a card.
+
 ## Writing another language
 
 You can translate the supported rows within the permitted characters and each row's byte limit. For example, `Hora de practicar.` fits an 18-byte row. Check the result in the scene. Character count and rendered width can differ.
