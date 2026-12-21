@@ -1,34 +1,34 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.12-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.13-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.12-beta/Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## PowerShell
 
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.12-beta/Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.12-beta'
-Start-Process -FilePath '.\MTG-Player-v0.9.12-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.13-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.13-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.12-beta/Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.12-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip" -C "MTG-Player-v0.9.12-beta" && start "" "MTG-Player-v0.9.12-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.13-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip" -C "MTG-Player-v0.9.13-beta" && start "" "MTG-Player-v0.9.13-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.12-beta/Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.9.12-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.12-beta' &&
-./MTG-Player-v0.9.12-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.13-beta' &&
+./MTG-Player-v0.9.13-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -79,9 +79,11 @@ Windows beta v0.9.13 and later keep a small text report in the profile's **Suppo
 - Standalone player: paste `%LOCALAPPDATA%\MTG Dreamcast Recomp\Support Reports` into File Explorer.
 - RecompLauncher: open the installed game folder, then `recompdata\Support Reports`.
 
-For a crash, attach `last-failed-play-report.log` to a [GitHub issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues). For audio or input problems, attach `last-play-report.log` from the relevant session. If the game and launcher both closed or had to be stopped, copy `last-play-report.log` before launching again.
+- **Crash or unexpected exit:** Attach `last-failed-play-report.log` if its UTC start time matches the failed session. It keeps the most recent failure even after a later successful launch.
+- **Slowdown, audio, or input problem:** Attach `last-play-report.log` from the affected session.
+- **Freeze or forced close:** Copy `last-play-report.log` before launching again. If the launcher could not record the exit, the failure log may be missing or may describe an earlier session.
 
-The report is plain text. It includes the session start date and time in UTC, release version, launch route, last checkpoint, aggregate frame and audio counters, and exit category when available. The game keeps reports locally until you choose to share them. For a public report, attach the log and include the reproduction steps.
+The report is plain text. It includes the session start date and time in UTC, release version, launch route, last checkpoint, aggregate frame and audio counters, and exit category when available. The game keeps reports locally until you choose to share them. Attach the matching log and include the reproduction steps. [Report a problem on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues)
 
 ## Updating an earlier Windows Player Preview
 
