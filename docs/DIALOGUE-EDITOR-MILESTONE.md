@@ -1,6 +1,6 @@
 # Dialogue tool release milestone
 
-**5 of 6 steps complete (83%).** This measures the first bulk tool release for Windows 10 and English v1.2. It covers seven spoken lines across the three pages of the Training introduction. Coverage of the game's other dialogue and languages has not been measured.
+**5 of 6 steps complete (83%).** This measures the first bulk tool release for Windows 10 and English v1.2. The original checklist covers seven lines across the three pages of the Training introduction. Coverage of the game's other dialogue and languages has not been measured.
 
 - [x] Verify the English v1.2 resource and field boundaries for the greeting, explanation and invitation.
 - [x] Export the seven lines to one editable UTF-8 table and validate IDs, byte limits and controls.
@@ -9,7 +9,7 @@
 - [x] Write the Notepad editing guide and verify the source-only release candidate using the beta's bundled Python.
 - [ ] Finish draft review and publish the dialogue tool release.
 
-[Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
+The Training table now has **11 of 11 exported fields visually verified on Windows 10**, including both invitation responses, the deck-selection question and the ready line. The setup check ended before the duel. [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
 ## PC settings text
 

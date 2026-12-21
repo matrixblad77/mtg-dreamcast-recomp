@@ -1,13 +1,13 @@
 # Edit the Training dialogue
 
-This tool turns the seven dialogue lines in the English v1.2 **Training** introduction into one local Dreamcomp mod. The group covers the greeting, explanation and invitation before the Yes and No choices. The game keeps its existing line breaks, format commands, invitation glyph and choices.
+The English v1.2 **Training** table exports 11 fields to one local Dreamcomp mod. It covers the greeting, explanation, invitation, both invitation responses, the deck-selection question and the ready line. The game keeps its line breaks, format commands, invitation glyph and choice behavior.
 
 ## Export and edit
 
 1. Use a Windows build with Dreamcomp's **Mods** tab and get the editor from the editable text source branch. Find the profile folder with its `settings.ini` and your imported `game.mtgdisc`. Use the Dreamcomp source supplied with the player for `--dcdisc`.
 
    You can run the examples with the Windows player's bundled Python. Replace `python` with `& "PATH-TO-WINDOWS-PLAYER\python\python.exe"` in PowerShell. Extract the matching **Corresponding Source** ZIP to find its `dreamcomp\engine\tools\dcdisc` folder.
-2. Export the full introduction to `training-dialogue.tsv` in that profile. The tool reads the text from your local import and checks that the QUEST module matches English v1.2.
+2. Export the Training dialogue and setup prompts to `training-dialogue.tsv` in that profile. The tool reads the text from your local import and checks that the QUEST module matches English v1.2.
 
    ```powershell
    python scripts/Edit-TrainingDialogue.py export "PATH-TO-PROFILE" --bulk `
@@ -15,7 +15,7 @@ This tool turns the seven dialogue lines in the English v1.2 **Training** introd
      --dcdisc "PATH-TO-DREAMCOMP\engine\tools\dcdisc"
    ```
 
-3. Open `training-dialogue.tsv` in Notepad. Keep the header, the IDs in the first column, the byte limits in the second column and the tabs between them. Edit the text in the third column only. The seven rows have limits from 8 to 26 bytes. Use ASCII letters, digits, internal spaces and `. , ! ? '`. Save as UTF-8.
+3. Open `training-dialogue.tsv` in Notepad. Keep the header, the IDs in the first column, the byte limits in the second column and the tabs between them. Edit the text in the third column only. The rows have limits from 5 to 28 bytes. Use ASCII letters, digits, internal spaces, and the punctuation shown in the export. Save as UTF-8.
 4. Close the game if it is open. Run `build` to validate the edit and write a private replacement to `mods\training-dialogue\MODULE\QUEST.BIN` under your profile.
 
    ```powershell
@@ -26,13 +26,15 @@ This tool turns the seven dialogue lines in the English v1.2 **Training** introd
 
 5. Open the Dreamcomp **Mods** tab, enable `training-dialogue`, then save the setting and relaunch Play. If you already use a mod that replaces `MODULE/QUEST.BIN`, the first enabled one wins. Choose **Training** in town and advance through the introduction. You can leave at the invitation without starting a match.
 
-Run `check "PATH-TO-PROFILE" --bulk` if you only want to validate the table. Export preserves existing edits. Build preserves the last valid replacement if any row fails validation. To restore a single row, export a stock copy into a different folder and copy that row's text back before rebuilding. Disable the mod to restore all stock text. The earlier one-line files still work with `--line greeting` or `--line invitation` during export and the commands without `--bulk`. Pick one input format when building. Keep the exported text, generated module and captures on your PC.
+Run `check "PATH-TO-PROFILE" --bulk` if you only want to validate the table. Export preserves existing edits. Build preserves the last valid replacement if any row fails validation. To restore a single row, export a stock copy into a different folder and copy that row's text back before rebuilding. Disable the mod to restore all stock text. The earlier one-line files still work with `--line greeting` or `--line invitation` during export and the commands without `--bulk`. Pick one input format when building. Existing seven-row tables still build. To add the four setup rows to an existing edit, export into a separate folder and copy your prior edits into the new table. Keep the exported text, generated module and captures on your PC.
+
+All 11 exported fields have rendered with edits on Windows 10. The setup check displayed both edited invitation responses, the deck-selection question and the ready line. It stopped at the ready line before starting the duel.
 
 ## Writing another language
 
 You can translate the supported rows within the permitted characters and each row's byte limit. For example, `Hora de practicar.` fits an 18-byte row. Check the result in the scene. Character count and rendered width can differ.
 
-The planned layout is one Dreamcomp mod per translation pack, with tables grouped by scene or resource. The build for that pack would combine all edits to the same game file before Dreamcomp loads it. That gives a Spanish translation or an English fix pack one entry in **Mods**, even when it contains many tables. The Training preview already combines all seven rows in one entry.
+The planned layout is one Dreamcomp mod per translation pack, with tables grouped by scene or resource. The build for that pack would combine all edits to the same game file before Dreamcomp loads it. That gives a Spanish translation or an English fix pack one entry in **Mods**, even when it contains many tables. The Training table combines its dialogue and setup prompts in one entry.
 
 Boss and mission dialogue can use this workflow once their resource, field limits and controls are verified. Spanish accents, `ñ`, and inverted punctuation need verified font and encoding support. The title's **Press Start** lettering was found in a texture and needs a texture workflow. Card Info, notes, rules text and stats need their own format checks.
 

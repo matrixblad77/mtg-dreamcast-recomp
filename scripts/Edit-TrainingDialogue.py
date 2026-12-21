@@ -10,7 +10,7 @@ import sys
 from tempfile import NamedTemporaryFile
 
 
-LINE = re.compile(r"[ .,!?'A-Za-z0-9]+")
+LINE = re.compile(r"[ .,!?`'A-Za-z0-9]+")
 OPTION_LINE = re.compile(r"[ A-Za-z0-9.,!?'&/():-]+")
 QUEST_SHA256 = "b56f89daae6932b9e7d882aedfa820df39147526b41e464a1b38f715871d8f56"
 DECK_SHA256 = "763521e517843fde1c415d12ca89dcd034975f5f0c548a243669b1f145e4e623"
@@ -32,7 +32,7 @@ class Field:
 
 
 # Text payloads only. Keep the guest's line breaks, format commands, and choices.
-FIELDS = {
+INTRO_FIELDS = {
     "greeting.1": Field(0x1442C, 20),
     "greeting.2": Field(0x14441, 18),
     "explanation.1": Field(0x14458, 26),
@@ -40,6 +40,13 @@ FIELDS = {
     "explanation.3": Field(0x1448C, 19),
     "invitation.1": Field(0x147EE, 8),  # Leave the preceding two-byte glyph intact.
     "invitation.2": Field(0x147F7, 18),
+}
+FIELDS = {
+    **INTRO_FIELDS,
+    "invitation.yes": Field(0x1480C, 5),
+    "invitation.no": Field(0x14817, 5),
+    "deck.question": Field(0x14820, 28),
+    "deck.start": Field(0x14842, 9),  # Preserve the leading glyph and the wait command.
 }
 SINGLE_FIELDS = {"invitation": "invitation.2", "greeting": "greeting.2"}
 OPTIONS_FIELDS = {
@@ -186,7 +193,8 @@ def read_bulk(profile, options=False, mission=None, deck=False):
         except ValueError as error:
             raise ValueError(f"Row {number} ({line_id}): {error}") from error
     legacy_deck = deck and edits.keys() == {fields[row] for row in LEGACY_DECK_ROWS}
-    if len(edits) != len(fields) and not legacy_deck:
+    legacy_training = fields is FIELDS and edits.keys() == set(INTRO_FIELDS.values())
+    if len(edits) != len(fields) and not (legacy_deck or legacy_training):
         missing = [line_id for line_id, field in fields.items() if field not in edits]
         raise ValueError("Missing text rows: " + ", ".join(missing))
     return edits
@@ -241,7 +249,7 @@ def build_mod(profile, disc, tools, edits, options=False, bulk=False, mission=No
         if baseline != original:
             raise ValueError("The generated mod folder already contains other edits. Move that mod before rebuilding.")
         if not deck and (not (options or mission) or bulk):
-            for field in FIELDS.values():
+            for field in INTRO_FIELDS.values():
                 patched[field.span] = original[field.span]
         for field, text in edits.items():
             patched[field.span] = text.encode("ascii").ljust(field.width, b" ")
@@ -292,7 +300,7 @@ def main():
         if action == "export":
             mode = command.add_mutually_exclusive_group()
             mode.add_argument("--line", choices=SINGLE_FIELDS, default="invitation")
-            mode.add_argument("--bulk", action="store_true", help="export all seven dialogue lines as TSV")
+            mode.add_argument("--bulk", action="store_true", help="export the Training dialogue and setup prompts as TSV")
             mode.add_argument("--options", action="store_true", help="export original Options text as TSV")
             mode.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
                               help="export a mission or world map table (default: vestas)")
@@ -305,7 +313,7 @@ def main():
             command.add_argument("--deck", action="store_true", help="build the Deck Building TSV")
     check = commands.add_parser("check", help="verify the edited lines without opening the game data")
     check.add_argument("profile", type=Path)
-    check.add_argument("--bulk", action="store_true", help="validate the seven-row TSV")
+    check.add_argument("--bulk", action="store_true", help="validate the Training TSV")
     check.add_argument("--options", action="store_true", help="validate the original Options TSV")
     check.add_argument("--mission", nargs="?", const="vestas", choices=MISSION_TABLES,
                        help="validate a mission or world map table (default: vestas)")

@@ -6,7 +6,7 @@ Record text by game state. A menu entry, its preview while highlighted, the mess
 | --- | --- | --- | --- |
 | Continue to memory-card picker | Picker heading, socket labels and file label | Found-save confirmation, then successful-load message | Local texture replacements exercised on Windows 10 for an existing save |
 | Town Command to Options | Command menu and highlighted Options preview | Audio introduction, then submenu and row help | Entry, introduction and row text mapped in the local Options editor; static labels mapped in the shared town texture |
-| Training introduction | Training entry in town | Greeting, explanation and invitation | Seven lines have verified export and rendering |
+| Training introduction and setup | Training entry in town | Greeting, explanation, invitation with two responses, deck question and ready line | All 11 exported fields rendered with edits on Windows 10. The setup check stopped before the duel. [Training editor guide](EDIT-TRAINING-DIALOGUE.md) |
 | Fort Vestas approach | Shared area-entry question | Opening briefing after confirming entry | Five editable rows. Win10 displayed the edited question and one briefing segment before the match. [Fort Vestas editor guide](EDIT-MISSION-DIALOGUE.md) |
 | Harkoon opponent selection | Opponent choices and Retreat | Confirmation after selecting Harkoon | All four edited fields rendered on Windows 10. The game supplied both names. The run stopped at confirmation. [Harkoon editor guide](EDIT-MISSION-DIALOGUE.md#harkoon-opponent-menu) |
 | Yeluk Dragon Palace | Map entry question | Palace welcome and challenge | Seven exportable rows. The edited question and two briefing segments rendered on Win10. [Yeluk editor guide](EDIT-MISSION-DIALOGUE.md#yeluk-dragon-palace-briefing) |
