@@ -121,16 +121,18 @@
       "id": "profile-save",
       "label": "Profile and save baseline",
       "status": "Windows 10 baseline passed",
-      "detail": "Profile migration, save reload and backup restore",
+      "detail": "Migration, save reload, backup restore and update retry",
       "required": [
         "profile-migration",
         "save-reload",
-        "backup-restore"
+        "backup-restore",
+        "interrupted-update-recovery"
       ],
       "passed": [
         "profile-migration",
         "save-reload",
-        "backup-restore"
+        "backup-restore",
+        "interrupted-update-recovery"
       ]
     }
   ]
