@@ -64,6 +64,10 @@ Use the same `duel-opening.tsv` file. The `command.field` and `command.resign` r
 
 To preview the wording in Training, pass your first turn without playing a card. When the game gives you priority on the opponent’s turn, highlight the commands and open the Skip menu without choosing an action.
 
+## Edit upkeep and draw-step hints
+
+The `phase.step` row controls the shared Pass wording at Upkeep Step. The `draw.resolve` row controls the Resolve Stack information hint shown when the draw is pending in Draw Step. Edit both with the same export, check and build commands above. The upkeep edit rendered on Windows 10. The draw hint was observed in game and the replacement passed a byte check. The edited draw hint still needs a visual check. The illustrated step headings and command tiles are outside the table.
+
 ## Writing another language
 
 You can translate the supported rows within the permitted characters and each row's byte limit. For example, `Hora de practicar.` fits an 18-byte row. Check the result in the scene. Character count and rendered width can differ.

@@ -6,6 +6,8 @@ Windows 10 checks covered export, editing and rendering all 11 fields in the Tra
 
 The duel-opening TSV has eleven verified fields. The latest Windows 10 pass checked the Field and Resign hints during the opponent’s turn and stopped when the next player turn began without playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-opponent-turn-command-hints)
 
+A focused Windows 10 pass verified the shared step hint at player upkeep and identified the separate Resolve Stack hint at Draw Step. The new row is exportable and awaiting an edited visual check. Eleven of twelve fields are visually verified. [Upkeep and draw-step guide](EDIT-TRAINING-DIALOGUE.md#edit-upkeep-and-draw-step-hints)
+
 Editable captions were verified on **all six main Dreamcomp settings tabs** in the PC launcher and Esc/Select overlay on Windows 10. Graphics kept its live resolution readout with edited help. Representative Controls, Mods and Trophies captions also rendered in both menus. Earlier General and Sound checks include the cancelled General reset. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
 
 The original Dreamcast Options tool exports **23 text fields**. On Windows 10, the edited table changed the entry text, audio introduction, sound-mode choice and help for all four audio rows. Local texture pack checks showed edited audio help, the submenu heading and all four visible row captions. The runs preserved the profile settings, import and disposable save. [Original Options modder guide](EDIT-ORIGINAL-OPTIONS.md)

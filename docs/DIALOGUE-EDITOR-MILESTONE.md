@@ -11,7 +11,9 @@
 
 The Training table now has **11 of 11 exported fields visually verified on Windows 10**, including both invitation responses, the deck-selection question and the ready line. The setup check ended before the duel. [Edit the Training dialogue](EDIT-TRAINING-DIALOGUE.md)
 
-The duel-opening table has **11 of 11 exported fields visually verified on Windows 10**, covering the mulligan, phase hints, Skip choices and opponent-turn command hints. The latest check stopped at the start of the next player turn without playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-opponent-turn-command-hints)
+The duel-opening table has **11 of 12 exported fields visually verified on Windows 10**, covering the mulligan, phase hints, Skip choices and opponent-turn command hints. The latest check stopped at the start of the next player turn without playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-opponent-turn-command-hints)
+
+The shared step hint rendered with edits at player upkeep. Draw Step showed the separate Resolve Stack hint, whose export row passed a byte comparison and awaits an edited visual check. [Upkeep and draw-step guide](EDIT-TRAINING-DIALOGUE.md#edit-upkeep-and-draw-step-hints)
 
 ## PC settings text
 
