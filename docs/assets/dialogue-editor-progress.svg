@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="553" viewBox="0 0 860 553" role="img" aria-labelledby="title description">
   <title id="title">Game dialogue and PC settings text progress</title>
-  <desc id="description">Dialogue tool: five of six first-release steps, 83 percent. Dreamcomp settings text: six of six main tabs have editable captions verified on Windows 10 in the launcher and in-game overlay. Original Options: 23 text fields exported, four of four audio rows have verified help and caption edits, and the edited submenu heading rendered. Deck Building has eight of eight exported fields verified, including both blank-name instructions. World map prompts have five of five exported fields verified. Training has 11 of 11 exported fields verified in the introduction and setup. Training opening and turn prompts have eleven of eleven exported fields verified, including the shared hint at upkeep and draw step. Coin-toss buttons use artwork.</desc>
+  <desc id="description">Dialogue tool: five of six first-release steps, 83 percent. Dreamcomp settings text: six of six main tabs have editable captions verified on Windows 10 in the launcher and in-game overlay. Original Options: 23 text fields exported, four of four audio rows have verified help and caption edits, and the edited submenu heading rendered. Deck Building has eight of eight exported fields verified, including both blank-name instructions. World map prompts have five of five exported fields verified. Training has 11 of 11 exported fields verified in the introduction and setup. Training opening and turn prompts have eleven of twelve exported fields visually verified. The upkeep hint was verified and the draw-step edit awaits a visual check. Coin-toss buttons use artwork.</desc>
   <rect width="860" height="553" rx="14" fill="#14212b"/>
   <text x="32" y="49" fill="#f5f9fc" font-family="Segoe UI, sans-serif" font-size="25" font-weight="600">Dialogue tool first release</text>
   <text x="828" y="55" fill="#9de5bf" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="36" font-weight="700">83%</text>
@@ -21,5 +21,5 @@
   <text x="32" y="442" fill="#c5d4df" font-family="Segoe UI, sans-serif" font-size="15">3 pre-match routes verified · Fort Vestas, Harkoon and Yeluk Dragon Palace</text>
   <text x="32" y="471" fill="#c5d4df" font-family="Segoe UI, sans-serif" font-size="15">Deck Building · 8 of 8 exported fields verified (100%)</text>
   <text x="32" y="500" fill="#c5d4df" font-family="Segoe UI, sans-serif" font-size="15">World map prompts · 5 of 5 exported fields verified (100%)</text>
-  <text x="32" y="529" fill="#c5d4df" font-family="Segoe UI, sans-serif" font-size="15">Training turn prompts · 11 of 11 fields verified · includes upkeep and draw step</text>
+  <text x="32" y="529" fill="#c5d4df" font-family="Segoe UI, sans-serif" font-size="15">Training turn prompts · 11 of 12 fields visually verified (92%) · draw hint mapped</text>
 </svg>
