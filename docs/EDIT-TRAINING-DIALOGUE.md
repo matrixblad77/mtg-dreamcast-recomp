@@ -48,7 +48,7 @@ Enable **training-dialogue** and relaunch. This writes a local `MODULE/DUEL.BIN`
 
 ## Edit the first main-phase prompts
 
-Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row and seven-row tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
+Use the same `duel-opening.tsv` commands above. The new rows control the action prefix in the information strip, the first main-phase destination, the Hand hint and the three Skip menu choices. The action prefix and Skip choices may also appear on later turns. The table preserves the phase placeholder, button glyphs and choice markers. Existing one-row, seven-row and nine-row tables still build. Export a fresh copy to get the new rows before copying over your earlier edits.
 
 After the coin toss, keep the opening hand and wait for the first main phase. Highlight Hand to see its hint. Open and dismiss the Skip menu to check its three edited choices without passing the turn. The original command tiles and phase banners use separate artwork.
 
@@ -57,6 +57,12 @@ After the coin toss, keep the opening hand and wait for the first main phase. Hi
 Use the same `duel-opening.tsv` file. Edit `phase.step` to change the shared information-strip phrase shown when passing a combat or end-phase step. The same phrase can appear in other steps. Edit `main-phase.second` to change the phrase shown in the Pass hint during the second main phase. The phase banners and original command artwork are outside the table.
 
 To preview these rows, keep the opening hand in Training, pass through combat without playing or attacking with any cards, and stop at the first end phase before passing to the opponent.
+
+## Edit the opponent-turn command hints
+
+Use the same `duel-opening.tsv` file. The `command.field` and `command.resign` rows change the information-strip text shown while highlighting Field and Resign. The existing `phase.step` and `skip.opponent-end` rows also apply to opponent-turn prompts. These fields are shared with other turns. The illustrated turn banner and command tiles use artwork.
+
+To preview the wording in Training, pass your first turn without playing a card. When the game gives you priority on the opponent’s turn, highlight the commands and open the Skip menu without choosing an action.
 
 ## Writing another language
 

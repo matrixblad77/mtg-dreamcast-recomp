@@ -132,10 +132,15 @@ DUEL_OPENING_INITIAL_FIELDS = {
     "skip.opponent-end": Field(0x4957D, 28),
     "skip.stack": Field(0x4959C, 25),
 }
-DUEL_OPENING_FIELDS = {
+DUEL_OPENING_PHASE_FIELDS = {
     **DUEL_OPENING_INITIAL_FIELDS,
     "main-phase.second": Field(0x4AD02, 10),  # Preserve the leading dash and space.
     "phase.step": Field(0x4AD10, 11),  # Shared by combat, end phase, and other steps.
+}
+DUEL_OPENING_FIELDS = {
+    **DUEL_OPENING_PHASE_FIELDS,
+    "command.field": Field(0x4AD64, 8),
+    "command.resign": Field(0x4AD7C, 8),
 }
 LEGACY_DECK_ROWS = ("delete.question.1", "delete.question.2", "exit.question")
 
@@ -215,7 +220,9 @@ def read_bulk(profile, options=False, mission=None, deck=False, opening=False):
     legacy_deck = deck and edits.keys() == {fields[row] for row in LEGACY_DECK_ROWS}
     legacy_training = fields is FIELDS and edits.keys() == set(INTRO_FIELDS.values())
     legacy_opening = opening and (
-        edits.keys() == {MULLIGAN_FIELD} or edits.keys() == set(DUEL_OPENING_INITIAL_FIELDS.values())
+        edits.keys() == {MULLIGAN_FIELD}
+        or edits.keys() == set(DUEL_OPENING_INITIAL_FIELDS.values())
+        or edits.keys() == set(DUEL_OPENING_PHASE_FIELDS.values())
     )
     if len(edits) != len(fields) and not (legacy_deck or legacy_training or legacy_opening):
         missing = [line_id for line_id, field in fields.items() if field not in edits]

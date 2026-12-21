@@ -4,7 +4,7 @@
 
 Windows 10 checks covered export, editing and rendering all 11 fields in the Training table. The latest pass added the two invitation responses, the deck-selection question and the ready line, then stopped before the duel. The earlier starter-deck label check remains recorded. The tools use a local profile and preserve game files and saves. The dialogue tool is at five of six first-release checklist steps, with public release pending. [Dialogue editing guide](EDIT-TRAINING-DIALOGUE.md) · [Release checklist](DIALOGUE-EDITOR-MILESTONE.md)
 
-The duel-opening TSV has nine verified fields. The latest Windows 10 pass showed the edited step hint in combat and end phase and the edited Pass hint in the second main phase. The run stopped before the opponent’s turn without playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-combat-and-end-phase-prompts)
+The duel-opening TSV has eleven verified fields. The latest Windows 10 pass checked the Field and Resign hints during the opponent’s turn and stopped when the next player turn began without playing a card. [Training editing guide](EDIT-TRAINING-DIALOGUE.md#edit-the-opponent-turn-command-hints)
 
 Editable captions were verified on **all six main Dreamcomp settings tabs** in the PC launcher and Esc/Select overlay on Windows 10. Graphics kept its live resolution readout with edited help. Representative Controls, Mods and Trophies captions also rendered in both menus. Earlier General and Sound checks include the cancelled General reset. [PC settings text guide](EDIT-PC-MENU-TEXT.md)
 
