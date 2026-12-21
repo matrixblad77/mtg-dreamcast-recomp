@@ -2,7 +2,7 @@
 
 ## Documentation
 
-- Record the completed Windows 10 profile migration, VMU reload and backup restore checks. Track interrupted-update recovery as the remaining save and profile check. [Verification details](docs/STATUS.md#profile-and-save-verification)
+- Record the completed Windows 10 profile migration, VMU reload backup restore, and interrupted-update recovery checks. [Verification details](docs/STATUS.md#profile-and-save-verification)
 
 ## Windows v0.9.13-beta
 
