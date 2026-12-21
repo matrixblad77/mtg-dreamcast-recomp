@@ -51,6 +51,8 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## Editable game text
 
+[Download the source-only Dialogue Tools beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/dialogue-tools-v0.1.0-beta) to edit supported text using your local English v1.2 import.
+
 The editable text tools cover five starter-deck labels and all seven dialogue lines in the English v1.2 Training introduction. Export the greeting, explanation and invitation to one table, edit it in Notepad and build one local Dreamcomp mod. The starter-label tool uses a development build that reads its own table from your profile.
 
 [Edit the Training dialogue](docs/EDIT-TRAINING-DIALOGUE.md) · [Edit starter deck labels](docs/EDIT-STARTER-DECK-LABELS.md) · [Text editing progress](docs/DIALOGUE-EDITOR-MILESTONE.md)
