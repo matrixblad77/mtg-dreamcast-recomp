@@ -59,7 +59,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 | VMU save and reload | **PASS.** A fresh v0.9.7-beta process reloaded a committed save. Earlier campaign checkpoints are recorded in the [roadmap](ROADMAP.md#recorded-tests). |
 | Backup and restore | **PASS.** A disposable backup was checked against its file and directory inventory and SHA-256 manifest, restored into a separate folder, and loaded in the cached v0.9.6-beta player. A corrupt backup was rejected before the target changed. [Player backup and restore steps](INSTALL-WINDOWS.md#back-up-and-restore-saves) |
 | Upgrade and rollback safeguards | **PASS.** v0.9.7-beta passed the disposable upgrade, incomplete-package rejection and rollback to v0.9.6-beta. |
-| Interrupted-update recovery | **NOT TESTED.** Stop an update after it starts, restart Setup and verify that the existing profile and save can still be used. |
+| Interrupted-update recovery | **PASS (v0.9.7-beta, Windows 10).** RecompLauncher Setup was stopped during compilation on a disposable v0.9.6-beta profile. The previous readiness marker and existing profile files were preserved. Rerunning Setup against the same profile built and published the new player. The rebuilt player displayed **Load successful** for the existing VMU. It read 21 VMU blocks, wrote none, and left the VMU checksum unchanged. No match was played. |
 
 ## How progress is counted
 
@@ -67,7 +67,7 @@ Each percentage is the number of verified passing items divided by the number of
 
 | Checklist | Verified |
 |---|---|
-| Profile and save baseline | **3/3 (100%)** on Windows 10. Profile migration, VMU save and reload, and verified backup restore passed. Interrupted-update recovery is tracked separately. |
+| Profile and save baseline | **4/4 (100%)** on Windows 10. Profile migration, VMU save and reload, verified backup restore, and interrupted-update recovery passed. |
 | Core Alpha smoke | **3/3 (100%)**. Title menu, new VMU save, and fresh-process reload. |
 | Historical loading freeze | **3/3 (100%)**. Deck Building reached Edit, Training passed the coin toss and opened Card Text, and the no-input demo played a land. |
 | Native external modules | Possible future translation of the seven external `.BIN` modules currently handled by the interpreter fallback. It would require substantial additional AI-assisted engineering and verification; feasibility is unknown and it may not be undertaken. No commitment or release requirement. |
