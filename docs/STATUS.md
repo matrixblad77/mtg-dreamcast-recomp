@@ -51,6 +51,17 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ![Windows Beta progress dashboard](assets/progress.svg)
 
+<a id="hd-texture-enhancement"></a>
+
+## HD Texture Enhancement — In Progress
+
+**December 22, 2026.** Two external partial profiles, **1080p-oriented 4× Sharp** and **4K-oriented 8× Sharp**, each contain **227 verified runtime replacement PNGs**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork and include earlier card, gameplay, environment, and UI improvements.
+
+- **Latest verified batch.** Five complete card faces and one duel mat passed targeted in-game checks in both test profiles before integration. Non-AI integer scaling preserved printed titles, rules text, symbols, borders, and original alpha.
+- **Artwork queue.** Eight additional standalone card illustrations are source-matched, approved, and awaiting local AI enhancement in chaiNNer. The 4× and 8× outputs will be made independently from each original image.
+- **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
+- **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
+
 ## Profile and save verification
 
 | Check | Windows 10 result |

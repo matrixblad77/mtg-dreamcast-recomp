@@ -59,6 +59,8 @@ Optional enhancements to the tutorial videos are being explored separately. The 
 
 ## Now
 
+**HD Texture Enhancement — In Progress.** Two external partial profiles each have 227 verified runtime replacements. Eight standalone card illustrations are queued for local enhancement. Continue discovery with card art, creatures, spell effects, and duel visuals. [Texture development status](STATUS.md#hd-texture-enhancement)
+
 1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building, including saving remaps through Controls and restarting the player. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
 3. **Standalone Beta.** Keep the [setup guide](INSTALL-WINDOWS.md) aligned with the current v0.9.13-beta download and verify upgrade paths as reports come in.
