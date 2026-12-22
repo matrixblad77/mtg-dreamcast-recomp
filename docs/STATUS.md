@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **235 verified PNG replacements**. Both profiles use the same set of **235 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **248 verified PNG replacements**. Both profiles use the same set of **248 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -77,6 +77,30 @@ The 4× and 8× artwork was enhanced locally with chaiNNer using independent ret
 **Targeted smoke test passed in both profiles.** The 4× game closed fully before the 8× run. All eight hashes were encountered in each run, with zero renderer replacement-load failures, guest traps, or VMU block writes. Both production packs, their manifests, and the disposable VMUs retained their checksums. All game instances closed.
 
 No artwork corruption, halos, or alpha clipping were observed in the visible portions of the Card Collection. Its bottom row was partly outside the viewport, which limited full visual inspection of every thumbnail. Runtime captures and renderer logs establish that all eight textures loaded in both profiles.
+
+### Batch 2: thirteen AI-enhanced card illustrations
+
+Thirteen additional standalone card illustrations were independently enhanced from their original 128×128 sources using the 4× GameAI 2.0 and 8× SwinIR-M workflows. All 26 returns were validated, with original alpha restored by exact nearest-neighbor replication and AI-generated RGB preserved pixel for pixel. The corrected images were integrated byte for byte into both profiles.
+
+| Card illustration | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Regal Unicorn | `c1110e1fe2e1c2a6` | Loaded | Loaded |
+| Sunweb | `7d4302535b4243ed` | Loaded | Loaded |
+| Goblin Digging Team | `2fcec2ccc5a38878` | Loaded | Loaded |
+| Tundra Wolves | `9f22f0f8b22efb1d` | Loaded | Loaded |
+| Mesa Falcon | `41423093f2e3ee7b` | Loaded | Loaded |
+| Standing Troops | `a6c274545cea1f2e` | Loaded | Loaded |
+| Resistance Fighter | `01b3485f1e94f912` | Loaded | Loaded |
+| Samite Healer | `f50bb0475c9f7050` | Loaded | Loaded |
+| Venerable Monk | `3c99a1b8a1f6788e` | Loaded | Loaded |
+| Warrior’s Honor | `b1e5e926ff3fa90e` | Loaded | Loaded |
+| Serenity | `32304566b061549d` | Loaded | Loaded |
+| Tariff | `3b5fd59f3eae19e0` | Loaded | Loaded |
+| Mountain, sunset illustration | `a62c63c06951348c` | Loaded | Loaded |
+
+**Targeted smoke tests passed in both profiles.** Eleven illustrations loaded in the Deck Editor test. Goblin Digging Team and the sunset Mountain were subsequently confirmed on the battlefield in Training at both scales. The 4× game closed fully before each 8× test. Both profiles logged zero replacement-load failures, guest traps, or VMU block writes.
+
+No artwork corruption, halos, or alpha clipping were observed. Some Deck Editor thumbnails were partly or fully outside the viewport, limiting visual inspection at that screen size; the two remaining illustrations were visibly confirmed on the Training battlefield. Both production packs, their manifests, and the disposable VMUs retained their checksums.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
