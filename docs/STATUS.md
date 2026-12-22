@@ -55,10 +55,29 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external partial profiles, **1080p-oriented 4× Sharp** and **4K-oriented 8× Sharp**, each contain **227 verified runtime replacement PNGs**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork and include earlier card, gameplay, environment, and UI improvements.
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **235 verified PNG replacements**. Both profiles use the same set of **235 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
 
-- **Latest verified batch.** Five complete card faces and one duel mat passed targeted in-game checks in both test profiles before integration. Non-AI integer scaling preserved printed titles, rules text, symbols, borders, and original alpha.
-- **Artwork queue.** Eight additional standalone card illustrations are source-matched, approved, and awaiting local AI enhancement in chaiNNer. The 4× and 8× outputs will be made independently from each original image.
+**Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
+
+### Eight AI-enhanced card illustrations
+
+The 4× and 8× artwork was enhanced locally with chaiNNer using independent returns from the originals. The 16 staged copies preserved the AI-generated RGB pixel for pixel and restored the original alpha by exact integer replication. The validated copies were integrated byte for byte.
+
+| Card illustration | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Ardent Militia | `6920d1c640f0dec2` | Loaded | Loaded |
+| Armored Pegasus | `73ab636f5c3cc286` | Loaded | Loaded |
+| Castle | `ab7e5ced38b6dcbf` | Loaded | Loaded |
+| D’Avenant Archer | `b1c4ef94b7c69ea0` | Loaded | Loaded |
+| Divine Transformation | `a0b0f64a15cd9761` | Loaded | Loaded |
+| Healing Salve | `a5428c04c4590b6b` | Loaded | Loaded |
+| Hero’s Resolve | `18f0c1b5994a6be2` | Loaded | Loaded |
+| Icatian Town | `9a1de2f7953a0853` | Loaded | Loaded |
+
+**Targeted smoke test passed in both profiles.** The 4× game closed fully before the 8× run. All eight hashes were encountered in each run, with zero renderer replacement-load failures, guest traps, or VMU block writes. Both production packs, their manifests, and the disposable VMUs retained their checksums. All game instances closed.
+
+No artwork corruption, halos, or alpha clipping were observed in the visible portions of the Card Collection. Its bottom row was partly outside the viewport, which limited full visual inspection of every thumbnail. Runtime captures and renderer logs establish that all eight textures loaded in both profiles.
+
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
 
