@@ -59,7 +59,7 @@ Optional enhancements to the tutorial videos are being explored separately. The 
 
 ## Now
 
-**HD Texture Enhancement — In Progress.** The external partial 1080p 4× Sharp and 4K 8× Sharp profiles each contain 235 verified replacements for the same 235 runtime hashes. The eight latest AI-enhanced card illustrations passed targeted smoke tests in both profiles with original alpha restored and AI RGB preserved. Continue discovery with card art, creatures, spell effects, and duel visuals. [Texture development status](STATUS.md#hd-texture-enhancement)
+**HD Texture Enhancement — In Progress.** The external partial 1080p 4× Sharp and 4K 8× Sharp profiles each contain 248 verified replacements for the same 248 runtime hashes. All 13 Batch 2 AI-enhanced card illustrations passed targeted smoke tests in both profiles after exact alpha restoration with AI RGB preserved. Continue discovery with card art, creatures, spell effects, and duel visuals; game-wide texture coverage remains unmeasured. [Texture development status](STATUS.md#hd-texture-enhancement)
 
 1. **Keyboard and controller.** Reuse the 8BitDo Xbox-mode checks for Training and Deck Building, including saving remaps through Controls and restarting the player. Check other controller models or layouts when testers report issues. Mouse confirm, back and scroll have passed checks in town, Deck Building and card details.
 2. **Original 4:3 and true widescreen.** Keep the verified 4:3 fallback while testing scene framing and menu legibility at 16:9.
