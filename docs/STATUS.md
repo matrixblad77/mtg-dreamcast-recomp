@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **248 verified PNG replacements**. Both profiles use the same set of **248 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **251 verified PNG replacements**. Both profiles use the same set of **251 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -101,6 +101,18 @@ Thirteen additional standalone card illustrations were independently enhanced fr
 **Targeted smoke tests passed in both profiles.** Eleven illustrations loaded in the Deck Editor test. Goblin Digging Team and the sunset Mountain were subsequently confirmed on the battlefield in Training at both scales. The 4× game closed fully before each 8× test. Both profiles logged zero replacement-load failures, guest traps, or VMU block writes.
 
 No artwork corruption, halos, or alpha clipping were observed. Some Deck Editor thumbnails were partly or fully outside the viewport, limiting visual inspection at that screen size; the two remaining illustrations were visibly confirmed on the Training battlefield. Both production packs, their manifests, and the disposable VMUs retained their checksums.
+
+### Three additional non-AI full card faces
+
+Three complete 256×512 card faces were matched exactly to their runtime captures and scaled using exact integer RGBA replication, without AI processing. The resulting 4× files are 1024×2048 and the 8× files are 2048×4096. All six staged images passed validation and temporary-overlay smoke tests in both profiles before integration.
+
+| Full card face | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Divine Transformation | `f9d030459e5a978c` | Loaded | Loaded |
+| Hero’s Resolve | `cefaf6a56b38b88b` | Loaded | Loaded |
+| Icatian Town | `9b04606c44c8be44` | Loaded | Loaded |
+
+Printed titles, rules text, mana symbols, and borders rendered intact. No transparency halos, clipping, or artwork corruption were observed. Both runs logged zero replacement-load failures, guest traps, or VMU block writes. All six installed production files matched their tested staged copies byte for byte, and all 496 pre-existing production PNGs retained their SHA-256 checksums.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
