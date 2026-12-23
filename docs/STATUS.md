@@ -51,6 +51,94 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ![Windows Beta progress dashboard](assets/progress.svg)
 
+<a id="hd-texture-enhancement"></a>
+
+## HD Texture Enhancement — In Progress
+
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **255 verified PNG replacements** for the same **255 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Twenty-two AI-enhanced standalone card illustrations are integrated; Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+
+**Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
+
+### Eight AI-enhanced card illustrations
+
+The 4× and 8× artwork was enhanced locally with chaiNNer using independent returns from the originals. The 16 staged copies preserved the AI-generated RGB pixel for pixel and restored the original alpha by exact integer replication. The validated copies were integrated byte for byte.
+
+| Card illustration | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Ardent Militia | `6920d1c640f0dec2` | Loaded | Loaded |
+| Armored Pegasus | `73ab636f5c3cc286` | Loaded | Loaded |
+| Castle | `ab7e5ced38b6dcbf` | Loaded | Loaded |
+| D’Avenant Archer | `b1c4ef94b7c69ea0` | Loaded | Loaded |
+| Divine Transformation | `a0b0f64a15cd9761` | Loaded | Loaded |
+| Healing Salve | `a5428c04c4590b6b` | Loaded | Loaded |
+| Hero’s Resolve | `18f0c1b5994a6be2` | Loaded | Loaded |
+| Icatian Town | `9a1de2f7953a0853` | Loaded | Loaded |
+
+**Targeted smoke test passed in both profiles.** The 4× game closed fully before the 8× run. All eight hashes were encountered in each run, with zero renderer replacement-load failures, guest traps, or VMU block writes. Both production packs, their manifests, and the disposable VMUs retained their checksums. All game instances closed.
+
+No artwork corruption, halos, or alpha clipping were observed in the visible portions of the Card Collection. Its bottom row was partly outside the viewport, which limited full visual inspection of every thumbnail. Runtime captures and renderer logs establish that all eight textures loaded in both profiles.
+
+### Batch 2: thirteen AI-enhanced card illustrations
+
+Thirteen additional standalone card illustrations were independently enhanced from their original 128×128 sources using the 4× GameAI 2.0 and 8× SwinIR-M workflows. All 26 returns were validated, with original alpha restored by exact nearest-neighbor replication and AI-generated RGB preserved pixel for pixel. The corrected images were integrated byte for byte into both profiles.
+
+| Card illustration | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Regal Unicorn | `c1110e1fe2e1c2a6` | Loaded | Loaded |
+| Sunweb | `7d4302535b4243ed` | Loaded | Loaded |
+| Goblin Digging Team | `2fcec2ccc5a38878` | Loaded | Loaded |
+| Tundra Wolves | `9f22f0f8b22efb1d` | Loaded | Loaded |
+| Mesa Falcon | `41423093f2e3ee7b` | Loaded | Loaded |
+| Standing Troops | `a6c274545cea1f2e` | Loaded | Loaded |
+| Resistance Fighter | `01b3485f1e94f912` | Loaded | Loaded |
+| Samite Healer | `f50bb0475c9f7050` | Loaded | Loaded |
+| Venerable Monk | `3c99a1b8a1f6788e` | Loaded | Loaded |
+| Warrior’s Honor | `b1e5e926ff3fa90e` | Loaded | Loaded |
+| Serenity | `32304566b061549d` | Loaded | Loaded |
+| Tariff | `3b5fd59f3eae19e0` | Loaded | Loaded |
+| Mountain, sunset illustration | `a62c63c06951348c` | Loaded | Loaded |
+
+**Targeted smoke tests passed in both profiles.** Eleven illustrations loaded in the Deck Editor test. Goblin Digging Team and the sunset Mountain were subsequently confirmed on the battlefield in Training at both scales. The 4× game closed fully before each 8× test. Both profiles logged zero replacement-load failures, guest traps, or VMU block writes.
+
+No artwork corruption, halos, or alpha clipping were observed. Some Deck Editor thumbnails were partly or fully outside the viewport, limiting visual inspection at that screen size; the two remaining illustrations were visibly confirmed on the Training battlefield. Both production packs, their manifests, and the disposable VMUs retained their checksums.
+
+### Three additional non-AI full card faces
+
+Three complete 256×512 card faces were matched exactly to their runtime captures and scaled using exact integer RGBA replication, without AI processing. The resulting 4× files are 1024×2048 and the 8× files are 2048×4096. All six staged images passed validation and temporary-overlay smoke tests in both profiles before integration.
+
+| Full card face | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- |
+| Divine Transformation | `f9d030459e5a978c` | Loaded | Loaded |
+| Hero’s Resolve | `cefaf6a56b38b88b` | Loaded | Loaded |
+| Icatian Town | `9b04606c44c8be44` | Loaded | Loaded |
+
+Printed titles, rules text, mana symbols, and borders rendered intact. No transparency halos, clipping, or artwork corruption were observed. Both runs logged zero replacement-load failures, guest traps, or VMU block writes. All six installed production files matched their tested staged copies byte for byte, and all 496 pre-existing production PNGs retained their SHA-256 checksums.
+
+### Three additional non-AI UI textures
+
+Three additional exact archive-to-runtime matches were added using non-AI scaling and passed targeted smoke tests in both profiles.
+
+| Texture | Runtime hash | Archive source | 4× | 8× |
+| --- | --- | --- | --- | --- |
+| Red card frame and panels | `2d0174f738b578e1` | `CARD_JP\CARDPVR.PAC` entry 373 | Loaded in Training | Loaded in Training |
+| Mountain mana-symbol panel | `6fccb788332c7867` | `CARD_JP\CARDPVR.PAC` entry 391 | Loaded in Training | Loaded in Training |
+| Enchantment type label | `8f3f444ebb2808d3` | `CARD_JP\CARDPVR.PAC` entry 385 | Loaded in Card Collection | Loaded in Card Collection |
+
+The six installed PNGs matched their validated staged copies byte for byte, including exact RGBA. All 502 previously installed production PNGs retained their SHA-256 checksums. No visible transparency, border, seam, or symbol issues were observed. The 4× game closed before 8× testing. Both runs logged zero replacement-load failures, guest traps, or VMU block writes.
+
+### Batch 4: Hammer of Bogardan — approved 4× fallback
+
+The standalone artwork matched `CARD_JP\CARDPVR.PAC` entry 187 exactly (runtime hash `83d6b3c01fa299e1`), at native 128×128 with binary transparency. Independent chaiNNer runs produced 512×512 (4× GameAI 2.0) and 1024×1024 (8× SwinIR-M) returns. Both returns required alpha restoration. The original mask was expanded by exact nearest-neighbor replication; each staged result had zero remaining alpha differences and zero RGB differences from its AI return.
+
+Temporary-overlay smoke tests confirmed the artwork loaded in both game profiles. The 4× artwork looked cleaner; the 8× version showed more speckling along dark outlines. The approved 512×512 4× PNG was therefore installed in **both** profiles, and the 8× manifest records this per-texture fallback.
+
+**Final installed-pack smoke test passed.** The production 4× pack loaded the Hammer runtime hash, then the game was fully closed before testing the production 8× pack. The 8× pack's 4× fallback matched the 4× artwork pixel-for-pixel across the compared spell-stack region. Neither preview showed visible halos, clipping, or stray edge pixels. Both runs logged zero replacement-load failures, guest traps, and VMU block writes. The disposable VMU and production files retained their checksums; all game instances were closed.
+
+Both profiles now contain **255 PNGs for 255 verified runtime hashes**. All **508 pre-existing production PNGs** retained their SHA-256 checksums. Both tests logged zero replacement-load failures and zero VMU block writes. The source, chaiNNer returns, and staging copies remain preserved.
+
+- **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
+- **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
+
 ## Profile and save verification
 
 | Check | Windows 10 result |
