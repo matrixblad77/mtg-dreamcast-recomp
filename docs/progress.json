@@ -139,7 +139,7 @@
       "id": "hd-texture-enhancement",
       "label": "HD Texture Enhancement",
       "status": "In progress",
-      "detail": "254 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 254 verified PNGs in each. Twenty-one AI-enhanced illustrations, three non-AI full card faces, and three additional non-AI UI textures passed targeted smoke tests in both profiles. Game-wide coverage is unmeasured."
+      "detail": "255 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 255 verified PNGs in each. Twenty-two AI-enhanced card illustrations are integrated; Hammer of Bogardan uses the approved 4× result in both profiles because its 8× return showed more speckling. Three non-AI full card faces and three additional non-AI UI textures also passed targeted smoke tests. Game-wide coverage is unmeasured."
     }
   ]
 }
