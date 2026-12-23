@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **254 verified PNG replacements**. Both profiles use the same set of **254 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **255 verified PNG replacements** for the same **255 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Twenty-two AI-enhanced standalone card illustrations are integrated; Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -125,6 +125,14 @@ Three additional exact archive-to-runtime matches were added using non-AI scalin
 | Enchantment type label | `8f3f444ebb2808d3` | `CARD_JP\CARDPVR.PAC` entry 385 | Loaded in Card Collection | Loaded in Card Collection |
 
 The six installed PNGs matched their validated staged copies byte for byte, including exact RGBA. All 502 previously installed production PNGs retained their SHA-256 checksums. No visible transparency, border, seam, or symbol issues were observed. The 4× game closed before 8× testing. Both runs logged zero replacement-load failures, guest traps, or VMU block writes.
+
+### Batch 4: Hammer of Bogardan — approved 4× fallback
+
+The standalone artwork matched `CARD_JP\CARDPVR.PAC` entry 187 exactly (runtime hash `83d6b3c01fa299e1`), at native 128×128 with binary transparency. Independent chaiNNer runs produced 512×512 (4× GameAI 2.0) and 1024×1024 (8× SwinIR-M) returns. Both returns required alpha restoration. The original mask was expanded by exact nearest-neighbor replication; each staged result had zero remaining alpha differences and zero RGB differences from its AI return.
+
+Temporary-overlay smoke tests confirmed the artwork loaded in both game profiles. The 4× artwork looked cleaner; the 8× version showed more speckling along dark outlines. The approved 512×512 4× PNG was therefore installed in **both** profiles, and the 8× manifest records this per-texture fallback.
+
+Both profiles now contain **255 PNGs for 255 verified runtime hashes**. All **508 pre-existing production PNGs** retained their SHA-256 checksums. Both tests logged zero replacement-load failures and zero VMU block writes. The source, chaiNNer returns, and staging copies remain preserved.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
