@@ -132,6 +132,8 @@ The standalone artwork matched `CARD_JP\CARDPVR.PAC` entry 187 exactly (runtime 
 
 Temporary-overlay smoke tests confirmed the artwork loaded in both game profiles. The 4× artwork looked cleaner; the 8× version showed more speckling along dark outlines. The approved 512×512 4× PNG was therefore installed in **both** profiles, and the 8× manifest records this per-texture fallback.
 
+**Final installed-pack smoke test passed.** The production 4× pack loaded the Hammer runtime hash, then the game was fully closed before testing the production 8× pack. The 8× pack's 4× fallback matched the 4× artwork pixel-for-pixel across the compared spell-stack region. Neither preview showed visible halos, clipping, or stray edge pixels. Both runs logged zero replacement-load failures, guest traps, and VMU block writes. The disposable VMU and production files retained their checksums; all game instances were closed.
+
 Both profiles now contain **255 PNGs for 255 verified runtime hashes**. All **508 pre-existing production PNGs** retained their SHA-256 checksums. Both tests logged zero replacement-load failures and zero VMU block writes. The source, chaiNNer returns, and staging copies remain preserved.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
