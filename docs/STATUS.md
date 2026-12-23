@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **251 verified PNG replacements**. Both profiles use the same set of **251 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
+**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **254 verified PNG replacements**. Both profiles use the same set of **254 unique runtime hashes** at different resolutions. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -113,6 +113,18 @@ Three complete 256×512 card faces were matched exactly to their runtime capture
 | Icatian Town | `9b04606c44c8be44` | Loaded | Loaded |
 
 Printed titles, rules text, mana symbols, and borders rendered intact. No transparency halos, clipping, or artwork corruption were observed. Both runs logged zero replacement-load failures, guest traps, or VMU block writes. All six installed production files matched their tested staged copies byte for byte, and all 496 pre-existing production PNGs retained their SHA-256 checksums.
+
+### Three additional non-AI UI textures
+
+Three additional exact archive-to-runtime matches were added using non-AI scaling and passed targeted smoke tests in both profiles.
+
+| Texture | Runtime hash | Archive source | 4× | 8× |
+| --- | --- | --- | --- | --- |
+| Red card frame and panels | `2d0174f738b578e1` | `CARD_JP\CARDPVR.PAC` entry 373 | Loaded in Training | Loaded in Training |
+| Mountain mana-symbol panel | `6fccb788332c7867` | `CARD_JP\CARDPVR.PAC` entry 391 | Loaded in Training | Loaded in Training |
+| Enchantment type label | `8f3f444ebb2808d3` | `CARD_JP\CARDPVR.PAC` entry 385 | Loaded in Card Collection | Loaded in Card Collection |
+
+The six installed PNGs matched their validated staged copies byte for byte, including exact RGBA. All 502 previously installed production PNGs retained their SHA-256 checksums. No visible transparency, border, seam, or symbol issues were observed. The 4× game closed before 8× testing. Both runs logged zero replacement-load failures, guest traps, or VMU block writes.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
