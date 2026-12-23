@@ -139,7 +139,7 @@
       "id": "hd-texture-enhancement",
       "label": "HD Texture Enhancement",
       "status": "In progress",
-      "detail": "251 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 251 verified PNGs in each. Twenty-one AI-enhanced illustrations and three additional non-AI full card faces passed targeted smoke tests in both profiles. Game-wide coverage is unmeasured."
+      "detail": "254 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 254 verified PNGs in each. Twenty-one AI-enhanced illustrations, three non-AI full card faces, and three additional non-AI UI textures passed targeted smoke tests in both profiles. Game-wide coverage is unmeasured."
     }
   ]
 }
