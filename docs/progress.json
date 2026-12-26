@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · v0.9.13-beta",
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "areas": [
     {
       "id": "core",
@@ -139,7 +139,7 @@
       "id": "hd-texture-enhancement",
       "label": "HD Texture Enhancement",
       "status": "In progress",
-      "detail": "255 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 255 verified PNGs in each. Twenty-two AI-enhanced card illustrations are integrated. Hammer of Bogardan uses the approved 4× result in both profiles because its 8× return showed more speckling; its installed artwork passed smoke tests in both packs, including the 8× fallback. Three non-AI full card faces and three additional non-AI UI textures also passed targeted smoke tests. Game-wide coverage is unmeasured."
+      "detail": "263 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 263 verified PNGs in each. Thirty AI-enhanced standalone card illustrations are integrated. Batch 5's eight cards passed testing in both profiles, including the corrected Tornellan Protector identification. Hammer of Bogardan uses the approved 4× result in both profiles, with its 8× fallback smoke-tested. Three non-AI full card faces and three additional non-AI UI textures are also integrated. Game-wide coverage is unmeasured."
     }
   ]
 }
