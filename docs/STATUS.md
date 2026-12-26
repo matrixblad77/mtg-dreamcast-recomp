@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 22, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **255 verified PNG replacements** for the same **255 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Twenty-two AI-enhanced standalone card illustrations are integrated; Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **263 verified PNG replacements** for the same **263 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Thirty AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -135,6 +135,25 @@ Temporary-overlay smoke tests confirmed the artwork loaded in both game profiles
 **Final installed-pack smoke test passed.** The production 4× pack loaded the Hammer runtime hash, then the game was fully closed before testing the production 8× pack. The 8× pack's 4× fallback matched the 4× artwork pixel-for-pixel across the compared spell-stack region. Neither preview showed visible halos, clipping, or stray edge pixels. Both runs logged zero replacement-load failures, guest traps, and VMU block writes. The disposable VMU and production files retained their checksums; all game instances were closed.
 
 Both profiles now contain **255 PNGs for 255 verified runtime hashes**. All **508 pre-existing production PNGs** retained their SHA-256 checksums. Both tests logged zero replacement-load failures and zero VMU block writes. The source, chaiNNer returns, and staging copies remain preserved.
+
+### Batch 5: eight AI-enhanced standalone illustrations — complete
+
+Eight original 128×128 RGBA illustrations were matched exactly to saved runtime captures and independently upscaled from their original archive PNGs using the 4× GameAI 2.0 and 8× SwinIR-M workflows. All 16 AI returns required alpha restoration. The original binary alpha masks were expanded by exact nearest-neighbor replication; staged files passed with zero alpha differences and zero RGB changes from the AI returns.
+
+| Card illustration | Archive source | Runtime hash | 4× | 8× |
+| --- | --- | --- | --- | --- |
+| Crusade | `CARD_JP\\CARDPVR.PAC` entry 12 | `8e72db45a3519f8c` | Passed | Passed |
+| Balduvian Horde | `CARD_JP\\CARDPVR.PAC` entry 166 | `c2ce36bfd63e229e` | Passed | Passed |
+| Shock | `CARD_JP\\CARDPVR.PAC` entry 205 | `becd815754b585b9` | Passed | Passed |
+| Stone Rain | `CARD_JP\\CARDPVR.PAC` entry 208 | `880a0a62e6796277` | Passed | Passed |
+| Birds of Paradise | `CARD_JP\\CARDPVR.PAC` entry 216 | `b2cf1aa63434bb32` | Passed | Passed |
+| City of Brass | `CARD_JP\\CARDPVR.PAC` entry 320 | `0669fd2eddcba2b2` | Passed | Passed |
+| Karplusan Forest | `CARD_JP\\CARDPVR.PAC` entry 325 | `708907f37859940d` | Passed | Passed |
+| Tornellan Protector | `CARD_JP\\CARDPVR.PAC` entry 335 | `5bb116a7ad2f4f9b` | Passed | Passed |
+
+The final card-face inspection corrected the provisional **Bad Moon** label for runtime hash `5bb116a7ad2f4f9b` to **Tornellan Protector**; the original source identity, hash, and capture mapping were preserved and the tracking record corrected.
+
+**Batch 5 passed in both installed profiles.** Six illustrations passed both scale tests in the initial batch smoke tests. Tornellan Protector then passed its missing 4× test, and Crusade passed its missing 8× test. Previously passing evidence for the opposite scales was retained; no duplicate smoke tests were needed. All 16 installed Batch 5 PNGs match their approved staging copies byte for byte. All **522 pre-existing production PNGs** retained their SHA-256 checksums. Both production manifests, the source-to-runtime mapping, and AI tracking were updated. The final profiles each contain **263 PNGs for 263 unique runtime hashes**. The disposable VMU checksum remained unchanged; tests logged zero VMU block writes, replacement-load failures, or guest traps.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
