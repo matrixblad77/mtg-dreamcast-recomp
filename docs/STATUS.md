@@ -55,7 +55,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **283 verified PNG replacements** for the same **283 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Fifty AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **302 verified PNG replacements** for the same **302 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Sixty-nine AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -162,6 +162,14 @@ Animate Wall, Archangel, Armageddon, Celestial Dawn, Circle of Protection: Black
 All 20 original illustrations matched their runtime captures exactly after native color expansion. Both AI scales were generated independently from the originals. All 40 staged copies retained the AI-generated RGB pixel for pixel and matched the original alpha expanded by exact nearest-neighbor replication.
 
 The initial Card Collection smoke tests verified 15 illustrations in 4× and all 20 in 8×. A single follow-up 4× run verified Light of Day, Longbow Archer, Pacifism, Pearl Dragon, and Reprisal. The passing 8× evidence was reused. All 40 installed Batch 6 PNGs match staging byte for byte. The pre-existing PNGs retained their SHA-256 checksums. The tests logged zero replacement-load failures, guest traps, or VMU block writes, and the disposable VMU checksum was unchanged.
+
+### Batch 7 — 19 AI-enhanced standalone illustrations, complete
+
+Abduction, Air Elemental, Ancestral Memories, Boomerang, Browse, Chill, Counterspell, Daring Apprentice, Desertion, Diminishing Returns, Flash, Forget, Harmattan Efreet, Inspiration, Juxtapose, Lord of Atlantis, Mystical Tutor, Phantom Warrior, and Prodigal Sorcerer are installed in both profiles.
+
+All 19 original archive illustrations matched their runtime captures exactly after native 5-bit color expansion, with zero alpha or visible RGB differences. Both AI scales were generated independently from the originals. All 38 returns passed validation; staged copies restored original alpha exactly and preserved every AI-generated RGB pixel.
+
+One consolidated Card Collection smoke test per profile captured all 19 target hashes. No artwork or transparency issues were observed in the Card Collection grid. All 38 installed Batch 7 PNGs match their staged copies byte for byte. All **566 pre-existing production PNGs** retained their SHA-256 checksums. Both production manifests, the source-to-runtime mapping, and AI tracking were updated. Both tests logged zero texture-load failures, guest traps, or VMU block writes; the disposable VMU and save checksums remained unchanged.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
 - **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
