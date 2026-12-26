@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1016" role="img" aria-labelledby="title description">
 <title id="title">Magic: The Gathering: project status</title>
-<desc id="description">Windows milestone dashboard with verified project checklists, including Windows 10 profile migration, save reload, backup restore and interrupted-update recovery, owner-prepared tutorial video enhancement work not yet integrated, uncertain future native translation of external modules, and 255 verified HD texture replacements per external partial profile for the same 255 runtime hashes. Twenty-two AI card illustrations are integrated; Hammer of Bogardan's approved 4× fallback passed installed-pack smoke tests in both profiles; three non-AI full card faces and three non-AI UI textures also passed targeted smoke tests. Game-wide texture coverage is unmeasured.</desc>
+<desc id="description">Windows milestone dashboard with verified project checklists, including Windows 10 profile migration, save reload, backup restore and interrupted-update recovery, owner-prepared tutorial video enhancement work not yet integrated, uncertain future native translation of external modules, and 263 verified HD texture replacements per external partial profile for the same 263 runtime hashes. Thirty AI card illustrations are integrated. Batch 5's eight illustrations, including Tornellan Protector, passed in both profiles. Hammer of Bogardan's approved 4× fallback also passed installed-pack smoke tests; three non-AI full card faces and three non-AI UI textures are integrated. Game-wide texture coverage is unmeasured.</desc>
 <defs><linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101a2b"/><stop offset="1" stop-color="#0b101b"/></linearGradient></defs>
 <rect width="1000" height="1016" rx="22" fill="url(#background)"/>
 <rect x="27" y="30" width="5" height="62" rx="2" fill="#f0c67b"/>
 <g font-family="Verdana, Arial, sans-serif">
 <text x="49" y="56" fill="#f4f7ff" font-size="32" font-weight="bold">Magic: The Gathering</text>
 <text x="50" y="85" fill="#c2cce2" font-size="16">Dreamcast recompilation · v0.9.13-beta</text>
-<text x="970" y="53" text-anchor="end" fill="#f0c67b" font-size="13" font-weight="bold">UPDATED 2026-12-22</text>
+<text x="970" y="53" text-anchor="end" fill="#f0c67b" font-size="13" font-weight="bold">UPDATED 2026-12-25</text>
 <text x="970" y="79" text-anchor="end" fill="#c2cce2" font-size="13">Milestone status</text>
 <g transform="translate(27 112)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
@@ -126,9 +126,9 @@
 <g transform="translate(509 889)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
 <text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">HD Texture Enhancement — In Progress</text>
-<text x="16" y="49" fill="#c2cce2" font-size="13">255 verified PNGs per profile · 255 unique runtime hashes</text>
+<text x="16" y="49" fill="#c2cce2" font-size="13">263 verified PNGs per profile · 263 unique runtime hashes</text>
 <text x="16" y="69" fill="#f0c67b" font-size="13">Partial 1080p 4× Sharp · Partial 4K 8× Sharp</text>
-<text x="16" y="88" fill="#c2cce2" font-size="12">22 AI illustrations + 3 full card faces + 3 UI textures</text>
+<text x="16" y="88" fill="#c2cce2" font-size="12">30 AI illustrations + 3 full card faces + 3 UI textures</text>
 </g>
 </g>
 </svg>
