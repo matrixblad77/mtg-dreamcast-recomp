@@ -1,6 +1,12 @@
 # Development status
 
 
+## Windows 11 AMD testing
+
+Two v0.9.14-beta diagnostic runs on one Windows 11 AMD PC used fresh profiles and the Easy Setup preparation and Play scripts. Title and menu reached 5,255 guest frames. Demo Play reached 11,092. Both closed normally with zero reported drops or underruns and clear audio reported by the tester. These were direct script launches. A v0.9.15-beta run through the RecompLauncher client remains pending.
+
+Earlier runs reported graphics device loss and one had crackling. The earlier settings selected Exact 59.94 Hz, fullscreen and the FPS counter. Fresh profiles used the Match display default. Several conditions changed together, so the cause remains open. Back up the complete profile before updating. Keep the original VMU and settings together. [Backup instructions](INSTALL-WINDOWS.md#back-up-and-restore-saves)
+
 ## v0.9.14-beta media placeholders
 
 Dreamcomp shows disabled Off and On choices for HD textures in Graphics and AI-upscaled tutorials in General. The tutorial row describes possible English narration translated from Japanese. Original media is active. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.14-beta)

@@ -1,5 +1,5 @@
 Magic: The Gathering Dreamcast Recompilation
-Windows x64 v0.9.14-beta
+Windows x64 v0.9.15-beta
 
 Prerequisite: Install Microsoft's supported x64 Visual C++ v14 Redistributable,
 version 14.51.36247.0 or later, before importing or building. Use Microsoft's

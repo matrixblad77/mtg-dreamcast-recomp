@@ -12,6 +12,12 @@ LATEST = "last-play-report.log"
 FAILURE = "last-failed-play-report.log"
 VERSION = re.compile(rb"mtg-support: version ([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}-beta)")
 COUNTERS = re.compile(rb"mtg-support: counters ([0-9]{1,15}) ([0-9]{1,15}) ([0-9]{1,15})")
+# The Vulkan frame handler emits fixed operation names and a signed VkResult.
+GRAPHICS_DIAGNOSTIC = re.compile(
+    rb"graphics: (vkDeviceWaitIdle|vkWaitForFences|vkAcquireNextImageKHR|"
+    rb"vkResetCommandBuffer|vkBeginCommandBuffer|vkEndCommandBuffer|"
+    rb"vkResetFences|vkQueueSubmit|vkQueuePresentKHR) failed \((-?[0-9]{1,10})\)"
+)
 CHECKPOINTS = {
     b"mtg-support: runtime": "runtime_started",
     b"mtg-support: window": "window_ready",
@@ -81,6 +87,11 @@ def apply_event(line, report):
         report["audio"] = AUDIO_STATES[line]
     elif line in GRAPHICS_FAILURES:
         report["graphics_failure"] = GRAPHICS_FAILURES[line]
+    elif "graphics_failure" in report and (match := GRAPHICS_DIAGNOSTIC.fullmatch(line)):
+        result = int(match[2])
+        if not -(2**31) <= result < 2**31 or "graphics_operation" in report:
+            return False
+        report.update(graphics_operation=match[1].decode("ascii"), graphics_vk_result=result)
     elif match := VERSION.fullmatch(line):
         report["version"] = match[1].decode("ascii")
     elif match := COUNTERS.fullmatch(line):

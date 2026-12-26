@@ -55,9 +55,9 @@
     },
     {
       "id": "owner-session",
-      "label": "Campaign and Windows 11 checks",
-      "status": "Windows 11 pending",
-      "detail": "Campaign paused. GitHub beta available for testing."
+      "label": "Windows 11 AMD · fresh profiles",
+      "status": "v0.9.14 diagnostic · upgrade pending",
+      "detail": "Menus and Demo Play passed with clear audio."
     },
     {
       "id": "setup",

@@ -1,10 +1,8 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-$\color{red}{\textsf{\textbf{DONT INSTALL ON AMD UNTILL I FIX. MY GPU DRIVERS CRASHED}}}$
-
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
-On my Win11 AMD PC(w/FreeSync) the sound is messed up(slow/cracking) and few other issues so Im working on that now. Could be me or something else Im looking into. Works great on my Win10 PC. 
+**Windows 11 with AMD graphics.** Two fresh-profile tests of the v0.9.14-beta diagnostic build reached the menus and Demo Play with clear audio and normal exits. Earlier runs with an existing profile reported graphics device loss and crackling. The cause remains open. [Test details and upgrade guidance](docs/STATUS.md#windows-11-amd-testing)
 
 **Game disc required for first-time setup/import only.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. After the initial import, the standalone player and RecompLauncher retain the local game data for subsequent launches and updates. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
