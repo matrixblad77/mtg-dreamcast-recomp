@@ -25,7 +25,7 @@
 
 - v0.5.0-beta adds a binding-aware Deck Building Exit prompt, horizontal wheel navigation in the hand and action selector, and direct save confirmation clicks.
 
-- Optional RecompLauncher Easy Setup has been available since v0.4.0-beta. First import, Play and an update with the GDI unavailable passed in the Windows 10 client.
+- **RecompLauncher catalog listing.** The project is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Easy Setup has been available since v0.4.0-beta. First import, Play and an update with the GDI unavailable passed in the Windows 10 client.
 
 ## Completed milestone
 
@@ -35,7 +35,7 @@
 
 ## Next milestones
 
-1. **Continue community Beta testing.** Collect reports from standalone and RecompLauncher Easy Setup users. The RecompLauncher developer application has been submitted. A catalog listing is pending.
+1. **Continue community Beta testing.** Collect reports from standalone and RecompLauncher catalog users.
 2. **Fix player-reported blockers first.** Reproduce slower game speed with the FPS counter and audio observations. Target real control, display, loading and save regressions as testers find them.
 3. **Polish common setup and gameplay.** Verify supported graphics and controller options, fix confusing text, and assess CHD imports alongside the verified English v1.2 GDI.
 4. **Expand trophies and content tools as gameplay stabilizes.** Verify eligible unlocks and build editable deck and localization formats in stages. [Trophy ideas](TROPHY-IDEAS.md)
