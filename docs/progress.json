@@ -55,9 +55,9 @@
     },
     {
       "id": "owner-session",
-      "label": "Windows 11 AMD · fresh profiles",
-      "status": "v0.9.14 diagnostic · upgrade pending",
-      "detail": "Menus and Demo Play passed with clear audio."
+      "label": "Windows 11 AMD · fresh profile",
+      "status": "RecompLauncher client test pending",
+      "detail": "v0.9.15-beta Training passed with clear audio."
     },
     {
       "id": "setup",

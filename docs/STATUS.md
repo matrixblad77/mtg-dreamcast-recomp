@@ -3,9 +3,8 @@
 
 ## Windows 11 AMD testing
 
-Two v0.9.14-beta diagnostic runs on one Windows 11 AMD PC used fresh profiles and the Easy Setup preparation and Play scripts. Title and menu reached 5,255 guest frames. Demo Play reached 11,092. Both closed normally with zero reported drops or underruns and clear audio reported by the tester. These were direct script launches. A v0.9.15-beta run through the RecompLauncher client remains pending.
-
-Earlier runs reported graphics device loss and one had crackling. The earlier settings selected Exact 59.94 Hz, fullscreen and the FPS counter. Fresh profiles used the Match display default. Several conditions changed together, so the cause remains open. Back up the complete profile before updating. Keep the original VMU and settings together. [Backup instructions](INSTALL-WINDOWS.md#back-up-and-restore-saves)
+- **v0.9.15-beta diagnostic package.** The owner played Training and reported clear audio and stable gameplay. The isolated-profile support report recorded a normal exit after 9,328 guest frames, with zero reported audio drops or underruns. The diagnostic called the same preparation and Play scripts as Easy Setup. A launch through the RecompLauncher client remains pending.
+- **v0.9.14-beta diagnostic package.** Fresh-profile Title and Menu and Demo Play checks passed with clear audio and normal exits. Earlier existing-profile runs recorded graphics device loss and audible crackling. The passing runs do not identify the cause or qualify all AMD configurations.
 
 ## v0.9.14-beta media placeholders
 
