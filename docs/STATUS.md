@@ -250,7 +250,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is `v0.9.13-beta`. Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is [v0.9.15-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
