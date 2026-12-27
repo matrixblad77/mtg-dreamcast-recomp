@@ -37,25 +37,13 @@ unzip -q 'Magic-The-Gathering-Recomp-v0.9.15-beta-Windows-x64.zip' -d 'MTG-Playe
 
 Select **Choose game disc**, pick the English `.gdi`, then select **Build game**. The bar shows the current build step. Compiling is step 2 of 3 and can take several minutes. Open the game launcher and choose **Start Game**. Later launches use the imported copy. Import and build work without Vulkan. The launcher and gameplay require a Vulkan-capable graphics driver. The bundled player does not require the Vulkan SDK.
 
-## Optional RecompLauncher setup
+## RecompLauncher catalog setup
 
-Until the game has a catalog listing, add it manually.
+**Magic: The Gathering is now listed in the RecompLauncher catalog.** Open the [game’s catalog page](https://recomplauncher.com/game/mtg-dreamcast-recomp) to add it to your RecompLauncher library, then follow Easy Setup.
 
-1. Open **Library → Add a Recomp** in RecompLauncher.
-2. Paste `https://github.com/matrixblad77/mtg-dreamcast-recomp`.
-3. Choose the artwork and accept to add the game to your library.
-4. Open the game entry and follow Easy Setup. Select your already-patched English v1.2 `.gdi` with all six tracks beside it.
-5. When a new Beta is available, open the game in your library and select **Update**.
+For the first import, select your already-patched English v1.2 `.gdi` with all six track files beside it. CHD files are not supported for import. If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) first. The standalone ZIP’s `MTG-Player.exe` also provides guided patch setup.
 
-If you have the Japanese original, [apply the English v1.2 patch to a separate copy](INSTALL-ENGLISH-TRANSLATION.md) before using Easy Setup. Open `MTG-Player.exe` from the standalone ZIP for guided patch setup.
-
-RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
-
-### Catalog and artwork
-
-For a future catalog submission, use **Magic: The Gathering (Sega Dreamcast, 2001, Japan)** as the original game and the Windows Beta release from this repository. RecompLauncher’s published Beta procedure lets its maintainers enable an open Beta for a specified GitHub prerelease. [Catalog submission](https://recomplauncher.com/submit?platform=pc) · [RecompLauncher Beta guidance](https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md#betas)
-
-Use artwork for the 2001 Dreamcast release. If automatic lookup gives a different game, use the correct image manually. The catalog form asks for a square icon and at least one actual gameplay screenshot, with optional wide grid, backdrop and transparent logo. Use original or cleared files. The project’s existing [Training gameplay screenshot](../assets/screenshots/training.png) illustrates the type of in-game capture. [Artwork requirements](https://recomplauncher.com/submit?platform=pc)
+When a new Beta is available, open the game in your RecompLauncher library and select **Update**. RecompLauncher keeps its own import, save and settings in `recompdata` inside its game folder. Back up that folder before an update. The standalone player’s profile remains in Local AppData.
 
 ## Skip the opening logos and movies
 
