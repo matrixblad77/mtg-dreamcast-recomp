@@ -16,6 +16,8 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Find the support logs](docs/INSTALL-WINDOWS.md#reporting-problems) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
+**Share a Support Report when reporting a problem.** Attach only the relevant log from **Support Reports**. These logs record the game version, launch checkpoints, counters, and failure category when available. They omit save data, local file paths, and raw diagnostic output. Review the log before posting it. [Where to find the report and which file to attach](docs/INSTALL-WINDOWS.md#reporting-problems)
+
 [Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
