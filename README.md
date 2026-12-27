@@ -32,8 +32,6 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open the [Magic: The Gathering catalog listing](https://recomplauncher.com/game/mtg-dreamcast-recomp) and add the game to your library. Follow Easy Setup with your already-patched English v1.2 GDI and all six tracks beside it. Use the game’s **Update** action for later Betas. [RecompLauncher catalog setup and standalone details](docs/INSTALL-WINDOWS.md#recomplauncher-catalog-setup)
-
 <p><img src="assets/screenshots/training-fsr1-16x9.png" width="760" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training opening hand with Expanded 16:9 and experimental FSR 1.</p>
 
 ## Beta features
