@@ -55,9 +55,9 @@
     },
     {
       "id": "owner-session",
-      "label": "Campaign and Windows 11 checks",
-      "status": "Windows 11 pending",
-      "detail": "Campaign paused. GitHub beta available for testing."
+      "label": "Windows 11 AMD · fresh profile",
+      "status": "RecompLauncher client test pending",
+      "detail": "v0.9.15-beta Training passed with clear audio."
     },
     {
       "id": "setup",
