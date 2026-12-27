@@ -2,6 +2,9 @@
 
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
+<p><a href="https://recomplauncher.com/game/mtg-dreamcast-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
+**Now listed in the RecompLauncher catalog.**
+
 **Windows 11 with AMD graphics.** On one PC, v0.9.15-beta passed a fresh-profile Training check with clear audio. An earlier v0.9.14-beta diagnostic run passed Demo Play. [Compatibility results](docs/STATUS.md#windows-11-amd-testing)
 
 **Game disc required for first-time setup/import only.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. After the initial import, the standalone player and RecompLauncher retain the local game data for subsequent launches and updates. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
@@ -28,7 +31,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 2. Select the English v1.2 **.gdi** with its six tracks beside it.
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
-**Prefer RecompLauncher?** Open **Library → Add a Recomp**, paste the [public project URL](https://github.com/matrixblad77/mtg-dreamcast-recomp), choose the artwork, and accept. Select the game’s **Update** button when you want a new version. Easy Setup requires an already-patched English v1.2 GDI. [RecompLauncher and standalone setup details](docs/INSTALL-WINDOWS.md#optional-recomplauncher-setup)
+**Prefer RecompLauncher?** Open the [Magic: The Gathering catalog listing](https://recomplauncher.com/game/mtg-dreamcast-recomp) and add the game to your library. Follow Easy Setup with your already-patched English v1.2 GDI and all six tracks beside it. Use the game’s **Update** action for later Betas. [RecompLauncher catalog setup and standalone details](docs/INSTALL-WINDOWS.md#recomplauncher-catalog-setup)
 
 <p><img src="assets/screenshots/training-fsr1-16x9.png" width="760" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training opening hand with Expanded 16:9 and experimental FSR 1.</p>
 
@@ -41,7 +44,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Offline trophies** · Open **Settings → Trophies** to see **Practice Pays Off** and control trophy popups and sound. Win in Training and reach the reward screen to earn it. VMU saves in the same game profile share the trophy.
-- **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or optional RecompLauncher.
+- **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or install the game from the RecompLauncher catalog.
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
 
@@ -72,7 +75,7 @@ Use **Esc → General → Restore default settings** to reset game preferences i
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
 | **Mouse and controller** | Verified mouse-only save loading, animated cursor movement in the opening hand and after Training, deck picking and editing, and D-pad priority while moving the mouse. New Windows profiles enable the animated cursor and town pointing. |
 | **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
-| **Optional RecompLauncher** | Available in v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
+| **RecompLauncher catalog and Easy Setup** | The project is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Easy Setup has been available since v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 | **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for Practice Pays Off. Popup and sound switches sit above the list. |
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
