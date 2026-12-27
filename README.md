@@ -3,13 +3,15 @@
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
 <p><a href="https://recomplauncher.com/game/mtg-dreamcast-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
+
+**Now listed in the RecompLauncher catalog.**
+
+**RecompLauncher Easy Setup requires an already-patched English v1.2 GDI.** Apply the patch first, then choose the patched GDI with all six tracks beside it. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/main/docs/INSTALL-ENGLISH-TRANSLATION.md)
 **Now listed in the RecompLauncher catalog.**
 
 **Windows 11 with AMD graphics.** On one PC, v0.9.15-beta passed a fresh-profile Training check with clear audio. An earlier v0.9.14-beta diagnostic run passed Demo Play. [Compatibility results](docs/STATUS.md#windows-11-amd-testing)
 
 **Game disc required for first-time setup/import only.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. After the initial import, the standalone player and RecompLauncher retain the local game data for subsequent launches and updates. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
-
-**RecompLauncher Easy Setup requires an already-patched English v1.2 GDI.** Apply the patch first, then choose the patched GDI with all six tracks beside it. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
