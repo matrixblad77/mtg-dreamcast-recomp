@@ -1,10 +1,8 @@
 # Magic: The Gathering · Dreamcast Recompilation
 
-$\color{red}{\textsf{\textbf{DONT INSTALL ON AMD UNTILL I FIX. MY GPU DRIVERS CRASHED}}}$
-
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
-On my Win11 AMD PC(w/FreeSync) the sound is messed up(slow/cracking) and few other issues so Im working on that now. Could be me or something else Im looking into. Works great on my Win10 PC. 
+**Windows 11 with AMD graphics.** On one PC, v0.9.15-beta passed a fresh-profile Training check with clear audio. An earlier v0.9.14-beta diagnostic run passed Demo Play. [Compatibility results](docs/STATUS.md#windows-11-amd-testing)
 
 **Game disc required for first-time setup/import only.** You need your own **English-patched v1.2 Dreamcast GDI** and all **six track files** in the same folder. After the initial import, the standalone player and RecompLauncher retain the local game data for subsequent launches and updates. If you have the original Japanese v1.011 GDI, follow the English patch guide to make a separate copy. [English patch guide](docs/INSTALL-ENGLISH-TRANSLATION.md)
 
@@ -17,6 +15,8 @@ On my Win11 AMD PC(w/FreeSync) the sound is messed up(slow/cracking) and few oth
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Find the support logs](docs/INSTALL-WINDOWS.md#reporting-problems) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
+
+**Share a Support Report when reporting a problem.** Attach only the relevant log from **Support Reports**. These logs record the game version, launch checkpoints, counters, and failure category when available. They omit save data, local file paths, and raw diagnostic output. Review the log before posting it. [Where to find the report and which file to attach](docs/INSTALL-WINDOWS.md#reporting-problems)
 
 [Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
 

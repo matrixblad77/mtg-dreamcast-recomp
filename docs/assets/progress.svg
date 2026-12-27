@@ -50,9 +50,9 @@
 </g>
 <g transform="translate(509 334)">
 <rect width="464" height="98" rx="10" fill="#18263a" stroke="#344862"/>
-<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Campaign and Windows 11 checks</text>
-<text x="16" y="50" fill="#c2cce2" font-size="13">Campaign paused. GitHub beta available for testing.</text>
-<text x="16" y="74" fill="#f0c67b" font-size="13">Windows 11 pending</text>
+<text x="16" y="27" fill="#f4f7ff" font-size="17" font-weight="bold">Windows 11 AMD · fresh profile</text>
+<text x="16" y="50" fill="#c2cce2" font-size="13">v0.9.15-beta Training passed with clear audio.</text>
+<text x="16" y="74" fill="#f0c67b" font-size="13">RecompLauncher client test pending</text>
 <rect x="16" y="82" width="432" height="4" rx="2" fill="#3f5066"/>
 <rect x="16" y="82" width="0" height="4" rx="2" fill="#79dbba"/>
 </g>

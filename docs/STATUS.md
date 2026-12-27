@@ -1,6 +1,11 @@
 # Development status
 
 
+## Windows 11 AMD testing
+
+- **v0.9.15-beta diagnostic package.** The owner played Training and reported clear audio and stable gameplay. The isolated-profile support report recorded a normal exit after 9,328 guest frames, with zero reported audio drops or underruns. The diagnostic called the same preparation and Play scripts as Easy Setup. A launch through the RecompLauncher client remains pending.
+- **v0.9.14-beta diagnostic package.** Fresh-profile Title and Menu and Demo Play checks passed with clear audio and normal exits. Earlier existing-profile runs recorded graphics device loss and audible crackling. The passing runs do not identify the cause or qualify all AMD configurations.
+
 ## v0.9.13-beta stability and support logs
 
 Windows 10 checks covered dated play and failure logs, forced termination, simulated fatal Vulkan errors and a 300-frame clean startup and exit with a disposable VMU unchanged. The Windows 11 freeze report remains open. [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta)
