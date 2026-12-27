@@ -1,5 +1,14 @@
 # Changelog
 
+## Windows v0.9.15-beta
+
+- Record the Vulkan operation and result after a graphics failure in Support Reports.
+- Passed a fresh-profile Windows 11 AMD Training and audio check and a Windows 10 preparation check that preserved the copied VMU and settings.
+
+## Windows v0.9.14-beta
+
+- Add disabled Dreamcomp settings for possible future HD textures and AI-upscaled tutorials with English narration. The original media remains active.
+
 ## Documentation
 
 - Record the completed Windows 10 profile migration, VMU reload backup restore, and interrupted-update recovery checks. [Verification details](docs/STATUS.md#profile-and-save-verification)

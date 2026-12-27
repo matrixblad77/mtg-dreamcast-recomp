@@ -10,7 +10,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.13-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.13-beta/Magic-The-Gathering-Recomp-v0.9.13-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.13-beta) · [Previous beta (v0.9.12-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.12-beta)
+[**Download v0.9.15-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.15-beta/Magic-The-Gathering-Recomp-v0.9.15-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta) · [Previous beta (v0.9.14-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.14-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
