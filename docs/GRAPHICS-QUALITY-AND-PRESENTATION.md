@@ -92,6 +92,43 @@ These observations came from a private beta candidate and have not yet been inde
 
 The owner reported that the game closed after selecting Leave Town when fullscreen, 16:9, 4K texture selection and mouse-pointer settings had been changed without restarting. The cause is unknown. Record logs, verify which settings require Apply/restart, and reproduce from a stable fully applied configuration before classifying this as a crash or renderer defect.
 
+## Full-card Info viewer — all available cards
+
+**Desired outcome:** Every card available in the game should have a high-quality, close-up Info view that shows the complete authentic card face. This is a future screen/presentation requirement, not a completed feature or part of the current mouse-input bug fix.
+
+The viewer must present all applicable card elements clearly:
+- Full original artwork and card frame.
+- Exact card name/title.
+- Mana cost and symbols.
+- Type line.
+- Complete rules text, including all line breaks/paragraphs needed for readability.
+- Power/toughness or other card-specific stats and printed elements.
+
+### Technical investigation
+
+Audit the source card faces, runtime texture mapping, card metadata/text resources, render targets, internal resolution, texture sampling/filtering and Info-panel layout. Determine which parts of each card are baked into a texture and which are rendered from data.
+
+Do not simply enlarge a low-resolution full-card image and call it HD. Do not use AI to regenerate printed text when it changes or corrupts characters, symbols, punctuation, line wrapping or wording. Do not invent text.
+
+Where the game has verified text/data available, evaluate rendering that text cleanly at a suitable resolution while retaining the authentic card layout, frame and artwork. Consider enhancing the artwork region separately from the printed text and symbols, but only when exact mapping and fidelity can be verified. Preserve the original as a fallback whenever reconstruction is uncertain.
+
+### Complete-set requirement and validation
+
+This requirement applies to **every card available in the game**, not only a curated set of representative examples. Build an inventory/mapping check that identifies every card and whether its Info view uses the improved path. Include visual checks for:
+- Short and long rules text.
+- Small mana symbols and punctuation.
+- Multi-line card names and type lines.
+- Power/toughness and other stats.
+- Unusual card frames, artwork proportions and text layouts.
+
+Check the result at realistic gameplay display sizes, not only enlarged editor previews. Printed text must be crisp, correctly scaled and comfortably readable without avoidable pixelation.
+
+### Widescreen presentation
+
+Keep each card's authentic portrait aspect ratio. In 16:9 Expanded, use the additional horizontal space around the card for a balanced composition, supporting information or margins as appropriate. Do not stretch a card face to fill the widescreen viewport. Keep 4:3 Original readable and functional.
+
+Do not mark this requirement complete until every available card is accounted for and exact text/symbol fidelity and visual legibility checks pass. If some cards cannot be faithfully improved because suitable source data is unavailable, document those specific limitations and preserve their originals rather than fabricating content.
+
 ## README and repository visual refresh
 
 A future, separate polish pass may add:
