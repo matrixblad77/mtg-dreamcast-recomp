@@ -490,3 +490,18 @@ After an interruption, the same running process still showed the player at 11 li
 The disposable VMU matched the source checkpoint byte for byte after the loss. The test covered an initial VMU load, combat, ability and damage resolution, and the defeat screen. Vice’s win rewards, post-win save and reload, and any campaign unlock remain unverified by this run. Windows 11 was outside its scope.
 
 In an earlier owner-led run, Vice was defeated and the next mission was reached after the display settings were restored. The live resume check above used a disposable copy of the earlier post-Camat checkpoint. [Owner testing record](../AGENTS.md#display-settings-and-test-interruptions)
+
+
+## Owner-reported graphics and presentation follow-up — December 28, 2026
+
+These are future investigation items, not completed fixes or promised features.
+
+- **16:9 transition observation:** During match startup around the coin flip, the owner noticed black side bars briefly appearing as though the view were returning to 4:3. The correct 16:9 Expanded view returns after about a second. The owner considers it minor. This report has not yet been independently reproduced or isolated to a specific transition/rendering stage.
+- **Widescreen HUD layout:** Review whether selected interface elements could make better use of the additional horizontal space in 16:9. This is an open presentation question, not an instruction to move every element to the screen edge. Preserve safe margins, readability, original proportions and the 4:3 layout.
+- **Anti-aliasing:** The existing roadmap already calls for checking 2×/4× MSAA support. Add a renderer feasibility comparison with FXAA and SMAA, considering card text, HUD sharpness, edge quality, memory and performance. No new player-facing AA option is confirmed by this documentation.
+- **FSR 1:** It remains labeled experimental and optional. Earlier tests found some texture softening and no consistent speed benefit; broader image-quality and frame-pacing comparisons are still needed. FSR 1 is a spatial upscaler and does not replace a dedicated AA solution.
+- **DLSS:** Keep as a lower-priority feasibility study. Its requirements include per-frame depth and motion-vector inputs and correctly configured integration resources; availability of those inputs in this renderer has not been established.
+- **Performance:** Evaluate CPU, GPU, memory, internal render scale and output resolution separately. The owner's i5-7600K / RTX 2080 Super results are useful measurements for that PC, not universal performance evidence.
+- **README visual refresh:** Consider an original, restrained project logo/wordmark, a compact header and a few carefully selected screenshots. No replacement logo/banner has been created or approved yet.
+
+See [Graphics quality and presentation plan](GRAPHICS-QUALITY-AND-PRESENTATION.md) for the proposed investigation and acceptance criteria.
