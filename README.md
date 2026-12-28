@@ -2,7 +2,7 @@
 
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
-**AI-assisted project:** AI is used extensively throughout development, including software engineering, research, documentation, and HD texture enhancement. AI-assisted changes and texture results are reviewed as part of the project’s testing and quality-control process.
+**AI-assisted project:** *AI is used extensively throughout development, including software engineering, research, documentation, and HD texture enhancement. AI-assisted changes and texture results are reviewed as part of the project’s testing and quality-control process.*
 
 <p><a href="https://recomplauncher.com/game/mtg-dreamcast-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
 
