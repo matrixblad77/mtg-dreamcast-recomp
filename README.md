@@ -2,6 +2,8 @@
 
 An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dreamcomp.
 
+**AI-assisted project:** AI is used extensively throughout development, including software engineering, research, documentation, and HD texture enhancement. AI-assisted changes and texture results are reviewed as part of the project’s testing and quality-control process.
+
 <p><a href="https://recomplauncher.com/game/mtg-dreamcast-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
 
 **Now listed in the RecompLauncher catalog.**
@@ -160,6 +162,6 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 - [Universal Dreamcast Patcher](https://github.com/DerekPascarella/UniversalDreamcastPatcher) is a separate tool for applying the translation. [Flycast](https://github.com/flyinghead/flycast) supplied a reference for visual comparisons.
 - **English fan translation:** [AstralLee (AstraleAmalthea)](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG) created the English fan translation and v1.2 patch used as this project’s baseline. This recompilation project would not have been possible without that foundational work.
 
-The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial and AI-assisted.
+The project’s original port code is covered by [GPL-2.0](LICENSE). Magic: The Gathering and the original game assets belong to their respective rights holders. The project is unofficial.
 
 [Find the support logs](docs/INSTALL-WINDOWS.md#reporting-problems) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
