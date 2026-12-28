@@ -82,9 +82,17 @@ ctypes.windll.kernel32.ExitProcess(0xC0000005)
     def test_graphics_failure_survives_a_shutdown_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
             profile = Path(temporary)
-            child = """
+            child = r"""
+import sys
 print("mtg-support: guest")
+print("graphics: vkQueueSubmit failed (-4)")
 print("mtg-support: graphics device lost")
+print(r"graphics: C:\Users\PrivateUser failed (-4)")
+print("graphics: vkQueueSubmit failed (-4) private-tail")
+print("X" * 1024 + "graphics: vkQueueSubmit failed (-4)")
+print("graphics: vkQueuePresentKHR failed (2147483648)")
+print("graphics: vkWaitForFences failed (-4)", file=sys.stderr)
+print("graphics: vkDeviceWaitIdle failed (-4)")
 print("mtg-support: shutdown")
 raise SystemExit(5)
 """
@@ -93,6 +101,9 @@ raise SystemExit(5)
             report = json.loads(failure.read_text(encoding="ascii"))
             self.assertEqual(report["checkpoint"], "guest_stopped")
             self.assertEqual(report["graphics_failure"], "graphics_device_lost")
+            self.assertEqual(report["graphics_operation"], "vkWaitForFences")
+            self.assertEqual(report["graphics_vk_result"], -4)
+            self.assertNotIn(b"PrivateUser", failure.read_bytes())
             self.assertEqual(report["outcome"], "graphics_device_lost")
 
 

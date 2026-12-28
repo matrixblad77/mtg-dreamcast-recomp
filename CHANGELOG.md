@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Fix experimental blue mouse cursor movement on the world map after leaving town when the map lists destinations in a different order.
+
+## Windows v0.9.15-beta candidate
+
+- Record the first recognized Vulkan operation and numeric result after a graphics failure in Support Reports. Existing settings and VMUs carry forward.
+
 ## Windows v0.9.14-beta
 
 - Add disabled Dreamcomp settings for possible future HD textures and AI-upscaled tutorials with English narration. The original media remains active.

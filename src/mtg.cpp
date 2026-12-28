@@ -630,20 +630,46 @@ dream::mouse::ChoiceClick click_deck_picker(dream::System& system, int x, int y)
     return hit && move_guest_cursor(system, x, y) ? ChoiceClick::Confirm : ChoiceClick::Miss;
 }
 
-// QUEST uses the same mode for town and the world map. The live map
-// starts with location 1's large hit area, distinct from the Command rows.
+// QUEST reuses this list for town menus. Identify the map by its live
+// destination geometry so the pointer survives a change in the list order.
 std::uint32_t world_map_first_hit(dream::System& system) {
     auto& ram = system.memory;
     if (ram.read32(0x8C27CA44) != 0x8C017D7A ||
         ram.read32(0x8C2870D4) != 0x8C273E60 ||
-        ram.read16(0x8C273E60) != 0x41 || ram.read8(0x8C1A0FD8) != 0)
+        ram.read8(0x8C1A0FD8) != 0)
         return 0;
+
     const auto first = first_hit(system);
-    if (!first || ram.read16(first + 30) != 1 ||
-        ram.read16(first + 12) != 308 || ram.read16(first + 14) != 61 ||
-        ram.read16(first + 20) != 516 || ram.read16(first + 22) != 149)
+    if (!first)
         return 0;
-    return first;
+    struct Destination {
+        unsigned action, left, top, right, bottom;
+    };
+    constexpr Destination destinations[] = {
+        {1, 308, 61, 516, 149},
+        {2, 407, 130, 591, 226},
+        {3, 385, 220, 593, 348},
+        {4, 29, 198, 229, 342},
+        {5, 81, 102, 273, 206},
+        {7, 232, 360, 352, 424},
+    };
+    unsigned matched = 0;
+    auto node = first;
+    for (unsigned i = 0; i < 32 && valid_hit_node(node); ++i) {
+        for (unsigned j = 0; j < sizeof(destinations) / sizeof(destinations[0]); ++j) {
+            const auto& target = destinations[j];
+            if (ram.read16(node + 30) == target.action &&
+                ram.read16(node + 12) == target.left && ram.read16(node + 14) == target.top &&
+                ram.read16(node + 20) == target.right && ram.read16(node + 22) == target.bottom) {
+                matched |= 1u << j;
+                if ((matched & (matched - 1)) != 0)
+                    return first;
+                break;
+            }
+        }
+        node = ram.read32(node + 4);
+    }
+    return 0;
 }
 
 dream::mouse::ChoiceClick click_native_rows(
