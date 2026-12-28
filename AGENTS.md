@@ -130,6 +130,16 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 - Separate CPU, GPU, memory, internal-resolution and output-resolution effects. Distinguish measurements on the owner's i5-7600K / RTX 2080 Super PC from estimates for other hardware. Do not make global defaults based on that one system.
 - Keep any README logo/banner and visual refresh original, compact, accessible and consistent. Use supplied references only as inspiration, not as templates to copy; do not use unlicensed game artwork or official third-party logos.
 
+## Owner-reported mouse and presentation findings from private beta testing
+
+- The owner tested the mouse-fix candidate `MTG-HD-Beta-Candidate-Mouse/MTG-Player.exe`. Main menu and Yes/No dialogue clicks worked in the reported run, but broader mouse navigation is still incomplete or inconsistent.
+- Mouse support was reported missing on the New Game / Choose Starting Deck flow, the starting-deck confirmation/Info panel, Town and the free-roam world map. The mouse wheel could change the selected starting deck, but the pointer/click interaction was not available in the reported screens.
+- The owner observed that **Point at deck actions (experimental)** ON appeared to enable mouse behavior in Town during one run, but later ON/OFF retests still showed missing mouse interaction in the listed screens. Do not assume this option is the global free-cursor or free-roam map switch, and do not simply change its default to ON. Inspect and document the separate input pathways and test every target screen independently.
+- After changing fullscreen, 16:9, 4K textures and mouse-pointer settings without restarting, selecting Leave Town caused the game window/process to close. The cause is unknown. Do not label this a confirmed renderer crash until logs and a repeat under a stable, fully applied/restarted configuration distinguish a game defect from settings/restart behavior.
+- The owner reported substantial slowdown while moving the mouse over free-roam map areas, and a Training **Field** view slowdown to approximately 5 FPS even with no cards in play. Treat these as important performance reports requiring focused profiling/reproduction. Record CPU, GPU, frame pacing, game speed and settings; do not assume the owner's CPU is the sole cause.
+- Card Info / full-card inspection opened from the hand was reported as visibly pixelated and not presented in the same 16:9 layout as the main supported battlefield view. Preserve the card's portrait aspect ratio; investigate source/render resolution and the surrounding widescreen presentation separately. Do not stretch the card face to fill 16:9.
+- These are owner-reported observations from a particular candidate and test configuration, not general verified defects. Preserve the successful main-menu and Yes/No mouse fix while investigating them.
+
 ## Documentation and progress reporting
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
