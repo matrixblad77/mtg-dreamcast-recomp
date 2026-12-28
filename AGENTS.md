@@ -118,6 +118,18 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 - Keep the interpreter fallback available unless a native path is independently verified with fallback masking disabled for that module.
 - A qualitative card may describe this only as a possible future investigation, with no commitment. Do not present it as a scored checklist, milestone or release gate.
 
+## Future graphics quality and presentation work
+
+- The graphics-quality, anti-aliasing, widescreen-transition and README visual-refresh ideas in `docs/GRAPHICS-QUALITY-AND-PRESENTATION.md` are future research only. Do not implement them automatically; wait for explicit owner authorization.
+- Begin any authorized graphics work with a read-only audit of the actual renderer, render attachments, presentation path, existing FSR 1 pass, resolution controls and aspect-ratio transitions.
+- Compare compatible options rather than assuming one is best: renderer-supported MSAA, FXAA, SMAA and the existing FSR 1 path. Check interactions and avoid stacking filters that soften card text, HUD elements or original 2D artwork.
+- Keep FSR 1 labeled experimental until controlled image-quality, frame-pacing and performance comparisons justify changing that status. FSR 1 is a spatial upscaler, not a substitute for dedicated anti-aliasing.
+- Treat DLSS as a high-complexity feasibility investigation, not a committed feature. First establish whether the renderer can provide accurate per-frame depth and motion vectors, appropriate jitter and required integration buffers. Do not promise DLSS or add dependencies before that audit.
+- Preserve the tested 4:3 mode and existing 16:9 behavior. The brief black side-bar flash during the coin-flip/start-of-match transition is owner-reported and has not yet been independently reproduced; do not describe it as a confirmed general defect.
+- Evaluate whether 16:9 HUD elements should use more of the available width with intentional anchoring and safe margins. Do not simply stretch the existing 4:3 interface or push elements against the physical screen edges.
+- Separate CPU, GPU, memory, internal-resolution and output-resolution effects. Distinguish measurements on the owner's i5-7600K / RTX 2080 Super PC from estimates for other hardware. Do not make global defaults based on that one system.
+- Keep any README logo/banner and visual refresh original, compact, accessible and consistent. Use supplied references only as inspiration, not as templates to copy; do not use unlicensed game artwork or official third-party logos.
+
 ## Documentation and progress reporting
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
