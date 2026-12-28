@@ -64,6 +64,34 @@ Reproduce the reported coin-flip/start-of-match side-bar flash. Inspect viewport
 
 Evaluate whether selected HUD elements should use more of the widescreen area. Prefer deliberate anchoring and consistent safe margins over simply moving everything to the physical screen edge. Preserve card proportions, text legibility, menus and the original 4:3 presentation.
 
+## Additional owner testing observations — December 28, 2026
+
+These observations came from a private beta candidate and have not yet been independently reproduced or profiled.
+
+### Mouse coverage and input separation
+
+- The main-menu and Yes/No mouse-click fix worked in the owner's reported test.
+- Mouse interaction was still missing or inconsistent in New Game / Choose Starting Deck, its confirmation/Info panel, Town and the free-roam world map. The mouse wheel could change the selected starting deck.
+- **Point at deck actions (experimental)** appeared to enable Town mouse behavior in one run, but follow-up ON/OFF tests still reported missing mouse interaction in the same areas. Do not treat this setting as the global free-cursor/map-navigation switch or make it ON by default without proving its scope.
+- Test each screen and input pathway independently, and preserve the working main-menu and Yes/No fix.
+
+### Performance reports requiring diagnosis
+
+- Mouse movement over world-map areas caused substantial slowdown in one run.
+- Opening Training's **Field** view reportedly dropped to approximately 5 FPS even with no cards in play.
+- Both are owner reports, not yet measured profiling results. Reproduce with applied settings and a stable restart, record CPU/GPU/frame pacing/game speed, and inspect whether the cost is related to cursor hit-testing, map hover, field rendering, synchronization or another path.
+- Do not attribute these issues solely to the owner's CPU without profiling evidence.
+
+### Card Info presentation
+
+- The owner reported that full-card Info inspection opened from the hand looked pixelated.
+- The owner also observed that this screen does not use the same 16:9 Expanded presentation as supported battlefields.
+- Investigate the card-image source resolution, sampling, render target and presentation layout. Keep the card face's portrait aspect ratio intact; evaluate use of widescreen space around the card rather than stretching the card itself.
+
+### Leave Town exit after display-setting changes
+
+The owner reported that the game closed after selecting Leave Town when fullscreen, 16:9, 4K texture selection and mouse-pointer settings had been changed without restarting. The cause is unknown. Record logs, verify which settings require Apply/restart, and reproduce from a stable fully applied configuration before classifying this as a crash or renderer defect.
+
 ## README and repository visual refresh
 
 A future, separate polish pass may add:
