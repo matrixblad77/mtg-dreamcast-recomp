@@ -505,3 +505,22 @@ These are future investigation items, not completed fixes or promised features.
 - **README visual refresh:** Consider an original, restrained project logo/wordmark, a compact header and a few carefully selected screenshots. No replacement logo/banner has been created or approved yet.
 
 See [Graphics quality and presentation plan](GRAPHICS-QUALITY-AND-PRESENTATION.md) for the proposed investigation and acceptance criteria.
+
+
+## Owner manual testing — updated mouse candidate, December 28, 2026
+
+The owner manually tested the updated private candidate prepared after the main-menu and Yes/No mouse fix.
+
+**Passed in the reported run**
+- Main-menu mouse clicking and the Yes/No flow worked.
+- The previous main-menu click failure did not reproduce in that run.
+- The owner was able to use the mouse wheel to change the selected starting deck.
+
+**Additional owner-reported issues requiring focused follow-up**
+- Mouse pointer/click navigation was not available in the New Game / Choose Starting Deck flow, the starting-deck confirmation/Info panel, Town and the free-roam world map. The results varied between runs: Point at deck actions ON appeared to enable Town mouse behavior in one run, but subsequent ON/OFF testing still showed missing interaction in the reported screens. The option's actual scope and the separate free-cursor/map input paths need inspection; do not assume it is a global mouse switch.
+- After changing fullscreen, 16:9, 4K textures and mouse-pointer settings without restarting, selecting Leave Town caused the game to close. No cause has been established. Reproduce only after recording/applied settings and restarting into a stable baseline; inspect logs before calling it a confirmed crash.
+- With mouse motion over map areas, the owner experienced substantial slowdown. In Training, opening **Field** reportedly reduced performance to approximately 5 FPS even when no cards were in play. These are important but not yet independently profiled reports. Separate CPU/GPU load, field/map rendering work, frame pacing and settings.
+- Card Info / full-card inspection from the hand looked visibly pixelated. The owner also noted that this screen does not use the 16:9 Expanded presentation used by supported battlefields. Investigate image source/render resolution and surrounding layout without distorting the portrait card.
+
+The owner also confirmed Xbox and the previously tested simultaneous/exclusive input behavior. Preserve those successful behaviors. An actual existing-save load remains unverified because no pre-existing save was available during the earlier test.
+
