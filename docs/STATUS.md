@@ -524,3 +524,21 @@ The owner manually tested the updated private candidate prepared after the main-
 
 The owner also confirmed Xbox and the previously tested simultaneous/exclusive input behavior. Preserve those successful behaviors. An actual existing-save load remains unverified because no pre-existing save was available during the earlier test.
 
+
+
+## Future full-card Info viewer requirement — owner clarification, December 28, 2026
+
+The owner wants the close-up **Card Info view improved for every card available in the game**, not just a few representative examples. The complete real card face must look good and remain readable, including artwork, title/name, mana cost and symbols, type line, rules text, power/toughness and other printed elements that apply.
+
+This is a future screen/presentation deliverable, not part of the current focused mouse-input fix. It is not yet implemented or qualified.
+
+Requirements:
+- Audit every available card's source image, runtime mapping, underlying card text/data, intermediate render target, sampling/filtering and Info-panel layout.
+- Avoid visibly pixelated or soft text. Preserve exact characters, symbols, line breaks, wording and original card design.
+- Do not AI-upscale baked-in lettering when it damages fidelity. Where feasible, use verified game text/data rendered cleanly at suitable resolution and handle artwork/frame enhancement separately.
+- Do not invent or manually guess card text. If the source data is insufficient for a faithful reconstruction, retain the original and document the limitation.
+- Keep the full card face in portrait proportions. Use available 16:9 space around the card rather than stretching it.
+- Cover the entire available card inventory through asset/mapping checks, with visual spot checks of long rules text, small symbols and unusual card layouts.
+- Do not call the feature complete until every available card is accounted for and legibility checks pass.
+
+See [Graphics quality and presentation plan](GRAPHICS-QUALITY-AND-PRESENTATION.md).
