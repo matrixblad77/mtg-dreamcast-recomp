@@ -10,6 +10,20 @@
 - **FSR 1 (experimental)** remains an optional, off-by-default scaling filter. Earlier project tests reported some texture softening and no consistent speed benefit; broader representative testing is still needed.
 - The public roadmap already notes renderer validation of 2×/4× MSAA and a later DLSS feasibility assessment. This document expands that research scope.
 
+## V-Sync, frame-rate limits, and frame pacing
+
+These are display/rendering controls and diagnostics. Keep them in **Graphics**, alongside resolution, scaling, anti-aliasing and the FPS/frame-time display, rather than putting them in **General**.
+
+Evaluate the following as a future, owner-authorized graphics task:
+
+- **V-Sync:** provide a clear On/Off choice if the current Vulkan/SDL presentation path supports it reliably. Inspect the actual swapchain present modes and synchronization behavior before implementation. Compare tearing, input latency, GPU queueing, frame pacing and compatibility; do not assume V-Sync always improves performance.
+- **Frame-rate target/limit:** keep the selectable target or cap in Graphics. Determine how the existing Auto mode works and whether explicit refresh-matched targets (including 60 FPS on approximately 59.94 Hz displays), uncapped output or other limits are actually supported. Avoid offering redundant choices that the runtime cannot honor.
+- **Frame timing:** treat frame time in milliseconds and frame-pacing diagnostics as Graphics/Performance information, not a General preference. Keep the ordinary FPS counter simple; advanced timing data may belong in a diagnostic overlay or support report if it can be collected accurately without measurable overhead.
+
+Test fullscreen and windowed modes, refresh rates, V-Sync On/Off and frame caps one variable at a time. Record actual presented frame times, tearing, input latency, game-speed/audio behavior and GPU utilization. A 60 FPS setting is a target, not proof the game sustains 60 FPS.
+
+Do not change defaults or implement these controls merely as documentation cleanup. Preserve stable existing settings and profile compatibility.
+
 ## Anti-aliasing options to compare
 
 Do a read-only renderer audit first. Confirm which rendering attachments, sample counts, shader stages and post-processing passes are actually used before choosing an implementation.
