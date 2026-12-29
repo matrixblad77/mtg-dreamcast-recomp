@@ -104,9 +104,13 @@ These observations came from a private beta candidate and have not yet been inde
 - The owner also observed that this screen does not use the same 16:9 Expanded presentation as supported battlefields.
 - Investigate the card-image source resolution, sampling, render target and presentation layout. Keep the card face's portrait aspect ratio intact; evaluate use of widescreen space around the card rather than stretching the card itself.
 
-### Leave Town exit after display-setting changes
+### Intermittent exits and possible controller power-down confounder
 
-The owner reported that the game closed after selecting Leave Town when fullscreen, 16:9, 4K texture selection and mouse-pointer settings had been changed without restarting. The cause is unknown. Record logs, verify which settings require Apply/restart, and reproduce from a stable fully applied configuration before classifying this as a crash or renderer defect.
+The owner reported intermittent closures during New Game and Leave Town. Two reported incidents coincided with NVIDIA display-driver recovery; one recorded Vulkan `VK_ERROR_DEVICE_LOST` at `vkWaitForFences`. The underlying trigger remains unknown.
+
+The owner later noted that an Xbox controller was connected but unused during testing and believes it may automatically power off after roughly 15 minutes of inactivity. This is a useful **unconfirmed hypothesis/confounder**, not an established cause: the owner did not confirm that the controller powered off at the exact time of either incident, and there is no evidence yet connecting controller power-down or device-removal handling to the Vulkan device loss.
+
+When this is revisited as a focused stability task, retain the same graphics/game baseline and log controller connection/activity state and exact timestamps. Compare a controller actively used, connected but idle, and disconnected before launch. Correlate any controller disconnect event with the game support report, Vulkan error and Windows display-driver recovery. Do not blame the controller or change Vulkan synchronization without reproducible evidence.
 
 ## Full-card Info viewer — all available cards
 
