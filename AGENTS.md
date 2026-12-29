@@ -1,6 +1,12 @@
 # Agent instructions
 
+Use the [input coverage matrix](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for mouse and keyboard work. Separate regressions from optional new controls. Retest changed paths with disposable profiles and distinguish simulated input from hands-on checks.
+
+Preserve the owner-tested Mouse Final controls. In-game mouse controls cover normal hover, gold arrow clicks, wheel navigation and Edit selection. Never cycle deck actions on pointer movement or restore a second setting. Ignore the obsolete key on migration. Keep keyboard enhancements separate.
+
 These instructions apply to all work in this repository.
+
+For the Windows input source stack, apply [the click-navigation patch](patches/dreamcomp/mtg-click-navigation.patch) to the matching Dreamcomp sources **after** the existing mouse, menu and settings patches. Rebuild the port, boot, core, settings and menu objects together. The pointer callback no longer returns directional steps. Do not mix earlier objects with this interface.
 
 ## Read the project state before acting
 

@@ -1,5 +1,9 @@
 # Development status
 
+## Input review build
+
+The owner confirmed the main menu, Yes/No, all five starter decks, About Magic, Collection, Town Options, Training and normal Deck Construction controls. The cleanup removes automatic deck cycling and ignores the obsolete preference. Build and configuration checks passed. Rename localization and optional typing remain open. New Game and Leave Town closures coincided with display-driver recovery. The trigger remains unknown. If authorized, compare active, idle and disconnected controllers against timestamped driver and support reports. An idle disconnect after about 15 minutes is an unconfirmed hypothesis. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Catalog availability is separate from per-version client qualification; the Windows 11 AMD test notes below continue to track the outstanding v0.9.15-beta client-launch check.
@@ -64,7 +68,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **302 verified PNG replacements** for the same **302 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Sixty-nine AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+**December 28, 2026 — current production inventory.** The external **partial** **1080p / 4× Sharp** profile contains **1,050 verified replacement PNGs** representing **1,040 distinct source images**. The external **4K / 8× Sharp** profile contains **981 verified replacement PNGs** representing **971 distinct source images**. These are profile file and distinct-source counts, not a claim that the full game archive or every eligible texture is complete. Both profiles remain separate from the recomp repository and public releases. The detailed batch records below preserve the earlier milestones and their test evidence. The next HD presentation priority is complete, faithful Card Info and close-up clarity across every available card, including artwork, exact printed names, mana symbols, type lines, rules text, and power/toughness without distortion or AI-altered lettering.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -402,12 +406,6 @@ Each run used one game window and a disposable save. The saves retained their ch
 ## v0.9.0-beta exact-package verification
 
 **PASS on Windows 10.** A fresh extraction of the v0.9.0-beta release ZIP built its native player from a copied import. In Magic Heart, with the pointing setting at its default Off, mouse motion left the highlight alone and the wheel still moved it. Turning the setting On in Mouse options and choosing Apply saved the preference and enabled pointing immediately. In 16:9 Expanded, pointing highlighted the intended rows, moving away left the selection in place, and the wheel still moved it. The checks used one window and disposable saves with no VMU writes. Windows 11 was skipped. [v0.9.0-beta prerelease](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.0-beta) · [Previous Beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.8.1-beta)
-
-## Experimental Deck Building pointing
-
-**Experimental development option.** Open **Controls → Mouse options → Point at deck actions** and choose **Apply**. It defaults to Off and requires Mouse navigation. Point at a side card in the Edit, Rename and Delete carousel to bring that action to the center. Hovering within the same side slot moves it once. Use Confirm separately to open the action.
-
-**PASS on Windows 10 using disposable saves.** With the option On, the highlight moved from Edit to Rename and Delete without opening an action. Small movements over the same side card, and moving away from the carousel, left the highlight in place. An explicit Confirm opened the Delete dialog. Mouse motion left that dialog alone, Back canceled it, and pointing and wheel navigation worked again. With the option Off, the wheel still moved the highlight. The save stayed unchanged. v0.9.0-beta was the public download at the time of testing.
 
 ## Training hand mouse controls
 

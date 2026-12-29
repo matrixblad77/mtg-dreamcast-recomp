@@ -40,7 +40,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 - **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress. This beta guards VMU writes against failed replacements and concurrent writers.
 - **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
-- **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
+- **Controls** · Remap keyboard, mouse and controller. The mouse wheel is supported for navigating choices and scrolling; scroll sideways across Player’s Hand or Deck Building actions and vertically in Town. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
@@ -59,11 +59,13 @@ An optional project is exploring higher-resolution versions of all five tutorial
 
 ## Mouse and controller settings
 
+The owner tested all five starter decks, About Magic and Deck Construction. Turn on **In-game mouse controls** for pointer navigation, mouse-wheel navigation and scrolling. Click the gold arrows to rotate deck commands. See [mouse and controller help](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for limitations and future keyboard work.
+
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original blue cursor and town pointing. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 
 Use **Esc → General → Restore default settings** to reset game preferences in one step. Confirm and restart. Saves, imports, trophies, mods, and custom button bindings stay in place.
 
-**Show Windows arrow** and **Point at deck actions (experimental)** are separate and start Off. **F9** temporarily toggles the Windows arrow. Controller input takes priority while held. Move the mouse after releasing the controller to switch back. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
+**Show Windows arrow** starts Off. **F9** temporarily toggles it. Release held controller inputs and move the mouse to switch back. The review build ignores the retired deck preference.
 
 ## Current milestones
 
@@ -106,10 +108,10 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
 | **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view-and-window-size) |
-| **HD Texture Enhancement — In Progress** | The external **partial** 1080p 4× Sharp and 4K 8× Sharp profiles each contain the same **302 verified runtime textures**. All **19 Batch 7 illustrations** passed runtime testing at both scales and are installed, bringing the total to 69 AI-enhanced standalone illustrations. The profiles also include three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan’s tested 4× fallback remains in the 8× profile. Game-wide texture coverage remains unmeasured. The profiles are maintained separately from the recomp repository and public releases. [Texture development status](docs/STATUS.md#hd-texture-enhancement)
-| **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
+| **HD Texture Enhancement — In Progress** | The external **partial** 1080p 4× Sharp profile contains **1,050 verified replacement PNGs** (1,040 distinct source images); the 4K 8× Sharp profile contains **981 verified replacement PNGs** (971 distinct source images). These are profile file/source counts, not a claim of complete archive coverage. The profiles are maintained separately from the recomp repository and public releases. The next HD priority is faithful Card Info and close-up presentation across all available cards, preserving artwork, exact names, mana symbols, type lines, rules text, power/toughness and portrait proportions. Do not AI-alter printed lettering. [Texture development status](docs/STATUS.md#hd-texture-enhancement)
+| **Input and prompts** | The input review branch adds native Deck Construction arrow targets and has simulated coverage for Edit, Rename and Delete. Physical review of deck controls and return paths remains pending; Japanese Rename labels remain unresolved. The broader free-roaming mouse/keyboard milestone is tracked separately. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
-| **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
+| **Text, mods and deck tools** | Review remaining embedded Japanese and validate deck import/export before expanding editable card, art and booster data. Full-card Info/close-up fidelity across every available card is the next HD presentation priority; preserve exact printed text and symbols rather than synthesizing or altering them. |
 
 [Next milestones](docs/ROADMAP.md#next-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
 

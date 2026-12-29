@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · v0.9.15-beta",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "areas": [
     {
       "id": "core",
@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Card Info and settings reset tested."
+      "detail": "Owner verified starter decks, About Magic and Deck Construction. Click and wheel navigation retained. Device-loss trigger unresolved."
     },
     {
       "id": "achievements",
@@ -139,7 +139,7 @@
       "id": "hd-texture-enhancement",
       "label": "HD Texture Enhancement",
       "status": "In progress",
-      "detail": "302 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 302 verified PNGs in each. Sixty-nine AI-enhanced standalone card illustrations are integrated. All 19 Batch 7 illustrations passed runtime testing in both profiles. Hammer of Bogardan uses the approved 4× result in both profiles, with its 8× fallback smoke-tested. Three non-AI full card faces and three additional non-AI UI textures are also integrated. Game-wide coverage is unmeasured."
+      "detail": "Current external partial profiles: 1,050 verified replacement PNGs in 1080p 4× Sharp (1,040 distinct source images) and 981 verified replacement PNGs in 4K 8× Sharp (971 distinct source images). These are profile counts, not full-archive coverage. Next HD priority: faithful Card Info and close-up clarity across all available cards, preserving artwork, exact printed text, symbols and portrait proportions."
     }
   ]
 }
