@@ -1,0 +1,94 @@
+--- a/engine/runtime/include/dream/runtime/mouse_context.h
++++ b/engine/runtime/include/dream/runtime/mouse_context.h
+@@ -21,10 +21,6 @@
+ inline bool show_system_cursor = true;
+-// Optional motion over a port-defined 640x480 menu. The callback runs on the
+-// guest thread. It may move the cursor or request a single directional
+-// step. Confirmation is a separate input.
+-enum class PointerStep { None, Left, Right };
+-using HighlightAtPointer = PointerStep (*)(System&, float x, float y, float previous_x, float previous_y);
++// Motion positions the pointer. Confirmation and direction use separate inputs.
++using HighlightAtPointer = void (*)(System&, float x, float y);
+ inline HighlightAtPointer highlight_at_pointer = nullptr;
+ inline bool point_at_town_menu = false;
+-inline bool point_at_deck_actions = false;
+ inline bool free_blue_cursor = false;
+--- a/engine/runtime/boot/mouse_navigation.h
++++ b/engine/runtime/boot/mouse_navigation.h
+@@ -60,9 +60,2 @@
+         return enabled && focused_ && bindings_[0] == dream::maple::kA;
+-    }
+-
+-    void step_at_pointer(dream::mouse::PointerStep step) {
+-        // Do not queue pointer moves behind a click or a wheel action.
+-        if (step == dream::mouse::PointerStep::None || !pending_.empty() || held_ != 0)
+-            return;
+-        enqueue(step == dream::mouse::PointerStep::Left ? dream::maple::kLeft : dream::maple::kRight);
+     }
+--- a/engine/runtime/boot/boot_main.cpp
++++ b/engine/runtime/boot/boot_main.cpp
+@@ -2633,3 +2633,3 @@
+                 !dream::mouse::guest_pointer_active && lp->mouse_navigation.pointer_motion_ready() &&
+-                (dream::mouse::point_at_town_menu || dream::mouse::point_at_deck_actions) &&
++                dream::mouse::point_at_town_menu &&
+                 dream::mouse::highlight_at_pointer) {
+@@ -2647,5 +2647,3 @@
+                     if (x >= 0 && x < 640 && y >= 0 && y < 480) {
+-                        const auto step = dream::mouse::highlight_at_pointer(
+-                            sys, x, y, x - event.motion.xrel / sx, y - event.motion.yrel / sy);
+-                        lp->mouse_navigation.step_at_pointer(step);
++                        dream::mouse::highlight_at_pointer(sys, x, y);
+                     }
+@@ -2878,3 +2876,3 @@
+                         if (x >= left && x < right && y >= 0 && y < 480)
+-                            dream::mouse::highlight_at_pointer(sys, x, y, x, y);
++                            dream::mouse::highlight_at_pointer(sys, x, y);
+                     }
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -6,2 +6,3 @@
+ #include <sstream>
++#include <string_view>
+
+@@ -63,3 +64,6 @@
+             continue;
+-        values_[trim(line.substr(0, eq))] = trim(line.substr(eq + 1));
++        const auto key = trim(line.substr(0, eq));
++        // Retire the old per-deck hover switch without discarding other keys.
++        if (key != "point_at_deck_actions")
++            values_[key] = trim(line.substr(eq + 1));
+     }
+@@ -94,4 +98,6 @@
+         values_.erase(key);
+-    for (const auto& [key, value] : overrides)
+-        values_[key] = value;
++    for (const auto& [key, value] : overrides) {
++        if (std::string_view(key) != "point_at_deck_actions")
++            values_[key] = value;
++    }
+     if (!save()) {
+@@ -139,2 +145,4 @@
+     std::lock_guard<std::recursive_mutex> lock(settings_mutex());
++    if (key == "point_at_deck_actions")
++        return;
+     auto& slot = values_[key];
+--- a/src/frontend/menu_ui.cpp
++++ b/src/frontend/menu_ui.cpp
+@@ -760,6 +760,2 @@
+                        "Off by default. F9 toggles the arrow temporarily.", true);
+-        s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
+-                       draft_.get_bool("point_at_deck_actions", false),
+-                       "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
+-                       "Requires in-game mouse controls.", true);
+     } else {
+@@ -1400,3 +1396,3 @@
+         {"rumble", "fps", "frame_timing", "skip_opening_movies", "attract_demo",
+-         "button_prompts", "mouse_scroll_percent", "point_at_deck_actions",
++         "button_prompts", "mouse_scroll_percent",
+          "scale", "aspect", "widescreen", "fit", "experimental_fsr1", "show_fps",
+--- a/src/core.cpp
++++ b/src/core.cpp
+@@ -861,3 +861,2 @@
+         dream::mouse::point_at_town_menu = mtg_viewport() && g_settings.get_bool("point_at_town_menu", false);
+-        dream::mouse::point_at_deck_actions = mtg_viewport() && g_settings.get_bool("point_at_deck_actions", false);
+         dream::mouse::free_blue_cursor = mtg_viewport() && g_settings.get_bool("free_blue_cursor", false);

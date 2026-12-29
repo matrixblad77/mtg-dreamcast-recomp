@@ -8,14 +8,14 @@ In the HD test player, connect a supported Xbox controller for automatic Player 
 
 ## Deck Construction — latest owner test and cleanup
 
-The owner confirmed that Deck Construction works properly with general **In-game mouse controls ON** and **Point at deck actions (experimental) OFF**. Turning the experimental option ON caused erratic edge-triggered selection and unreliable pointer behavior. The accepted cleanup is to remove that separate setting and its hover-stepping logic entirely; normal mouse support remains part of the main In-game mouse controls setting.
+The owner confirmed Deck Construction with **In-game mouse controls** on. Use the controls below with the default bindings.
 
 1. Select a deck. Click the original gold left/right arrow regions to rotate Edit, Rename and Delete, or use the mouse wheel or controller. Click the center card to open the selected command.
 2. In Edit, pointer movement and card selection worked in the owner's Mouse Final test. Preserve this behavior.
 3. Rename uses the original on-screen character grid. Move to a character and confirm it. Use the wheel or controller to reach OK and confirm when finished. Some labels remain Japanese. Direct physical keyboard typing is not supported and remains a future enhancement.
 4. Delete confirmation supports pointer interaction. Cancel the confirmation during testing; never confirm deletion on a deck you want to keep.
 
-The separate experimental hover-stepping option is being removed. Do not expose it through the settings UI, profile configuration, hidden defaults or an alternate input path. Existing profiles with its obsolete key must ignore it safely.
+The cleanup removes directional steps triggered by motion. Old profiles need no manual changes. The owner tested the preceding build with this behavior disabled. The cleanup received source, configuration and build checks only.
 
 ## Evidence and limits
 
@@ -26,7 +26,7 @@ The separate experimental hover-stepping option is being removed. Do not expose 
 | About Magic | Player confirmed all six choices. The list stays interactive between help messages. |
 | Card Collection, Town Options, individual settings and Training | Player confirmed pointer use in the preceding test build. |
 | World map | Pointer selection worked after loading. Intermittent exits remain under investigation. |
-| Deck Construction | Owner manually confirmed normal pointer behavior works with general Mouse Support ON and the experimental Point at deck actions option OFF. Turning that option ON caused erratic behavior. Native arrows, wheel navigation, Edit and Delete interactions are retained; the separate experimental option is being removed. Rename labels remain partly Japanese and physical typing is not supported. |
+| Deck Construction | Owner confirmed the normal pointer, gold arrows, wheel and Edit. Delete can be canceled. Some Rename labels remain Japanese. |
 
 Earlier empty Training Field measurements averaged 9.68 → 8.43 ms at 4× and 19.39 → 12.71 ms at 8× after texture-cache changes. A Deck Edit pointer sweep averaged 6.79 ms. These measurements do not isolate the effect of selecting 60 FPS or establish map performance on other PCs.
 
@@ -38,7 +38,7 @@ New Game and Leave Town closures coincided with display-driver recovery. One ret
 
 ## Future milestone
 
-Track existing input bugs separately from new features. Extend the table above for every legacy screen, including pointer-free informational screens. For each control check visible focus, hover, click, wheel, Back, viewport boundaries, focus recovery and re-entry. Cover nested deck commands, Rename labels, controller handoff, Xbox priority, mixed input and keyboard-only menu navigation. Evaluate optional physical typing and OS or virtual keyboards for Rename separately, preserving native character limits and cancellation.
+Track regressions in working controls separately from optional new features. Extend this matrix for every legacy screen, including screens with no selectable controls. Check visible focus, hover, click, wheel, Back, return, screen edges, nested deck commands and focus recovery. Preserve Xbox Player 1 priority, handoff and simultaneous controller, mouse and keyboard input. Plan physical keyboard menu navigation and evaluate optional Rename typing and Windows OS or virtual keyboard integration without changing native character limits or cancellation.
 
 ## Before a public beta
 

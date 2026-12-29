@@ -953,41 +953,13 @@ void highlight_town_command(dream::System& system, int x, int y) {
 // Pointing at a side card brings it to the center via DECK's usual
 // directional input. Count entering the card once: the three cards rotate,
 // so continuing motion over that same slot must not spin the carousel.
-dream::mouse::PointerStep point_at_deck_action(
-    dream::System& system, float x, float y, float previous_x, float previous_y) {
-    using Step = dream::mouse::PointerStep;
-    const auto first = deck_carousel(system);
-    if (!first || !(x >= 0 && x < 640 && y >= 0 && y < 480))
-        return Step::None;
-    const auto left = system.memory.read32(first + 4);
-    const auto right = system.memory.read32(left + 4);
-    const auto side_at = [&](float px, float py) {
-        if (!(px >= 0 && px < 640 && py >= 0 && py < 480))
-            return Step::None;
-        if (contains_hit(system, left, static_cast<int>(px), static_cast<int>(py)))
-            return Step::Left;
-        if (contains_hit(system, right, static_cast<int>(px), static_cast<int>(py)))
-            return Step::Right;
-        return Step::None;
-    };
-    const auto side = side_at(x, y);
-    if (side == Step::None || side == side_at(previous_x, previous_y))
-        return Step::None;
-    center_deck_for_wheel(system);
-    return side;
-}
-
-dream::mouse::PointerStep highlight_guest_menu(
-    dream::System& system, float x, float y, float previous_x, float previous_y) {
+void highlight_guest_menu(dream::System& system, float x, float y) {
     if (dream::mouse::guest_pointer_active) {
         move_guest_cursor(system, static_cast<int>(x), static_cast<int>(y));
-        return dream::mouse::PointerStep::None;
+        return;
     }
     if (dream::mouse::point_at_town_menu)
         highlight_town_command(system, static_cast<int>(x), static_cast<int>(y));
-    if (dream::mouse::point_at_deck_actions)
-        return point_at_deck_action(system, x, y, previous_x, previous_y);
-    return dream::mouse::PointerStep::None;
 }
 
 mtg::PracticePaysOff trophy;
@@ -1058,10 +1030,7 @@ void on_vblank(dream::System& system, dreamcomp::Settings& settings) {
         !dream::mouse::opening_movie;
     set_press_start_cursor(system, press_start && dream::mouse::free_blue_cursor);
     enable_native_cursor(system, demo || (title_navigation && vmu_load_notice(system)));
-    // Only the opt-in carousel uses motion events for single-step hover.
-    // Rename shares the task state but always needs direct pointing.
     dream::mouse::guest_pointer_active = dream::mouse::free_blue_cursor &&
-        !(dream::mouse::point_at_deck_actions && deck_carousel(system)) &&
         (demo || card_details || inline_choice(system).dialog || (button_prompts.duel_active
             ? (card_commands || hand_carousel || dream::mouse::wide_guest_pointer_active ||
                (!hand && main_duel_command_rows(system)))

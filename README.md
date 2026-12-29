@@ -59,13 +59,13 @@ An optional project is exploring higher-resolution versions of all five tutorial
 
 ## Mouse and controller settings
 
-The input review build adds pointing in starter command boxes, About Magic and Deck Construction. The owner confirmed all five starting-deck paths, About Magic, and Deck Construction with the experimental deck-action hover option disabled. That separate option is being removed. See [mouse and controller help](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for wheel navigation, supported controls, known limitations and future keyboard support.
+The owner tested all five starter decks, About Magic and Deck Construction. Turn on **In-game mouse controls** for pointer navigation, mouse-wheel navigation and scrolling. Click the gold arrows to rotate deck commands. See [mouse and controller help](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for limitations and future keyboard work.
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original blue cursor and town pointing. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 
 Use **Esc → General → Restore default settings** to reset game preferences in one step. Confirm and restart. Saves, imports, trophies, mods, and custom button bindings stay in place.
 
-**Show Windows arrow** starts Off. **F9** temporarily toggles the Windows arrow. Controller input takes priority while held. Move the mouse after releasing the controller to switch back. The separate experimental Deck Construction hover option is being removed; normal arrow clicks, mouse-wheel navigation and pointer support use the main In-game mouse controls setting. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
+**Show Windows arrow** starts Off. **F9** temporarily toggles it. Release held controller inputs and move the mouse to switch back. The review build ignores the retired deck preference.
 
 ## Current milestones
 
