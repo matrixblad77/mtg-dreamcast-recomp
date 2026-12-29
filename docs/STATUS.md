@@ -2,7 +2,11 @@
 
 ## Deferred NVIDIA display-driver recovery report
 
-During private owner testing on the NVIDIA system, two intermittent game closures coincided with Windows display-driver recovery. One retained incident also recorded Vulkan `VK_ERROR_DEVICE_LOST` at `vkWaitForFences`. Later launches and transitions sometimes succeeded. The trigger has not been established; fullscreen, 16:9, texture profile, mouse input and the affected screen have not been proven to be causes. No speculative Vulkan synchronization change was made. Preserve the existing support/Windows event evidence and revisit this in a focused graphics/driver compatibility task. This is not a claim that the issue is fixed or that every NVIDIA configuration is affected.
+During private owner testing on the NVIDIA system, two intermittent game closures coincided with Windows display-driver recovery. One retained incident also recorded Vulkan `VK_ERROR_DEVICE_LOST` at `vkWaitForFences`. Later launches and transitions sometimes succeeded. The trigger has not been established; fullscreen, 16:9, texture profile, mouse input and the affected screen have not been proven to be causes.
+
+The owner later noted that an Xbox controller was connected but unused during testing and believes it may automatically power off after roughly 15 minutes. This is an unconfirmed hypothesis only: it was not verified that the controller powered off at either incident timestamp, and no evidence currently links controller power-down to Vulkan device loss. Record controller connection/activity state in a future controlled reproduction, comparing active, idle and disconnected states with the same graphics baseline.
+
+No speculative Vulkan synchronization change was made. Preserve the existing support/Windows event evidence and revisit this in a focused graphics/driver compatibility task. This is not a claim that the issue is fixed or that every NVIDIA configuration is affected.
 
 ## RecompLauncher catalog listing
 
