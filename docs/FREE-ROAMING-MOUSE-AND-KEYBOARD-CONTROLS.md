@@ -6,13 +6,16 @@ Open **Esc → Controls → Mouse & Cursor → In-game mouse controls**, choose 
 
 In the HD test player, connect a supported Xbox controller for automatic Player 1 priority. Leave **Allow mouse & keyboard alongside controller** on for mixed input. With it off, a connected controller takes over gameplay. Release held controller inputs before moving the mouse. **Button prompts** changes the hints and does not rebind the controller.
 
-## Deck Construction in the review build
+## Deck Construction — latest owner test and cleanup
 
-1. Select a deck. Click the small gold arrows to rotate Edit, Rename and Delete, or use the wheel or controller. Click the center card to open the selected command.
-2. Leave **Point at deck actions (experimental)** off for click navigation. Turning it on requests a step on entering an arrow. It only affects the action carousel. It does not enable general mouse support.
-3. In Edit, point at a card and click to open its actions. Use Back for the command menu. Use the controller if focus does not return to the grid.
-4. Rename uses the original on-screen character grid. Move to a character and confirm it. Use the wheel or controller to reach OK and confirm when finished. Some labels remain Japanese. Direct typing is not supported.
-5. To test Delete safely, cancel the confirmation. Never confirm deletion on a deck you want to keep.
+The owner confirmed that Deck Construction works properly with general **In-game mouse controls ON** and **Point at deck actions (experimental) OFF**. Turning the experimental option ON caused erratic edge-triggered selection and unreliable pointer behavior. The accepted cleanup is to remove that separate setting and its hover-stepping logic entirely; normal mouse support remains part of the main In-game mouse controls setting.
+
+1. Select a deck. Click the original gold left/right arrow regions to rotate Edit, Rename and Delete, or use the mouse wheel or controller. Click the center card to open the selected command.
+2. In Edit, pointer movement and card selection worked in the owner's Mouse Final test. Preserve this behavior.
+3. Rename uses the original on-screen character grid. Move to a character and confirm it. Use the wheel or controller to reach OK and confirm when finished. Some labels remain Japanese. Direct physical keyboard typing is not supported and remains a future enhancement.
+4. Delete confirmation supports pointer interaction. Cancel the confirmation during testing; never confirm deletion on a deck you want to keep.
+
+The separate experimental hover-stepping option is being removed. Do not expose it through the settings UI, profile configuration, hidden defaults or an alternate input path. Existing profiles with its obsolete key must ignore it safely.
 
 ## Evidence and limits
 
