@@ -113,7 +113,7 @@ See [mouse navigation and troubleshooting](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTR
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** enables left-click Confirm, right-click Back, the wheel, the original blue cursor and town pointing. It starts On for fresh profiles and after a settings reset. Existing preferences stay in place until you change the combined setting. Choose **Apply** and restart after changing it or any mouse bindings.
 
-**Show Windows arrow** starts Off. Settings still uses the Windows arrow, and **F9** temporarily toggles it during play. **Point at deck actions (experimental)** starts Off and only affects hover on Edit, Rename and Delete.
+**Show Windows arrow** starts Off. Settings still uses the Windows arrow, and **F9** temporarily toggles it during play. Deck Construction arrow clicks, Edit pointer interaction and mouse-wheel navigation use the main **In-game mouse controls** setting; no separate experimental deck-action switch is required.
 
 In the opening hand, use the wheel or side arrows to change cards. Click Info in Hand and Field card menus, or scroll between their commands. Click a location on the world map after leaving Magic Heart. Click **Magic Heart** to return to town. Held controller input takes priority. Move the mouse after releasing the controller to switch back.
 
