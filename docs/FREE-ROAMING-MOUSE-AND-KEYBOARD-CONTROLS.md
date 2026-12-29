@@ -26,7 +26,7 @@ The separate experimental hover-stepping option is being removed. Do not expose 
 | About Magic | Player confirmed all six choices. The list stays interactive between help messages. |
 | Card Collection, Town Options, individual settings and Training | Player confirmed pointer use in the preceding test build. |
 | World map | Pointer selection worked after loading. Intermittent exits remain under investigation. |
-| Deck Construction | Automated guest checks with simulated pointer input reached both arrows, the Edit grid, Rename and Delete confirmation. Physical hover, nested commands and return paths still need review. |
+| Deck Construction | Owner manually confirmed normal pointer behavior works with general Mouse Support ON and the experimental Point at deck actions option OFF. Turning that option ON caused erratic behavior. Native arrows, wheel navigation, Edit and Delete interactions are retained; the separate experimental option is being removed. Rename labels remain partly Japanese and physical typing is not supported. |
 
 Earlier empty Training Field measurements averaged 9.68 → 8.43 ms at 4× and 19.39 → 12.71 ms at 8× after texture-cache changes. A Deck Edit pointer sweep averaged 6.79 ms. These measurements do not isolate the effect of selecting 60 FPS or establish map performance on other PCs.
 
