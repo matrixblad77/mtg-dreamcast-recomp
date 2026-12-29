@@ -1,5 +1,10 @@
 # Player roadmap
 
+## Graphics controls and deferred compatibility work
+
+- Evaluate a V-Sync On/Off option, frame-rate targets/limits and frame-time/frame-pacing diagnostics as **Graphics** settings, not General settings. Check actual Vulkan/SDL present-mode support and measure tearing, input latency, pacing and game-speed/audio behavior before implementation. See [Graphics quality and presentation](GRAPHICS-QUALITY-AND-PRESENTATION.md).
+- Retain the owner's intermittent NVIDIA display-driver recovery reports, including a Vulkan device-loss result at a fence wait, as a deferred graphics/driver compatibility investigation. The trigger remains unknown. Preserve the evidence and revisit in a focused task; do not let repeated speculative investigations interrupt HD texture completion.
+
 ## What works today
 
 - [v0.9.15-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta) adds Vulkan failure details to Support Reports. A fresh-profile Training check passed on Windows 11 AMD.
