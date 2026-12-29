@@ -1,5 +1,10 @@
 # Player roadmap
 
+## Input and card clarity
+
+- [Free-roaming mouse and keyboard controls](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) tracks remaining legacy menus, nested deck actions and possible Rename typing. Keep original controller behavior available.
+- Next HD priority is authentic Card Info and close-up clarity across the available cards. Check artwork, names, mana symbols, type lines, exact rules and power/toughness while preserving card proportions.
+
 ## What works today
 
 - [v0.9.15-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta) adds Vulkan failure details to Support Reports. A fresh-profile Training check passed on Windows 11 AMD.

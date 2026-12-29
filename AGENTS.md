@@ -1,5 +1,7 @@
 # Agent instructions
 
+Use the [input coverage matrix](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for mouse and keyboard work. Separate regressions from optional new controls. Retest changed paths with disposable profiles and distinguish simulated input from hands-on checks.
+
 These instructions apply to all work in this repository.
 
 ## Read the project state before acting

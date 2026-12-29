@@ -1,5 +1,9 @@
 # Development status
 
+## Input review build
+
+Hands-on checks covered the main menu, confirmations, starter decks, About Magic, Collection, Town Options and Training. Deck carousel and Rename pointing have headless checks. Repeat launch and transition stability remain open after display-driver recoveries. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Catalog availability is separate from per-version client qualification; the Windows 11 AMD test notes below continue to track the outstanding v0.9.15-beta client-launch check.
