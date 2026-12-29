@@ -12,6 +12,8 @@
 
 ## V-Sync, frame-rate limits, and frame pacing
 
+**Current game behavior:** the game does **not** currently expose a V-Sync On/Off option. This section records a proposed Graphics Milestone investigation, not an existing setting or a committed implementation. The game already has a Frame Rate selector (the owner has tested Auto and 60 FPS) and an FPS counter in Graphics; keep those rendering controls in **Graphics**, not **General**. Frame-time/frame-pacing diagnostics may be considered as an additional diagnostic display.
+
 These are display/rendering controls and diagnostics. Keep them in **Graphics**, alongside resolution, scaling, anti-aliasing and the FPS/frame-time display, rather than putting them in **General**.
 
 Evaluate the following as a future, owner-authorized graphics task:
