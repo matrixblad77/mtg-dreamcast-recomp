@@ -2,8 +2,8 @@
 
 ## Graphics controls and deferred compatibility work
 
-- Evaluate a V-Sync On/Off option, frame-rate targets/limits and frame-time/frame-pacing diagnostics as **Graphics** settings, not General settings. Check actual Vulkan/SDL present-mode support and measure tearing, input latency, pacing and game-speed/audio behavior before implementation. See [Graphics quality and presentation](GRAPHICS-QUALITY-AND-PRESENTATION.md).
-- Retain the owner's intermittent NVIDIA display-driver recovery reports, including a Vulkan device-loss result at a fence wait, as a deferred graphics/driver compatibility investigation. The trigger remains unknown. Preserve the evidence and revisit in a focused task; do not let repeated speculative investigations interrupt HD texture completion.
+- Evaluate whether to add a V-Sync On/Off option as a future **Graphics** setting; the game does not currently expose one. Keep the existing Frame Rate selector (Auto/60 FPS) and FPS counter in Graphics, not General. Consider frame-time/frame-pacing diagnostics and test tearing, input latency, refresh matching and game-speed/audio behavior before implementation. See [Graphics quality and presentation](GRAPHICS-QUALITY-AND-PRESENTATION.md).
+- Retain the owner's intermittent NVIDIA display-driver recovery reports, including a Vulkan device-loss result at a fence wait, as a deferred graphics/driver compatibility investigation. The owner suspects an unused Xbox controller may auto-power-off after roughly 15 minutes, but this was not confirmed at incident time and is not established as a cause. Preserve the hypothesis for a future controlled test; do not let repeated speculative investigations interrupt HD texture completion.
 
 ## What works today
 
