@@ -2,7 +2,7 @@
 
 ## Input review build
 
-Hands-on checks covered the main menu, confirmations, all five starter-deck paths, About Magic, Collection, Town Options and Training. The current draft input branch adds native Deck Construction arrow targeting and simulated checks for Edit, Rename and Delete; physical Deck Construction hover and full return-flow review remain outstanding. Japanese Rename labels remain unresolved. Two intermittent closures coincided with NVIDIA display-driver recovery; one report recorded Vulkan device loss at a fence wait, but the trigger remains unknown. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
+Hands-on checks covered the main menu, confirmations, all five starter-deck paths, About Magic, Collection, Town Options and Training. The owner also confirmed that Deck Construction pointer behavior works as intended with general In-game Mouse Support ON and **Point at deck actions (experimental) OFF**; enabling that experimental option caused erratic edge-trigger behavior. The accepted final cleanup removes the separate option and its hover-stepping logic. Japanese Rename labels remain unresolved, and physical keyboard typing remains future work. Two intermittent closures coincided with NVIDIA display-driver recovery; one report recorded Vulkan device loss at a fence wait, but the trigger remains unknown. The owner suspects an idle Xbox controller may power off after roughly 15 minutes, but this was not confirmed at incident time and is not an established cause. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
 
 ## RecompLauncher catalog listing
 
