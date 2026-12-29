@@ -91,8 +91,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Main menu, all five starter-deck paths, About Magic and common menus manually checked; Deck Construction physical review and transition stability remain open."
-    },
+      "detail": "Owner manually confirmed main menu, all five starting-deck paths, About Magic, common menus and Deck Construction with the experimental deck-action hover option OFF; removal of that obsolete option is pending. Intermittent driver/device-loss stability remains unresolved."    },
     {
       "id": "achievements",
       "label": "Trophies",
