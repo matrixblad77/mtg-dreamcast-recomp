@@ -40,7 +40,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 - **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress. This beta guards VMU writes against failed replacements and concurrent writers.
 - **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
-- **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
+- **Controls** · Remap keyboard, mouse and controller. The mouse wheel is supported for navigating choices and scrolling; scroll sideways across Player’s Hand or Deck Building actions and vertically in Town. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
 - **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
