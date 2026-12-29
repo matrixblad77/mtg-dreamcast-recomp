@@ -1,5 +1,9 @@
 # Development status
 
+## Deferred NVIDIA display-driver recovery report
+
+During private owner testing on the NVIDIA system, two intermittent game closures coincided with Windows display-driver recovery. One retained incident also recorded Vulkan `VK_ERROR_DEVICE_LOST` at `vkWaitForFences`. Later launches and transitions sometimes succeeded. The trigger has not been established; fullscreen, 16:9, texture profile, mouse input and the affected screen have not been proven to be causes. No speculative Vulkan synchronization change was made. Preserve the existing support/Windows event evidence and revisit this in a focused graphics/driver compatibility task. This is not a claim that the issue is fixed or that every NVIDIA configuration is affected.
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Catalog availability is separate from per-version client qualification; the Windows 11 AMD test notes below continue to track the outstanding v0.9.15-beta client-launch check.
