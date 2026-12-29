@@ -2,7 +2,7 @@
 
 ## Input review build
 
-Hands-on checks covered the main menu, confirmations, starter decks, About Magic, Collection, Town Options and Training. Deck carousel and Rename pointing have headless checks. Repeat launch and transition stability remain open after display-driver recoveries. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
+Hands-on checks covered the main menu, confirmations, all five starter-deck paths, About Magic, Collection, Town Options and Training. The current draft input branch adds native Deck Construction arrow targeting and simulated checks for Edit, Rename and Delete; physical Deck Construction hover and full return-flow review remain outstanding. Japanese Rename labels remain unresolved. Two intermittent closures coincided with NVIDIA display-driver recovery; one report recorded Vulkan device loss at a fence wait, but the trigger remains unknown. See the [test record and beta checklist](FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md).
 
 ## RecompLauncher catalog listing
 
@@ -68,7 +68,7 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 ## HD Texture Enhancement — In Progress
 
-**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **302 verified PNG replacements** for the same **302 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Sixty-nine AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+**December 28, 2026 — current production inventory.** The external **partial** **1080p / 4× Sharp** profile contains **1,050 verified replacement PNGs** representing **1,040 distinct source images**. The external **4K / 8× Sharp** profile contains **981 verified replacement PNGs** representing **971 distinct source images**. These are profile file and distinct-source counts, not a claim that the full game archive or every eligible texture is complete. Both profiles remain separate from the recomp repository and public releases. The detailed batch records below preserve the earlier milestones and their test evidence. The next HD presentation priority is complete, faithful Card Info and close-up clarity across every available card, including artwork, exact printed names, mana symbols, type lines, rules text, and power/toughness without distortion or AI-altered lettering.
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
