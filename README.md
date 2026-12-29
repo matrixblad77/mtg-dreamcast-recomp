@@ -59,7 +59,7 @@ An optional project is exploring higher-resolution versions of all five tutorial
 
 ## Mouse and controller settings
 
-The input review build adds pointing in starter command boxes, About Magic and Deck Construction. Players confirmed the first two. Deck controls have automated coverage and still need hands-on testing. See [mouse and controller help](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for navigation, known issues and future keyboard support.
+The input review build adds pointing in starter command boxes, About Magic and Deck Construction. The owner confirmed all five starting-deck paths, About Magic, and Deck Construction with the experimental deck-action hover option disabled. That separate option is being removed. See [mouse and controller help](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for wheel navigation, supported controls, known limitations and future keyboard support.
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original blue cursor and town pointing. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 
