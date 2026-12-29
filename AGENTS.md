@@ -2,6 +2,8 @@
 
 Use the [input coverage matrix](docs/FREE-ROAMING-MOUSE-AND-KEYBOARD-CONTROLS.md) for mouse and keyboard work. Separate regressions from optional new controls. Retest changed paths with disposable profiles and distinguish simulated input from hands-on checks.
 
+**Latest owner-verified mouse result:** In Mouse Final, general In-game Mouse Support ON with **Point at deck actions (experimental) OFF** produced the accepted working Deck Construction behavior. Turning the experimental option ON caused erratic edge-triggered selection and unreliable pointer movement. The owner wants the separate experimental option removed completely; do not try to fix, enable, or replace its hover-stepping behavior. Preserve the normal mouse, click, wheel, native arrow, Edit, Rename, Delete and controller behavior already verified with it OFF. The final cleanup does not require another owner gameplay session; use source-level/configuration checks and a compile/build check only. Keep the NVIDIA driver/device-loss investigation deferred and the advanced keyboard features in the separate future milestone.
+
 These instructions apply to all work in this repository.
 
 ## Read the project state before acting
