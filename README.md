@@ -65,7 +65,7 @@ Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On f
 
 Use **Esc → General → Restore default settings** to reset game preferences in one step. Confirm and restart. Saves, imports, trophies, mods, and custom button bindings stay in place.
 
-**Show Windows arrow** and **Point at deck actions (experimental)** are separate and start Off. **F9** temporarily toggles the Windows arrow. Controller input takes priority while held. Move the mouse after releasing the controller to switch back. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
+**Show Windows arrow** starts Off. **F9** temporarily toggles the Windows arrow. Controller input takes priority while held. Move the mouse after releasing the controller to switch back. The separate experimental Deck Construction hover option is being removed; normal arrow clicks, mouse-wheel navigation and pointer support use the main In-game mouse controls setting. [Installation and controls](docs/INSTALL-WINDOWS.md#mouse-options)
 
 ## Current milestones
 
