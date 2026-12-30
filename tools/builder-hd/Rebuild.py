@@ -1,0 +1,88 @@
+"""Build the Windows player from a verified Corresponding Source directory."""
+from pathlib import Path
+import argparse
+import json,hashlib,zipfile,subprocess as sp,sys,os,re,shutil
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source',required=True,type=Path,help='Extracted Corresponding Source root')
+parser.add_argument('--sdk',required=True,type=Path,help='Pinned v0.9.15-beta Windows ZIP')
+parser.add_argument('--output',required=True,type=Path,help='New output directory')
+parser.add_argument('--sdl-include',required=True,type=Path)
+parser.add_argument('--vulkan-include',required=True,type=Path)
+args=parser.parse_args()
+src=args.source.resolve(strict=True)
+manifest=src/'source-manifest.json'
+if not manifest.is_file():
+    parser.error('--source must point to the extracted Corresponding Source ZIP')
+for name,digest in json.loads(manifest.read_bytes()).items():
+    candidate=(src/name).resolve()
+    if not candidate.is_relative_to(src) or not candidate.is_file() or sha(candidate)!=digest:
+        raise ValueError('Missing or changed source input: '+name)
+port=src/'port'
+fw=src/'dreamcomp'
+version=re.search(r'constexpr auto release = "([^"]+)"',(port/'src/mtg_port_version.cpp').read_text())[1]
+if not re.fullmatch(r'\d+\.\d+\.\d+-beta(?:\.\d+)?',version):
+    raise ValueError('Unsupported beta version: '+version)
+numeric_version=version.replace('-beta','')
+if numeric_version.count('.')==2:numeric_version+='.0'
+base=args.sdk.resolve(strict=True)
+out=args.output.resolve()
+app=out/'Builder'
+kit=app/'Native Kit'
+recipe=json.loads((src/'recipe.json').read_bytes())
+recipe['version']=version
+expect='7cbb056b85451748768c3964f9754bca5e4d9e99af473e8a8b0f38300d2525c0'
+if sha(base)!=expect:raise ValueError('Unexpected baseline')
+for header in (args.sdl_include/'SDL3/SDL.h',args.vulkan_include/'vulkan/vulkan.h',src/'MTG-Open-Builder.cmd'):
+    if not header.is_file():raise FileNotFoundError(header)
+out.mkdir()
+with zipfile.ZipFile(base) as z:
+    for name in json.loads((src/'sdk-files.json').read_bytes()):
+        z.extract(name,app)
+compiler=app/'Toolchain/bin/x86_64-w64-mingw32-clang++.exe'
+includes=[fw/x for x in ['include','engine/runtime/include','engine/translator/include','engine/render/include','engine/audio/include','engine/third_party/libchdr/include','engine/runtime/boot','src','src/frontend','engine/third_party/libchdr/deps/miniz-3.1.2','engine/render/src']]
+includes.extend([port/'src',src/'third_party/rmlui/Include',src/'third_party/rmlui/Backends',src/'shader-headers'])
+includes.extend([args.sdl_include.resolve(),args.vulkan_include.resolve()])
+for name,path in json.loads((src/'units.json').read_bytes()).items():
+    target=kit/'link'/name
+    print('Compiling',name,flush=True)
+    sp.run([compiler,'-DDREAMCOMP_WITH_FRONTEND','-DRMLUI_SDL_VERSION_MAJOR=3','-DRMLUI_STATIC_LIB','-DMTG_TEXTURE_DEFAULT="HD_1080P_4X"',*recipe['compile_flags'],*(['-O3'] if name.startswith(('stability-','25-present')) else []),*['-I'+str(i) for i in includes],'-c',src/path,'-o',target],check=True)
+h=hashlib.sha256()
+for p in sorted(kit.rglob('*'),key=lambda p:p.relative_to(kit).as_posix()):
+    if p.is_file() and p!=kit/'recipe.json':h.update(p.relative_to(kit).as_posix().encode()+b'\0'+bytes.fromhex(sha(p)))
+recipe['inputs_sha256']=h.hexdigest()
+(kit/'recipe.json').write_bytes(json.dumps(recipe,indent=2).encode())
+scripts=app/'scripts'
+scripts.mkdir(exist_ok=True)
+for p in (port/'scripts').iterdir():
+    if p.name in json.loads((src/'script-files.json').read_bytes()):shutil.copyfile(p,scripts/p.name)
+pins=scripts/'pack-catalog.json'
+catalog=json.loads(pins.read_bytes())
+catalog['players']=[sha(kit/'recipe.json')]
+pins.write_bytes(json.dumps(catalog,indent=2).encode())
+store=scripts/'pack_store.py'
+store.write_bytes(re.sub(rb'PIN = "[a-f0-9]{64}"',b'PIN = "'+sha(pins).encode()+b'"',store.read_bytes()))
+for n in ['START-HERE.txt','THIRD_PARTY_NOTICES.md']:shutil.copyfile(src/n,app/n)
+cs=out/'Version.cs'
+cs.write_text('using System.Reflection;\n[assembly: AssemblyInformationalVersion("'+version+'")]\n[assembly: AssemblyFileVersion("'+numeric_version+'")]\n')
+sp.run([Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/platform:x64','/out:'+str(app/'MTG-Player.exe'),port/'scripts/WindowsPortablePlayer.cs',port/'scripts/HDPanel.cs',cs],check=True)
+target=out/('Magic-The-Gathering-Recomp-v'+version+'-Windows-x64.zip')
+files=json.loads((src/'application-files.json').read_bytes())
+helper=src/'MTG-Open-Builder.cmd'
+shutil.copyfile(helper,app/helper.name)
+if helper.name not in files:files.append(helper.name)
+required={'MTG-Player.exe','recomplauncher.json',helper.name}
+if len({name.casefold() for name in files})!=len(files) or not required.issubset(files):
+    raise ValueError('Duplicate Windows paths or missing required ZIP root entries.')
+if sorted(p.relative_to(app).as_posix() for p in app.rglob('*') if p.is_file())!=sorted(files):
+    raise ValueError('Windows package contents differ from its inventory.')
+with zipfile.ZipFile(target,'x',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+    for name in sorted(files):
+        p=app/name
+        raw=p.read_bytes()
+        if any(x in raw for x in [b'0.9.15-beta','0.9.15-beta'.encode('utf-16le'),b'127.0.0.1:48922']):raise ValueError(name)
+        z.write(p,name)
+with zipfile.ZipFile(target) as z:assert z.testzip() is None
+print(target,len(files),sha(target),flush=True)
+
