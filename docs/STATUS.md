@@ -2,7 +2,7 @@
 
 ## RecompLauncher catalog listing
 
-Magic: The Gathering is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Catalog availability is separate from per-version client qualification; the Windows 11 AMD test notes below continue to track the outstanding v0.9.15-beta client-launch check.
+Magic: The Gathering is listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). The v0.9.16-beta.3 GitHub prerelease is published, and the actual RecompLauncher GUI upgrade qualification passed. At the latest public-page check on December 29, the catalog page still displayed v0.9.15-beta and its previous download; catalog/release refresh is pending. RecompLauncher's current source caches release metadata for up to six hours, so verify again after the cache refresh. The separate Windows 11 AMD diagnostic launch check remains open.
 
 
 ## Windows 11 AMD testing
@@ -62,9 +62,13 @@ Windows 10 disposable VMU checks and packaged save and reload passed. POSIX rema
 
 <a id="hd-texture-enhancement"></a>
 
-## HD Texture Enhancement — In Progress
+## HD Texture Packs — Complete
 
-**December 25, 2026.** Two external **partial** profiles, **1080p / 4× Sharp** and **4K / 8× Sharp**, each contain **302 verified PNG replacements** for the same **302 unique runtime hashes**. They are maintained separately from the recomp repository and public releases. The profiles combine non-AI scaling with locally AI-enhanced artwork across card, gameplay, environment, and UI textures. Sixty-nine AI-enhanced standalone card illustrations are integrated, alongside three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan uses its approved 4× result in both profiles because the 8× return showed more speckling.
+**December 29, 2026.** The completed public v0.9.16-beta.3 release contains two optional, separately downloadable HD profiles: **4× Sharp (1080p), with 1,385 verified replacements**, and **8× Sharp (4K), with 1,316 verified replacements**—**2,701 profile replacements across both packs**. Both packages are available in the [public GitHub release](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3). The Builder's public release discovery, downloads, checksum and manifest validation, 8× split reconstruction, and installation were tested successfully. Both profiles can coexist, original Dreamcast textures remain selectable, and changing packs does not require a game rebuild.
+
+The completed pack milestone describes the approved replacement scope selected for this release; it does not claim that every texture hash in the entire original game archive has an HD replacement.
+
+### Historical development and validation records
 
 **Earlier 227-texture milestone.** Five complete card faces and one duel mat passed targeted in-game checks in both profiles before integration. Integer non-AI scaling preserved the printed titles, rules text, symbols, borders, and original alpha.
 
@@ -181,7 +185,7 @@ All 19 original archive illustrations matched their runtime captures exactly aft
 One consolidated Card Collection smoke test per profile captured all 19 target hashes. No artwork or transparency issues were observed in the Card Collection grid. All 38 installed Batch 7 PNGs match their staged copies byte for byte. All **566 pre-existing production PNGs** retained their SHA-256 checksums. Both production manifests, the source-to-runtime mapping, and AI tracking were updated. Both tests logged zero texture-load failures, guest traps, or VMU block writes; the disposable VMU and save checksums remained unchanged.
 
 - **Matching and review.** The work identifies original Dreamcast archive textures, matches them to runtime uploads, and checks transparency, texture coordinates (UVs), and seam behavior before preparing higher-resolution alternatives. Dark timber and the stone-block wall remain held for seam investigation.
-- **Next discovery.** Prioritize card artwork, creatures, spell effects, and other duel visuals. Decorative scenery and ordinary menu backgrounds are lower priority. The earlier 530-hash inventory is a discovery baseline. Later captures found additional hashes, and game-wide texture coverage is still unmeasured.
+- **Release scope.** The two published profiles contain the approved replacement set completed for this release. Full archive-wide hash coverage was not a completion criterion, and the completion status applies to these delivered HD packs—not every texture in the original game archive.
 
 ## Profile and save verification
 

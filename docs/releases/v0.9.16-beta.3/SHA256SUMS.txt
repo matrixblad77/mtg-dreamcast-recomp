@@ -1,0 +1,5 @@
+b98dc28b7c0575dd5946c2006e7082ff5820293458c63a88b16067110fafcae1  Magic-The-Gathering-Recomp-v0.9.16-beta.3-Corresponding-Source.zip
+94781de374174b99c3eafe54fdfdfdd34186deb5c0691755287c24f9c5317b99  Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip
+c531a16c21699ee7f4be80338065524f0112abb9f088787664267405c72b34c7  MTG-HD-4x-Sharp-v1.0.0.zip
+e9e1393bb5a6485d7fe13d8450f04e6ae03d1fdde898707ecf42e6be6dbdb6de  MTG-HD-8x-Sharp-v1.0.0.zip.001
+f9c06b17ad7baef801f9ee297abf9d50c176d38d9ef19d11c9e02aa040d0bcee  MTG-HD-8x-Sharp-v1.0.0.zip.002
