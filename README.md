@@ -16,7 +16,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.15-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.15-beta/Magic-The-Gathering-Recomp-v0.9.15-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta) · [Previous beta (v0.9.14-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.14-beta)
+[**Download v0.9.16-beta.3 for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3) · [Previous beta (v0.9.15-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -35,6 +35,27 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 3. Choose **Build game**, then **Start Game** in Dreamcomp. The first build takes several minutes. Later launches use the local import.
 
 <p><img src="assets/screenshots/training-fsr1-16x9.png" width="760" alt="Training opening hand rendered with Expanded 16:9 and experimental FSR 1"><br>Training opening hand with Expanded 16:9 and experimental FSR 1.</p>
+
+## HD Texture Packs
+
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Corresponding-Source.zip) contains the packs.
+
+| Profile | Recommended display | Replacements | Manual download |
+| --- | --- | ---: | --- |
+| 4× Sharp | 1080p | 1,385 | [Single ZIP](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-HD-4x-Sharp-v1.0.0.zip) |
+| 8× Sharp | 4K | 1,316 | [Part .001](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-HD-8x-Sharp-v1.0.0.zip.001) and [part .002](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-HD-8x-Sharp-v1.0.0.zip.002) |
+
+**New players** — Extract the Windows ZIP, open `MTG-Player.exe` and build from your own supported English v1.2 GDI with all six tracks beside it.
+
+**Updating from v0.9.15-beta** — Back up your profile. In RecompLauncher choose **Update → Play → Finish the Update → Build Now** when prompted. Let the first local compilation finish. A valid existing import and translation are reused.
+
+1. Close the game. Open the updated Builder and choose **HD textures…**.
+2. Select a profile and click **Check release & install**. Allow verification to finish. If interrupted, retry with the same profile.
+3. In **Graphics**, choose the installed profile or **Original** and restart the game. Both packs can coexist. Pack changes need no separate installer or game rebuild.
+
+**Manual fallback** — Keep the original filenames. For 8× put **both parts** in one folder. Choose **Install / update from file…** and select the 4× ZIP or the 8× `.001` file. The Builder joins and verifies the parts automatically.
+
+To check a download yourself, open Command Prompt in the download folder, run `certutil -hashfile "filename" SHA256` with the actual filename and compare the result with [SHA256SUMS.txt](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/SHA256SUMS.txt). Check each split part individually.
 
 ## Beta features
 
@@ -93,7 +114,7 @@ Windows 10 tests cover building from retained game data, launching the player, a
 
 - **`MTG-Player.exe`** gives you a graphical disc import, local build and launch.
 - **Bundled tools and runtime** handle compilation, graphics, audio, controls and VMU saves. The standard setup needs no separate development tools.
-- **Documentation, notices and corresponding source** cover the Windows tools, supported game input and port code. After building, **Open code folder** shows the C++ generated on your PC.
+- **Documentation, notices and separately downloadable corresponding source** cover the Windows tools, supported game input and port code. After building, **Open code folder** shows the C++ generated on your PC.
 
 Bring your own game disc. The game files, fan translation patch, generated game code and saves stay on your PC.
 
@@ -106,7 +127,6 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
 | **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view-and-window-size) |
-| **HD Texture Enhancement — In Progress** | The external **partial** 1080p 4× Sharp and 4K 8× Sharp profiles each contain the same **302 verified runtime textures**. All **19 Batch 7 illustrations** passed runtime testing at both scales and are installed, bringing the total to 69 AI-enhanced standalone illustrations. The profiles also include three non-AI full card faces and three additional non-AI UI textures. Hammer of Bogardan’s tested 4× fallback remains in the 8× profile. Game-wide texture coverage remains unmeasured. The profiles are maintained separately from the recomp repository and public releases. [Texture development status](docs/STATUS.md#hd-texture-enhancement)
 | **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
