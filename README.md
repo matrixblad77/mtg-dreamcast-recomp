@@ -8,6 +8,8 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Now listed in the RecompLauncher catalog.**
 
+**Open the Builder for HD packs.** In RecompLauncher, **Play** starts the game. To manage packs, [download MTG-Open-Builder.cmd](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-Open-Builder.cmd), place it in the installed game folder beside `MTG-Player.exe` and `recompdata`, and double-click it. Close the game first, then choose **HD textures…**. If setup is already complete, you can use the Builder without importing, translating, or rebuilding the game again.
+
 **RecompLauncher Easy Setup requires an already-patched English v1.2 GDI.** Apply the patch first, then choose the patched GDI with all six tracks beside it. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/main/docs/INSTALL-ENGLISH-TRANSLATION.md)
 
 **Windows 11 with AMD graphics.** On one PC, v0.9.15-beta passed a fresh-profile Training check with clear audio. An earlier v0.9.14-beta diagnostic run passed Demo Play. [Compatibility results](docs/STATUS.md#windows-11-amd-testing)
