@@ -4,7 +4,7 @@
 
 [v0.9.17-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.17-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
 
-Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** is the next planned development milestone.
+Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** is in development.
 
 ## Completed — HD Texture Enhancement
 
@@ -22,7 +22,7 @@ The total counts replacements across the two profiles. Game-wide texture coverag
 
 ## Next planned development milestones
 
-1. **Graphics & Presentation — NEXT.** Extend true widescreen coverage and improve scene framing. Reproduce the reported sidebar flash during the coin-flip transition in 16:9 Expanded, then review HUD placement and safe margins. Compare renderer-compatible MSAA, FXAA, and SMAA, and evaluate FSR 1 with controlled comparisons. Investigate DLSS feasibility only if the required rendering data is available. Preserve original 4:3, card text legibility, menus, and other UI.
+1. **Graphics & Presentation — IN PROGRESS.** The candidate passed targeted coin-flip, decode-cache and Mailbox checks. [Qualification plan](GRAPHICS-QUALITY-AND-PRESENTATION.md) — extend widescreen and HUD coverage, compare experimental FSR 1 and compatible MSAA, FXAA and SMAA, and check other hardware. Preserve Original 4:3, readable cards and pointer alignment. Assess temporal upscalers only after confirming renderer inputs.
 2. **Input & Navigation Polish.** Finish remaining mouse, pointer, keyboard, and controller work. Preserve verified navigation and keep intentionally rejected behavior, including motion-triggered deck action cycling, out of the game. [Existing controls and test notes](STATUS.md#controls-and-fast-forward)
 3. **Compatibility.** Broaden Windows, GPU, display, and physical-controller testing. Prioritize compatibility problems that players can reproduce.
 4. **Campaign & Gameplay Verification.** Check later campaign progression, encounters, card effects, rewards, and trophies. Keep assisted tests clearly identified alongside ordinary gameplay evidence. [Trophy ideas](TROPHY-IDEAS.md)

@@ -1,5 +1,9 @@
 # Development status
 
+## Graphics and presentation in development
+
+The published **v0.9.17-beta** supports the completed optional 4× and 8× HD packs. The following changes are in a separate development candidate. The 16:9 Training coin flip passed a targeted viewport check. The interpreter decode cache reduced accumulated time by 17.1% across 16 expensive post-startup calls. The Graphics menu retained FIFO → Mailbox → FIFO across restarts. Occasional scheduling delays remain. [Measurements and open checks](GRAPHICS-QUALITY-AND-PRESENTATION.md)
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). The v0.9.16-beta.3 GitHub prerelease is published, and the actual RecompLauncher GUI upgrade qualification passed. At the latest public-page check on December 29, the catalog page still displayed v0.9.15-beta and its previous download; catalog/release refresh is pending. RecompLauncher's current source caches release metadata for up to six hours, so verify again after the cache refresh. The separate Windows 11 AMD diagnostic launch check remains open.
