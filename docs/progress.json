@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · v0.9.15-beta",
-  "updated": "2026-12-25",
+  "subtitle": "Dreamcast recompilation · v0.9.16-beta.3",
+  "updated": "2026-12-29",
   "areas": [
     {
       "id": "core",
@@ -68,8 +68,8 @@
     {
       "id": "easy-setup",
       "label": "Optional RecompLauncher",
-      "status": "Verified on NVIDIA Vulkan",
-      "detail": "Easy Setup verified. Catalog listing pending.",
+      "status": "Listed; release refresh pending",
+      "detail": "Public listing exists. The v0.9.16-beta.3 GUI upgrade passed; the public game page still displays v0.9.15-beta at the latest check.",
       "required": [
         "first-import",
         "play",
@@ -137,9 +137,21 @@
     },
     {
       "id": "hd-texture-enhancement",
-      "label": "HD Texture Enhancement",
-      "status": "In progress",
-      "detail": "302 unique runtime hashes across two external partial profiles, 1080p 4× Sharp and 4K 8× Sharp, with 302 verified PNGs in each. Sixty-nine AI-enhanced standalone card illustrations are integrated. All 19 Batch 7 illustrations passed runtime testing in both profiles. Hammer of Bogardan uses the approved 4× result in both profiles, with its 8× fallback smoke-tested. Three non-AI full card faces and three additional non-AI UI textures are also integrated. Game-wide coverage is unmeasured."
+      "label": "HD texture packs",
+      "status": "Complete",
+      "detail": "Public v0.9.16-beta.3 release: 4× Sharp (1080p) has 1,385 verified replacements; 8× Sharp (4K) has 1,316. Total 2,701 profile replacements. Builder public download, checksum/manifest validation, 8× split reconstruction and installation passed. Both profiles can coexist and original textures remain selectable.",
+      "required": [
+        "four-x-pack-verified",
+        "eight-x-pack-verified",
+        "public-release-assets",
+        "builder-public-download-install"
+      ],
+      "passed": [
+        "four-x-pack-verified",
+        "eight-x-pack-verified",
+        "public-release-assets",
+        "builder-public-download-install"
+      ]
     }
   ]
 }
