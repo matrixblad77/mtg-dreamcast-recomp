@@ -8,7 +8,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Now listed in the RecompLauncher catalog.**
 
-**Open the Builder for HD packs.** In RecompLauncher, **Play** starts the game. To manage packs, [download MTG-Open-Builder.cmd](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-Open-Builder.cmd), place it in the installed game folder beside `MTG-Player.exe` and `recompdata`, and double-click it. Close the game first, then choose **HD textures…**. If setup is already complete, you can use the Builder without importing, translating, or rebuilding the game again.
+**Builder included with RecompLauncher updates.** Windows packages from **v0.9.16-beta.4** onward include the helper. Install or update to a package containing it when RecompLauncher offers one. Close the game, then double-click `MTG-Open-Builder.cmd` beside `MTG-Player.exe` in the installed game folder. Choose **HD textures…** to manage your packs. No separate helper download or manual copying is required. Use RecompLauncher **Play** to start the game.
 
 **RecompLauncher Easy Setup requires an already-patched English v1.2 GDI.** Apply the patch first, then choose the patched GDI with all six tracks beside it. For guided patch setup, open `MTG-Player.exe` from the Windows ZIP. [Patch a copy of your Japanese disc](https://github.com/matrixblad77/mtg-dreamcast-recomp/blob/main/docs/INSTALL-ENGLISH-TRANSLATION.md)
 
@@ -18,7 +18,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.16-beta.3 for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3) · [Previous beta (v0.9.15-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta)
+[**Download v0.9.17-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.17-beta) · [Previous beta (v0.9.16-beta.3)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -40,7 +40,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## HD Texture Packs
 
-Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Corresponding-Source.zip) contains the packs.
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
 | --- | --- | ---: | --- |
@@ -57,7 +57,7 @@ Both optional packs include card illustrations, full Card Info faces, enhanced m
 
 **Manual fallback** — Keep the original filenames. For 8× put **both parts** in one folder. Choose **Install / update from file…** and select the 4× ZIP or the 8× `.001` file. The Builder joins and verifies the parts automatically.
 
-To check a download yourself, open Command Prompt in the download folder, run `certutil -hashfile "filename" SHA256` with the actual filename and compare the result with [SHA256SUMS.txt](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/SHA256SUMS.txt). Check each split part individually.
+To check a download yourself, open Command Prompt in the download folder, run `certutil -hashfile "filename" SHA256` with the actual filename and compare the result with [beta.3 HD pack checksums](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/SHA256SUMS.txt). Check each split part individually.
 
 ## Beta features
 
