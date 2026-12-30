@@ -10,6 +10,16 @@ The current Windows x64 testing prerelease is **v0.9.16-beta.3**. The Windows ZI
 
 ## HD Texture Packs
 
+### Open the Builder from a RecompLauncher installation
+
+1. Close the game. In File Explorer, open this game's RecompLauncher installation folder. Look for `MTG-Player.exe` and the `recompdata` folder.
+2. [Download MTG-Open-Builder.cmd](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-Open-Builder.cmd) and save it beside those two items. Use the downloaded file as-is. [SHA-256 for the helper](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/MTG-Open-Builder.cmd.sha256).
+3. Double-click the helper, then select **HD textures…** to install, update, repair, replace, or remove a pack. The Builder uses the existing local build and import. Use **Play** in RecompLauncher when you want to play.
+
+### Open the Builder from a standalone installation
+
+Close the game and open `MTG-Player.exe` directly from the folder where you extracted the standalone Windows ZIP. Choose **HD textures…** after your initial import and build are complete. Standalone users can use this existing entry point for pack management.
+
 Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.16-beta.3/Magic-The-Gathering-Recomp-v0.9.16-beta.3-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
