@@ -1,5 +1,16 @@
 # Changelog
 
+## Graphics and presentation in v0.9.18-beta
+
+- The expanded Training coin flip keeps its widescreen framing. Towns, the map and card panels keep their original proportions.
+- Standard (FIFO) remains the default. Try Mailbox if you notice uneven motion. V-Sync Off (Immediate) can tear. Apply and restart to change presentation. Unsupported modes fall back to FIFO. The frame cap and game timing stay independent.
+- Experimental FXAA and SMAA start Off. Preserve Card Clarity skips recognized card views. Full Game includes cards on direct renders and can soften text. Uploaded frames and PC overlays bypass filtering. SMAA needs a matching output shape. FSR 1 takes priority.
+- At 1080p, try 2× first or 3× with headroom. The decode cache saved 17.1% of interpreter time across 16 expensive calls. Short Windows 10 checks still showed occasional spikes. New graphics features are untested on AMD.
+
+Keep your existing profile and imported data. Back up saves before updating. In RecompLauncher use Finish the Update when prompted. The optional texture packs remain separate.
+
+For problems, include the steps, graphics settings and the relevant JSON from Support Reports after checking it for private information. Never attach disc files, saves or personal data.
+
 ## Windows v0.9.15-beta
 
 - Record the Vulkan operation and result after a graphics failure in Support Reports.

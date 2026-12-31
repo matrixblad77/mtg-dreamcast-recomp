@@ -18,7 +18,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.17-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.17-beta) · [Previous beta (v0.9.16-beta.3)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3)
+[**Download v0.9.18-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.18-beta/Magic-The-Gathering-Recomp-v0.9.18-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta) · [Previous beta (v0.9.17-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.17-beta)
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -40,7 +40,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## HD Texture Packs
 
-Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.17-beta/Magic-The-Gathering-Recomp-v0.9.17-beta-Corresponding-Source.zip) contains the packs.
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.18-beta/Magic-The-Gathering-Recomp-v0.9.18-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.18-beta/Magic-The-Gathering-Recomp-v0.9.18-beta-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
 | --- | --- | ---: | --- |
@@ -128,7 +128,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
-| **Graphics** | Extend 16:9 coverage across more scenes and display shapes. Compare experimental FSR 1 at more output sizes. Temporal FSR and DLSS remain research topics. [Graphics options](docs/INSTALL-WINDOWS.md#game-view-and-window-size) |
+| **Graphics** | **v0.9.18-beta** · Corrected 16:9 coin flip, cached instruction decoding and three presentation modes. Try Mailbox if Standard stutters. Experimental FXAA and SMAA start Off. Preserve Card Clarity skips recognized card views. [Graphics settings and measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |

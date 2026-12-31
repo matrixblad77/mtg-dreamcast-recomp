@@ -118,6 +118,10 @@ The seven known external modules are `DECK.BIN`, `DUEL.BIN`, `DUEL2.BIN`, `EFF.B
 - Keep the interpreter fallback available unless a native path is independently verified with fallback masking disabled for that module.
 - A qualitative card may describe this only as a possible future investigation, with no commitment. Do not present it as a scored checklist, milestone or release gate.
 
+## Graphics and presentation
+
+Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve original proportions, protected card views, FIFO fallback and independent game timing. Begin new graphics work with an authorized audit. Compare frame pacing, memory, text, artwork and HUD at matching resolutions. Keep FSR 1 experimental, avoid stacked filters and verify prerequisites before promising new techniques. Use only original or cleared public visuals.
+
 ## Documentation and progress reporting
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.

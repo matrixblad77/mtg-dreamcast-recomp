@@ -1,8 +1,12 @@
 # Development status
 
+## Graphics and presentation · v0.9.18-beta
+
+The Windows Beta includes the 16:9 coin-flip correction, instruction decode cache and selectable FIFO, Mailbox or Immediate presentation. Experimental FXAA and SMAA start Off. The default coverage protects recognized card views. Full Game can soften printed text on direct renders. Existing optional texture packs remain separate. Windows 10 qualification covers short routes. New graphics features have no AMD result yet. [Measurements and limitations](GRAPHICS-QUALITY-AND-PRESENTATION.md)
+
 ## RecompLauncher catalog listing
 
-Magic: The Gathering is listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). The v0.9.16-beta.3 GitHub prerelease is published, and the actual RecompLauncher GUI upgrade qualification passed. At the latest public-page check on December 29, the catalog page still displayed v0.9.15-beta and its previous download; catalog/release refresh is pending. RecompLauncher's current source caches release metadata for up to six hours, so verify again after the cache refresh. The separate Windows 11 AMD diagnostic launch check remains open.
+Magic: The Gathering is [listed in RecompLauncher](https://recomplauncher.com/game/mtg-dreamcast-recomp). The Windows 10 preparation check verified a copied import and retained the disposable save, settings and bindings. The catalog refresh and a new client-side installation remain unverified.
 
 
 ## Windows 11 AMD testing
@@ -258,7 +262,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is [v0.9.15-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.15-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is [v0.9.18-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
