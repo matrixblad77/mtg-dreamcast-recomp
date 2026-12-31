@@ -2,9 +2,9 @@
 
 ## Ongoing — Community Beta Testing & Stabilization
 
-[v0.9.17-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.17-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
+[v0.9.18-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
 
-Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** is the next planned development milestone.
+Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** shipped its scoped changes in v0.9.18-beta.
 
 ## Completed — HD Texture Enhancement
 
@@ -20,9 +20,9 @@ The total counts replacements across the two profiles. Game-wide texture coverag
 
 <a id="next-five-milestones"></a>
 
-## Next planned development milestones
+## Development milestones
 
-1. **Graphics & Presentation — NEXT.** Extend true widescreen coverage and improve scene framing. Reproduce the reported sidebar flash during the coin-flip transition in 16:9 Expanded, then review HUD placement and safe margins. Compare renderer-compatible MSAA, FXAA, and SMAA, and evaluate FSR 1 with controlled comparisons. Investigate DLSS feasibility only if the required rendering data is available. Preserve original 4:3, card text legibility, menus, and other UI.
+1. **Graphics & Presentation — Beta scope complete.** [Qualification results](GRAPHICS-QUALITY-AND-PRESENTATION.md) cover the coin-flip fix, decode cache, presentation choices and experimental AA. Keep towns and the map centered. AMD checks remain open. MSAA, DLSS, DLAA, TAA, temporal FSR and additional aspect ratios are optional research.
 2. **Input & Navigation Polish.** Finish remaining mouse, pointer, keyboard, and controller work. Preserve verified navigation and keep intentionally rejected behavior, including motion-triggered deck action cycling, out of the game. [Existing controls and test notes](STATUS.md#controls-and-fast-forward)
 3. **Compatibility.** Broaden Windows, GPU, display, and physical-controller testing. Prioritize compatibility problems that players can reproduce.
 4. **Campaign & Gameplay Verification.** Check later campaign progression, encounters, card effects, rewards, and trophies. Keep assisted tests clearly identified alongside ordinary gameplay evidence. [Trophy ideas](TROPHY-IDEAS.md)
@@ -31,6 +31,8 @@ The total counts replacements across the two profiles. Game-wide texture coverag
 7. **Advanced Recompiler Research.** Native translation of the seven external BIN modules remains optional future research. Preserve the interpreter fallback. The Beta and stable releases do not depend on this work.
 
 ## Release and testing history
+
+- **v0.9.18-beta.** Windows graphics update. The upgrade check reused a compatible local game object and preserved copied profile data.
 
 - **v0.9.17-beta.** The versioned Windows package includes the Builder helper beside `MTG-Player.exe`. Fresh RecompLauncher setup and staged upgrades from beta.3 and beta.4 passed on disposable profiles. Both upgrades reused the imported data and compatible compiled game objects. Standalone Builder access and direct Play were verified. These staged tests are separate from public RecompLauncher catalog availability.
 - **v0.9.16-beta.3 and beta.4.** Beta.3 released the optional HD profiles and Builder pack management. Beta.4 bundled the separate Builder helper in the Windows ZIP.
