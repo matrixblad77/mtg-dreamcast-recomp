@@ -116,6 +116,8 @@ The dashboard percentages measure individual test checklists. Core startup, save
 
 Windows 10 tests cover building from retained game data, launching the player, and saving and reloading campaign progress in verified earlier encounters. A separate v0.9.4-beta test resumed the live Vice duel at Murg with FSR 1 Off and reached the game’s defeat screen. Vice’s win rewards and post-win reload remain unverified. [Verification history](docs/STATUS.md#murg-vice-live-duel-resume)
 
+**Loading-transition frame pacing.** The graphics investigation also examined frame-time spikes around scene changes. It separated CPU scheduling delays from the guest disc-loading interval observed on town exit, where the previous image was repeated. The measurements and remaining limitations are documented in [Graphics quality and presentation](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md#presentation-and-frame-pacing).
+
 ## What’s in the Windows download
 
 - **`MTG-Player.exe`** gives you a graphical disc import, local build and launch.
