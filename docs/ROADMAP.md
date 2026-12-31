@@ -6,6 +6,10 @@
 
 Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** shipped its scoped changes in v0.9.18-beta.
 
+## Next Windows beta
+
+Verify the packaged Windows player against the development build’s deck text, mixed input and memory-card checks. Keep mouse movement independent of confirmation and preserve keyboard and controller navigation.
+
 ## Completed — HD Texture Enhancement
 
 HD texture enhancement is **complete for the approved public release scope**. Both optional packs are available from the [v0.9.16-beta.3 release](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.16-beta.3).

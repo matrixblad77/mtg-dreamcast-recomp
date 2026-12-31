@@ -24,7 +24,16 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **Help test the Beta.** Start with a controller or keyboard using the default settings. Try Training, Deck Building, and a normal save and reload. For mouse controls, see [Mouse and controller settings](#mouse-and-controller-settings). If you report an issue, include the Beta version, controller model or mouse settings, display mode, and what you were doing when it happened. [Find the support logs](docs/INSTALL-WINDOWS.md#reporting-problems) · [Report a problem](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose)
 
-**Share a Support Report when reporting a problem.** Attach only the relevant log from **Support Reports**. These logs record the game version, launch checkpoints, counters, and failure category when available. They omit save data, local file paths, and raw diagnostic output. Review the log before posting it. [Where to find the report and which file to attach](docs/INSTALL-WINDOWS.md#reporting-problems)
+## Reporting a crash or freeze
+
+You can [open a GitHub issue](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues/new/choose) with the beta version, what happened and the steps to reproduce it. A log is optional.
+
+- **Standalone player** — Paste `%LOCALAPPDATA%\MTG Dreamcast Recomp\Support Reports` into File Explorer’s address bar and press Enter.
+- **RecompLauncher** — Open the installed game folder, then open `recompdata\Support Reports`.
+
+For a crash, look for `last-failed-play-report.log`. Check that the UTC start time matches your session. For a freeze or forced close, copy `last-play-report.log` **before starting the game again**. If there’s no matching log, you can still report the problem.
+
+Review the file, then drag it into the issue description to attach it. GitHub issues are public. Please leave out saves, disc files and personal information. [What the reports contain](docs/INSTALL-WINDOWS.md#reporting-problems)
 
 [Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
 
@@ -84,6 +93,8 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Mouse and controller settings
+
+**Next beta preview.** Deck registration and Rename support keyboard entry in the development build. The experimental **Point at deck actions** option has been removed. Use the wheel or directional controls to choose Edit, Rename or Delete. The free blue cursor remains available.
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original animated blue cursor and town pointing on supported screens. The cursor and town pointing are not separate settings. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 

@@ -1,5 +1,9 @@
 # Development status
 
+## Next beta checks
+
+A Windows development build restored deck labels in Training and a map encounter. The discard prompt was readable with Original and HD 4× Sharp. On a disposable save, the second deck retained its new name after a full restart. The empty deck remained incomplete. This checks name persistence only. A short Port A reload with the blue cursor enabled reached town without writing to the memory card. Physical device handoff on this screen still needs confirmation. The published download remains v0.9.18-beta.
+
 ## Graphics and presentation · v0.9.18-beta
 
 The Windows Beta includes the 16:9 coin-flip correction, instruction decode cache and selectable FIFO, Mailbox or Immediate presentation. Experimental FXAA and SMAA start Off. The default coverage protects recognized card views. Full Game can soften printed text on direct renders. Existing optional texture packs remain separate. Windows 10 qualification covers short routes. New graphics features have no AMD result yet. [Measurements and limitations](GRAPHICS-QUALITY-AND-PRESENTATION.md)

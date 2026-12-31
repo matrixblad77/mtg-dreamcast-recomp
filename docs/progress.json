@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Input & Navigation Polish",
       "status": "Verified beta scope complete",
-      "detail": "Supported mouse, keyboard and controller routes."
+      "detail": "Deck typing and reload tested in development."
     },
     {
       "id": "achievements",

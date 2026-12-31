@@ -104,7 +104,7 @@ Windows beta v0.9.13 and later keep a small text report in the profile's **Suppo
 - **Slowdown, audio, or input problem:** Attach `last-play-report.log` from the affected session.
 - **Freeze or forced close:** Copy `last-play-report.log` before launching again. If the launcher could not record the exit, the failure log may be missing or may describe an earlier session.
 
-The report is plain text. It includes the session start date and time in UTC, release version, launch route, last checkpoint, aggregate frame and audio counters, and exit category when available. The game keeps reports locally until you choose to share them. Attach the matching log and include the reproduction steps. [Report a problem on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues)
+The report is plain text. It includes the session start date and time in UTC, release version, launch route, last checkpoint, aggregate frame and audio counters, and exit category when available. The game keeps reports locally until you choose to share them. You can report a problem without a log. If you want to include one, review it first, then drag the matching file into the GitHub issue description. Include the beta version and the steps that led to the problem. Issues are public. Keep personal information, save files and disc images out of attachments. [Report a problem on GitHub](https://github.com/matrixblad77/mtg-dreamcast-recomp/issues)
 
 ## Updating an earlier Windows Player Preview
 
