@@ -2,6 +2,10 @@
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
+## Unreleased
+
+- Remove experimental hover cycling between Edit, Rename and Delete. Existing profiles may retain the obsolete preference, which has no effect. Direct card clicks in Edit, wheel navigation and adaptive prompts remain available.
+
 ## Documentation since v0.9.18-beta
 
 - Close Input & Navigation Polish for the verified beta routes using existing mouse, keyboard and controller records. [Verification and deferred work](docs/STATUS.md#input--navigation-polish-closure)

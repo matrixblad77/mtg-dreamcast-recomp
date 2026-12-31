@@ -9,7 +9,7 @@
          toggle(key, value == "true" ? 1 : -1);
      else
          draft_.set(key, value);
-@@ -741,28 +741,23 @@
+@@ -741,28 +741,19 @@
  std::string MenuUi::controls_mouse() {
      std::string s = "<div id=\"c-mouse-back\" class=\"button focusable\" act=\"ctl-back\">Go back</div>";
      const bool mtg = cfg_.port && cfg_.port->id && std::strcmp(cfg_.port->id, "mtg") == 0;
@@ -38,11 +38,10 @@
 -                       draft_.get_bool("point_at_town_menu", false),
 -                       "On in new profiles. Point to highlight a town command.", true);
 +                       "Off by default. F9 toggles the arrow temporarily.", true);
-         s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
-                        draft_.get_bool("point_at_deck_actions", false),
-                        "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
+-        s += row_onoff("point_at_deck_actions", "Point at deck actions (experimental)",
+-                       draft_.get_bool("point_at_deck_actions", false),
+-                       "Hover over Edit, Rename, or Delete to highlight it. Use Confirm to open it. "
 -                       "Requires Mouse navigation.", true);
-+                       "Requires in-game mouse controls.", true);
 +    } else {
 +        s += row_onoff("mouse_navigation", "Mouse navigation",
 +                       draft_.get_bool("mouse_navigation", true),
@@ -50,7 +49,7 @@
      }
      if (mtg) s += "<div class=\"mouse-section\">Mouse buttons and wheel</div>";
      s += row_cycle("mouse_scroll_percent", "Wheel sensitivity",
-@@ -1324,7 +1319,14 @@
+@@ -1324,7 +1315,14 @@
  }
  
  void MenuUi::toggle(const std::string& key, int dir) {  // dir: 0 flip, -1 off, +1 on
