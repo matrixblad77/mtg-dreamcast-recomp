@@ -62,9 +62,12 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 ## Beta features
 
 - **Gameplay and VMU saves** · Build and edit decks, play Training and campaign duels, and save and resume progress. This beta guards VMU writes against failed replacements and concurrent writers.
-- **Display** · Original 4:3, 16:9 Expanded in supported battles, optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
+- **Display** · Original 4:3, 16:9 Expanded in supported battles (including the corrected Training coin-flip transition), optional Stretch, borderless fullscreen, custom window sizes and internal resolution scaling.
 - **Controls** · Remap keyboard, mouse and controller. An 8BitDo Ultimate in Xbox mode passed controller checks in v0.9.3-beta on Windows 10. Remaps made in Controls worked after restart in both Training and Deck Building. Scroll sideways across Player’s Hand or Deck Building actions and vertically in town. Click Yes directly in the save and load prompts. [Test coverage](docs/STATUS.md)
-- **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is an optional filter for enlarged output. Both default to Off.
+- **FPS and scaling** · Turn on **FPS counter** in Graphics to see frame rate and game speed. **FSR 1 (experimental)** is optional spatial upscaling for enlarged output. Both default to Off.
+- **Anti-aliasing (experimental)** · Choose **FXAA** or **SMAA** under **Graphics → Anti-Aliasing**; both default to Off. **Preserve Card Clarity** skips recognized card views and filters supported 16:9 battlefields. **Full Game** also filters direct game renders, including cards and menus, and may soften printed text. FSR 1 takes priority and bypasses anti-aliasing. [Coverage and limitations](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md#anti-aliasing-in-v0918-beta)
+- **Presentation mode** · Choose **Standard (FIFO)**, **Mailbox** or **V-Sync Off (Immediate)** in Graphics. FIFO is the default and fallback. Apply and restart to change modes; Immediate may cause screen tearing.
+- **Rendering optimization** · Instruction decode caching reduces repeated interpreter decode work. Testing measured 17.1% less interpreter time across 16 expensive calls; this is not a guaranteed 17.1% increase in overall FPS or game speed.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Offline trophies** · Open **Settings → Trophies** to see **Practice Pays Off** and control trophy popups and sound. Win in Training and reach the reward screen to earn it. VMU saves in the same game profile share the trophy.
