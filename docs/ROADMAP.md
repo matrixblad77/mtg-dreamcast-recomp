@@ -8,7 +8,7 @@ Reproduce reported issues before choosing fixes. Prioritize verified crashes, fr
 
 ## Follow-up for v0.9.19-beta
 
-Check physical controller handoff on the memory card screen and collect reports of any remaining missing text.
+Collect reports of any remaining missing text and input regressions.
 
 ## Completed — HD Texture Enhancement
 

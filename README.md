@@ -94,7 +94,7 @@ An optional project is exploring higher-resolution versions of all five tutorial
 
 ## Mouse and controller settings
 
-**New in v0.9.19-beta.** Deck registration and Rename support keyboard entry alongside mouse and controller input. The experimental **Point at deck actions** option has been removed. Use the wheel or directional controls to choose Edit, Rename or Delete. The free blue cursor remains available.
+**New in v0.9.19-beta.** Deck registration and Rename support keyboard entry alongside mouse and controller input. The experimental **Point at deck actions** option has been removed. Use the wheel or directional controls to choose Edit, Rename or Delete. The free blue cursor remains available. On Windows, switching from the blue mouse cursor to a physical controller on Port A / Socket 1 opened the load confirmation and loaded a disposable save into town.
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original animated blue cursor and town pointing on supported screens. The cursor and town pointing are not separate settings. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 

@@ -2,7 +2,7 @@
 
 ## v0.9.19-beta checks
 
-A Windows development build restored deck labels in Training and a map encounter. The discard prompt was readable with Original and HD 4× Sharp. On a disposable save, the second deck retained its new name after a full restart. The empty deck remained incomplete. This checks name persistence only. A short Port A reload with the blue cursor enabled reached town without writing to the memory card. Physical device handoff on this screen still needs confirmation. The packaged player completed a 256-frame startup check. A disposable upgrade preserved the save, settings and bindings.
+A Windows development build restored deck labels in Training and a map encounter. The discard prompt was readable with Original and HD 4× Sharp. On a disposable save, the second deck retained its new name after a full restart. The empty deck remained incomplete. This checks name persistence only. A short Port A reload with the blue cursor enabled reached town without writing to the memory card. On Windows, switching from the blue mouse cursor to a physical controller on Port A / Socket 1 opened the load confirmation and loaded a disposable save into town. The VMU file hash was unchanged. The packaged player completed a 256-frame startup check. A disposable upgrade preserved the save, settings and bindings.
 
 ## Graphics and presentation · v0.9.18-beta
 
