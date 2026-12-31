@@ -140,7 +140,7 @@ For a profile configured by hand, set `fast_forward_speed = 3` above the device 
 
 ### Mouse options
 
-Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** enables left-click Confirm, right-click Back, the wheel, the original blue cursor and town pointing. It starts On for fresh profiles and after a settings reset. Existing preferences stay in place until you change the combined setting. Choose **Apply** and restart after changing it or any mouse bindings.
+Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** enables left-click Confirm, right-click Back, the wheel, the original animated blue cursor and town pointing on supported screens. There are no separate blue-cursor or town-pointing switches. It starts On for fresh profiles and after a settings reset. Existing preferences stay in place until you change the combined setting. Choose **Apply** and restart after changing it or any mouse bindings.
 
 **Show Windows arrow** starts Off. Settings still uses the Windows arrow, and **F9** temporarily toggles it during play. **Point at deck actions (experimental)** starts Off and only affects hover on Edit, Rename and Delete.
 

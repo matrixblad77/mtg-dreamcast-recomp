@@ -4,6 +4,10 @@
 
 The Windows Beta includes the 16:9 coin-flip correction, instruction decode cache and selectable FIFO, Mailbox or Immediate presentation. Experimental FXAA and SMAA start Off. The default coverage protects recognized card views. Full Game can soften printed text on direct renders. Existing optional texture packs remain separate. Windows 10 qualification covers short routes. New graphics features have no AMD result yet. [Measurements and limitations](GRAPHICS-QUALITY-AND-PRESENTATION.md)
 
+## Current mouse and controller behavior
+
+The original animated blue cursor and supported town pointing are included in **Esc → Controls → Mouse & Cursor → In-game mouse controls**, along with clicks and wheel navigation. They are not independently configurable. The combined setting starts On for fresh profiles and after Restore default settings; existing profiles retain their preferences. **Show Windows arrow** is separate and defaults Off; F9 temporarily toggles it. Held controller input takes priority; mouse movement restores mouse control after release. Experimental deck-action pointing is separate and defaults Off; direct card selection in Edit is distinct from it. Older release-specific settings names below are historical evidence, not current instructions. See [current controls](INSTALL-WINDOWS.md#mouse-options).
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is [listed in RecompLauncher](https://recomplauncher.com/game/mtg-dreamcast-recomp). The Windows 10 preparation check verified a copied import and retained the disposable save, settings and bindings. The catalog refresh and a new client-side installation remain unverified.
@@ -32,7 +36,7 @@ Windows 10 scripted checks reached the world map after leaving Magic Heart, the 
 
 ## v0.9.10-beta mouse and controller defaults
 
-New Windows profiles use the animated cursor and town pointing by default. Windows 10 hands-on testing confirmed the expected settings and D-pad priority while moving the mouse. Releasing the controller returned control to the mouse. The demo switch is now labeled Play title-screen demo.
+At v0.9.10-beta, new Windows profiles enabled the then-separate animated cursor and town pointing settings by default. v0.9.11-beta consolidated those controls into In-game mouse controls. Windows 10 hands-on testing confirmed the expected settings and D-pad priority while moving the mouse. Releasing the controller returned control to the mouse. The demo switch is now labeled Play title-screen demo.
 
 [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.10-beta)
 
@@ -44,7 +48,7 @@ Windows 10 hands-on checks covered mouse-only save loading, Training transitions
 
 ## v0.9.8-beta mouse navigation
 
-The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. Town and deck carousel pointing remain independently configurable. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Magic Heart, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
+The settings tabs wrap in narrow windows. In Deck Building → Edit, the wheel moves through card rows and the default left click opens the targeted card. In v0.9.8-beta, town and deck carousel pointing were independently configurable; the town switch was later consolidated into In-game mouse controls. Hands-on Windows 10 checks covered blue-cursor startup and save loading, Magic Heart, the Training invitation and hand, Deck Building, and restoring focus in Windowed and Fullscreen. The Windows arrow remains available as a fallback on some screens and can flash briefly during transitions.
 
 [Windows installation and controls](INSTALL-WINDOWS.md#mouse-options) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.8-beta)
 
