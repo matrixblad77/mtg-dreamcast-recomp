@@ -8,6 +8,19 @@ The Windows Beta includes the 16:9 coin-flip correction, instruction decode cach
 
 The original animated blue cursor and supported town pointing are included in **Esc → Controls → Mouse & Cursor → In-game mouse controls**, along with clicks and wheel navigation. They are not independently configurable. The combined setting starts On for fresh profiles and after Restore default settings; existing profiles retain their preferences. **Show Windows arrow** is separate and defaults Off; F9 temporarily toggles it. Held controller input takes priority; mouse movement restores mouse control after release. Experimental deck-action pointing is separate and defaults Off; direct card selection in Edit is distinct from it. Older release-specific settings names below are historical evidence, not current instructions. See [current controls](INSTALL-WINDOWS.md#mouse-options).
 
+## Input & Navigation Polish closure
+
+The milestone is complete for the verified beta routes. The closure review reused earlier Windows tests and compared the public v0.9.18-beta source with v0.9.17-beta. The graphics update carried forward the input source and patches. This review ran no game sessions or builds.
+
+| Area | Existing verification |
+| --- | --- |
+| Mouse | Animated cursor and mouse-only save loading, Magic Heart and its world-map route, direct card selection and row scrolling in Deck Building → Edit, opening-hand, Hand and Field Info menus, and focus recovery. |
+| Keyboard and prompts | Training and card-detail navigation, short Confirm and Back taps, and adaptive prompts in supported contexts including the Deck Building Exit badge with remapped bindings. |
+| Controller | Windows 10 physical 8BitDo Ultimate in Xbox mode covered default and remapped controls and binding persistence. SDL virtual gamepad checks covered held D-pad and stick priority, release and idle drift. |
+| Aspect and action safety | Recorded 4:3 and Expanded combat-picker hover left actions and phase unchanged. Expanded Training Field allows hover in the widened sides, with clicks confined to the original play area. |
+
+The public beta still offers experimental deck-action hover, off by default. The separate retirement of motion-driven action cycling is outside this closure. Keep direct Edit card clicks and deliberate wheel and button navigation. The Windows arrow can briefly flash during transitions. Wider map and campaign layouts, additional physical devices, broader adaptive prompts, optional Rename typing and the Windows virtual keyboard remain deferred.
+
 ## RecompLauncher catalog listing
 
 Magic: The Gathering is [listed in RecompLauncher](https://recomplauncher.com/game/mtg-dreamcast-recomp). The Windows 10 preparation check verified a copied import and retained the disposable save, settings and bindings. The catalog refresh and a new client-side installation remain unverified.

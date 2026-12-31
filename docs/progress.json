@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · v0.9.18-beta",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "areas": [
     {
       "id": "core",
@@ -89,9 +89,9 @@
     },
     {
       "id": "input",
-      "label": "Settings and input",
-      "status": "Partially verified",
-      "detail": "Combined mouse controls; save loading, deck editing, Card Info, D-pad priority and settings reset verified on supported routes."
+      "label": "Input & Navigation Polish",
+      "status": "Verified beta scope complete",
+      "detail": "Supported mouse, keyboard and controller routes."
     },
     {
       "id": "achievements",
