@@ -2,6 +2,10 @@
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
+## Documentation since v0.9.18-beta
+
+- Close Input & Navigation Polish for the verified beta routes using existing mouse, keyboard and controller records. [Verification and deferred work](docs/STATUS.md#input--navigation-polish-closure)
+
 ## Graphics and presentation in v0.9.18-beta
 
 - The expanded Training coin flip keeps its widescreen framing. Towns, the map and card panels keep their original proportions.
