@@ -23,12 +23,15 @@ The total counts replacements across the two profiles. Game-wide texture coverag
 ## Development milestones
 
 1. **Graphics & Presentation — Beta scope complete.** [Qualification results](GRAPHICS-QUALITY-AND-PRESENTATION.md) cover the coin-flip fix, decode cache, presentation choices and experimental AA. Keep towns and the map centered. AMD checks remain open. MSAA, DLSS, DLAA, TAA, temporal FSR and additional aspect ratios are optional research.
-2. **Input & Navigation Polish.** Finish remaining mouse, pointer, keyboard, and controller work. Preserve verified navigation and keep intentionally rejected behavior, including motion-triggered deck action cycling, out of the game. [Existing controls and test notes](STATUS.md#controls-and-fast-forward)
+2. **Input & Navigation Polish.** Extend remaining mouse, pointer, keyboard and controller coverage. Mouse-only save loading, animated cursor movement, town pointing, deck editing, card Info navigation and held D-pad priority already passed targeted checks. Cursor movement and town pointing are included in In-game mouse controls, not independent settings. Preserve verified navigation and keep intentionally rejected behavior, including motion-triggered deck action cycling, out of the game. [Existing controls and test notes](STATUS.md#controls-and-fast-forward)
 3. **Compatibility.** Broaden Windows, GPU, display, and physical-controller testing. Prioritize compatibility problems that players can reproduce.
 4. **Campaign & Gameplay Verification.** Check later campaign progression, encounters, card effects, rewards, and trophies. Keep assisted tests clearly identified alongside ordinary gameplay evidence. [Trophy ideas](TROPHY-IDEAS.md)
 5. **Deck Tools & Modding.** Continue editable deck, sharing, localization, and modding work as the underlying formats and validation become reliable. Preserve the human-reviewed English translation baseline and translator credit.
 6. **AI-Assisted Visual Experiments.** Revisit worthwhile experiments after the immediate graphics work. Keep optional enhancements separate from routine graphics testing. [Tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
-7. **Advanced Recompiler Research.** Native translation of the seven external BIN modules remains optional future research. Preserve the interpreter fallback. The Beta and stable releases do not depend on this work.
+
+## Optional future research — not a committed milestone
+
+Native translation of the seven external BIN modules remains an uncertain possibility, not part of the planned milestone sequence. Preserve the interpreter fallback. The Beta and stable releases do not depend on this work.
 
 ## Release and testing history
 

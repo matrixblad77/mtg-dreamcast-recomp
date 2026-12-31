@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Settings and input",
       "status": "Partially verified",
-      "detail": "Card Info and settings reset tested."
+      "detail": "Combined mouse controls; save loading, deck editing, Card Info, D-pad priority and settings reset verified on supported routes."
     },
     {
       "id": "achievements",

@@ -82,7 +82,7 @@ An optional project is exploring higher-resolution versions of all five tutorial
 
 ## Mouse and controller settings
 
-Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original blue cursor and town pointing. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
+Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original animated blue cursor and town pointing on supported screens. The cursor and town pointing are not separate settings. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 
 Use **Esc → General → Restore default settings** to reset game preferences in one step. Confirm and restart. Saves, imports, trophies, mods, and custom button bindings stay in place.
 
@@ -97,8 +97,9 @@ Use **Esc → General → Restore default settings** to reset game preferences i
 | **Gameplay and saves** | Starter deck selection, deck editing, new VMU saves, and reload passed. Training reached playable matches, and an assisted win verified saving and reloading all seven reward cards. In campaign testing, a Vestas win under normal duel rules survived save and reload, and Ashuza reached its opening hand on Alpha 4. An assisted Ashuza win on Beta 0.8 saved and reloaded all 14 rewards. Assisted Element and Fellores wins on Beta 0.9.3 verified saving both Forest stones and the rewards. Reloading after Fellores opened the Forest boss duel. A separate assisted boss win verified all 14 rewards after a restart and confirmed the rematch. On Camat Island, assisted wins against Saji and Kasheem saved ten rewards each and both blue stones. The Camat boss reached its opening hand after reload. A separate assisted boss win verified all 14 rewards and the rematch after restart. |
 | **Profile and save protection** | Passed on Windows 10 with disposable profiles. An upgrade preserved the import, VMU, settings and bindings. A restored backup loaded successfully. Setup recovered after an interrupted build and loaded the existing VMU. [Verification details](docs/STATUS.md#profile-and-save-verification) |
 | **One-time disc import** | Windows Setup verifies and copies an English v1.2 GDI and six tracks. The Beta built, played and reopened from this retained copy with the disc files unavailable. The optional English patch guide supports owners of the original Japanese v1.011 disc. |
-| **Mouse and controller** | Verified mouse-only save loading, animated cursor movement in the opening hand and after Training, deck picking and editing, and D-pad priority while moving the mouse. New Windows profiles enable the animated cursor and town pointing. |
-| **Graphics and presentation** | Verified 16:9 framing in Training, the attract demo and a Yeluk campaign duel. Card panels and menus retain their proportions. The Digiplanet intro rendering fix and English starter-deck labels passed targeted checks. Beta 0.7 adds the FPS counter and experimental FSR 1. |
+| **Mouse and controller** | Verified mouse-only save loading, animated cursor movement in the opening hand and after Training, town pointing, deck picking and editing, card Info navigation, and D-pad priority while moving the mouse. Cursor movement and town pointing are included in In-game mouse controls; other screens still need coverage. |
+| **HD Texture Enhancement** | **Complete for the approved public pack scope.** 4× Sharp: 1,385 verified replacements; 8× Sharp: 1,316. Builder download and installation passed; total game-wide coverage remains unmeasured. |
+| **Graphics & Presentation** | **v0.9.18-beta scope complete.** Corrected the 16:9 Training coin-flip transition, added instruction decode caching, FIFO/Mailbox/Immediate presentation and experimental FXAA/SMAA with card-clarity protection. Targeted Windows 10 checks passed; broader performance and AMD qualification remain open. Earlier checks verified 16:9 framing in Training, the demo and Yeluk, the Digiplanet intro, English starter labels, FPS counter and experimental FSR 1. [Measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **RecompLauncher catalog and Easy Setup** | The project is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Easy Setup has been available since v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 | **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for Practice Pays Off. Popup and sound switches sit above the list. |
 
@@ -128,12 +129,12 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | --- | --- |
 | **Gameplay and compatibility** | Test later campaign paths, more tutorials and card effects, and more Windows PCs and physical controllers. The earlier Windows 11 result covered import and startup on a development package. |
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
-| **Graphics** | **v0.9.18-beta** · Corrected 16:9 coin flip, cached instruction decoding and three presentation modes. Try Mailbox if Standard stutters. Experimental FXAA and SMAA start Off. Preserve Card Clarity skips recognized card views. [Graphics settings and measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
+| **Graphics** | Broader hardware and sustained frame-pacing checks, especially AMD; remaining scene coverage and optional further AA/upscaling research. v0.9.18-beta shipped the scoped graphics milestone. [Graphics settings and measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **Input and prompts** | Extend animated cursor coverage in the remaining screens and adaptive button prompts in more contexts. Expanded Training Field hover can reach the widened sides. Use the original play area for clicks there. |
 | **Trophies and save states** | Practice Pays Off shipped in v0.8.0-beta. Verify more win and reward events before adding trophies, and test eligibility before introducing save states. |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
-[Next milestones](docs/ROADMAP.md#next-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
+[Next milestones](docs/ROADMAP.md#development-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)
 
 ## Gameplay and settings previews
 
@@ -160,7 +161,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 <table>
 <tr>
 <td><img src="assets/screenshots/yeluk-16x9.png" width="470" alt="Yeluk campaign duel with more battlefield visible beside the original HUD in 16:9 mode"><br>Yeluk campaign duel in Expanded 16:9</td>
-<td><img src="assets/screenshots/settings-mouse-cursor.png" width="470" alt="Controls tab showing the animated game cursor and Windows pointer settings"><br>Mouse &amp; Cursor settings</td>
+<td><img src="assets/screenshots/settings-mouse-cursor.png" width="470" alt="Earlier Mouse and Cursor settings interface"><br>Mouse &amp; Cursor settings (earlier interface)</td>
 </tr>
 </table>
 
