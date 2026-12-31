@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · v0.9.18-beta",
+  "subtitle": "Dreamcast recompilation · v0.9.19-beta",
   "updated": "2026-12-31",
   "areas": [
     {
@@ -91,7 +91,7 @@
       "id": "input",
       "label": "Input & Navigation Polish",
       "status": "Verified beta scope complete",
-      "detail": "Deck typing and reload tested in development."
+      "detail": "Deck typing and rename reload verified."
     },
     {
       "id": "achievements",

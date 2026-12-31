@@ -2,13 +2,13 @@
 
 ## Ongoing — Community Beta Testing & Stabilization
 
-[v0.9.18-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
+[v0.9.19-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
 
 Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** shipped its scoped changes in v0.9.18-beta.
 
-## Next Windows beta
+## Follow-up for v0.9.19-beta
 
-Verify the packaged Windows player against the development build’s deck text, mixed input and memory-card checks. Keep mouse movement independent of confirmation and preserve keyboard and controller navigation.
+Check physical controller handoff on the memory card screen and collect reports of any remaining missing text.
 
 ## Completed — HD Texture Enhancement
 

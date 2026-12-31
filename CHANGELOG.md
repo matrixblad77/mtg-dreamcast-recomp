@@ -2,7 +2,7 @@
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
-## Unreleased
+## v0.9.19-beta
 
 - Give the single Port A card initial focus with the blue cursor enabled. Moving the mouse still points freely. Confirming a load remains a separate action.
 - Restore missing lettering in deck names and the discard prompt. Open the Latin alphabet first in Register Deck and Rename. Allow keyboard entry alongside mouse and controller input. The development build preserved a renamed deck across a restart.
