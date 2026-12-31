@@ -90,7 +90,8 @@
                  lp->mouse_navigation.enabled && lp->window.has_input_focus() &&
 -                !dream::mouse::guest_pointer_active &&
 +                !dream::mouse::guest_pointer_active && lp->mouse_navigation.pointer_motion_ready() &&
-                 (dream::mouse::point_at_town_menu || dream::mouse::point_at_deck_actions) &&
+-                (dream::mouse::point_at_town_menu || dream::mouse::point_at_deck_actions) &&
++                dream::mouse::point_at_town_menu &&
                  dream::mouse::highlight_at_pointer) {
                  auto* window = SDL_GetWindowFromID(event.motion.windowID);
 @@ -2647,6 +2668,9 @@

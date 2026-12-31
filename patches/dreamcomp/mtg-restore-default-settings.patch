@@ -122,7 +122,7 @@
 +    // Preserve the selected disc, VMU path, mods and any player bindings.
 +    const bool saved = cfg_.settings->restore_defaults(
 +        {"rumble", "fps", "frame_timing", "skip_opening_movies", "attract_demo",
-+         "button_prompts", "mouse_scroll_percent", "point_at_deck_actions",
++         "button_prompts", "mouse_scroll_percent",
 +         "scale", "aspect", "widescreen", "fit", "experimental_fsr1", "show_fps",
 +         "fullscreen", "window_size", "latency", "hud_layout", "sharp_2d",
 +         "volume", "clip", "texture_pack", "dump_textures", "trophy_popups", "trophy_chime"},

@@ -19,7 +19,7 @@ The milestone is complete for the verified beta routes. The closure review reuse
 | Controller | Windows 10 physical 8BitDo Ultimate in Xbox mode covered default and remapped controls and binding persistence. SDL virtual gamepad checks covered held D-pad and stick priority, release and idle drift. |
 | Aspect and action safety | Recorded 4:3 and Expanded combat-picker hover left actions and phase unchanged. Expanded Training Field allows hover in the widened sides, with clicks confined to the original play area. |
 
-The public beta still offers experimental deck-action hover, off by default. The separate retirement of motion-driven action cycling is outside this closure. Keep direct Edit card clicks and deliberate wheel and button navigation. The Windows arrow can briefly flash during transitions. Wider map and campaign layouts, additional physical devices, broader adaptive prompts, optional Rename typing and the Windows virtual keyboard remain deferred.
+Public main still carried experimental deck-action hover at closure. The v0.9.18-beta corresponding-source archive already omits the option. Main now removes the option and makes any saved preference inert. Direct Edit card clicks and deliberate wheel and button navigation remain available. The Windows arrow can briefly flash during transitions. Wider map and campaign layouts, additional physical devices, broader adaptive prompts, optional Rename typing and the Windows virtual keyboard remain deferred.
 
 ## RecompLauncher catalog listing
 

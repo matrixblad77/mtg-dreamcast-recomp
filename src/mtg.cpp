@@ -781,51 +781,14 @@ void highlight_town_command(dream::System& system, int x, int y) {
     move_guest_cursor(system, town_right - 8, town_top + (row + 1) * town_row_height - 8);
 }
 
-// Pointing at a side card brings it to the center via DECK's usual
-// directional input. Count entering the card once: the three cards rotate,
-// so continuing motion over that same slot must not spin the carousel.
-dream::mouse::PointerStep point_at_deck_action(
-    dream::System& system, float x, float y, float previous_x, float previous_y) {
-    using Step = dream::mouse::PointerStep;
-    auto& memory = system.memory;
-    // The Delete dialog leaves DECK in state 3 but sets BOOT's modal flag.
-    // DECK clears the original hit list before handing control to Rename.
-    if (!deck_action_selector(system) || memory.read8(0x8C1A0FD8) != 0 ||
-        memory.read32(0x8C1A5644) == 0)
-        return Step::None;
-
-    const auto side_card = [](float px, float py) {
-        if (py >= 166 && py < 297) {
-            if (px >= 124 && px < 224) return Step::Left;
-            if (px >= 416 && px < 516) return Step::Right;
-        }
-        return Step::None;
-    };
-    const auto side = side_card(x, y);
-    if (side == Step::None || side == side_card(previous_x, previous_y))
-        return Step::None;
-
-    // BOOT's choice dialog can leave the game cursor outside the carousel.
-    // DECK only accepts the D-pad step when its hit test finds the center
-    // rectangle (x=256..384, y=196..364, registered at 0x8C27B642–0x8C27B65E).
-    const auto input = memory.read32(0x8C188044);
-    if (input < 0x8C000000 || input > 0x8CFFFFE8 || (input & 3u))
-        return Step::None;
-    memory.write16(input + 20, 320);
-    memory.write16(input + 22, 280);
-    return side;
-}
-
 dream::mouse::PointerStep highlight_guest_menu(
-    dream::System& system, float x, float y, float previous_x, float previous_y) {
+    dream::System& system, float x, float y, float, float) {
     if (dream::mouse::guest_pointer_active) {
         move_guest_cursor(system, static_cast<int>(x), static_cast<int>(y));
         return dream::mouse::PointerStep::None;
     }
     if (dream::mouse::point_at_town_menu)
         highlight_town_command(system, static_cast<int>(x), static_cast<int>(y));
-    if (dream::mouse::point_at_deck_actions)
-        return point_at_deck_action(system, x, y, previous_x, previous_y);
     return dream::mouse::PointerStep::None;
 }
 
