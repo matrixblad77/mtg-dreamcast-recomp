@@ -23,3 +23,9 @@ The review supports the tested English import's six track hashes and compatible 
 Working files stay live through staging. Same-volume swaps preserve prior folders and recover an interrupted rename on the next check. Backups consume space. Use one installation at a time with the game closed.
 
 Design references: [JFG format](https://github.com/VibinToast/JetForceGemini-Recompiled/blob/main/docs/TEXTURE_PACKS.md), [release installer](https://github.com/VibinToast/JetForceGemini-Recompiled/blob/main/src/jfg/jfg_pack_install.cpp), [runtime](https://github.com/VibinToast/JetForceGemini-Recompiled/blob/main/src/jfg/jfg_texture_packs.cpp) and [pack repository](https://github.com/VibinToast/JetForceGemini-HD_TexturePack). MTG retains its own hashed PNG index and does not consume RTZ.
+
+## Windows v0.9.19-beta
+
+The release's Corresponding Source ZIP includes the complete build tree and rebuild instructions. The files in `windows-port/` mirror its handwritten `port/src/` headers and C++ sources. The root CMake project targets a different framework revision.
+
+For comparison with v0.9.18-beta, `deck-input.patch` records the changes relative to the previous source archive's `dreamcomp/` directory. These changes are already applied in the v0.9.19-beta archive.

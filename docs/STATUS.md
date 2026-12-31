@@ -1,5 +1,9 @@
 # Development status
 
+## v0.9.19-beta checks
+
+A Windows development build restored deck labels in Training and a map encounter. The discard prompt was readable with Original and HD 4× Sharp. On a disposable save, the second deck retained its new name after a full restart. The empty deck remained incomplete. This checks name persistence only. A short Port A reload with the blue cursor enabled reached town without writing to the memory card. Physical device handoff on this screen still needs confirmation. The packaged player completed a 256-frame startup check. A disposable upgrade preserved the save, settings and bindings.
+
 ## Graphics and presentation · v0.9.18-beta
 
 The Windows Beta includes the 16:9 coin-flip correction, instruction decode cache and selectable FIFO, Mailbox or Immediate presentation. Experimental FXAA and SMAA start Off. The default coverage protects recognized card views. Full Game can soften printed text on direct renders. Existing optional texture packs remain separate. Windows 10 qualification covers short routes. New graphics features have no AMD result yet. [Measurements and limitations](GRAPHICS-QUALITY-AND-PRESENTATION.md)
@@ -19,7 +23,7 @@ The milestone is complete for the verified beta routes. The closure review reuse
 | Controller | Windows 10 physical 8BitDo Ultimate in Xbox mode covered default and remapped controls and binding persistence. SDL virtual gamepad checks covered held D-pad and stick priority, release and idle drift. |
 | Aspect and action safety | Recorded 4:3 and Expanded combat-picker hover left actions and phase unchanged. Expanded Training Field allows hover in the widened sides, with clicks confined to the original play area. |
 
-Public main still carried experimental deck-action hover at closure. The v0.9.18-beta corresponding-source archive already omits the option. Main now removes the option and makes any saved preference inert. Direct Edit card clicks and deliberate wheel and button navigation remain available. The Windows arrow can briefly flash during transitions. Wider map and campaign layouts, additional physical devices, broader adaptive prompts, optional Rename typing and the Windows virtual keyboard remain deferred.
+Public main still carried experimental deck-action hover at closure. The v0.9.18-beta corresponding-source archive already omits the option. Main now removes the option and makes any saved preference inert. Direct Edit card clicks and deliberate wheel and button navigation remain available. The Windows arrow can briefly flash during transitions. Wider map and campaign layouts, additional physical devices, broader adaptive prompts and the Windows virtual keyboard remain deferred.
 
 ## RecompLauncher catalog listing
 
@@ -279,7 +283,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is [v0.9.18-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is [v0.9.19-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 
