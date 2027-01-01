@@ -94,6 +94,7 @@ public:
         if (!earned_[trophies::PaperAndPlans] || !earned_[trophies::ADeckOfYourOwn])
             editor_.sample(system.memory, enabled);
         queued_ |= trophies::publishable(eligibility_.sample(system.memory, enabled, &queued_decks_)) & ~earned_;
+        if (earned_[trophies::ReadyForRematch]) queued_decks_.opposing = 0;
         if (earned_[trophies::ThreeWaysToWin]) queued_decks_.training = 0;
         if (earned_[trophies::ADeckOfYourOwn]) queued_decks_.victory = 0;
         if (!earned_[trophies::OutsideTheGates])
@@ -211,6 +212,9 @@ private:
         // About Magic and the starter confirmation use the bottom for help text.
         toast_top_ = (index == trophies::ADuelistsFirstDay || index == trophies::ColorScholar ||
                       index == trophies::PickAColor) ? 16.f : 402.f;
+        // Leave the bottom command hints and top life totals clear during play.
+        if (index == trophies::ManaOnTheTable || index == trophies::TheSpellIsCast ||
+            index == trophies::FirstStrikeOfTheJourney) toast_top_ = 337.f;
         artwork_ = popup ? badge(trophies::catalog[index]) : std::vector<Rect>{};
         toast_until_ = Clock::now() + std::chrono::seconds(popup ? 5 : 1);
 #ifdef DREAM_WITH_AUDIO

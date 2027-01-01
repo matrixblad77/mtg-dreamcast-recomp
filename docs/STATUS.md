@@ -2,7 +2,7 @@
 
 ## Native trophies in development
 
-20 of 24 trophies are connected in the development build. The latest readers track town travel, deck edits and wins, land plays, spell resolution, combat and low-life turn starts. Evidence includes captured play and controlled transitions. Four entries are disabled pending evidence. All 24 conditions pass isolated logic tests. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
+24 of 24 trophies are connected in development. Training now tracks opposing decks separately from your own decks. Campaign tests cover the three Tower entries and all four encounters in each of five regions. The 24 condition checks, gameplay-event tests and visual checks have different scopes. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
 
 The development Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
 

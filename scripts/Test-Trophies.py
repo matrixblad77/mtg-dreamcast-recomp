@@ -15,6 +15,10 @@ parser.add_argument("--routes", nargs=5, type=Path, metavar=("BLUE", "MIXED", "R
 parser.add_argument("--turns", nargs=5, type=Path, metavar=("HAND", "LAND", "AI_HAND", "AI_LAND", "NEXT_TURN"))
 parser.add_argument("--combat", nargs=2, type=Path, metavar=("ASSIGNED", "APPLIED"))
 parser.add_argument("--spell", nargs=4, type=Path, metavar=("OPPONENT", "CAST", "RESOLVING", "IN_PLAY"))
+parser.add_argument("--consecutive", nargs=4, type=Path, metavar=("LIVE","WIN","NEXT","SECOND_WIN"))
+parser.add_argument("--removal", nargs=3, type=Path, metavar=("CAST","DISPATCH","GRAVE"))
+parser.add_argument("--tower", nargs=5, type=Path,
+                    metavar=("LIVE1","WIN1","LIVE3","WIN3","ENDING"))
 args = parser.parse_args()
 if args.spell and not args.combat:
     parser.error("--spell requires --combat")
@@ -42,3 +46,13 @@ with TemporaryDirectory(prefix="mtg-trophies-") as location:
         subprocess.run([binary, sandbox / test, *extra], check=True, env=env)
         if test == "trophies":
             subprocess.run([binary, sandbox / test, "--check-restart"], check=True, env=env)
+            if args.consecutive:
+                subprocess.run([binary, sandbox / "consecutive", "--consecutive", *args.consecutive],
+                               check=True, env=env)
+            if args.removal:
+                subprocess.run([binary, sandbox / "removal", "--removal", *args.removal], check=True, env=env)
+            if args.tower:
+                subprocess.run([binary, sandbox / "tower", "--tower", *args.tower], check=True, env=env)
+            if args.routes:
+                subprocess.run([binary, sandbox / "resumed", "--third-deck", args.routes[0],
+                                args.routes[2], args.captures[0]], check=True, env=env)

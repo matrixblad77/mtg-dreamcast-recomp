@@ -10,12 +10,12 @@
 namespace mtg::trophies {
 struct Progress {
     std::bitset<5> lessons;
-    std::set<unsigned> trainers;
+    std::set<std::uint64_t> opposing_lists;
     std::set<std::uint64_t> single_color_decks;
 
     void merge(const Progress& other) {
         lessons |= other.lessons;
-        trainers.insert(other.trainers.begin(), other.trainers.end());
+        opposing_lists.insert(other.opposing_lists.begin(), other.opposing_lists.end());
         single_color_decks.insert(other.single_color_decks.begin(), other.single_color_decks.end());
     }
 
@@ -31,8 +31,8 @@ struct Progress {
         };
         for (unsigned i = 0; i < lessons.size(); ++i)
             if (lessons[i] && !record("lesson", i + 1)) return false;
-        for (auto id : trainers)
-            if (!record("trainer", id)) return false;
+        for (auto id : opposing_lists)
+            if (!record("opposing", id)) return false;
         for (auto id : single_color_decks)
             if (!record("deck", id)) return false;
         return true;
@@ -56,7 +56,7 @@ struct Progress {
                     result.ptr == begin + s.size()) values.insert(value);
             }
         };
-        collect("trainer", state.trainers);
+        collect("opposing", state.opposing_lists);
         collect("deck", state.single_color_decks);
         return state;
     }
@@ -65,7 +65,7 @@ struct Progress {
         Awards out;
         out[ADuelistsFirstDay] = lessons.any();
         out[ColorScholar] = lessons.all();
-        out[ReadyForRematch] = trainers.size() >= 2;
+        out[ReadyForRematch] = opposing_lists.size() >= 2;
         out[ThreeWaysToWin] = single_color_decks.size() >= 3;
         return out;
     }
@@ -96,9 +96,9 @@ struct Objectives {
         return evaluate({});
     }
 
-    Awards training_win(unsigned trainer, const Deck& deck) {
-        if (!trainer) return {};
-        progress.trainers.insert(trainer);
+    Awards training_win(std::uint64_t opposing, const Deck& deck) {
+        if (!opposing) return {};
+        progress.opposing_lists.insert(opposing);
         if (deck.legal && deck.spell_colors == 1 && deck.identity)
             progress.single_color_decks.insert(deck.identity);
         return evaluate(Awards{}.set(PracticePaysOff));
@@ -135,6 +135,7 @@ struct Objectives {
         bool replayable = false;
         bool blocked = false, removed = false, flying_hit = false, low_life = false;
         bool finished = false;
+        std::uint64_t opposing = 0;
 
         void player_turn_started(int life) {
             low_life |= life > 0 && life <= 5;
@@ -161,7 +162,7 @@ struct Objectives {
                 out[SafePassage] = blocked;
                 out[HeldTheLine] = replayable && low_life;
                 if (result.match.training()) {
-                    const auto training = profile.training_win(result.match.opponent, deck);
+                    const auto training = profile.training_win(opposing, deck);
                     return training | profile.evaluate(out);
                 }
             }

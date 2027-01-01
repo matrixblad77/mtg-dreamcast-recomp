@@ -91,9 +91,9 @@
     "id": "ready-for-rematch",
     "name": "Ready for Rematch",
     "tier": "Silver",
-    "description": "Win another Training duel against a different opponent, once replay is verified.",
+    "description": "Win Training against two different opposing decks.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "a-deck-of-your-own",
@@ -125,7 +125,7 @@
     "tier": "Silver",
     "description": "Win a duel after one of your spells removes an opposing creature.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "safe-passage",
@@ -165,7 +165,7 @@
     "tier": "Gold",
     "description": "Finish the main campaign.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "three-ways-to-win",
@@ -189,6 +189,6 @@
     "tier": "Platinum",
     "description": "Earn the other 23 base trophies.",
     "hidden": false,
-    "live": false
+    "live": true
   }
 ]

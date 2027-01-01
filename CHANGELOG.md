@@ -2,7 +2,10 @@
 
 ## Unreleased · offline trophies
 
-- Connected 11 more trophies in development, bringing the total to 20 of 24. Three Ways to Win tracks different single-color main decks across sessions in the same profile. Its counter appears in the Trophies tab. New readers also cover deck edits, town travel, card plays, combat and turns. Full play verification is ongoing.
+- Connected 24 of 24 native trophies in development. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
+- The Right Reply now tracks opposing creature removal through spell resolution and a subsequent win. A Journey's End checks activation of the ending after the final Tower battle. Platinum checks the other 23 award receipts.
+- Mapped all 23 campaign encounters and 15 Mana Stone rewards. The first stage of a regional boss cannot award its stone. Follow delayed rewards through the same result, including long dialogue. Adjusted mid-duel notifications to leave the bottom help text visible.
+- Earlier in this milestone, connected 11 additional readers for a total of 20. Three Ways to Win tracks different single-color main decks across sessions in the same profile. Its counter appears in the Trophies tab. New readers also cover deck edits, town travel, card plays, combat and turns. Full play verification is ongoing.
 - Added the default-on Trophies control in Settings → General. Disabling requires confirmation and preserves earned trophies.
 - Connected four more trophies to native game events. The additions track completed tutorial videos, a confirmed starter deck and the full Mana Stone collection. All 24 conditions pass isolated logic tests. Existing Training receipts still count. [Verification matrix](docs/TROPHY-VERIFICATION.md)
 

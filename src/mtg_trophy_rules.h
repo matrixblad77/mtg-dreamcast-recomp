@@ -82,15 +82,15 @@ inline Written commit_platinum(const fs::path& root) {
 }
 
 struct DeckEvents {
-    std::uint64_t edit = 0, victory = 0, training = 0;
-    bool any() const { return edit || victory || training; }
+    std::uint64_t edit = 0, victory = 0, training = 0, opposing = 0;
+    bool any() const { return edit || victory || training || opposing; }
 };
 
-inline unsigned training_decks(const fs::path& root) {
+inline unsigned distinct_decks(const fs::path& root, const char* group, unsigned limit) {
     if (root.empty()) return 0;
     std::error_code error;
     unsigned count = 0;
-    fs::directory_iterator it(root / "progress/deck", error);
+    fs::directory_iterator it(root / "progress" / group, error);
     for (; !error && it != fs::directory_iterator{}; it.increment(error)) {
         if (!it->is_directory(error) || error) continue;
         const auto name = it->path().filename().u8string();
@@ -98,10 +98,13 @@ inline unsigned training_decks(const fs::path& root) {
         const auto* first = reinterpret_cast<const char*>(name.data());
         std::uint64_t id = 0;
         const auto parsed = std::from_chars(first, first + name.size(), id);
-        if (parsed.ec == std::errc{} && parsed.ptr == first + name.size() && ++count == 3) break;
+        if (parsed.ec == std::errc{} && parsed.ptr == first + name.size() && ++count == limit) break;
     }
     return count;
 }
+
+inline unsigned training_decks(const fs::path& root) { return distinct_decks(root,"deck",3); }
+inline unsigned opposing_decks(const fs::path& root) { return distinct_decks(root,"opposing",2); }
 
 inline Written commit_progress(const fs::path& root, Awards requested, Lessons watched, DeckEvents decks = {}) {
     if (root.empty()) return {};
@@ -116,6 +119,8 @@ inline Written commit_progress(const fs::path& root, Awards requested, Lessons w
         requested.set(ADeckOfYourOwn);
     if (decks.training && remember("deck", decks.training) && training_decks(root) == 3)
         requested.set(ThreeWaysToWin);
+    if (decks.opposing && remember("opposing", decks.opposing) && opposing_decks(root) == 2)
+        requested.set(ReadyForRematch);
     Lessons lessons;
     if (!root.empty() && watched.any()) {
         for (unsigned i = 0; i < watched.size(); ++i) {
@@ -230,15 +235,13 @@ struct Composition {
 inline constexpr unsigned slot_base(unsigned slot) { return 0x8C272FA4 + slot * 0x11C; }
 
 template<class Ram>
-Composition composition(Ram& ram, unsigned slot) {
-    if (slot >= 5) return {};
-    const auto base = slot_base(slot);
-    const unsigned entries = ram.read16(base + 42);
-    if (!ram.read8(base) || !entries || entries > 60) return {};
+Composition deck_list(Ram& ram, unsigned list) {
+    const unsigned entries = ram.read16(list + 2);
+    if (!entries || entries > 60) return {};
     unsigned main = 0, side = 0, colors = 0;
     std::array<unsigned char, 359> quantities{};
     for (unsigned i = 0; i < entries; ++i) {
-        const auto entry = base + 44 + i * 4;
+        const auto entry = list + 4 + i * 4;
         const unsigned id = ram.read16(entry);
         if (!id || id >= quantities.size()) return {};
         const unsigned count = ram.read8(entry + 2);
@@ -256,6 +259,26 @@ Composition composition(Ram& ram, unsigned slot) {
     std::uint64_t key = 14695981039346656037ull;
     for (auto quantity : quantities) key = (key ^ quantity) * 1099511628211ull;
     return {key, static_cast<unsigned>(std::bitset<6>(colors).count())};
+}
+
+template<class Ram>
+Composition composition(Ram& ram, unsigned slot) {
+    if (slot >= 5 || !ram.read8(slot_base(slot))) return {};
+    return deck_list(ram,slot_base(slot) + 40);
+}
+
+// Training always uses opponent 18. QUEST chooses a different deck from
+// its unlock table. Confirm the live opponent descriptor, then compare
+// actual card quantities so reordered or repeated lists count only once.
+template<class Ram>
+std::uint64_t opposing_deck(Ram& ram, unsigned index) {
+    if (index < 3 || index > 33) return 0;
+    const unsigned list = ram.read32(0x8C271BDC);
+    if (list < 0x8C269EE0 || list >= 0x8C26AB94 || (list & 3) ||
+        list != ram.read32(0x8C26AB94 + 4*index) ||
+        ram.read16(list) != ram.read16(list+2) + 2u ||
+        list + 4u + 4u*ram.read16(list) != ram.read32(0x8C26AB94 + 4*(index+1))) return 0;
+    return deck_list(ram,list).key;
 }
 
 template<class Ram>
@@ -322,27 +345,42 @@ public:
     }
 };
 
+// QUEST's Mana Stones menu enumerates flag IDs 0x58C through 0x59A.
+inline constexpr unsigned all_stones = 0x7FFF;
+template<class Ram>
+unsigned owned_stones(Ram& ram) {
+    return (ram.read8(0x8C2735E2) >> 4) |
+           (static_cast<unsigned>(ram.read8(0x8C2735E3)) << 4) |
+           (static_cast<unsigned>(ram.read8(0x8C2735E4) & 7) << 12);
+}
+
 struct Match {
     unsigned area = 0, opponent = 0;
     bool operator==(const Match&) const = default;
     bool training() const { return area == 0 && opponent == 0x12; }
     bool harkoon() const { return area == 4 && opponent == 0x0d; }
     bool campaign() const {
-        // Observed English campaign pairs only. Zero is also used outside a duel.
-        return (area == 4 && opponent >= 0x0c && opponent <= 0x0e) ||
-               (area == 5 && opponent >= 0x0f && opponent <= 0x11) ||
-               (area == 2 && opponent >= 6 && opponent <= 8);
+        if (area == 6) return opponent < 3;
+        return area >= 1 && area <= 5 && opponent / 3 == area;
     }
-    unsigned stone_mask() const {
-        // VMS offsets A43..A44, verified separately against each saved map.
-        // Boss wins did not add another stone. Do not extrapolate to other towns.
-        if (area == 4 && opponent == 13) return 0x0080;
-        if (area == 4 && opponent == 14) return 0x0100;
-        if (area == 5 && opponent == 16) return 0x0200;
-        if (area == 5 && opponent == 17) return 0x0400;
-        if (area == 2 && opponent == 7) return 0x0008;
-        if (area == 2 && opponent == 8) return 0x0010;
-        return 0;
+    // QUEST has three Tower entries, then four fights per region. A regional
+    // boss occupies two successive entries with the same opponent number.
+    bool encounter(unsigned index) const {
+        if (!campaign()) return false;
+        if (area == 6) return index == opponent;
+        const unsigned first = 3 + (area - 1) * 4;
+        if (index < first || index > first + 3) return false;
+        const auto step = index - first;
+        return opponent % 3 == (step ? step - 1 : 0);
+    }
+    unsigned stone_mask(unsigned index) const {
+        if (!encounter(index) || area == 6) return 0;
+        const auto step = (index - 3) % 4;
+        if (step == 0) return 0;
+        // Flags 0x58C..0x590 for boss stage two, 0x591..0x59A for
+        // the two individual opponents in each of the five regions.
+        const auto bit = step == 1 ? area - 1 : 5 + (area - 1) * 2 + (step - 2);
+        return 1u << bit;
     }
 };
 
@@ -362,30 +400,30 @@ inline Awards rewards(const Result& result) {
     return out;
 }
 
+inline bool valid_object(unsigned address, unsigned bytes) {
+    return address >= 0x8C000000 && address <= 0x8D000000 - bytes && !(address & 3);
+}
+
+template<class Ram>
+unsigned creature(Ram& ram, unsigned arena, unsigned slot, unsigned owner) {
+    if (slot >= 256) return 0;
+    const unsigned card = ram.read32(arena + slot * 4);
+    if (!valid_object(card,72) || card < arena + 0x400 || ram.read16(card+14) != slot ||
+        ram.read8(card+16) != owner || !(ram.read16(card+18) & 0x100)) return 0;
+    return card;
+}
+
 // DUEL commits blocker pairs before its first-strike and ordinary damage
 // phases. Damage assignment alone is provisional until prevention is over.
 class CombatObserver {
     unsigned assigned_ = 0, life_ = 0, phase_ = 0;
     bool flying_ = false, hit_ = false, flying_hit_ = false, blocked_ = false;
 
-    static bool valid(unsigned address, unsigned bytes) {
-        return address >= 0x8C000000 && address <= 0x8D000000 - bytes && !(address & 3);
-    }
-
-    template<class Ram>
-    static unsigned creature(Ram& ram, unsigned arena, unsigned slot, unsigned owner) {
-        if (slot >= 256) return 0;
-        const unsigned card = ram.read32(arena + slot * 4);
-        if (!valid(card,72) || card < arena + 0x9B8 || ram.read16(card+14) != slot ||
-            ram.read8(card+16) != owner || !(ram.read16(card+18) & 0x100)) return 0;
-        return card;
-    }
-
     template<class Ram>
     static unsigned list_size(Ram& ram, unsigned list) {
-        if (!valid(list,4)) return 0;
+        if (!valid_object(list,4)) return 0;
         const unsigned size = ram.read16(list + 2);
-        return size <= 256 && size <= ram.read16(list) && valid(list,4+size*2) ? size : 0;
+        return size <= 256 && size <= ram.read16(list) && valid_object(list,4+size*2) ? size : 0;
     }
 
     template<class Ram>
@@ -452,7 +490,7 @@ public:
         unsigned total = 0, node = head;
         bool flying = false;
         for (unsigned i = 0; node && i < 256; ++i) {
-            if (!valid(node,24)) return {};
+            if (!valid_object(node,24)) return {};
             if (ram.read32(node+16) == 0x30000001) {
                 const unsigned source = ram.read32(node+20);
                 const unsigned slot = source & 0xFF;
@@ -476,6 +514,17 @@ public:
     }
 };
 
+template<class Ram>
+bool player_spell(Ram& ram, unsigned item) {
+    if (!valid_object(item,56) || ram.read8(item+8) != 1 || ram.read8(item+24) != 0 ||
+        !ram.read16(item+10) || ram.read32(0x8C28DE7C) != 0x880184E8) return false;
+    const unsigned instance = ram.read32(item+16);
+    const unsigned id = instance & 0xFFFF;
+    const unsigned flags = ram.read32(item+20);
+    return id && id < 359 && (instance >> 16) < 128 && flags && !(flags & 0x40) &&
+           ram.read32(0x8C2D6DFC) == (0x10000000 | instance);
+}
+
 // Normal resolution records the stack sequence for the duration of dispatch.
 // A countered item can also leave the stack, but never enters this dispatch.
 class SpellObserver {
@@ -484,23 +533,15 @@ class SpellObserver {
 public:
     template<class Ram>
     Awards sample(Ram& ram) {
-        if (complete_ || ram.read32(0x8C28DE7C) != 0x880184E8) return {};
+        if (complete_) return {};
         const unsigned current = ram.read16(0x8C2D6E08);
         const unsigned last = ram.read32(0x8C0B2510);
-        if (last < 0x8C000000 || last > 0x8CFFFFC8 || (last & 3) ||
-            ram.read8(last+8) != 1 || ram.read8(last+24) != 0) {
+        if (!player_spell(ram,last)) {
             sequence_ = 0;
             return {};
         }
         const unsigned instance = ram.read32(last+16);
-        const unsigned id = instance & 0xFFFF;
         const unsigned sequence = ram.read16(last+10);
-        if (!sequence || !id || id >= 359 || (instance >> 16) >= 128 ||
-            !ram.read32(last+20) || (ram.read32(last+20) & 0x40) ||
-            ram.read32(0x8C2D6DFC) != (0x10000000 | instance)) {
-            sequence_ = 0;
-            return {};
-        }
         if (sequence == current) {
             sequence_ = sequence;
             instance_ = instance;
@@ -516,6 +557,98 @@ public:
     }
 };
 
+// Bind a departure to a particular player spell. A graveyard delta by
+// itself could also be combat, a sacrifice, or an unrelated discard.
+class RemovalObserver {
+    unsigned sequence_ = 0, spell_ = 0;
+    std::array<unsigned,256> victims_{};
+    bool dispatching_ = false, removed_ = false;
+
+    template<class Ram>
+    static bool arrived(Ram& ram, unsigned zone, unsigned instance) {
+        if (!valid_object(zone,4)) return false;
+        const unsigned count = ram.read16(zone+2);
+        if (count > 80 || count > ram.read16(zone) || !valid_object(zone,4+4*count))
+            return false;
+        for (unsigned i=0; i<count; ++i)
+            if (ram.read32(zone+4+4*i) == instance) return true;
+        return false;
+    }
+
+    template<class Ram>
+    void remember(Ram& ram, unsigned arena, unsigned slot) {
+        const auto card = creature(ram,arena,slot,1);
+        if (card) victims_[slot] = ram.read32(card+8);
+    }
+
+public:
+    bool removed() const { return removed_; }
+    void interrupt() { sequence_ = 0; dispatching_ = false; }
+
+    template<class Ram>
+    void sample(Ram& ram, unsigned arena, unsigned opponent) {
+        if (removed_) return;
+        const unsigned seq = ram.read16(0x8C2D6E08);
+        const bool resolving = seq || dispatching_;
+        const unsigned item = ram.read32(resolving ? 0x8C0B2510 : 0x8C0B250C);
+        if (!player_spell(ram,item)) return interrupt();
+        const unsigned instance = ram.read32(item+16);
+        const unsigned number = ram.read16(item+10);
+        const unsigned handler = ram.read16(item+12);
+        if (seq && seq != number) return interrupt();
+        if (number!=sequence_ || instance!=spell_) {
+            if (dispatching_ && !seq) return interrupt();
+            sequence_ = number;
+            spell_ = instance;
+            victims_.fill(0);
+            // Direct destruction, return to hand, or destroy all creatures.
+            const unsigned target = ram.read32(item+28);
+            if ((handler==13 || handler==17) && (target>>8)==0x200000)
+                remember(ram,arena,target&255);
+            if (handler==32)
+                for (unsigned slot=0; slot<256; ++slot) remember(ram,arena,slot);
+        }
+        if (!resolving) return;
+        // Tremor can build, apply and free the entire queue between two
+        // vblanks. Handler 75 enumerates nonfliers (selector 46). Capture
+        // them at dispatch, never by scanning freed damage records. Require
+        // the exact instance to leave play for the graveyard by dispatch exit.
+        if (!dispatching_ && handler == 75 && (instance & 0xFFFF) == 211 &&
+            ram.read32(0x8C2D8910 + 75*4) == 0x8C2A29E8) {
+            for (unsigned slot=0; slot<256; ++slot) {
+                const auto card = creature(ram,arena,slot,1);
+                if (card && !(ram.read32(card+36) & 0x80))
+                    victims_[slot] = ram.read32(card+8);
+            }
+        }
+        dispatching_ = true;
+        // Noncombat damage nodes use the resolving sequence as source.
+        // Replace assignments as prevention or redirection changes them.
+        if (seq && ram.read32(0x8C2D6DF4)==0x8C2D74FC && ram.read32(0x8C2D74FC)) {
+            victims_.fill(0);
+            unsigned node = ram.read32(0x8C2D74FC);
+            for (unsigned i=0; node && i<256; ++i) {
+                if (!valid_object(node,24)) return interrupt();
+                const unsigned target = ram.read32(node+16);
+                if ((target>>8)==0x200000 && ram.read32(node+20)==(0x40000000|number) &&
+                    ram.read8(node+14)>0 && ram.read8(node+14)<=127)
+                    remember(ram,arena,target&255);
+                node = ram.read32(node);
+            }
+            if (node) return interrupt();
+        }
+        for (unsigned slot=0; slot<256; ++slot) {
+            const auto victim = victims_[slot];
+            if (!victim || ram.read32(arena+slot*4)) continue;
+            if (arrived(ram,ram.read32(opponent+(handler==17 ? 8 : 12)),victim)) {
+                removed_ = true;
+                break;
+            }
+        }
+        if (!seq) interrupt();
+    }
+};
+
 // DUEL relocates its arena during a turn. Reacquire both actors, the active
 // side and the hand from the current snapshot. Never retain guest pointers.
 class TurnObserver {
@@ -524,11 +657,12 @@ class TurnObserver {
     bool previous_ = false, low_start_ = false, land_ = false;
     CombatObserver combat_;
     SpellObserver spells_;
+    RemovalObserver removal_;
 
     template<class Ram>
     bool played_land(Ram& ram, unsigned arena, unsigned hand, unsigned size) const {
         const unsigned card = ram.read32(0x8C0B24FC);
-        if (card < arena + 0x9B8 || card > 0x8CFFFFB8 || (card & 3)) return false;
+        if (card < arena + 0x400 || card > 0x8CFFFFB8 || (card & 3)) return false;
         const auto slot = ram.read16(card + 14);
         if (slot >= 256 || ram.read32(arena + slot * 4) != card || ram.read8(card + 16) != 0)
             return false;
@@ -544,7 +678,11 @@ class TurnObserver {
 
 public:
     bool low_start() const { return low_start_; }
-    Awards victory() const { return combat_.victory(); }
+    Awards victory() const {
+        auto awards = combat_.victory();
+        awards[TheRightReply] = removal_.removed();
+        return awards;
+    }
 
     template<class Ram>
     Awards sample(Ram& ram) {
@@ -552,16 +690,22 @@ public:
         const unsigned player = ram.read32(0x8C0B24F4);
         const unsigned opponent = ram.read32(0x8C0B24F8);
         const unsigned active = ram.read32(0x8C0B2504);
-        const unsigned hand = player + 0xE8;
-        if (arena < 0x8C000000 || arena > 0x8CFFF640 || (arena & 3) ||
-            player != arena + 0x400 || opponent != player + 0x2DC ||
+        // The four actor lists depend on deck size and cards removed from
+        // play. The actor and hand offsets from a 40-card snapshot are not fixed.
+        const bool valid_actors = arena >= 0x8C000000 && arena <= 0x8CFFF000 && !(arena & 3) &&
+            player == arena + 0x400 && opponent > player + 68 &&
+            opponent <= 0x8CFFFFBC && !(opponent & 3);
+        const unsigned hand = valid_actors ? ram.read32(player + 8) : 0;
+        if (!valid_actors ||
             (active != player && active != opponent) ||
             ram.read32(0x8C0B2508) != (active == player ? opponent : player) ||
             ram.read32(0x8C2B2A1C) != 0x031CC609 || ram.read32(player + 4) != 0x8C2C5D04 ||
             ram.read8(player) != 0 || ram.read8(opponent) != 1 ||
-            ram.read32(player + 8) != hand || ram.read16(hand + 2) > hand_.size()) {
+            hand < player + 68 || (hand & 3) || hand > opponent - 4 ||
+            ram.read16(hand + 2) > hand_.size() || hand + 4 + 4 * ram.read16(hand + 2) > opponent) {
             previous_ = false;
             combat_.interrupt();
+            removal_.interrupt();
             return {};
         }
         const unsigned turn = ram.read8(player + 2);
@@ -584,9 +728,29 @@ public:
         turn_ = turn;
         life_ = life;
         previous_ = true;
+        removal_.sample(ram,arena,opponent);
         return out | spells_.sample(ram) | combat_.sample(ram, arena, active == player, opponent);
     }
 };
+
+// QUEST can leave the previous result intact across consecutive battles.
+// Accept a carried win/loss only during a confirmed opening turn with two
+// live actors. Never treat the carried byte as the outcome of this duel.
+template<class Ram>
+bool duel_started(Ram& ram, unsigned result) {
+    if (!result) return true;
+    if (result != 1 && result != 2) return false;
+    const unsigned a = ram.read32(0x8C0B24F4), b = ram.read32(0x8C0B24F8);
+    if (!valid_object(a,68) || !valid_object(b,68) || a < 0x8C000400 ||
+        a-0x400 != ram.read32(0x8C0B24E8) || b <= a+68 ||
+        ram.read32(a+4) != 0x8C2C5D04 || ram.read32(b+4) != 0x8C2C5D08 ||
+        ram.read8(a) || ram.read8(b)!=1 || !ram.read8(a+1) || !ram.read8(b+1) ||
+        ram.read8(a+52) || ram.read8(b+52)) return false;
+    const auto active = ram.read32(0x8C0B2504);
+    const auto other = ram.read32(0x8C0B2508);
+    return ((active==a && other==b) || (active==b && other==a)) &&
+           ram.read8(active+2)==1 && ram.read8(other+2)==0;
+}
 
 // Sample only stable English DUEL -> QUEST transitions. A result byte alone can
 // change during play. Neither death, a menu selector nor a previous save suffices.
@@ -594,17 +758,15 @@ class Observer {
     Match active_{};
     Collection before_{};
     Composition deck_{};
+    std::uint64_t opposing_ = 0;
     TurnObserver turns_;
     bool armed_ = false;
     unsigned stones_ = 0;
     unsigned reward_selector_ = 0;
-    unsigned remaining_ = 0;
+    unsigned reward_tick_ = 0;
     bool check_card_ = false;
 
-    template<class Ram>
-    static unsigned stones(Ram& ram) {
-        return ram.read8(0x8C2735E3) | (static_cast<unsigned>(ram.read8(0x8C2735E4)) << 8);
-    }
+    unsigned index_ = 0;
 
     template<class Ram>
     static Collection collection(Ram& ram) {
@@ -619,56 +781,62 @@ public:
     Awards sample(Ram& ram, DeckEvents* decks = nullptr) {
         const auto selector = ram.read16(0x8C273E60);
         // In particular, 0x24 is the title demo even though it uses DUEL.
-        if (selector != reward_selector_) remaining_ = 0;
+        if (selector != reward_selector_) reward_selector_ = 0;
         if (selector != 0x21 && selector != 0x42 && selector != 0x43) {
             armed_ = false;
             return {};
         }
         const Match match{ram.read8(0x8C273631), ram.read8(0x8C273632)};
         const auto result = ram.read8(0x8C273A5E);
-        if (match != active_) {
+        const unsigned index = ram.read8(0x8C273633);
+        if (match != active_ || index != index_) {
             armed_ = false;
-            remaining_ = 0;
+            reward_selector_ = 0;
         }
         if (selector == 0x21) {
-            if ((!match.training() && !match.campaign()) ||
+            if ((!match.training() && !match.encounter(index)) ||
                 ram.read32(0x8C2811F0) != 0x8C27B4D0 ||
                 ram.read32(0x8C27B600) != 0x8C2774F8) {
                 armed_ = false;
-            } else if (!armed_ && result == 0) {
+            } else if (!armed_ && duel_started(ram,result)) {
                 active_ = match;
                 before_ = collection(ram);
                 deck_ = selected_deck(ram);
+                opposing_ = match.training() ? opposing_deck(ram,index) : 0;
                 turns_ = {};
-                stones_ = stones(ram);
+                stones_ = owned_stones(ram);
+                index_ = index;
                 armed_ = true;
             }
             if (armed_) return turns_.sample(ram);
             return {};
         }
-        if (!armed_ && !remaining_) return {};
+        if (!armed_ && !reward_selector_) return {};
         if (ram.read32(0x8C27CA44) != 0x8C017D7A ||
             ram.read32(0x8C2870D4) != 0x8C273E60) {
-            remaining_ = 0;
+            reward_selector_ = 0;
             return {};
         }
         const bool won = selector == 0x42 && result == 2;
         const bool first = armed_;
         armed_ = false;
         if (!won && !(selector == 0x43 && result == 1)) {
-            remaining_ = 0;
+            reward_selector_ = 0;
             return {};
         }
         // Loading QUEST and crediting rewards need not happen in one frame.
-        // Recheck only this same result, for at most four guest seconds.
+        // Dialogue can last thousands of guest frames. Follow the same
+        // identified result only, regardless of display rate or reading time.
         if (first) {
             reward_selector_ = selector;
-            remaining_ = 240;
+            reward_tick_ = 0;
             check_card_ = true;
         }
         Awards out = first ? rewards({match, won, false}) : Awards{};
         if (first && won) out |= turns_.victory();
         if (first && won && match.training() && turns_.low_start()) out.set(HeldTheLine);
+        if (first && won && decks && opposing_ && opposing_deck(ram,index) == opposing_)
+            decks->opposing = opposing_;
         if (first && won && deck_.key && selected_deck(ram) == deck_) {
             if (deck_.colors >= 2) out.set(MoreThanOneColor);
             if (decks) {
@@ -676,7 +844,7 @@ public:
                 if (match.training() && deck_.colors == 1) decks->training = deck_.key;
             }
         }
-        if (check_card_ && remaining_ % 8 == 0) {
+        if (check_card_ && reward_tick_++ % 8 == 0) {
             const auto after = collection(ram);
             for (unsigned i = 0; i < after.size(); ++i) {
                 if (before_[i] == 0 && after[i] > 0) {
@@ -686,13 +854,12 @@ public:
                 }
             }
         }
-        const auto bit = won ? match.stone_mask() : 0;
-        if (bit && !(stones_ & bit) && (stones(ram) & bit)) {
+        const auto bit = won ? match.stone_mask(index) : 0;
+        if (bit && !(stones_ & bit) && (owned_stones(ram) & bit)) {
             out.set(AStoneAwakens);
             stones_ |= bit;
         }
-        --remaining_;
-        if (!check_card_ && (!bit || (stones_ & bit))) remaining_ = 0;
+        if (!check_card_ && (!bit || (stones_ & bit))) reward_selector_ = 0;
         return out;
     }
 };
@@ -719,15 +886,6 @@ public:
         return observer_.sample(ram, decks);
     }
 };
-
-// QUEST's Mana Stones menu enumerates flag IDs 0x58C through 0x59A.
-inline constexpr unsigned all_stones = 0x7FFF;
-template<class Ram>
-unsigned owned_stones(Ram& ram) {
-    return (ram.read8(0x8C2735E2) >> 4) |
-           (static_cast<unsigned>(ram.read8(0x8C2735E3)) << 4) |
-           (static_cast<unsigned>(ram.read8(0x8C2735E4) & 7) << 12);
-}
 
 class CampaignProgressObserver {
     Match active_{};
@@ -759,7 +917,7 @@ public:
         if (selector == 0x21) {
             reward_ = false;
             // QUEST uses a different branch for the zero-mode Training matches.
-            if (!playing_ && match.area != 0 && match.opponent < 34 && index < 23 && result == 0 &&
+            if (!playing_ && match.encounter(index) && duel_started(ram,result) &&
                 ram.read32(0x8C2811F0) == 0x8C27B4D0 && ram.read32(0x8C27B600) == 0x8C2774F8) {
                 active_ = match;
                 index_ = index;
@@ -777,12 +935,13 @@ public:
 
         Awards out;
         const auto after = owned_stones(ram);
-        out[StonesAlongTheWay] = previous_stones_ != all_stones && after == all_stones;
+        const auto bit = match.stone_mask(index);
+        out[StonesAlongTheWay] = bit && previous_stones_ == (all_stones ^ bit) && after == all_stones;
         previous_stones_ |= after;
 
         // The non-Training win dispatcher returns 9 for index 2 and opens the ending.
         // The screen object is assigned only after the ending resource opens.
-        if (index == 2 && ram.read16(0x8C28325A) == 0xA09B &&
+        if (match.area == 6 && index == 2 && ram.read16(0x8C28325A) == 0xA09B &&
             ram.read32(0x8C288CA0) == 0x8C293924) {
             const auto credits = ram.read32(0x8C293924);
             if (credits >= 0x8C000000 && credits < 0x8CFFFFE0 && !(credits & 3u)) {

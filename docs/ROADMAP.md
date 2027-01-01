@@ -2,7 +2,7 @@
 
 ## Native trophies in progress
 
-Confirm a second distinct Training opponent, trace a player spell removing an opposing creature and capture the campaign ending. Enable Platinum when the other 23 are attainable. Validate committed blocks, legal deck saves, late rewards and the low-life win in play. Qualify both launch paths and offline profile transfers before release. [Verification matrix](TROPHY-VERIFICATION.md)
+All 24 development trophies have native triggers and automated tests. Finish live verification of committed blocks, editor saves, additional removal spells, delayed rewards, Training wins and controller prompts. Qualify profile transfer and real play through both launch paths. Keep the milestone open until release review. [Verification matrix](TROPHY-VERIFICATION.md)
 
 ## Ongoing — Community Beta Testing & Stabilization
 

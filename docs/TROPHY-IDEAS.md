@@ -2,7 +2,9 @@
 
 See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. The published beta has one trophy. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
 
-The milestone covers **24 trophies** across normal progression, approachable challenges and completion. Twenty have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Additional trophy integrations remain planned.
+The milestone covers **24 trophies** across normal progression, approachable challenges and completion. 24 of 24 have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Full verification is still in progress.
+
+On January 1, 2027 the owner approved adapting Ready for Rematch. The original proposal required another Training win against a different opponent. Training always uses the same trainer and selects from multiple decks. The revised objective requires two distinct opposing main decks. Existing receipts and the trophy ID stay the same.
 
 ## What the examples suggest
 
@@ -26,7 +28,7 @@ The milestone covers **24 trophies** across normal progression, approachable cha
 | Bronze | Outside the Gates | Reach the first campaign town after Magic Heart. |
 | Bronze | A Trial Answered | Win your first campaign duel. |
 | Silver | A Stone Awakens | Earn your first Mana Stone through ordinary play. |
-| Silver | Ready for Rematch | Win another Training duel against a different opponent, once replay is verified. |
+| Silver | Ready for Rematch | Win Training against two different opposing decks. |
 | Silver | A Deck of Your Own | Win a duel using a deck you edited. |
 | Silver | More Than One Color | Win a duel with a legal deck containing spells of two colors. |
 | Silver | Over Their Heads | Win a duel after dealing combat damage with a flying creature. |
@@ -93,6 +95,6 @@ Add rows as events are observed. Do not pre-fill results or assume all 24 candid
 
 ### Candidate conditions that may need separate tests
 
-A campaign completion run will not necessarily cover every proposal. In particular, three different single-color Training wins, a second Training opponent, a low-life victory and some specific deck/card challenges may require separate targeted tests. Mark these **Separate test needed** if they are not naturally encountered. Do not replay the campaign or force conditions solely to complete this table.
+A campaign completion run will not necessarily cover every proposal. In particular, three different single-color Training wins, a second opposing Training deck, a low-life victory and some specific deck/card challenges may require separate targeted tests. Mark these **Separate test needed** if they are not naturally encountered. Do not replay the campaign or force conditions solely to complete this table.
 
 The first offline trophy, **Practice Pays Off**, is already implemented and has its own verified Training-win test. Do not count other observed events as implemented trophies. After the playthrough, use the evidence to revise the 24-trophy draft and design the smallest possible targeted tests before implementation.

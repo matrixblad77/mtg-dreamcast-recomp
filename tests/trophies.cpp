@@ -26,6 +26,8 @@ struct Memory {
         put(0x8C273E60, 0x21, 2);
         put(0x8C273631, area);
         put(0x8C273632, opponent);
+        const unsigned stages[] = {0,1,2,3,5,6,7,9,10,11,13,14,15,17,18,19,21,22};
+        put(0x8C273633,opponent < 18 ? stages[opponent] : 26);
         put(0x8C273A5E, 0);
         put(0x8C2811F0, 0x8C27B4D0, 4);
         put(0x8C27B600, 0x8C2774F8, 4);
@@ -46,10 +48,142 @@ Awards mask(std::initializer_list<Id> ids) {
 }
 
 int main(int argc, char** argv) {
+    if (argc == 8 && std::string(argv[2]) == "--tower") {
+        const fs::path path = argv[1];
+        CHECK(fs::create_directory(path));
+        Memory game;
+        for (bool enabled : {false,true}) {
+            CampaignProgressObserver campaign;
+            DuelEligibility duel;
+            for (unsigned i=0; i<5; ++i) {
+                game.load(argv[3+i]);
+                const auto index = i<2 ? 0u : 2u;
+                CHECK(game.read8(0x8C273631)==6 && game.read8(0x8C273632)==index &&
+                      game.read8(0x8C273633)==index);
+                auto results = duel.sample(game,enabled);
+                CHECK(results[ATrialAnswered] == (enabled && i%2==1));
+                CHECK(!results[AStoneAwakens]);
+                auto ending = campaign.sample(game,enabled);
+                CHECK(ending[AJourneysEnd] == (enabled && i==4));
+                CHECK(campaign.sample(game,enabled).none());
+                const auto write = commit_progress(path,ending | results,{});
+                CHECK(write.created[AJourneysEnd] == (enabled && i==4));
+                CHECK(commit_progress(path,ending | results,{}).created.none());
+            }
+        }
+        CHECK(read(path)[AJourneysEnd]);
+        std::cout << "PASS controlled Tower terminal states, first and last results and ending\n";
+        return 0;
+    }
+    if (argc == 6 && std::string(argv[2]) == "--removal") {
+        const fs::path path = argv[1];
+        CHECK(fs::create_directory(path));
+        Memory game;
+        for (int mode=0; mode<9; ++mode) {
+            DuelEligibility guard;
+            for (int i=3; i<=5; ++i) {
+                game.load(argv[i]);
+                const unsigned enemy = game.read32(0x8C0B24F8);
+                const unsigned slot = game.read32(0x8C0B24E8)+24;
+                const unsigned creature = game.read32(slot);
+                const unsigned grave = game.read32(enemy+12);
+                if (i<5) {
+                    CHECK(creature && game.read32(creature+8)==0x9C00B6 && !game.read16(grave+2));
+                    if (mode==4) game.put(creature+36,0x80,4);
+                    if (mode==5) game.put(creature+16,0);
+                } else {
+                    CHECK(!creature && game.read16(grave+2)==1 && game.read32(grave+4)==0x9C00B6);
+                    if (mode==6) game.put(grave+4,0x9D00B6,4);
+                }
+                if (mode==2) game.put(0x8C273E60,0x24,2);
+                if (mode==7 && i==4) game.put(0x8C2D6E08,0,2);
+                if (mode==8 && i>=4) game.put(game.read32(0x8C0B2510)+24,1);
+                const auto current = guard.sample(game,mode!=3);
+                CHECK(!current[TheRightReply]);
+                if (!mode) CHECK(current[TheSpellIsCast]==(i==5));
+            }
+            game.end(mode==1 ? 0x43 : 0x42,mode==1 ? 1 : 2);
+            const auto win = guard.sample(game,true);
+            CHECK(win[TheRightReply]==(mode==0));
+            CHECK(guard.sample(game,true).none());
+            CHECK(commit_progress(path,win,{}).created[TheRightReply]==(mode==0));
+            CHECK(commit_progress(path,win,{}).created.none());
+        }
+        std::cout << "PASS actual spell removal and graveyard transfer with controlled win and loss\n";
+        return 0;
+    }
+    if (argc == 7 && std::string(argv[2]) == "--consecutive") {
+        Memory game;
+        DuelEligibility guard;
+        for (int i=3; i<=6; ++i) {
+            game.load(argv[i]);
+            if (i==5) CHECK(game.read8(0x8C273A5E)==2);
+            CHECK(guard.sample(game,true)[ATrialAnswered] == (i==4 || i==6));
+            CHECK(guard.sample(game,true).none());
+        }
+        std::cout << "PASS consecutive battles with prior result carried into opening turn\n";
+        return 0;
+    }
+    if (argc == 6 && std::string(argv[2]) == "--third-deck") {
+        // Resume from two wins recorded by the previous process. Never write
+        // to its profile or to an existing directory supplied by a caller.
+        const fs::path fresh = argv[1];
+        CHECK(fs::create_directory(fresh));
+        const auto before = receipts(fresh.parent_path() / "trophies/routes/settings.ini");
+        const auto after = receipts(fresh / "settings.ini");
+        fs::create_directories(after);
+        fs::copy(before,after,fs::copy_options::recursive);
+        CHECK(opposing_decks(after) == 1 && !read(after)[ReadyForRematch]);
+        CHECK(training_decks(after) == 2 && !read(after)[ThreeWaysToWin]);
+        Memory game;
+        for (int i : {3,4,4}) {
+            game.load(argv[i]);
+            DuelEligibility guard;
+            DeckEvents events;
+            CHECK(guard.sample(game,true,&events).none());
+            game.end(0x42,2);
+            const auto win = guard.sample(game,true,&events);
+            CHECK(win[PracticePaysOff] && events.training);
+            const bool third = i == 4 && !read(after)[ThreeWaysToWin];
+            const auto created = commit_progress(after,win,{},events).created;
+            CHECK(created == (third ? mask({ThreeWaysToWin}) : Awards{}));
+            CHECK(training_decks(after) == (i==3 ? 2u : 3u));
+        }
+        CHECK(read(after)[ThreeWaysToWin] && training_decks(before)==2);
+        CHECK(opposing_decks(after)==1);
+        // Replace only the descriptor and index with other lists from the
+        // game's table, leaving the same trainer and player deck in place.
+        for (unsigned mode=0; mode<8; ++mode) {
+            game.load(argv[5]); // full DUEL snapshot includes the opposing deck table
+            DuelEligibility guard;
+            DeckEvents events;
+            const unsigned index = mode==0 ? 2 : 27;
+            const auto list = game.read32(0x8C26AB94+4*index);
+            game.put(0x8C273633,index);
+            if (mode!=1) game.put(0x8C271BDC,list,4);
+            if (mode==2) game.put(0x8C273E60,0x24,2);
+            CHECK(guard.sample(game,mode!=3,&events).none());
+            if (mode==4) game.put(0x8C271BDC,0,4);
+            game.end(mode==5 ? 0x43 : 0x42,mode==5 ? 1 : 2);
+            const auto win = guard.sample(game,true,&events);
+            CHECK(bool(events.opposing)==(mode>=6));
+            const auto created = commit_progress(after,win,{},events).created;
+            CHECK(created[ReadyForRematch]==(mode==6));
+            CHECK(opposing_decks(after)==(mode>=6 ? 2u : 1u));
+            CHECK(!read(before)[ReadyForRematch]);
+        }
+        std::cout << "PASS restarted opposing Training progress, same trainer, changed deck, loss and repeats\n";
+        std::cout << "PASS restarted with White and Blue, rejected Blue repeat, accepted Red once\n";
+        return 0;
+    }
     if (argc == 3 && std::string(argv[2]) == "--check-restart") {
         // Read-only, separate process after the previous test executable exits.
         const auto profile = receipts(fs::path(argv[1]) / "decks/settings.ini");
         CHECK(training_decks(profile) == 3);
+        const auto rematch = receipts(fs::path(argv[1]) / "rematch/settings.ini");
+        CHECK(opposing_decks(rematch) == 2 && read(rematch)[ReadyForRematch]);
+        CHECK(read(receipts(fs::path(argv[1]) / "reply/settings.ini"))[TheRightReply]);
+        CHECK(read(receipts(fs::path(argv[1]) / "platinum/settings.ini")).all());
         CHECK(read(profile) == mask({PracticePaysOff, ATrialAnswered, PaperAndPlans, ADeckOfYourOwn,
                                      ThreeWaysToWin, MoreThanOneColor, OutsideTheGates}));
         std::cout << "PASS independent restart with saved deck and travel progress\n";
@@ -223,6 +357,43 @@ int main(int argc, char** argv) {
     }
     {
         Memory game;
+        const auto rematch = receipts(sandbox / "rematch/settings.ini");
+        for (unsigned mode=0; mode<10; ++mode) {
+            const unsigned index = mode==0 ? 26 : 27;
+            const unsigned list = 0x8C26A000 + (index-26)*20;
+            game.live();
+            game.put(0x8C273633,index);
+            game.put(0x8C271BDC,list,4);
+            game.put(0x8C26AB94+4*index,list,4);
+            game.put(0x8C26AB94+4*index+4,list+20,4);
+            game.put(list,4,2);
+            game.put(list+2,2,2);
+            const unsigned spell = mode<2 ? 1 : 2;
+            const auto entry = [&](unsigned pos,unsigned id) {
+                game.put(list+4+4*pos,id,2);
+                game.put(list+6+4*pos,20);
+                game.put(0x8C26B810+44*id,id==331 ? 0x40 : 0x82,2);
+            };
+            entry(mode==1 ? 1 : 0,331);
+            entry(mode==1 ? 0 : 1,spell);
+            if (mode==2) game.put(0x8C273E60,0x24,2);
+            if (mode==3) game.put(0x8C271BDC,0x8CFFFFFF,4);
+            if (mode==4) game.put(list+2,100,2);
+            DuelEligibility guard;
+            DeckEvents facts;
+            CHECK(guard.sample(game,mode!=5,&facts).none());
+            if (mode==6) game.put(0x8C273633,26);
+            game.end(mode==7 ? 0x43 : 0x42,mode==7 ? 1 : 2);
+            const auto rewards = guard.sample(game,true,&facts);
+            const auto write = commit_progress(rematch,rewards,{},facts);
+            CHECK(write.created[ReadyForRematch]==(mode==8));
+            CHECK(opposing_decks(rematch)==(mode<8 ? 1u : 2u));
+            CHECK(guard.sample(game,true).none());
+        }
+        std::cout << "PASS opposing lists, reorder, invalid descriptors, demo, loss and repeat\n";
+    }
+    {
+        Memory game;
         const auto battles = receipts(sandbox / "battles/settings.ini");
         const unsigned pool = 0x8C500000, p = pool + 1024, ai = p + 0x2DC, hand = p + 232;
         const auto actor = [&](unsigned turn, unsigned life, bool mine) {
@@ -238,6 +409,20 @@ int main(int argc, char** argv) {
             game.put(p+8,hand,4);
             game.put(ai,1);
         };
+        for (unsigned mode=0; mode<7; ++mode) {
+            DuelEligibility guard;
+            game.live(6,1);
+            actor(0,20,false);
+            game.put(ai+1,20);
+            game.put(ai+2,mode==2 ? 2 : 1);
+            game.put(ai+4,0x8C2C5D08,4);
+            game.put(ai+52,mode==3 ? 2 : 0);
+            game.put(0x8C273A5E,mode==4 ? 3 : mode==1 ? 1 : 2);
+            if (mode==5) game.put(0x8C273E60,0x24,2);
+            CHECK(guard.sample(game,true).none());
+            game.end(mode==6 ? 0x43 : 0x42,mode==6 ? 1 : 2);
+            CHECK(guard.sample(game,true)[ATrialAnswered] == (mode<2));
+        }
         for (unsigned life : {0u,1u,5u,6u,255u}) {
             for (unsigned scenario = 0; scenario < 6; ++scenario) {
                 DuelEligibility guard;
@@ -257,17 +442,24 @@ int main(int argc, char** argv) {
                 }
             }
         }
-        for (unsigned scenario = 0; scenario < 8; ++scenario) {
+        for (unsigned scenario = 0; scenario < 9; ++scenario) {
             DuelEligibility guard;
             game.live();
             actor(1,20,true);
             const unsigned land = 331, instance = land | (13u << 16), card = pool + 0x9B8;
             game.put(0x8C26B810+44*land,scenario == 3 ? 0x82 : 0x40,2);
-            game.put(hand+2,1,2);
-            game.put(hand+4,instance,4);
+            const unsigned list = scenario == 8 ? hand + 112 : hand;
+            if (scenario == 8) {
+                game.put(p+8,list,4);
+                game.put(0x8C0B24F8,ai+448,4);
+                game.put(0x8C0B2508,ai+448,4);
+                game.put(ai+448,1);
+            }
+            game.put(list+2,1,2);
+            game.put(list+4,instance,4);
             game.put(0x8C0B24FC,0,4);
             CHECK(guard.sample(game,scenario != 6).none());
-            game.put(hand+2,scenario == 1 ? 1 : 0,2);
+            game.put(list+2,scenario == 1 ? 1 : 0,2);
             game.put(0x8C0B24FC,card,4);
             game.put(card+8,scenario == 2 ? instance + 65536 : instance,4);
             game.put(card+14,4,2);
@@ -275,9 +467,9 @@ int main(int argc, char** argv) {
             game.put(pool+16,scenario == 5 ? 0 : card,4);
             if (scenario == 7) game.end(0x24,0);
             const auto result = guard.sample(game,true);
-            CHECK(result[ManaOnTheTable] == (scenario == 0));
+            CHECK(result[ManaOnTheTable] == (scenario == 0 || scenario == 8));
             CHECK(guard.sample(game,true).none());
-            CHECK(commit_progress(battles,result,{}).created == result);
+            CHECK(commit_progress(battles,result,{}).created == (scenario == 8 ? Awards{} : result));
             CHECK(commit_progress(battles,result,{}).created.none());
         }
         CHECK(read(battles)[ManaOnTheTable]);
@@ -305,6 +497,68 @@ int main(int argc, char** argv) {
             CHECK(commit_progress(battles,result,{}).created.none());
         }
         CHECK(read(battles)[TheSpellIsCast]);
+        {
+            // Follow the resolver through a real removal, then independently
+            // settle the duel. A cast, an assignment or a death alone is insufficient.
+            const auto reply = receipts(sandbox / "reply/settings.ini");
+            const unsigned victim = pool+0xC00, item = pool+0x1300, node = pool+0x1400;
+            const unsigned grave = pool+0x1500, target = 0x20000006, goblin = 0x9C00B6;
+            for (unsigned s=0; s<=18; ++s) {
+                DuelEligibility guard;
+                game.live();
+                actor(3,19,true);
+                game.put(ai+12,grave,4);
+                game.put(ai+8,grave+512,4);
+                const unsigned zone = s==16 ? grave+512 : grave;
+                game.put(zone,40,2);
+                game.put(zone+2,0,2);
+                game.put(pool+24,victim,4);
+                game.put(victim+8,goblin,4);
+                game.put(victim+14,6,2);
+                game.put(victim+16,s==2 ? 0 : 1);
+                game.put(victim+18,s==3 ? 0x40 : 0x110,2);
+                const unsigned handler = s==15 ? 13 : s==16 ? 17 : s==17 ? 32 : 75;
+                game.put(0x8C28DE7C,0x880184E8,4);
+                game.put(0x8C0B250C,item,4);
+                game.put(0x8C0B2510,0,4);
+                game.put(0x8C2D6DFC,0x101700D3,4);
+                game.put(0x8C2D6E08,0,2);
+                game.put(item+8,1);
+                game.put(item+10,7,2);
+                game.put(item+12,handler,2);
+                game.put(item+16,0x1700D3,4);
+                game.put(item+20,0x10,4);
+                game.put(item+24,s==1 ? 1 : 0);
+                game.put(item+28,target,4);
+                if (s==8) game.end(0x24,0);
+                CHECK(guard.sample(game,true).none());
+                game.put(0x8C0B250C,0,4);
+                game.put(0x8C0B2510,item,4);
+                game.put(0x8C2D6E08,s==4 ? 8 : 7,2);
+                game.put(0x8C2D6DF4,0x8C2D74FC,4);
+                game.put(0x8C2D74FC,handler==75 ? node : 0,4);
+                game.put(node+14,s==5 ? 0 : 1);
+                game.put(node+16,s==6 ? target+1 : target,4);
+                game.put(node+20,s==7 ? 0x40000006 : 0x40000007,4);
+                CHECK(!guard.sample(game,s!=9)[TheRightReply]);
+                if (s==18) {
+                    game.put(node+14,0);
+                    CHECK(!guard.sample(game,true)[TheRightReply]);
+                }
+                if (s!=10) game.put(pool+24,0,4);
+                game.put(zone+2,s==11 ? 0 : 1,2);
+                game.put(zone+4,s==12 ? goblin+65536 : goblin,4);
+                game.put(0x8C2D74FC,0,4);
+                game.put(0x8C2D6E08,s==13 ? 8 : 0,2);
+                CHECK(!guard.sample(game,true)[TheRightReply]);
+                game.end(s==14 ? 0x43 : 0x42,s==14 ? 1 : 2);
+                const auto awards = guard.sample(game,true);
+                CHECK(awards[TheRightReply] == (s==0 || (s>=15 && s<=17)));
+                CHECK(guard.sample(game,true).none());
+                CHECK(commit_progress(reply,awards,{}).created[TheRightReply] == (s==0));
+            }
+            std::cout << "PASS spell removal attribution, destination, prevention, loss, demo and duplicate\n";
+        }
         if (argc == 23) {
             Memory spell_game;
             for (bool enabled : {false,true}) {
@@ -436,7 +690,8 @@ int main(int argc, char** argv) {
     const auto stones = mask({StonesAlongTheWay});
     CHECK(publishable(~Awards{}) == (practice | campaign | card | stone | tutorials | stones | mask({PickAColor, PaperAndPlans,
         ADeckOfYourOwn, MoreThanOneColor, ThreeWaysToWin, OutsideTheGates, ManaOnTheTable, HeldTheLine,
-        FirstStrikeOfTheJourney, OverTheirHeads, SafePassage, TheSpellIsCast})));
+        FirstStrikeOfTheJourney, OverTheirHeads, SafePassage, TheSpellIsCast, ReadyForRematch,
+        TheRightReply, AJourneysEnd, DreamcastPlaneswalker})));
     {
         DuelEligibility eligibility;
         m.live(4,13);
@@ -524,8 +779,9 @@ int main(int argc, char** argv) {
         auto base = ~mask({DreamcastPlaneswalker,ADuelistsFirstDay});
         CHECK(commit(platinum_root,base).saved == base);
         CHECK(commit_platinum(platinum_root).created.none());
-        CHECK(commit(platinum_root,mask({ADuelistsFirstDay})).saved[ADuelistsFirstDay]);
-        CHECK(commit_platinum(platinum_root).created == mask({DreamcastPlaneswalker}));
+        const auto final = commit_progress(platinum_root,{},Lessons{}.set(0));
+        CHECK(final.created == mask({ADuelistsFirstDay,DreamcastPlaneswalker}));
+        CHECK(commit_progress(platinum_root,{},Lessons{}.set(0)).created.none());
         CHECK(commit_platinum(platinum_root).created.none());
         CHECK(read(platinum_root).all());
     }
@@ -560,12 +816,50 @@ int main(int argc, char** argv) {
             m.put(0x8C2735E3,(mask >> 4) & 255);
             m.put(0x8C2735E4,(mask >> 12) | 0xF8);
         };
+        // Independent expected flag IDs in QUEST reward-index order.
+        constexpr unsigned flags[] = {
+            0,0,0, 0,0x58C,0x591,0x592, 0,0x58D,0x593,0x594, 0,0x58E,0x595,0x596,
+            0,0x58F,0x597,0x598, 0,0x590,0x599,0x59A};
+        constexpr unsigned opponents[] = {0,1,2,3,3,4,5,6,6,7,8,9,9,10,11,12,12,13,14,15,15,16,17};
+        if (argc >= 7) {
+            Memory quest;
+            quest.load(argv[3]);
+            const auto table = quest.read32(0x8C2834A8);
+            CHECK(table == 0x8C2904D8);
+            for (unsigned index=0; index<23; ++index) {
+                CHECK(quest.read8(table+8*index) == opponents[index]);
+                CHECK(quest.read8(table+8*index+1) == index);
+                CHECK(quest.read16(table+8*index+6) == flags[index]);
+            }
+        }
+        unsigned seen = 0;
+        for (unsigned index = 0; index < 23; ++index) {
+            const unsigned area = index < 3 ? 6 : 1 + (index - 3) / 4;
+            const unsigned bit = flags[index] ? 1u << (flags[index] - 0x58C) : 0;
+            CHECK(!(seen & bit));
+            seen |= bit;
+            Observer single;
+            CampaignProgressObserver completion;
+            m.live(area, opponents[index]);
+            m.put(0x8C273633,index);
+            set_stones(all_stones ^ (bit ? bit : 1u));
+            CHECK(single.sample(m).none() && completion.sample(m,true).none());
+            m.end(0x42,2);
+            CHECK(single.sample(m)[ATrialAnswered]);
+            CHECK(completion.sample(m,true).none());
+            set_stones(all_stones);
+            CHECK(single.sample(m)[AStoneAwakens] == (bit != 0));
+            CHECK(completion.sample(m,true)[StonesAlongTheWay] == (bit != 0));
+            CHECK(single.sample(m).none() && completion.sample(m,true).none());
+        }
+        CHECK(seen == all_stones);
+        std::cout << "PASS all 23 encounter indices, 15 stone awards and both regional boss stages\n";
         const auto complete = all_stones;
         const auto one_missing = complete ^ 1;
         set_stones(one_missing);
         CHECK(owned_stones(m) == one_missing); // Boss and other flags are outside the mask.
-        m.live(1,9);
-        m.put(0x8C273633,9);
+        m.live(1,3);
+        m.put(0x8C273633,4);
         CHECK(observer.sample(m,true).none());
         m.end(0x42,2);
         CHECK(observer.sample(m,true).none()); // 14 of 15.
@@ -574,7 +868,8 @@ int main(int argc, char** argv) {
         CHECK(observer.sample(m,true).none());
         m.end(0x41,0);
         CHECK(observer.sample(m,true).none()); // Load or already complete.
-        m.live(1,9);
+        m.live(1,3);
+        m.put(0x8C273633,4);
         CHECK(observer.sample(m,true).none());
         set_stones(one_missing);
         m.end(0x42,2);
@@ -584,24 +879,37 @@ int main(int argc, char** argv) {
         m.end(0x24,2);
         CHECK(observer.sample(m,true).none()); // Demo.
         set_stones(one_missing);
-        m.live(1,9);
+        m.live(1,3);
+        m.put(0x8C273633,4);
         CHECK(observer.sample(m,true).none());
         m.end(0x43,1);
         set_stones(complete);
         CHECK(observer.sample(m,true).none()); // Loss.
         set_stones(one_missing);
-        m.live(1,9);
+        m.live(1,3);
+        m.put(0x8C273633,4);
         CHECK(observer.sample(m,true).none());
         CHECK(observer.sample(m,false).none());
         m.end(0x42,2);
         set_stones(complete);
         CHECK(observer.sample(m,true).none()); // Disabled win.
 
-        // Ending probe stays out of the player catalog pending a Tower result trace.
+        // An ending scene without this duel, a loss or either earlier stage is insufficient.
+        for (unsigned mode=0; mode<6; ++mode) {
+            CampaignProgressObserver ending;
+            m.live(6,mode<2 ? mode : 2);
+            if (mode==4) m.put(0x8C273E60,0x24,2);
+            CHECK(ending.sample(m,mode!=3).none());
+            m.end(mode==2 ? 0x43 : 0x42, mode==2 ? 1 : 2);
+            m.put(0x8C28325A,0xA09B,2);
+            m.put(0x8C288CA0,0x8C293924,4);
+            m.put(0x8C293924,mode==5 ? 0x8C280003 : 0x8C280000,4);
+            CHECK(ending.sample(m,true).none());
+        }
+        m.put(0x8C293924,0,4);
         m.end(0x41,0);
         CHECK(observer.sample(m,true).none());
-        m.live(1,9);
-        m.put(0x8C273633,2);
+        m.live(6,2);
         CHECK(observer.sample(m,true).none());
         m.end(0x42,2);
         m.put(0x8C28325A,0xA09B,2);
@@ -609,7 +917,7 @@ int main(int argc, char** argv) {
         CHECK(observer.sample(m,true).none()); // win by itself
         m.put(0x8C293924,0x8C280000,4);
         CHECK(observer.sample(m,true) == mask({AJourneysEnd}));
-        CHECK(publishable(mask({AJourneysEnd})).none());
+        CHECK(publishable(mask({AJourneysEnd}))[AJourneysEnd]);
         CHECK(observer.sample(m,true).none());
         set_stones(0);
     }
@@ -712,8 +1020,8 @@ int main(int argc, char** argv) {
     CHECK((a.created ^ b.created) == campaign);
     CHECK(read(other) == (practice | campaign));
     for (auto match : {Match{4,13}, Match{4,14}, Match{5,16}, Match{5,17}, Match{2,7}, Match{2,8}}) {
-        const auto bits = match.stone_mask();
         m.live(match.area, match.opponent);
+        const auto bits = match.stone_mask(m.read8(0x8C273633)) >> 4;
         m.put(0x8C2735E3,0,2);
         CHECK(o.sample(m).none());
         m.end(0x42,2);
@@ -741,9 +1049,9 @@ int main(int argc, char** argv) {
     m.put(0x8C272E39+3,1);
     for (unsigned tick = 1; tick < 8; ++tick) CHECK(o.sample(m).none());
     CHECK(o.sample(m) == card);
-    for (unsigned tick = 9; tick < 240; ++tick) CHECK(o.sample(m).none());
+    for (unsigned tick = 9; tick < 4200; ++tick) CHECK(o.sample(m).none());
     m.put(0x8C2735E3,0x180,2);
-    CHECK(o.sample(m).none());
+    CHECK(o.sample(m) == stone && o.sample(m).none());
     m.live(4,13);
     m.put(0x8C2735E3,0,2);
     CHECK(o.sample(m).none());
@@ -767,7 +1075,15 @@ int main(int argc, char** argv) {
         }
         if (argc >= 12) {
             const auto captured = receipts(sandbox / "routes/settings.ini");
-            const auto replay = [&](int index, unsigned expected, bool third) {
+            m.load(argv[2]);
+            CHECK(m.read8(0x8C273632)==18 && m.read8(0x8C273633)==26);
+            CHECK(opposing_deck(m,26));
+            for (unsigned index=3; index<=33; ++index) {
+                m.put(0x8C271BDC,m.read32(0x8C26AB94+4*index),4);
+                CHECK(opposing_deck(m,index));
+            }
+            std::cout << "PASS all 31 Training deck descriptors\n";
+            const auto replay = [&](int index, unsigned expected) {
                 DuelEligibility guard;
                 DeckEvents facts;
                 m.load(argv[index]);
@@ -778,17 +1094,16 @@ int main(int argc, char** argv) {
                 CHECK(result[PracticePaysOff]);
                 CHECK(result[MoreThanOneColor] == (index == 8));
                 const auto written = commit_progress(captured,result,{},facts);
-                CHECK(written.created[ThreeWaysToWin] == third);
+                CHECK(!written.created[ThreeWaysToWin]);
                 CHECK(training_decks(captured) == expected);
                 CHECK(commit_progress(captured,result,{},facts).created.none());
             };
-            replay(2,1,false); // captured White win
-            replay(7,2,false); // Blue and Red use controlled result transitions
-            replay(7,2,false);
-            replay(8,2,false); // White/Blue
-            replay(9,3,true);
-            replay(2,3,false);
-            std::cout << "PASS captured White win and Blue, mixed, Red starts with controlled results\n";
+            replay(2,1); // captured White win
+            replay(7,2); // Blue and Red use controlled result transitions
+            replay(7,2);
+            replay(8,2); // White/Blue
+            CHECK(!read(captured)[ThreeWaysToWin]);
+            std::cout << "PASS captured White win, Blue repeat and mixed-deck exclusion\n";
         }
         std::cout << "PASS captured Training win, loss and attract demo\n";
     }

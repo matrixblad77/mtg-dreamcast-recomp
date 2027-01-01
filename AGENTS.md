@@ -1,6 +1,6 @@
 # Agent instructions
 
-Run `python scripts/Test-Trophies.py` for isolated rule checks. Keep developer scenarios outside the native kit. Preserve existing profile receipts and reject Attract Demo, including interrupted reward sequences.
+Run `python scripts/Test-Trophies.py` for isolated rule checks. Keep developer scenarios outside the native kit. Preserve existing profile receipts and reject Attract Demo, including interrupted reward sequences. Follow the optional capture groups in [the verification matrix](docs/TROPHY-VERIFICATION.md) and distinguish recorded events from controlled results. Preserve main-deck identity across slot, order and name changes. Training has one trainer. Ready for Rematch counts different opposing deck lists while Three Ways to Win counts different player lists. Keep the two progress sets separate. Verify multi-stage opponents by encounter index and actual rewards.
 
 These instructions apply to all work in this repository.
 
