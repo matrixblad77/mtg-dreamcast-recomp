@@ -15,6 +15,40 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def adapt_native_cache(path):
+    """Key retained translated sources to the translator inputs, including hook configuration."""
+    source = path.read_text(encoding="utf8")
+    marker = '        if portable:\n            # Runtime-only changes'
+    if source.count(marker) != 1:
+        raise ValueError("Unexpected native player recipe")
+    source = source.replace(marker, '''        retained_names = ("mtg.cpp", "mtg.functions.json", "mtg.h", "mtg.report.txt")
+        translation = hashlib.sha256()
+        for item in (boot, config, kit / "dream-translate.exe"):
+            translation.update(hashlib.sha256(item.read_bytes()).digest())
+        translation_key = translation.hexdigest()
+        if portable:
+            # Runtime-only changes''')
+    start = source.index("        if previous:\n            source = previous")
+    end = source.index("                generated.mkdir()\n", start)
+    source = source[:start] + '''        if previous:
+            source = previous / "Generated Source"
+            meta = previous / "native-object.json"
+            record = json.loads(meta.read_bytes()) if meta.is_file() else {}
+            hashes = record.get("source_sha256", {})
+            if (record.get("translation_key") == translation_key
+                    and set(hashes) == set(retained_names)
+                    and all((source / name).is_file() for name in retained_names)):
+''' + source[end:]
+    metadata = '                "key": fingerprint, "sha256": hashlib.sha256(game_object.read_bytes()).hexdigest()'
+    if source.count(metadata) != 1:
+        raise ValueError("Unexpected native object cache metadata")
+    source = source.replace(metadata, metadata + ''',
+                "translation_key": translation_key,
+                "source_sha256": {name: hashlib.sha256((generated / name).read_bytes()).hexdigest()
+                                  for name in retained_names},''')
+    path.write_text(source, encoding="utf8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Published v0.9.20-beta Corresponding Source ZIP")
@@ -33,6 +67,7 @@ def main():
     changes = set(json.loads((stage / "changes.json").read_bytes()))
     builder = repo / "tools/builder-hd"
     overlay = {"Rebuild.py": builder / "Rebuild.py",
+               "port/game/mtg.toml": repo / "game/mtg.toml",
                "port/src/trophy_definitions.json": repo / "src/trophy_definitions.json"}
     for name in ("mtg.cpp", "mtg_trophies.h", "mtg_trophy_catalog.h", "mtg_trophy_rules.h"):
         overlay["port/src/" + name] = builder / "windows-port" / name
@@ -50,6 +85,10 @@ def main():
     header.write_text(original.replace(marker, "Message, Quit, RestoreDefaults, DisableTrophies };"),
                       encoding="utf8", newline="\n")
     hashes[path] = sha(header)
+    changes.add(path)
+    path = "port/scripts/Build-LocalNativePlayer.py"
+    adapt_native_cache(stage / path)
+    hashes[path] = sha(stage / path)
     changes.add(path)
     (stage / "changes.json").write_text(json.dumps(sorted(changes), indent=2))
     hashes["changes.json"] = sha(stage / "changes.json")

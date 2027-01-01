@@ -2,7 +2,7 @@
 
 ## Native trophies in development
 
-The [verification matrix](TROPHY-VERIFICATION.md) tracks 24 draft conditions. Five development rules read English v1.2 reward state. The other 19 have isolated logic tests and no active game trigger. The milestone remains open. The current download still has one trophy.
+Nine of 24 trophies are connected in the development build. The latest additions track finishing one or all five tutorial videos, choosing a starter deck and acquiring the full Mana Stone set. All 24 conditions pass isolated logic tests. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
 
 The development Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
 

@@ -156,7 +156,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
 | **Graphics** | Broader hardware and sustained frame-pacing checks, especially AMD; remaining scene coverage and optional further AA/upscaling research. v0.9.18-beta shipped the scoped graphics milestone. [Graphics settings and measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **Input & Navigation Polish** | Complete for the verified beta routes. Wider cursor and prompt coverage is deferred. Expanded Training Field hover reaches the widened sides. Use the original play area for clicks there. [Verification and limits](docs/STATUS.md#input--navigation-polish-closure) |
-| **Offline trophies** | Practice Pays Off is available now. See the [development matrix](docs/TROPHY-VERIFICATION.md) for additional conditions under test. |
+| **Offline trophies** | Practice Pays Off is available now. Nine of 24 trophies are connected in development. [Verification matrix](docs/TROPHY-VERIFICATION.md) |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
 [Next milestones](docs/ROADMAP.md#development-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)

@@ -11,6 +11,7 @@ namespace fs = std::filesystem;
 inline constexpr char enabled_setting[] = "trophies_enabled";
 using Awards = std::bitset<Count>;
 using Collection = std::array<std::uint8_t, 354>;
+using Lessons = std::bitset<5>;
 
 inline fs::path receipts(const fs::path& settings) {
     return settings.empty() ? fs::path{} : settings.parent_path() / "Local trophies" / "v1";
@@ -19,6 +20,18 @@ inline fs::path receipts(const fs::path& settings) {
 inline bool present(const fs::path& path) {
     std::error_code ec;
     return fs::is_directory(path, ec);
+}
+
+inline fs::path lesson_receipt(const fs::path& root, unsigned lesson) {
+    return root / "progress" / "lesson" / std::to_string(lesson + 1);
+}
+
+inline Lessons read_lessons(const fs::path& root) {
+    Lessons lessons;
+    if (!root.empty())
+        for (unsigned i = 0; i < lessons.size(); ++i)
+            lessons[i] = present(lesson_receipt(root, i));
+    return lessons;
 }
 
 inline Awards read(const fs::path& root) {
@@ -31,6 +44,7 @@ inline Awards read(const fs::path& root) {
 
 struct Written {
     Awards saved, created;
+    Lessons lessons;
 };
 
 // Immutable v1 directory receipts. Only the process that created one may notify.
@@ -55,6 +69,119 @@ inline Awards publishable(Awards proposed) {
         if (!catalog[i].live) proposed.reset(i);
     return proposed;
 }
+
+inline bool platinum_qualified(Awards earned) {
+    earned.reset(DreamcastPlaneswalker);
+    return earned.count() == Count - 1;
+}
+
+inline Written commit_platinum(const fs::path& root) {
+    return platinum_qualified(read(root)) ? commit(root, Awards{}.set(DreamcastPlaneswalker)) : Written{};
+}
+
+inline Written commit_progress(const fs::path& root, Awards requested, Lessons watched) {
+    Lessons lessons;
+    if (!root.empty() && watched.any()) {
+        for (unsigned i = 0; i < watched.size(); ++i) {
+            if (!watched[i]) continue;
+            std::error_code error;
+            fs::create_directories(lesson_receipt(root, i), error);
+        }
+        lessons = read_lessons(root);
+        requested[ADuelistsFirstDay] = lessons.any();
+        requested[ColorScholar] = lessons.all();
+    }
+    // Completion depends on successfully stored receipts. Derive it after
+    // the other write so a failed award or a concurrent repeat cannot count.
+    requested.reset(DreamcastPlaneswalker);
+    auto result = commit(root, requested);
+    if (catalog[DreamcastPlaneswalker].live) {
+        const auto completion = commit_platinum(root);
+        result.saved |= completion.saved;
+        result.created |= completion.created;
+    }
+    result.lessons = lessons;
+    return result;
+}
+
+template<class Ram>
+bool lesson_playing(Ram& ram) {
+    return ram.read16(0x8C273E60) == 0x47 &&
+           ram.read32(0x8C28A0FC) == 0x8C018AC8 && ram.read8(0x8C1A56D4) != 0;
+}
+
+// This samples the original movie-status call before QUEST can close the
+// decoder. A title or a file read alone is never a completed lesson.
+class TutorialObserver {
+    unsigned active_ = 5;
+    bool blocked_ = false;
+public:
+    void reset() { active_ = 5; blocked_ = false; }
+    void disable() { active_ = 5; blocked_ = true; }
+
+    template<class Ram>
+    Lessons poll(Ram& ram, std::uint32_t return_address, bool enabled) {
+        if ((return_address & 0x1FFFFFFFu) != 0x0C28A11C || !lesson_playing(ram))
+            return {};
+        if (!enabled) disable();
+        if (blocked_) return {};
+        const auto lesson = ram.read32(0x8C292050);
+        const auto player = ram.read32(0x8C1A56D8);
+        if (lesson >= Lessons{}.size() || player < 0x8C000000 ||
+            player > 0x8CFFFFF4 || (player & 3) || ram.read32(player) != 0x8C0A4F14) {
+            disable();
+            return {};
+        }
+        const auto status = ram.read32(player + 8);
+        if (status == 1 || status == 2) {
+            if (active_ == 5) active_ = lesson;
+            if (active_ != lesson) disable();
+            return {};
+        }
+        const bool complete = active_ == lesson && status == 3;
+        disable();
+        return complete ? Lessons{}.set(lesson) : Lessons{};
+    }
+};
+
+class StarterObserver {
+    bool choosing_ = false;
+
+    template<class Ram>
+    static bool starter_scene(Ram& ram) {
+        const auto selector = ram.read16(0x8C273E60);
+        return (selector == 0x40 || selector == 0x41) &&
+               ram.read32(0x8C2870D4) == 0x8C273E60 &&
+               ram.read16(0x8C286852) == 0xB053;  // QUEST's confirmed starter branch
+    }
+
+public:
+    template<class Ram>
+    void picker(Ram& ram, bool enabled) {
+        if (enabled && starter_scene(ram) && ram.read16(0x8C272FCE) == 0)
+            choosing_ = true;
+    }
+
+    template<class Ram>
+    Awards sample(Ram& ram, bool enabled) {
+        if (!choosing_) return {};
+        if (!enabled || !starter_scene(ram)) {
+            choosing_ = false;
+            return {};
+        }
+        const auto color = ram.read8(0x8C272E35);
+        const auto entries = ram.read16(0x8C272FCE);
+        if (color < 1 || color > 5 || entries == 0 || entries > 40) return {};
+        unsigned cards = 0;
+        // The confirmed stock deck is built out of card/quantity entries.
+        // Wait for the full 40-card starter rather than the temporary preview.
+        for (unsigned i = 0; i < entries; ++i)
+            cards += ram.read8(0x8C272FD2 + i * 4);
+        if (cards != 40) return {};
+        choosing_ = false;
+        return Awards{}.set(PickAColor);
+    }
+};
 
 struct Match {
     unsigned area = 0, opponent = 0;
@@ -211,6 +338,80 @@ public:
             wait_for_exit_ = false;
         }
         return observer_.sample(ram);
+    }
+};
+
+// QUEST's Mana Stones menu enumerates flag IDs 0x58C through 0x59A.
+inline constexpr unsigned all_stones = 0x7FFF;
+template<class Ram>
+unsigned owned_stones(Ram& ram) {
+    return (ram.read8(0x8C2735E2) >> 4) |
+           (static_cast<unsigned>(ram.read8(0x8C2735E3)) << 4) |
+           (static_cast<unsigned>(ram.read8(0x8C2735E4) & 7) << 12);
+}
+
+class CampaignProgressObserver {
+    Match active_{};
+    unsigned previous_stones_ = 0;
+    unsigned index_ = 0;
+    bool playing_ = false;
+    bool reward_ = false;
+    bool wait_for_exit_ = false;
+
+public:
+    template<class Ram>
+    Awards sample(Ram& ram, bool enabled) {
+        if (!enabled) {
+            playing_ = reward_ = false;
+            wait_for_exit_ = true;
+            return {};
+        }
+        const auto selector = ram.read16(0x8C273E60);
+        if (selector != 0x21 && selector != 0x42) {
+            playing_ = reward_ = false;
+            wait_for_exit_ = false;
+            return {};
+        }
+        if (wait_for_exit_) return {};
+        const Match match{ram.read8(0x8C273631), ram.read8(0x8C273632)};
+        const auto index = ram.read8(0x8C273633);
+        const auto result = ram.read8(0x8C273A5E);
+        if (match != active_ || index != index_) playing_ = reward_ = false;
+        if (selector == 0x21) {
+            reward_ = false;
+            // QUEST uses a different branch for the zero-mode Training matches.
+            if (!playing_ && match.area != 0 && match.opponent < 34 && index < 23 && result == 0 &&
+                ram.read32(0x8C2811F0) == 0x8C27B4D0 && ram.read32(0x8C27B600) == 0x8C2774F8) {
+                active_ = match;
+                index_ = index;
+                previous_stones_ = owned_stones(ram);
+                playing_ = true;
+            }
+            return {};
+        }
+        if (!playing_ && !reward_) return {};
+        if (ram.read32(0x8C27CA44) != 0x8C017D7A ||
+            ram.read32(0x8C2870D4) != 0x8C273E60) return {};
+        reward_ = result == 2;
+        playing_ = false;
+        if (!reward_) return {};
+
+        Awards out;
+        const auto after = owned_stones(ram);
+        out[StonesAlongTheWay] = previous_stones_ != all_stones && after == all_stones;
+        previous_stones_ |= after;
+
+        // The non-Training win dispatcher returns 9 for index 2 and opens the ending.
+        // The screen object is assigned only after the ending resource opens.
+        if (index == 2 && ram.read16(0x8C28325A) == 0xA09B &&
+            ram.read32(0x8C288CA0) == 0x8C293924) {
+            const auto credits = ram.read32(0x8C293924);
+            if (credits >= 0x8C000000 && credits < 0x8CFFFFE0 && !(credits & 3u)) {
+                out.set(AJourneysEnd);
+                reward_ = false;
+            }
+        }
+        return out;
     }
 };
 

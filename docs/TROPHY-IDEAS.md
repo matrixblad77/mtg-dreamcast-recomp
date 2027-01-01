@@ -2,7 +2,7 @@
 
 See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. The published beta has one trophy. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
 
-Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The first offline trophy passed a development test. The broader list and optional launcher unlocks remain planned.
+The milestone covers **24 trophies** across normal progression, approachable challenges and completion. Nine have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Additional trophy integrations remain planned.
 
 ## What the examples suggest
 

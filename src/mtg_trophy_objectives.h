@@ -86,9 +86,7 @@ struct Objectives {
         events.reset(DreamcastPlaneswalker);
         const auto previous = earned;
         earned |= events;
-        auto base = earned;
-        base.reset(DreamcastPlaneswalker);
-        if (base.count() == Count - 1) earned.set(DreamcastPlaneswalker);
+        if (platinum_qualified(earned)) earned.set(DreamcastPlaneswalker);
         return earned & ~previous;
     }
 

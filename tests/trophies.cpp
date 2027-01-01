@@ -57,7 +57,9 @@ int main(int argc, char** argv) {
     const auto campaign = mask({ATrialAnswered, TheHarkoonTrial});
     const auto card = mask({RoomInTheBinder});
     const auto stone = mask({AStoneAwakens});
-    CHECK(publishable(~Awards{}) == (practice | campaign | card | stone));
+    const auto tutorials = mask({ADuelistsFirstDay,ColorScholar});
+    const auto stones = mask({StonesAlongTheWay});
+    CHECK(publishable(~Awards{}) == (practice | campaign | card | stone | tutorials | stones | mask({PickAColor})));
     {
         DuelEligibility eligibility;
         m.live(4,13);
@@ -89,6 +91,151 @@ int main(int argc, char** argv) {
     }
     CHECK(read(root).none());
     CHECK(commit({}, practice).saved.none());
+    {
+        TutorialObserver tutorial;
+        constexpr unsigned caller = 0x8C28A11C;
+        constexpr unsigned player = 0x8C1B7024;
+        const auto load_movie = [&](unsigned lesson, unsigned status) {
+            m.put(0x8C273E60,0x47,2);
+            m.put(0x8C28A0FC,0x8C018AC8,4);
+            m.put(0x8C1A56D4,1);
+            m.put(0x8C1A56D8,player,4);
+            m.put(player,0x8C0A4F14,4);
+            m.put(player+8,status,4);
+            m.put(0x8C292050,lesson,4);
+        };
+        const auto lessons_root = receipts(sandbox / "lessons/settings.ini");
+        load_movie(0,3);
+        CHECK(tutorial.poll(m,caller,true).none());
+        tutorial.reset();
+        load_movie(0,2);
+        CHECK(tutorial.poll(m,caller+2,true).none());
+        load_movie(0,3);
+        CHECK(tutorial.poll(m,caller,true).none());
+        tutorial.reset();
+        for (unsigned stopped : {0u,4u,5u}) {
+            load_movie(0,2);
+            CHECK(tutorial.poll(m,caller,true).none());
+            load_movie(0,stopped);
+            CHECK(tutorial.poll(m,caller,true).none());
+            tutorial.reset();
+        }
+        load_movie(0,2);
+        CHECK(tutorial.poll(m,caller,false).none());
+        load_movie(0,3);
+        CHECK(tutorial.poll(m,caller,true).none());
+        for (unsigned lesson = 0; lesson < Lessons{}.size(); ++lesson) {
+            tutorial.reset();
+            load_movie(lesson,2);
+            CHECK(tutorial.poll(m,caller,true).none());
+            load_movie(lesson,3);
+            const auto seen = tutorial.poll(m,caller,true);
+            CHECK(seen == Lessons{}.set(lesson));
+            CHECK(tutorial.poll(m,caller,true).none());
+            const auto result = commit_progress(lessons_root, {}, seen);
+            CHECK(result.lessons.count() == lesson + 1);
+            CHECK(result.created[ADuelistsFirstDay] == (lesson == 0));
+            CHECK(result.created[ColorScholar] == (lesson == 4));
+            CHECK(commit_progress(lessons_root, {}, seen).created.none());
+        }
+        CHECK(read_lessons(lessons_root).all());
+        CHECK(read(lessons_root) == mask({ADuelistsFirstDay,ColorScholar}));
+        m.put(0x8C1A56D4,0);
+    }
+    {
+        const auto platinum_root = receipts(sandbox / "platinum/settings.ini");
+        auto base = ~mask({DreamcastPlaneswalker,ADuelistsFirstDay});
+        CHECK(commit(platinum_root,base).saved == base);
+        CHECK(commit_platinum(platinum_root).created.none());
+        CHECK(commit(platinum_root,mask({ADuelistsFirstDay})).saved[ADuelistsFirstDay]);
+        CHECK(commit_platinum(platinum_root).created == mask({DreamcastPlaneswalker}));
+        CHECK(commit_platinum(platinum_root).created.none());
+        CHECK(read(platinum_root).all());
+    }
+    {
+        StarterObserver starter;
+        m.put(0x8C273E60,0x40,2);
+        m.put(0x8C2870D4,0x8C273E60,4);
+        m.put(0x8C286852,0xB053,2);
+        m.put(0x8C272FCE,0,2);
+        starter.picker(m,true);
+        CHECK(starter.sample(m,true).none()); // Entering the picker or Info.
+        m.put(0x8C272E35,1);
+        m.put(0x8C272FCE,2,2);
+        m.put(0x8C272FD2,20);
+        m.put(0x8C272FD6,19);
+        CHECK(starter.sample(m,true).none()); // Incomplete initialization.
+        m.put(0x8C272FD6,20);
+        CHECK(starter.sample(m,true) == mask({PickAColor}));
+        CHECK(starter.sample(m,true).none()); // Same completed deck.
+        starter.picker(m,true);
+        CHECK(starter.sample(m,true).none()); // Existing deck from a load.
+        m.put(0x8C272FCE,0,2);
+        starter.picker(m,true);
+        CHECK(starter.sample(m,false).none());
+        m.put(0x8C272FCE,2,2);
+        CHECK(starter.sample(m,true).none()); // Confirmation while disabled.
+    }
+    {
+        CampaignProgressObserver observer;
+        const auto set_stones = [&](unsigned mask) {
+            m.put(0x8C2735E2,(mask & 15) << 4 | 15);
+            m.put(0x8C2735E3,(mask >> 4) & 255);
+            m.put(0x8C2735E4,(mask >> 12) | 0xF8);
+        };
+        const auto complete = all_stones;
+        const auto one_missing = complete ^ 1;
+        set_stones(one_missing);
+        CHECK(owned_stones(m) == one_missing); // Boss and other flags are outside the mask.
+        m.live(1,9);
+        m.put(0x8C273633,9);
+        CHECK(observer.sample(m,true).none());
+        m.end(0x42,2);
+        CHECK(observer.sample(m,true).none()); // 14 of 15.
+        set_stones(complete);
+        CHECK(observer.sample(m,true) == stones);
+        CHECK(observer.sample(m,true).none());
+        m.end(0x41,0);
+        CHECK(observer.sample(m,true).none()); // Load or already complete.
+        m.live(1,9);
+        CHECK(observer.sample(m,true).none());
+        set_stones(one_missing);
+        m.end(0x42,2);
+        CHECK(observer.sample(m,true).none());
+        set_stones(complete);
+        CHECK(observer.sample(m,true).none()); // Clearing and restoring does not duplicate.
+        m.end(0x24,2);
+        CHECK(observer.sample(m,true).none()); // Demo.
+        set_stones(one_missing);
+        m.live(1,9);
+        CHECK(observer.sample(m,true).none());
+        m.end(0x43,1);
+        set_stones(complete);
+        CHECK(observer.sample(m,true).none()); // Loss.
+        set_stones(one_missing);
+        m.live(1,9);
+        CHECK(observer.sample(m,true).none());
+        CHECK(observer.sample(m,false).none());
+        m.end(0x42,2);
+        set_stones(complete);
+        CHECK(observer.sample(m,true).none()); // Disabled win.
+
+        // Ending probe stays out of the player catalog pending a Tower result trace.
+        m.end(0x41,0);
+        CHECK(observer.sample(m,true).none());
+        m.live(1,9);
+        m.put(0x8C273633,2);
+        CHECK(observer.sample(m,true).none());
+        m.end(0x42,2);
+        m.put(0x8C28325A,0xA09B,2);
+        m.put(0x8C288CA0,0x8C293924,4);
+        CHECK(observer.sample(m,true).none()); // win by itself
+        m.put(0x8C293924,0x8C280000,4);
+        CHECK(observer.sample(m,true) == mask({AJourneysEnd}));
+        CHECK(publishable(mask({AJourneysEnd})).none());
+        CHECK(observer.sample(m,true).none());
+        set_stones(0);
+    }
     m.end(0x42, 2);
     CHECK(o.sample(m).none());
     for (unsigned result : {0u, 1u, 3u, 6u, 10u, 255u}) {
@@ -203,7 +350,7 @@ int main(int argc, char** argv) {
         m.end(0x42,2);
         CHECK(!o.sample(m)[AStoneAwakens]);
     }
-    CHECK(read(root) == publishable(~Awards{}));
+    CHECK(read(root) == (practice | campaign | card | stone));
     // Delayed credit, wrong stone, an existing card increasing, then a new one.
     m.live(4,14);
     m.put(0x8C2735E3,0,2);

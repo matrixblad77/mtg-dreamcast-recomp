@@ -46,8 +46,26 @@ public:
         root_ = trophies::receipts(settings.file());
         earned_ = trophies::read(root_);
         eligibility_ = {};
+        tutorials_.reset();
+        starter_ = {};
+        campaign_ = {};
         notifications_.reset();
         toast_until_ = {};
+    }
+
+    template<class Ram>
+    void on_tutorial_poll(Ram& ram, std::uint32_t return_address) {
+        if (root_.empty() || (earned_[trophies::ADuelistsFirstDay] && earned_[trophies::ColorScholar]))
+            return;
+        if ((return_address & 0x1FFFFFFFu) != 0x0C28A11C) return;
+        queued_lessons_ |= tutorials_.poll(
+            ram, return_address, dreamcomp::settings().get_bool(trophies::enabled_setting, true));
+    }
+
+    template<class Ram>
+    void on_starter_picker(Ram& ram) {
+        if (!root_.empty() && !earned_[trophies::PickAColor])
+            starter_.picker(ram, dreamcomp::settings().get_bool(trophies::enabled_setting, true));
     }
 
     void on_vblank(dream::System& system) override {
@@ -57,18 +75,32 @@ public:
             notify_next();
         if (trophies::publishable(~earned_).none()) return;
         const bool enabled = dreamcomp::settings().get_bool(trophies::enabled_setting, true);
+        if (!trophies::lesson_playing(system.memory))
+            tutorials_.reset();
+        else if (!enabled)
+            tutorials_.disable();
         queued_ |= trophies::publishable(eligibility_.sample(system.memory, enabled)) & ~earned_;
-        if (queued_.any() && !pending_.valid()) start_write();
+        queued_ |= trophies::publishable(starter_.sample(system.memory, enabled)) & ~earned_;
+        if (!earned_[trophies::StonesAlongTheWay] ||
+            (trophies::catalog[trophies::AJourneysEnd].live && !earned_[trophies::AJourneysEnd]))
+            queued_ |= trophies::publishable(campaign_.sample(system.memory, enabled)) & ~earned_;
+        if (enabled && trophies::catalog[trophies::DreamcastPlaneswalker].live &&
+            !earned_[trophies::DreamcastPlaneswalker] && trophies::platinum_qualified(earned_))
+            queued_.set(trophies::DreamcastPlaneswalker);
+        if ((queued_.any() || queued_lessons_.any()) && !pending_.valid()) start_write();
     }
 
     void start_write() {
         try {
-            pending_ = std::async(std::launch::async, trophies::commit, root_, queued_);
+            pending_ = std::async(std::launch::async, trophies::commit_progress, root_, queued_, queued_lessons_);
             writing_ = queued_;
+            writing_lessons_ = queued_lessons_;
             queued_.reset();
+            queued_lessons_.reset();
         } catch (const std::system_error&) {
             std::fputs("trophy: could not start receipt writer\n", stderr);
             queued_.reset();
+            queued_lessons_.reset();
         }
     }
 
@@ -76,7 +108,7 @@ public:
         // The guest has stopped. Finish a queued local write before process exit.
         if (pending_.valid())
             complete_write(false);
-        if (queued_.any()) {
+        if (queued_.any() || queued_lessons_.any()) {
             start_write();
             if (pending_.valid()) complete_write(false);
         }
@@ -105,7 +137,7 @@ public:
             p.isp = 0xC8800000u;
             p.tsp = 0x949004E2u;
             const float x = 350.f + static_cast<float>(rect.x);
-            const float y = 402.f + static_cast<float>(rect.y);
+            const float y = toast_top_ + static_cast<float>(rect.y);
             const float right = x + static_cast<float>(rect.width);
             const float bottom = y + static_cast<float>(rect.height);
             constexpr float z = 10.f;
@@ -138,7 +170,8 @@ private:
             const auto result = pending_.get();
             earned_ |= result.saved;
             queued_ &= ~earned_;
-            if (result.saved != writing_)
+            if ((result.saved & writing_) != writing_ ||
+                (result.lessons & writing_lessons_) != writing_lessons_)
                 std::fputs("trophy: could not save all local receipts\n", stderr);
             for (std::size_t i = 0; i < trophies::Count; ++i)
                 if (result.created[i])
@@ -155,6 +188,9 @@ private:
         notifications_.reset(index);
         const auto& settings = dreamcomp::settings();
         const bool popup = settings.get_bool("trophy_popups", true);
+        // About Magic and the starter confirmation use the bottom for help text.
+        toast_top_ = (index == trophies::ADuelistsFirstDay || index == trophies::ColorScholar ||
+                      index == trophies::PickAColor) ? 16.f : 402.f;
         artwork_ = popup ? badge(trophies::catalog[index]) : std::vector<Rect>{};
         toast_until_ = Clock::now() + std::chrono::seconds(popup ? 5 : 1);
 #ifdef DREAM_WITH_AUDIO
@@ -249,11 +285,16 @@ private:
 
     std::filesystem::path root_;
     trophies::DuelEligibility eligibility_;
+    trophies::TutorialObserver tutorials_;
+    trophies::StarterObserver starter_;
+    trophies::CampaignProgressObserver campaign_;
     trophies::Awards earned_, notifications_, queued_, writing_;
+    trophies::Lessons queued_lessons_, writing_lessons_;
     std::future<trophies::Written> pending_;
     std::vector<Rect> artwork_;
     bool eligible_ = false;
     bool audio_allowed_ = false;
+    float toast_top_ = 402.f;
     Clock::time_point toast_until_{};
 #ifdef DREAM_WITH_AUDIO
     SDL_AudioStream* stream_ = nullptr;

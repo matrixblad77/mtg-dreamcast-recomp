@@ -5,7 +5,7 @@
     "tier": "Bronze",
     "description": "Finish a tutorial lesson.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "pick-a-color",
@@ -13,7 +13,7 @@
     "tier": "Bronze",
     "description": "Choose a starter deck.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "mana-on-the-table",
@@ -149,7 +149,7 @@
     "tier": "Silver",
     "description": "Finish the available tutorial lessons.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "stones-along-the-way",
@@ -157,7 +157,7 @@
     "tier": "Gold",
     "description": "Complete all verified Mana Stone progression milestones.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "a-journeys-end",

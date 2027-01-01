@@ -2,7 +2,7 @@
 
 ## Native trophies in progress
 
-Connect the remaining [draft objectives](TROPHY-VERIFICATION.md) to verified guest events. Check additional opponents and late rewards, offline profile transfers, and both launch paths before release. Preserve the existing Training trophy.
+Connect the 15 remaining trophy conditions to verified guest events. Combat actions, committed deck edits, first town arrival, additional Training opponents and the ending still need evidence. Qualify both launch paths and offline profile transfers before release. [Verification matrix](TROPHY-VERIFICATION.md)
 
 ## Ongoing — Community Beta Testing & Stabilization
 

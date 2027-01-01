@@ -119,6 +119,7 @@ Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve 
 - Distinguish verified, partially verified, planned, deferred, optional and not tested work.
 - Include the tested release/build, operating system, scenario, save type and relevant settings when known.
 - Do not infer a trophy unlock from a draft requirement or an observed gameplay event. Most proposed trophies are not implemented.
+- Use the original tutorial decoder's natural completion and the committed starter deck to qualify the tutorial and starter awards. Keep development fixture inputs out of packages. Check the verification matrix for active entries and separate evidence for rule tests, scripted game events and unassisted play.
 - Report limitations and missing evidence plainly. Never present an owner-caused settings interruption as a confirmed product defect.
 - Do not change published version numbers, release assets or download links unless the task explicitly requires it.
 

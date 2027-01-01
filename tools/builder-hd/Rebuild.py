@@ -109,6 +109,8 @@ out.mkdir()
 with zipfile.ZipFile(base) as z:
     for name in json.loads((src/'sdk-files.json').read_bytes()):
         z.extract(name,app)
+for config in (app/'mtg.toml', kit/'mtg.toml'):
+    shutil.copyfile(port/'game/mtg.toml', config)
 compiler=app/'Toolchain/bin/x86_64-w64-mingw32-clang++.exe'
 includes=[fw/x for x in ['include','engine/runtime/include','engine/translator/include','engine/render/include','engine/audio/include','engine/third_party/libchdr/include','engine/runtime/boot','src','src/frontend','engine/third_party/libchdr/deps/miniz-3.1.2','engine/render/src']]
 includes.extend([port/'src',src/'third_party/rmlui/Include',src/'third_party/rmlui/Backends',src/'shader-headers'])
@@ -146,7 +148,8 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
                 end = code.index('        break;', start)
                 code = '#include "mtg_trophy_rules.h"\n' + code[:start] + r"""
         using namespace mtg::trophies;
-        const auto earned = read(receipts(cfg_.settings->file()));
+        const auto root = receipts(cfg_.settings->file());
+        const auto earned = read(root);
         const auto total = publishable(~Awards{});
         for (std::size_t i = 0; i < Count; ++i) {
             if (!total[i]) continue;
@@ -159,6 +162,8 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
                 esc(d.description) + "<br/><br/>" + grade + " trophy<br/>" +
                 std::to_string((earned & total).count()) + " of " +
                 std::to_string(total.count()) + " earned", true};
+            if (i == ColorScholar && !hidden)
+                descs_[id].text += "<br/>" + std::to_string(read_lessons(root).count()) + " of 5 lessons finished";
             s += "<div class=\"prow\"><div class=\"plabel\">" + esc(title) +
                  "</div><div class=\"pvalue\"><span id=\"" + id +
                  "\" class=\"opt focusable\">" + grade + (earned[i] ? " / Earned" : " / Locked") +

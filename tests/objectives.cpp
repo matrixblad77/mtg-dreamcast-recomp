@@ -56,6 +56,8 @@ int main(int argc, char** argv) {
     resumed.progress.merge(p.progress);
     CHECK(resumed.progress.lessons.count() == 4);
     CHECK(resumed.progress.single_color_decks.size() == 2 && resumed.progress.trainers.size() == 1);
+    CHECK(resumed.training_win(1,{1,true,false,1}).none());
+    CHECK(resumed.training_win(1,{4,true,false,2}).none());
     CHECK(resumed.lesson(5,true)[ColorScholar]);
     CHECK(resumed.training_win(2,edited)[ReadyForRematch]);
     CHECK(resumed.training_win(2,{3,true,false,1})[ThreeWaysToWin]);
@@ -78,6 +80,6 @@ int main(int argc, char** argv) {
     CHECK(commit(root,resumed.earned).saved.all());
     CHECK(commit(root,resumed.earned).created.none());
     CHECK(read(root).all() && Progress::load(root).milestones().count() == 4);
-    CHECK(publishable(read(root)).count() == 5);
+    CHECK(publishable(read(root)).count() == 9);
     std::cout << "PASS 24 domain rules including distinct sets and Platinum, no guest input\n";
 }

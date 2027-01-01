@@ -3,7 +3,7 @@
 ## Unreleased · offline trophies
 
 - Added the default-on Trophies control in Settings → General. Disabling requires confirmation and preserves earned trophies.
-- Added [native trophy checks](docs/TROPHY-VERIFICATION.md) for five reward conditions and isolated logic tests for the 24-entry draft. Kept existing Training receipts. No new release.
+- Connected four more trophies to native game events. The additions track completed tutorial videos, a confirmed starter deck and the full Mana Stone collection. Nine trophies are connected in development, and all 24 conditions pass isolated logic tests. Existing Training receipts still count. [Verification matrix](docs/TROPHY-VERIFICATION.md)
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 

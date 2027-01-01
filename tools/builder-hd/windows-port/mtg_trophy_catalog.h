@@ -38,8 +38,8 @@ struct Definition {
     bool hidden, live;
 };
 inline constexpr std::array<Definition, Count> catalog{{
-    {"a-duelists-first-day", "A Duelist's First Day", "Finish a tutorial lesson.", Tier::Bronze, false, false},
-    {"pick-a-color", "Pick a Color", "Choose a starter deck.", Tier::Bronze, false, false},
+    {"a-duelists-first-day", "A Duelist's First Day", "Finish a tutorial lesson.", Tier::Bronze, false, true},
+    {"pick-a-color", "Pick a Color", "Choose a starter deck.", Tier::Bronze, false, true},
     {"mana-on-the-table", "Mana on the Table", "Play your first land in a regular duel.", Tier::Bronze, false, false},
     {"the-spell-is-cast", "The Spell Is Cast", "Resolve your first nonland spell.", Tier::Bronze, false, false},
     {"first-strike-of-the-journey", "First Strike of the Journey", "Deal combat damage to the opponent.", Tier::Bronze, false, false},
@@ -56,8 +56,8 @@ inline constexpr std::array<Definition, Count> catalog{{
     {"the-right-reply", "The Right Reply", "Win a duel after one of your spells removes an opposing creature.", Tier::Silver, false, false},
     {"safe-passage", "Safe Passage", "Win a duel after blocking at least once.", Tier::Silver, false, false},
     {"the-harkoon-trial", "The Harkoon Trial", "Win the Yeluk campaign fight against Harkoon.", Tier::Silver, false, true},
-    {"color-scholar", "Color Scholar", "Finish the available tutorial lessons.", Tier::Silver, false, false},
-    {"stones-along-the-way", "Stones Along the Way", "Complete all verified Mana Stone progression milestones.", Tier::Gold, false, false},
+    {"color-scholar", "Color Scholar", "Finish the available tutorial lessons.", Tier::Silver, false, true},
+    {"stones-along-the-way", "Stones Along the Way", "Complete all verified Mana Stone progression milestones.", Tier::Gold, false, true},
     {"a-journeys-end", "A Journey's End", "Finish the main campaign.", Tier::Gold, false, false},
     {"three-ways-to-win", "Three Ways to Win", "Win Training with three different single-color decks.", Tier::Gold, false, false},
     {"held-the-line", "Held the Line", "Win a replayable duel after starting one of your turns at 5 life or less.", Tier::Gold, false, false},
