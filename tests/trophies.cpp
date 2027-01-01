@@ -260,6 +260,30 @@ int main(int argc, char** argv) {
         game.put(0x8C2937A8,4,2);
         game.put(0x8C273631,4);
         CHECK(travel.sample(game,true,map).none()); // load already in town
+        // Changing the highlighted destination leaves the player in Magic
+        // Heart. Only the final accepted area can count, even after a demo.
+        for (unsigned destination=1; destination<=5; ++destination) {
+            TownObserver trip;
+            game.put(0x8C273631,0);
+            game.put(0x8C2937A8,destination,2);
+            CHECK(trip.sample(game,true,map).none());
+            game.end(0x24,0);
+            CHECK(trip.sample(game,true,map).none());
+            game.end(0x41,0);
+            game.put(0x8C273631,destination);
+            CHECK(trip.sample(game,true,closed).none());
+            game.put(0x8C273631,0);
+            for (unsigned preview=1; preview<=5; ++preview) {
+                game.put(0x8C2937A8,preview,2);
+                CHECK(trip.sample(game,true,map).none());
+            }
+            game.put(0x8C2937A8,destination,2);
+            CHECK(trip.sample(game,true,closed).none());
+            game.put(0x8C273631,destination);
+            CHECK(trip.sample(game,true,closed) == mask({OutsideTheGates}));
+            CHECK(trip.sample(game,true,closed).none());
+        }
+        game.put(0x8C2937A8,4,2);
         for (unsigned target : {0u, 2u, 6u, 7u}) {
             game.put(0x8C273631,0);
             CHECK(travel.sample(game,true,map).none());

@@ -2,6 +2,8 @@
 
 ## Unreleased · offline trophies
 
+- Verified the first combat damage popup and standalone travel to Murg. Added regression checks for all five destination codes and for interrupted travel during the title demo.
+
 - Fixed a missed combat hit when the opponent lost life before the game cleared its damage queue. This affects First Strike of the Journey and the flying damage tracked for Over Their Heads.
 - Verified first land and spell popups at 2× through RecompLauncher and retained both awards on standalone restart.
 
