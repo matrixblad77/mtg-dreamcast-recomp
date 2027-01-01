@@ -84,27 +84,9 @@ After this session, update `docs/TROPHY-IDEAS.md`, `docs/STATUS.md`, `docs/ROADM
 - Distinguish owner actions, environment changes and test-harness failures from defects in the game or runtime.
 - The Vice duel resumed after restoring the display settings and ended in a player defeat. Use a stable display configuration to reproduce any rendering issue before classifying it as a Vulkan defect.
 
-## Owner-side tutorial video side project
+## Tutorial Videos
 
-This is a side project, not a near-term game milestone. The owner wants the base game stable, campaign/testing work completed and other planned features addressed first. Do not schedule or start game integration just because this section exists.
-
-Read `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` before any future tutorial-media work.
-
-Current owner-side status:
-- The owner is using the English-patched Dreamcast tutorial videos as the source because their English subtitles are already hard-coded into the picture.
-- AI has translated/converted the Japanese narration to English. The English audio is currently being cleaned; it has **not yet been added to the video files**.
-- The owner is also working on AI video enhancement/upscaling for `TUTOR A1.SFD` through `TUTOR A5.SFD`. Do not claim that five finished replacement files exist until the owner supplies them.
-- The AI-assisted narration has not been independently verified. The existing subtitles may differ from the new narration.
-
-When the owner explicitly says the media is ready and asks for integration:
-- Inspect the delivered files and actual game-media loading/import path first. Do not assume codecs, dimensions, frame rates, audio layout or filenames.
-- Prefer a normal **persistent in-game runtime setting** over a mod. A player should be able to choose **Enhanced English** or **Original Dreamcast (Japanese audio + English subtitles)** without rebuilding the executable. The intended default is Enhanced English only once the complete converted set is installed and verified.
-- Before implementing the setting, inspect how the first-time disc import and native build retain/read the tutorial video assets. Confirm whether runtime selection between two local video sets is technically supported. Do not assume the assets are embedded in, or independent of, the first compile.
-- Preserve the existing English-patched videos as the alternate: original Dreamcast video quality, the original Japanese voice-over/audio, and the hard-coded English subtitles added by the patch. The English patch does **not** replace the Japanese voice track. Do not mute or remove the Japanese audio in this original-video mode.
-- If a persistent runtime setting cannot be implemented cleanly without disrupting the base game or compile/import workflow, stop and report the technical options. Do not create a mod, compile-time switch, extra rebuild requirement or more complicated install flow without the owner's approval. A mod is only a fallback option to discuss if runtime selection proves infeasible.
-- Keep the subtitles as authored in the English-patched video; do not alter them merely to force synchronization with the AI narration.
-- Verify all five videos in both modes, setting persistence, correct audio behavior and fallback when enhanced media is absent or invalid. In Original Dreamcast mode, explicitly confirm that the original Japanese audio plays with the hard-coded English subtitles. Report any untested cases honestly.
-- Do not commit original or converted game video, AI-upscaled clips, generated audio, subtitle assets or other game-derived media to GitHub or public releases. Use the owner's local game-data workflow and commit only necessary code, settings, tests and documentation.
+The owner approved including only the five final 320×240 enhanced English V1.07 SFDs listed in tools/builder-hd/tutorial-videos.json in the project and Windows build. Preserve the imported originals and the existing subtitles. See docs/TUTORIAL-VIDEO-ENHANCEMENT.md. Test both modes, persistence and missing-file fallback. Keep all other game media, masters, generated audio and patch archives out of Git and public packages.
 
 ## Native external modules: no commitment
 
@@ -126,7 +108,7 @@ Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve 
 
 - Keep `README.md`, `docs/ROADMAP.md`, `docs/STATUS.md`, `docs/progress.json`, `docs/assets/progress.svg` and `docs/TROPHY-IDEAS.md` consistent when a milestone changes.
 - The README may mention native-module translation only as an uncertain possibility that requires substantial additional AI-assisted engineering and verification, and may not be feasible to undertake. Never present it as a planned or promised feature.
-- Keep the tutorial video work framed as an owner-side side project, not a near-term milestone or current Beta feature. Keep the README concise and point to `docs/TUTORIAL-VIDEO-ENHANCEMENT.md` for a public summary.
+- Distinguish local Tutorial Videos builds from published releases.
 - Use the current **In-game mouse controls** setting in milestone summaries (clicks, wheel, animated blue cursor and supported town pointing). The blue cursor and town pointing are not independent settings. Preserve older release-specific names only as historical evidence. Keep Show Windows arrow separate and do not claim unsupported-screen coverage.
 - Input & Navigation Polish is complete for the routes documented in [the closure record](docs/STATUS.md#input--navigation-polish-closure). Reuse the historical checks and investigate specific reported regressions. Keep motion-driven deck-action cycling out of new builds.
 - v0.9.18-beta completed the scoped Graphics & Presentation milestone; retain measured performance limits, open AMD qualification and optional research as separate items. HD Texture Enhancement is complete for the approved pack scope, not every texture. Community beta testing continues; consult the roadmap before selecting new work.

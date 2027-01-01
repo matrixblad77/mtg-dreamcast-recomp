@@ -2,7 +2,7 @@
 
 ## Ongoing — Community Beta Testing & Stabilization
 
-[v0.9.19-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
+[v0.9.20-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
 
 Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** shipped its scoped changes in v0.9.18-beta.
 
@@ -31,7 +31,7 @@ The total counts replacements across the two profiles. Game-wide texture coverag
 3. **Compatibility.** Broaden Windows, GPU, display, and physical-controller testing. Prioritize compatibility problems that players can reproduce.
 4. **Campaign & Gameplay Verification.** Check later campaign progression, encounters, card effects, rewards, and trophies. Keep assisted tests clearly identified alongside ordinary gameplay evidence. [Trophy ideas](TROPHY-IDEAS.md)
 5. **Deck Tools & Modding.** Continue editable deck, sharing, localization, and modding work as the underlying formats and validation become reliable. Preserve the human-reviewed English translation baseline and translator credit.
-6. **AI-Assisted Visual Experiments.** Revisit worthwhile experiments after the immediate graphics work. Keep optional enhancements separate from routine graphics testing. [Tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
+6. **AI-Assisted Visual Experiments.** Revisit worthwhile experiments after the immediate graphics work. Keep optional enhancements separate from routine graphics testing.
 
 ## Optional future research — not a committed milestone
 
@@ -51,3 +51,5 @@ Native translation of the seven external BIN modules remains an uncertain possib
 - **Display and controls.** Earlier Windows 10 checks verified cursor visibility and Alt+Tab behavior, Training Field pointing and hand scrolling in 16:9 Expanded, and attacker and blocker hover in both 4:3 Original and 16:9 Expanded. These checks covered specific screens, configurations, and input devices.
 
 See [project status](STATUS.md) for more test details, [VMU write integrity](VMU-INTEGRITY.md) for save safeguards, and the [Windows installation guide](INSTALL-WINDOWS.md) for current setup instructions.
+
+[Included in v0.9.20-beta · Tutorial Videos](TUTORIAL-VIDEO-ENHANCEMENT.md)

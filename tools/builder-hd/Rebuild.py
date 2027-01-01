@@ -44,7 +44,45 @@ compiler=app/'Toolchain/bin/x86_64-w64-mingw32-clang++.exe'
 includes=[fw/x for x in ['include','engine/runtime/include','engine/translator/include','engine/render/include','engine/audio/include','engine/third_party/libchdr/include','engine/runtime/boot','src','src/frontend','engine/third_party/libchdr/deps/miniz-3.1.2','engine/render/src']]
 includes.extend([port/'src',src/'third_party/rmlui/Include',src/'third_party/rmlui/Backends',src/'shader-headers'])
 includes.extend([args.sdl_include.resolve(),args.vulkan_include.resolve()])
+# Apply the port changes to private build copies of the verified framework.
+overlay = Path(__file__).resolve().parent
+videos = json.loads((overlay / 'tutorial-videos.json').read_bytes())
+for rel, digest in videos.items():
+    if sha(overlay / rel) != digest:
+        raise ValueError('Incorrect tutorial file: ' + rel)
+includes.append(overlay)
 for name,path in json.loads((src/'units.json').read_bytes()).items():
+    if path in ('dreamcomp/src/core.cpp', 'dreamcomp/src/frontend/menu_ui.cpp'):
+        original = src / path
+        code = original.read_text(encoding='utf8')
+        if original.name == 'core.cpp':
+            anchor = 'config_path_ = flag_value(args, "--config");'
+            assert code.count(anchor) == 1
+            code = '#include "tutorial_videos.h"\n' + code.replace(anchor, anchor + '''
+        if (id == "mtg" && !config_path_.empty() &&
+            g_settings.get("tutorial_videos", "enhanced") != "original") {
+            const auto root = config_path_.parent_path() / "TutorialVideos";
+            if (complete_tutorial_set(root)) {
+                args.push_back("--mod");
+                args.push_back(root.string());
+            } else {
+                std::fprintf(stderr, "Tutorial Videos: incomplete set, using Original Dreamcast.\\n");
+            }
+        }''')
+        else:
+            start = code.index('        s += row_radio("tutorial_video_preview"')
+            end = code.index('        s += row_onoff("attract_demo"', start)
+            code = code[:start] + '''        s += row_radio("tutorial_videos", "Tutorial Videos",
+                       {{"enhanced", "Enhanced English"}, {"original", "Original Dreamcast"}},
+                       draft_.get("tutorial_videos", "enhanced") == "original" ? "original" : "enhanced",
+                       "Choose English narration or the original Japanese audio for About Magic. "
+                       "Restart the game after changing this setting.", false);
+''' + code[end:]
+            code = code.replace('"skip_opening_movies", "attract_demo",',
+                                '"skip_opening_movies", "tutorial_videos", "attract_demo",')
+        includes.append(original.parent)
+        path = out / original.name
+        path.write_text(code, encoding='utf8')
     target=kit/'link'/name
     print('Compiling',name,flush=True)
     sp.run([compiler,'-DDREAMCOMP_WITH_FRONTEND','-DRMLUI_SDL_VERSION_MAJOR=3','-DRMLUI_STATIC_LIB','-DMTG_TEXTURE_DEFAULT="HD_1080P_4X"',*recipe['compile_flags'],*(['-O3'] if name.startswith(('stability-','25-present')) else []),*['-I'+str(i) for i in includes],'-c',src/path,'-o',target],check=True)
@@ -69,6 +107,10 @@ cs.write_text('using System.Reflection;\n[assembly: AssemblyInformationalVersion
 sp.run([Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/platform:x64','/out:'+str(app/'MTG-Player.exe'),port/'scripts/WindowsPortablePlayer.cs',port/'scripts/HDPanel.cs',cs],check=True)
 target=out/('Magic-The-Gathering-Recomp-v'+version+'-Windows-x64.zip')
 files=json.loads((src/'application-files.json').read_bytes())
+for rel in videos:
+    (app / rel).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(overlay / rel, app / rel)
+    files.append(rel)
 helper=src/'MTG-Open-Builder.cmd'
 shutil.copyfile(helper,app/helper.name)
 if helper.name not in files:files.append(helper.name)

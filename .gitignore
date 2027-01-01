@@ -65,3 +65,14 @@ traces/
 *.vmu.tmp.*
 *.sav.tmp.*
 *.sav.lock
+
+# The Builder sources and only the approved tutorial package inputs.
+!/tools/builder-hd/
+/tools/builder-hd/*
+!/tools/builder-hd/tutorial_videos.h
+!/tools/builder-hd/tutorial-videos.json
+!/tools/builder-hd/TutorialVideos/
+/tools/builder-hd/TutorialVideos/*
+!/tools/builder-hd/TutorialVideos/TUTOR/
+/tools/builder-hd/TutorialVideos/TUTOR/*
+!/tools/builder-hd/TutorialVideos/TUTOR/A[1-5].SFD
