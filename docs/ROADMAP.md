@@ -2,7 +2,7 @@
 
 ## Native trophies in progress
 
-All 24 development trophies have native triggers and automated tests. Recorded blocks, a saved deck edit and two live 2× awards through RecompLauncher have been checked. The five-lesson run and standalone restart passed. Continue with additional removal spells, delayed campaign rewards, distinct Training wins and physical controller prompts. Manual profile transfer to the portable client passed for a town award and, separately, two tutorial awards with five lesson records. Recheck both launch paths on the release candidate and qualify any supported cloud transfer separately. Keep the milestone open until release review. [Verification matrix](TROPHY-VERIFICATION.md)
+All 24 development trophies have native triggers and automated tests. Recorded blocks, a saved deck edit and two live 2× awards through RecompLauncher have been checked. The five-lesson run and standalone restart passed. Continue with additional removal spells, live campaign reward timing, distinct Training wins and physical controller prompts. Manual profile transfer to the portable client passed for a town award and, separately, two tutorial awards with five lesson records. Recheck both launch paths on the release candidate and qualify any supported cloud transfer separately. Keep the milestone open until release review. [Verification matrix](TROPHY-VERIFICATION.md)
 
 ## Ongoing — Community Beta Testing & Stabilization
 

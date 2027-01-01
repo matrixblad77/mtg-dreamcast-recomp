@@ -48,6 +48,48 @@ Awards mask(std::initializer_list<Id> ids) {
 }
 
 int main(int argc, char** argv) {
+    if (argc == 10 && (std::string(argv[2]) == "--training-series" ||
+                       std::string(argv[2]) == "--check-series")) {
+        const fs::path path = argv[1];
+        const bool restart = std::string(argv[2]) == "--check-series";
+        const auto damage = mask({FirstStrikeOfTheJourney});
+        const auto win = mask({PracticePaysOff, RoomInTheBinder, OverTheirHeads, SafePassage});
+        const auto verify = [&] {
+            CHECK(read(path) == (damage | win));
+            CHECK(training_decks(path) == 1 && opposing_decks(path) == 1);
+        };
+        if (restart) verify();
+        else CHECK(fs::create_directory(path));
+        Memory game;
+        DuelEligibility duel, interrupted;
+        for (int i = 3; i <= 9; ++i) {
+            game.load(argv[i]);
+            // A provisional win in DUEL must not settle the match before QUEST.
+            if (i == 5) CHECK(game.read16(0x8C273E60) == 0x21 && game.read8(0x8C273A5E) == 2);
+            DeckEvents decks, blocked;
+            CHECK(interrupted.sample(game, i != 4, &blocked).none() && !blocked.any());
+            const auto awards = duel.sample(game, true, &decks);
+            CHECK(awards == (i == 7 ? damage : i == 8 ? win : Awards{}));
+            if (i == 8) CHECK(decks.training && decks.training == decks.victory && decks.opposing);
+            else CHECK(!decks.any());
+            if (!restart && i == 8) CHECK(read(path) == damage);
+            if (awards.any()) {
+                if (restart) {
+                    // Keep the restart check read-only, even with a user-supplied path.
+                    CHECK((awards & ~read(path)).none());
+                    CHECK(present(path / "progress/deck" / std::to_string(decks.training)) || !decks.training);
+                    CHECK(present(path / "progress/opposing" / std::to_string(decks.opposing)) || !decks.opposing);
+                } else {
+                    CHECK(commit_progress(path, awards, {}, decks).created == awards);
+                    CHECK(commit_progress(path, awards, {}, decks).created.none());
+                }
+            }
+        }
+        verify();
+        std::cout << (restart ? "PASS Training replay after restart, same awards and both deck keys\n"
+                             : "PASS one Training duel, five awards, disabled interval and duplicate writes\n");
+        return 0;
+    }
     if (argc == 6 && std::string(argv[2]) == "--damage-timing") {
         Memory game;
         for (int repeats : {1, 4, 30}) {
