@@ -80,6 +80,6 @@ int main(int argc, char** argv) {
     CHECK(commit(root,resumed.earned).saved.all());
     CHECK(commit(root,resumed.earned).created.none());
     CHECK(read(root).all() && Progress::load(root).milestones().count() == 4);
-    CHECK(publishable(read(root)).count() == 9);
+    CHECK(publishable(read(root)).count() == 20);
     std::cout << "PASS 24 domain rules including distinct sets and Platinum, no guest input\n";
 }

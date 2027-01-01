@@ -67,3 +67,5 @@ exclude = [
 "0x0C0141A2" = "starter_deck_label@entry"
 # Observe the terminal decoder state before QUEST closes an About Magic video.
 "0x0C018BFE" = "tutorial_poll@entry"
+# Observe the BOOT deck timestamp call from the accepted DECK edit branch.
+"0x0C27466A" = "deck_save@entry"

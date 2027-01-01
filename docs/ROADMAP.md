@@ -2,7 +2,7 @@
 
 ## Native trophies in progress
 
-Connect the 15 remaining trophy conditions to verified guest events. Combat actions, committed deck edits, first town arrival, additional Training opponents and the ending still need evidence. Qualify both launch paths and offline profile transfers before release. [Verification matrix](TROPHY-VERIFICATION.md)
+Confirm a second distinct Training opponent, trace a player spell removing an opposing creature and capture the campaign ending. Enable Platinum when the other 23 are attainable. Validate committed blocks, legal deck saves, late rewards and the low-life win in play. Qualify both launch paths and offline profile transfers before release. [Verification matrix](TROPHY-VERIFICATION.md)
 
 ## Ongoing — Community Beta Testing & Stabilization
 

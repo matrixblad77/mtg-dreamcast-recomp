@@ -2,8 +2,9 @@
 
 ## Unreleased · offline trophies
 
+- Connected 11 more trophies in development, bringing the total to 20 of 24. Three Ways to Win tracks different single-color main decks across sessions in the same profile. Its counter appears in the Trophies tab. New readers also cover deck edits, town travel, card plays, combat and turns. Full play verification is ongoing.
 - Added the default-on Trophies control in Settings → General. Disabling requires confirmation and preserves earned trophies.
-- Connected four more trophies to native game events. The additions track completed tutorial videos, a confirmed starter deck and the full Mana Stone collection. Nine trophies are connected in development, and all 24 conditions pass isolated logic tests. Existing Training receipts still count. [Verification matrix](docs/TROPHY-VERIFICATION.md)
+- Connected four more trophies to native game events. The additions track completed tutorial videos, a confirmed starter deck and the full Mana Stone collection. All 24 conditions pass isolated logic tests. Existing Training receipts still count. [Verification matrix](docs/TROPHY-VERIFICATION.md)
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 

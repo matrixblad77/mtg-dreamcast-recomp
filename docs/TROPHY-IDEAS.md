@@ -2,7 +2,7 @@
 
 See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. The published beta has one trophy. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
 
-The milestone covers **24 trophies** across normal progression, approachable challenges and completion. Nine have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Additional trophy integrations remain planned.
+The milestone covers **24 trophies** across normal progression, approachable challenges and completion. Twenty have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Additional trophy integrations remain planned.
 
 ## What the examples suggest
 

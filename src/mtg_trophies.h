@@ -26,6 +26,8 @@ namespace mtg {
 
 class LocalTrophies final : public dream::host::Extension {
 public:
+    using MapReader = std::uint32_t (*)(dream::System&);
+    explicit LocalTrophies(MapReader map) : map_(map) {}
     const char* name() const override { return "Local trophies"; }
 
     void adjust_args(std::vector<std::string>& args) override {
@@ -48,6 +50,9 @@ public:
         eligibility_ = {};
         tutorials_.reset();
         starter_ = {};
+        editor_ = {};
+        town_ = {};
+        queued_decks_ = {};
         campaign_ = {};
         notifications_.reset();
         toast_until_ = {};
@@ -68,6 +73,13 @@ public:
             starter_.picker(ram, dreamcomp::settings().get_bool(trophies::enabled_setting, true));
     }
 
+    template<class Ram>
+    void on_deck_save(Ram& ram, unsigned caller, unsigned destination) {
+        if (!root_.empty() && (!earned_[trophies::PaperAndPlans] || !earned_[trophies::ADeckOfYourOwn]))
+            editor_.saved(ram, caller, destination,
+                          dreamcomp::settings().get_bool(trophies::enabled_setting, true), queued_decks_);
+    }
+
     void on_vblank(dream::System& system) override {
         if (root_.empty()) return;
         update_pending();
@@ -79,7 +91,13 @@ public:
             tutorials_.reset();
         else if (!enabled)
             tutorials_.disable();
-        queued_ |= trophies::publishable(eligibility_.sample(system.memory, enabled)) & ~earned_;
+        if (!earned_[trophies::PaperAndPlans] || !earned_[trophies::ADeckOfYourOwn])
+            editor_.sample(system.memory, enabled);
+        queued_ |= trophies::publishable(eligibility_.sample(system.memory, enabled, &queued_decks_)) & ~earned_;
+        if (earned_[trophies::ThreeWaysToWin]) queued_decks_.training = 0;
+        if (earned_[trophies::ADeckOfYourOwn]) queued_decks_.victory = 0;
+        if (!earned_[trophies::OutsideTheGates])
+            queued_ |= town_.sample(system.memory, enabled, [&] { return map_(system) != 0; });
         queued_ |= trophies::publishable(starter_.sample(system.memory, enabled)) & ~earned_;
         if (!earned_[trophies::StonesAlongTheWay] ||
             (trophies::catalog[trophies::AJourneysEnd].live && !earned_[trophies::AJourneysEnd]))
@@ -87,20 +105,22 @@ public:
         if (enabled && trophies::catalog[trophies::DreamcastPlaneswalker].live &&
             !earned_[trophies::DreamcastPlaneswalker] && trophies::platinum_qualified(earned_))
             queued_.set(trophies::DreamcastPlaneswalker);
-        if ((queued_.any() || queued_lessons_.any()) && !pending_.valid()) start_write();
+        if ((queued_.any() || queued_lessons_.any() || queued_decks_.any()) && !pending_.valid()) start_write();
     }
 
     void start_write() {
         try {
-            pending_ = std::async(std::launch::async, trophies::commit_progress, root_, queued_, queued_lessons_);
+            pending_ = std::async(std::launch::async, trophies::commit_progress, root_, queued_, queued_lessons_, queued_decks_);
             writing_ = queued_;
             writing_lessons_ = queued_lessons_;
             queued_.reset();
             queued_lessons_.reset();
+            queued_decks_ = {};
         } catch (const std::system_error&) {
             std::fputs("trophy: could not start receipt writer\n", stderr);
             queued_.reset();
             queued_lessons_.reset();
+            queued_decks_ = {};
         }
     }
 
@@ -108,7 +128,7 @@ public:
         // The guest has stopped. Finish a queued local write before process exit.
         if (pending_.valid())
             complete_write(false);
-        if (queued_.any() || queued_lessons_.any()) {
+        if (queued_.any() || queued_lessons_.any() || queued_decks_.any()) {
             start_write();
             if (pending_.valid()) complete_write(false);
         }
@@ -287,6 +307,10 @@ private:
     trophies::DuelEligibility eligibility_;
     trophies::TutorialObserver tutorials_;
     trophies::StarterObserver starter_;
+    MapReader map_;
+    trophies::TownObserver town_;
+    trophies::EditorObserver editor_;
+    trophies::DeckEvents queued_decks_;
     trophies::CampaignProgressObserver campaign_;
     trophies::Awards earned_, notifications_, queued_, writing_;
     trophies::Lessons queued_lessons_, writing_lessons_;

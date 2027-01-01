@@ -792,7 +792,7 @@ dream::mouse::PointerStep highlight_guest_menu(
     return dream::mouse::PointerStep::None;
 }
 
-mtg::LocalTrophies trophy;
+mtg::LocalTrophies trophy(world_map_first_hit);
 dream::host::Register register_trophy(trophy);
 
 mtg::ButtonPrompts button_prompts;
@@ -885,6 +885,11 @@ const dreamcomp::PortInfo kInfo = [] {
 dreamcomp::RegisterPort g_register(kInfo);
 
 }  // namespace
+
+DC_HOOK_ENTRY(deck_save) {
+    trophy.on_deck_save(m, c.pr, c.r[4]);
+    return false;
+}
 
 DC_HOOK_ENTRY(tutorial_poll) {
     trophy.on_tutorial_poll(m, c.pr);

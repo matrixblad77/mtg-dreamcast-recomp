@@ -21,7 +21,7 @@
     "tier": "Bronze",
     "description": "Play your first land in a regular duel.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "the-spell-is-cast",
@@ -29,7 +29,7 @@
     "tier": "Bronze",
     "description": "Resolve your first nonland spell.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "first-strike-of-the-journey",
@@ -37,7 +37,7 @@
     "tier": "Bronze",
     "description": "Deal combat damage to the opponent.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "practice-pays-off",
@@ -53,7 +53,7 @@
     "tier": "Bronze",
     "description": "Save your first legal deck edit.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "room-in-the-binder",
@@ -69,7 +69,7 @@
     "tier": "Bronze",
     "description": "Reach the first campaign town after Magic Heart.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "a-trial-answered",
@@ -101,7 +101,7 @@
     "tier": "Silver",
     "description": "Win a duel using a deck you edited.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "more-than-one-color",
@@ -109,7 +109,7 @@
     "tier": "Silver",
     "description": "Win a duel with a legal deck containing spells of two colors.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "over-their-heads",
@@ -117,7 +117,7 @@
     "tier": "Silver",
     "description": "Win a duel after dealing combat damage with a flying creature.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "the-right-reply",
@@ -133,7 +133,7 @@
     "tier": "Silver",
     "description": "Win a duel after blocking at least once.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "the-harkoon-trial",
@@ -173,7 +173,7 @@
     "tier": "Gold",
     "description": "Win Training with three different single-color decks.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "held-the-line",
@@ -181,7 +181,7 @@
     "tier": "Gold",
     "description": "Win a replayable duel after starting one of your turns at 5 life or less.",
     "hidden": false,
-    "live": false
+    "live": true
   },
   {
     "id": "dreamcast-planeswalker",

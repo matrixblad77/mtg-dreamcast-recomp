@@ -162,6 +162,8 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
                 esc(d.description) + "<br/><br/>" + grade + " trophy<br/>" +
                 std::to_string((earned & total).count()) + " of " +
                 std::to_string(total.count()) + " earned", true};
+            if (i == ThreeWaysToWin && !hidden)
+                descs_[id].text += "<br/>" + std::to_string(training_decks(root)) + " of 3 different decks";
             if (i == ColorScholar && !hidden)
                 descs_[id].text += "<br/>" + std::to_string(read_lessons(root).count()) + " of 5 lessons finished";
             s += "<div class=\"prow\"><div class=\"plabel\">" + esc(title) +

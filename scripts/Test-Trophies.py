@@ -11,7 +11,19 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--compiler", default="clang++")
 parser.add_argument("--captures", nargs=5, type=Path, metavar=("LIVE", "WIN", "NEXT", "LOSS", "DEMO"))
+parser.add_argument("--routes", nargs=5, type=Path, metavar=("BLUE", "MIXED", "RED", "MAP", "TOWN"))
+parser.add_argument("--turns", nargs=5, type=Path, metavar=("HAND", "LAND", "AI_HAND", "AI_LAND", "NEXT_TURN"))
+parser.add_argument("--combat", nargs=2, type=Path, metavar=("ASSIGNED", "APPLIED"))
+parser.add_argument("--spell", nargs=4, type=Path, metavar=("OPPONENT", "CAST", "RESOLVING", "IN_PLAY"))
 args = parser.parse_args()
+if args.spell and not args.combat:
+    parser.error("--spell requires --combat")
+if args.combat and not args.turns:
+    parser.error("--combat requires --turns")
+if args.turns and not args.routes:
+    parser.error("--turns requires --routes")
+if args.routes and not args.captures:
+    parser.error("--routes requires --captures")
 cc = shutil.which(args.compiler)
 if not cc:
     parser.error("Pass --compiler with the path to a C++20 compiler.")
@@ -25,4 +37,8 @@ with TemporaryDirectory(prefix="mtg-trophies-") as location:
         subprocess.run([cc, "-std=c++20", "-Wall", "-Wextra", "-pthread", "-I", root / "src",
                         root / "tests" / (test + ".cpp"), "-o", binary], check=True, env=env)
         extra = args.captures if test == "trophies" and args.captures else []
+        if test == "trophies" and args.routes:
+            extra = [*extra, *args.routes, *(args.turns or []), *(args.combat or []), *(args.spell or [])]
         subprocess.run([binary, sandbox / test, *extra], check=True, env=env)
+        if test == "trophies":
+            subprocess.run([binary, sandbox / test, "--check-restart"], check=True, env=env)
