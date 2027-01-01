@@ -485,6 +485,7 @@ public:
 
         // The original combat builder writes a 24-byte record per source.
         // Re-read amounts while pending, including reductions to zero.
+        const bool tracking = assigned_ && phase_ == phase;
         assigned_ = 0;
         if (!count) return {};
         unsigned total = 0, node = head;
@@ -505,9 +506,18 @@ public:
             node = ram.read32(node);
         }
         if (!node && total && total <= 127) {
+            // DUEL can subtract life several vblanks before it frees the
+            // damage queue. Preserve the pre-hit value only during dispatch
+            // of the combat item. A response spell may also change life
+            // while damage waits on the stack.
+            const unsigned sequence = ram.read16(0x8C2D6E08);
+            const unsigned item = ram.read32(0x8C0B2510);
+            const bool resolving = sequence && valid_object(item,12) &&
+                ram.read8(item+8) == 5 && ram.read16(item+10) == sequence &&
+                ram.read32(0x8C2D6DFC) == 0x50000000;
+            if (!tracking || !resolving) life_ = life;
             assigned_ = total;
             phase_ = phase;
-            life_ = life;
             flying_ = flying;
         }
         return {};

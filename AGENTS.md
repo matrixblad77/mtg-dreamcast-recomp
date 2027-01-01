@@ -129,3 +129,5 @@ Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve 
 - Work on a separate branch and open a pull request; do not commit directly to `main`.
 - Do not merge a pull request unless the owner explicitly asks.
 - Before finishing, summarize files changed, tests actually run, tests not run and remaining uncertainty.
+
+For combat changes, replay both sides blocking and the interval between life loss and damage queue clearance. See docs/TROPHY-VERIFICATION.md for --block and --damage-timing.

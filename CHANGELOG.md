@@ -2,6 +2,9 @@
 
 ## Unreleased · offline trophies
 
+- Fixed a missed combat hit when the opponent lost life before the game cleared its damage queue. This affects First Strike of the Journey and the flying damage tracked for Over Their Heads.
+- Verified first land and spell popups at 2× through RecompLauncher and retained both awards on standalone restart.
+
 - Verified the first lesson and deck edit unlocks through standalone game controls. Saving the changed White deck showed the Paper and Plans bronze badge once.
 - Connected 24 of 24 native trophies in development. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
 - The Right Reply now tracks opposing creature removal through spell resolution and a subsequent win. A Journey's End checks activation of the ending after the final Tower battle. Platinum checks the other 23 award receipts.

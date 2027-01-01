@@ -2,7 +2,7 @@
 
 ## Native trophies in development
 
-24 of 24 trophies are connected in development. Training now tracks opposing decks separately from your own decks. Campaign tests cover the three Tower entries and all four encounters in each of five regions. The 24 condition checks, gameplay-event tests and visual checks have different scopes. Standalone checks earned the first tutorial and legal deck edit trophies through game controls. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
+24 of 24 trophies are connected in development. Training now tracks opposing decks separately from your own decks. Campaign tests cover the three Tower entries and all four encounters in each of five regions. The 24 condition checks, gameplay-event tests and visual checks have different scopes. Standalone checks earned the first tutorial and legal deck edit trophies through game controls. RecompLauncher earned the first land and resolved spell at 2×. A direct restart retained both. A delayed combat damage update found in that run now has a regression test. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
 
 The development Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
 

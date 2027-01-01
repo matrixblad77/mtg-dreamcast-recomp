@@ -48,6 +48,59 @@ Awards mask(std::initializer_list<Id> ids) {
 }
 
 int main(int argc, char** argv) {
+    if (argc == 6 && std::string(argv[2]) == "--damage-timing") {
+        Memory game;
+        for (int repeats : {1, 4, 30}) {
+            DuelEligibility duel;
+            game.load(argv[3]);
+            const auto life = game.read8(game.read32(0x8C0B24F8)+1);
+            CHECK(game.read32(0x8C0B252C) && duel.sample(game,true).none());
+            game.load(argv[4]);
+            CHECK(game.read32(0x8C0B252C) && game.read8(game.read32(0x8C0B24F8)+1) < life);
+            for (int i=0; i<repeats; ++i) CHECK(duel.sample(game,true).none());
+            game.load(argv[5]);
+            CHECK(!game.read32(0x8C0B252C));
+            CHECK(duel.sample(game,true) == mask({FirstStrikeOfTheJourney}));
+            CHECK(duel.sample(game,true).none());
+        }
+        std::cout << "PASS captured damage applied before queue clearance with 1, 4 and 30 repeats\n";
+        return 0;
+    }
+    if (argc == 3 && std::string(argv[2]) == "--check-block") {
+        CHECK(read(fs::path(argv[1]))[SafePassage]);
+        std::cout << "PASS Safe Passage persisted across processes\n";
+        return 0;
+    }
+    if (argc == 7 && std::string(argv[2]) == "--block") {
+        const fs::path path = argv[1];
+        CHECK(fs::create_directory(path));
+        Memory game;
+        enum Scenario { OpponentOnly, DisabledDuringBlock, PlayerBlock };
+        for (auto scenario : {OpponentOnly, DisabledDuringBlock, PlayerBlock}) {
+            DuelEligibility duel;
+            CHECK(!read(path)[SafePassage]);
+            for (int i = 3; i <= 5; ++i) {
+                if (i == 5 && scenario == OpponentOnly) continue;
+                game.load(argv[i]);
+                if (i != 3) {
+                    // The active side attacks. Only the second pair is our block.
+                    CHECK(game.read32(0x8C0B2504) == game.read32(i == 4 ? 0x8C0B24F4 : 0x8C0B24F8));
+                    CHECK(game.read16(game.read32(0x8C0B2518) + 2) > 0);
+                }
+                CHECK(duel.sample(game, i != 5 || scenario != DisabledDuringBlock).none());
+                CHECK(duel.sample(game, true).none());
+            }
+            game.load(argv[6]);
+            const auto awards = duel.sample(game, true);
+            CHECK(awards[PracticePaysOff] == (scenario != DisabledDuringBlock));
+            CHECK(awards[SafePassage] == (scenario == PlayerBlock));
+            CHECK(duel.sample(game, true).none());
+            CHECK(commit_progress(path, awards, {}).created[SafePassage] == (scenario == PlayerBlock));
+            CHECK(commit_progress(path, awards, {}).created.none());
+        }
+        std::cout << "PASS captured Training blocks, opposing side, disabled interval and settled win\n";
+        return 0;
+    }
     if (argc == 8 && std::string(argv[2]) == "--tower") {
         const fs::path path = argv[1];
         CHECK(fs::create_directory(path));
@@ -628,6 +681,69 @@ int main(int argc, char** argv) {
             const auto earned = immediate | awards;
             commit_progress(battles,earned,{});
             CHECK(commit_progress(battles,earned,{}).created.none());
+        }
+        enum Dispatch { Combat, Spell, WrongSequence, WrongTag, Prevented, Reduced, Disabled };
+        const auto dispatch = [&](Dispatch kind) {
+            const unsigned item = damage+48;
+            game.put(0x8C0B2510,item,4);
+            game.put(item+8,kind==Spell ? 1 : 5);
+            game.put(item+10,kind==WrongSequence ? 15 : 16,2);
+            game.put(0x8C2D6E08,16,2);
+            game.put(0x8C2D6DFC,kind==WrongTag ? 0x10000001 : 0x50000000,4);
+        };
+        // Damage can already be visible while the combat item is still
+        // resolving. Other dispatches must not preserve an earlier life value.
+        for (auto kind : {Combat, Spell, WrongSequence, WrongTag, Prevented, Reduced, Disabled}) {
+            combat(true);
+            DuelEligibility guard;
+            game.put(ai+1,10);
+            game.put(0x8C2D6E08,0,2);
+            CHECK(guard.sample(game,true).none());
+            dispatch(kind);
+            if (kind==Prevented) game.put(damage+14,0);
+            if (kind==Reduced) game.put(damage+14,3);
+            game.put(ai+1,kind==Reduced ? 7 : 5);
+            for (int i=0; i<8; ++i) CHECK(guard.sample(game,kind!=Disabled).none());
+            game.put(0x8C0B252C,0,4);
+            game.put(0x8C2D6E08,0,2);
+            const bool hit = kind==Combat || kind==Reduced;
+            CHECK(guard.sample(game,true)[FirstStrikeOfTheJourney] == hit);
+            CHECK(guard.sample(game,true).none());
+            game.end(0x42,2);
+            CHECK(guard.sample(game,true)[OverTheirHeads] == hit);
+        }
+        // A flying attacker only qualifies if its own damage reaches the
+        // opponent. The other attacker can still earn the first hit.
+        for (bool prevent_flyer : {true,false}) {
+            combat(true);
+            DuelEligibility guard;
+            const unsigned ground = defender+72, second = damage+24;
+            game.put(pool+80,ground,4);
+            game.put(ground+14,20,2);
+            game.put(ground+16,0);
+            game.put(ground+18,0x102,2);
+            game.put(ground+36,0,4);
+            game.put(attackers+2,2,2);
+            game.put(attackers+6,20,2);
+            game.put(damage,second,4);
+            game.put(second,0,4);
+            game.put(second+14,2);
+            game.put(second+16,0x30000001,4);
+            game.put(second+20,0x20000014,4);
+            game.put(ai+1,12);
+            game.put(0x8C2D6E08,0,2);
+            CHECK(guard.sample(game,true).none());
+            dispatch(Combat);
+            if (prevent_flyer) game.put(damage+14,0);
+            game.put(ai+1,prevent_flyer ? 12 : 7);
+            CHECK(guard.sample(game,true).none());
+            game.put(ai+1,prevent_flyer ? 10 : 5);
+            CHECK(guard.sample(game,true).none());
+            game.put(0x8C0B252C,0,4);
+            game.put(0x8C2D6E08,0,2);
+            CHECK(guard.sample(game,true) == mask({FirstStrikeOfTheJourney}));
+            game.end(0x42,2);
+            CHECK(guard.sample(game,true)[OverTheirHeads] == !prevent_flyer);
         }
         for (unsigned example=0; example<7; ++example) {
             combat(false);
