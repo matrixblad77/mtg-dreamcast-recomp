@@ -45,7 +45,7 @@ public:
             return;
         root_ = trophies::receipts(settings.file());
         earned_ = trophies::read(root_);
-        observer_ = {};
+        eligibility_ = {};
         notifications_.reset();
         toast_until_ = {};
     }
@@ -56,7 +56,8 @@ public:
         if (!pending_.valid() && Clock::now() >= toast_until_ && notifications_.any())
             notify_next();
         if (trophies::publishable(~earned_).none()) return;
-        queued_ |= trophies::publishable(observer_.sample(system.memory)) & ~earned_;
+        const bool enabled = dreamcomp::settings().get_bool(trophies::enabled_setting, true);
+        queued_ |= trophies::publishable(eligibility_.sample(system.memory, enabled)) & ~earned_;
         if (queued_.any() && !pending_.valid()) start_write();
     }
 
@@ -247,7 +248,7 @@ private:
     }
 
     std::filesystem::path root_;
-    trophies::Observer observer_;
+    trophies::DuelEligibility eligibility_;
     trophies::Awards earned_, notifications_, queued_, writing_;
     std::future<trophies::Written> pending_;
     std::vector<Rect> artwork_;

@@ -4,6 +4,8 @@
 
 The [verification matrix](TROPHY-VERIFICATION.md) tracks 24 draft conditions. Five development rules read English v1.2 reward state. The other 19 have isolated logic tests and no active game trigger. The milestone remains open. The current download still has one trophy.
 
+The development Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
+
 ## v0.9.20-beta · Tutorial Videos
 
 Added a choice of English or original narration for all five About Magic lessons. Both launch paths use the same Windows ZIP.

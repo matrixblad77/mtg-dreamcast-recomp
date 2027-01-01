@@ -41,6 +41,16 @@ def main():
         target.write_text(source.read_text(encoding="utf8"), encoding="utf8", newline="\n")
         hashes[path] = sha(target)
         changes.add(path)
+    path = "dreamcomp/src/frontend/menu_ui.h"
+    header = stage / path
+    original = header.read_text(encoding="utf8")
+    marker = "Message, Quit, RestoreDefaults };"
+    if original.count(marker) != 1:
+        raise ValueError("Unexpected confirmation menu declaration")
+    header.write_text(original.replace(marker, "Message, Quit, RestoreDefaults, DisableTrophies };"),
+                      encoding="utf8", newline="\n")
+    hashes[path] = sha(header)
+    changes.add(path)
     (stage / "changes.json").write_text(json.dumps(sorted(changes), indent=2))
     hashes["changes.json"] = sha(stage / "changes.json")
     manifest.write_text(json.dumps(hashes, indent=2))

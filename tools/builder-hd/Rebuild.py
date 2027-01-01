@@ -4,6 +4,75 @@ import argparse
 import json,hashlib,zipfile,subprocess as sp,sys,os,re,shutil
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def add_trophy_setting(code):
+    """Extend the pinned settings menu and its existing confirmation flow."""
+    edits = [
+        ('std::string MenuUi::tab_general() {\n    std::string s;',
+         '''std::string MenuUi::tab_general() {
+    std::string s;
+    if (cfg_.port && cfg_.port->id && std::strcmp(cfg_.port->id, "mtg") == 0)
+        s += row_onoff(mtg::trophies::enabled_setting, "Trophies",
+                       cfg_.settings->get_bool(mtg::trophies::enabled_setting, true),
+                       "Earn new trophies during play. Your earned trophies can always be viewed in Trophies.",
+                       true);'''),
+        ('void MenuUi::select(const std::string& key, const std::string& value) {',
+         '''void MenuUi::select(const std::string& key, const std::string& value) {
+    if (key == mtg::trophies::enabled_setting) {
+        const bool enabled = cfg_.settings->get_bool(key, true);
+        want_focus_ = enabled ? "o-trophies_enabled-true" : "o-trophies_enabled-false";
+        if (enabled && value == "false") {
+            modal_ = {"Disable Trophies?",
+                      "You will not earn new trophies while this setting is OFF. "
+                      "Previously earned trophies will be preserved.",
+                      "", ModalAction::DisableTrophies};
+            modal_open_ = true;
+            want_focus_ = "modal-cancel";
+        } else if (!enabled && value == "true") {
+            const bool saved = cfg_.settings->restore_defaults({}, {{mtg::trophies::enabled_setting, "true"}});
+            toast_ = saved ? "Trophies enabled" : "Could not write the settings file";
+            toast_until_ = SDL_GetTicks() + 2500;
+            if (saved) want_focus_ = "o-trophies_enabled-true";
+        }
+        dirty_ = true;
+        return;
+    }'''),
+        ('esc(modal_.text) + "</div>" +',
+         '''esc(modal_.text) +
+                    (modal_.action == ModalAction::DisableTrophies
+                        ? "<br/><br/>Are you sure you want to disable trophies?" : "") + "</div>" +'''),
+        (r'''    if (modal_.action != ModalAction::Message)
+        s += "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";''',
+         r'''    if (modal_.action == ModalAction::DisableTrophies) {
+        s += "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Keep Enabled</div>";
+        s += "<div id=\"modal-disable-trophies\" class=\"button danger focusable\" "
+             "act=\"disable-trophies\">Disable Trophies</div>";
+    } else if (modal_.action != ModalAction::Message)
+        s += "<div id=\"modal-cancel\" class=\"button focusable\" act=\"modal-ok\">Cancel</div>";'''),
+        ('        else\n            want_focus_ = modal_.action == ModalAction::Quit',
+         '''        else if (modal_.action == ModalAction::DisableTrophies)
+            want_focus_ = cfg_.settings->get_bool(mtg::trophies::enabled_setting, true)
+                ? "o-trophies_enabled-true" : "o-trophies_enabled-false";
+        else
+            want_focus_ = modal_.action == ModalAction::Quit'''),
+        ('            restore_defaults();\n        return;',
+         '''            restore_defaults();
+        else if (kind == "disable-trophies" && modal_.action == ModalAction::DisableTrophies) {
+            const bool saved = cfg_.settings->restore_defaults({}, {{mtg::trophies::enabled_setting, "false"}});
+            toast_ = saved ? "Trophies disabled" : "Could not write the settings file";
+            toast_until_ = SDL_GetTicks() + 2500;
+            back();
+        }
+        return;'''),
+    ]
+    for before, after in edits:
+        if code.count(before) != 1:
+            raise ValueError("Unexpected settings menu source: " + before)
+        code = code.replace(before, after)
+    return code
+
+
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--source',required=True,type=Path,help='Extracted Corresponding Source root')
 parser.add_argument('--sdk',required=True,type=Path,help='Pinned v0.9.15-beta Windows ZIP')
@@ -71,6 +140,8 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
         }''')
         else:
             if (port / 'src/mtg_trophy_rules.h').is_file():
+                if 'DisableTrophies' in original.with_suffix('.h').read_text(encoding='utf8'):
+                    code = add_trophy_setting(code)
                 start = code.index('        // This is the same per-profile receipt')
                 end = code.index('        break;', start)
                 code = '#include "mtg_trophy_rules.h"\n' + code[:start] + r"""

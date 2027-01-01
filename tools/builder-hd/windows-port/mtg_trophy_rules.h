@@ -8,6 +8,7 @@
 
 namespace mtg::trophies {
 namespace fs = std::filesystem;
+inline constexpr char enabled_setting[] = "trophies_enabled";
 using Awards = std::bitset<Count>;
 using Collection = std::array<std::uint8_t, 354>;
 
@@ -187,6 +188,29 @@ public:
         --remaining_;
         if (!check_card_ && (!bit || (stones_ & bit))) remaining_ = 0;
         return out;
+    }
+};
+
+// After a disabled interval, require a fresh duel boundary. Otherwise turning
+// trophies back on just before rewards would credit the match played while off.
+class DuelEligibility {
+    Observer observer_;
+    bool wait_for_exit_ = false;
+public:
+    template<class Ram>
+    Awards sample(Ram& ram, bool enabled) {
+        if (!enabled) {
+            observer_ = {};
+            wait_for_exit_ = true;
+            return {};
+        }
+        if (wait_for_exit_) {
+            const auto selector = ram.read16(0x8C273E60);
+            if (selector == 0x21 || selector == 0x42 || selector == 0x43)
+                return {};
+            wait_for_exit_ = false;
+        }
+        return observer_.sample(ram);
     }
 };
 

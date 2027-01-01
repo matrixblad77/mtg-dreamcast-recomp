@@ -58,6 +58,35 @@ int main(int argc, char** argv) {
     const auto card = mask({RoomInTheBinder});
     const auto stone = mask({AStoneAwakens});
     CHECK(publishable(~Awards{}) == (practice | campaign | card | stone));
+    {
+        DuelEligibility eligibility;
+        m.live(4,13);
+        CHECK(eligibility.sample(m, true).none());
+        CHECK(eligibility.sample(m, false).none());
+        m.put(0x8C2735E3,128,2);
+        m.put(0x8C272E39,1);
+        m.end(0x42,2);
+        CHECK(eligibility.sample(m, false).none());
+        CHECK(eligibility.sample(m, true).none());
+        m.live(4,13);
+        CHECK(eligibility.sample(m, true).none());
+        m.end(0x42,2);
+        CHECK(eligibility.sample(m, true).none());
+        m.end(0x41,0);
+        CHECK(eligibility.sample(m, true).none());
+        m.live(4,13);
+        m.put(0x8C2735E3,0,2);
+        m.put(0x8C272E39,0);
+        CHECK(eligibility.sample(m, true).none());
+        m.put(0x8C2735E3,128,2);
+        m.put(0x8C272E39,1);
+        m.end(0x42,2);
+        CHECK(eligibility.sample(m, true) == (campaign | stone | card));
+        m.end(0x24,0);
+        CHECK(eligibility.sample(m, true).none());
+        m.put(0x8C2735E3,0,2);
+        m.put(0x8C272E39,0);
+    }
     CHECK(read(root).none());
     CHECK(commit({}, practice).saved.none());
     m.end(0x42, 2);

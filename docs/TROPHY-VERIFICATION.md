@@ -59,6 +59,10 @@ The helper checks the archive digest, overlays the reviewed files and updates th
 
 ## Profiles and transfers
 
+**Settings → General → Trophies** is On for profiles without a saved preference. Choose Off to open the confirmation. **Keep Enabled** receives focus first. Confirming **Disable Trophies** saves the setting immediately. Choose On to resume earning without a confirmation. The Trophies tab continues to show receipts while earning is disabled.
+
+The observer discards evidence from an interrupted duel when it encounters the disabled setting. After re-enabling during a duel or its rewards, the player must leave that duel before the observer can track a new result. Previously completed writes and earned receipts are preserved. Regression tests cover disabled rewards, re-enabling during the same result, resuming in a new duel, and an intervening demo.
+
 The local store keeps the original per-ID directories under "Local trophies/v1" beside settings.ini. Only a successful new directory creation queues a notice. A malformed file in place of a receipt is preserved and does not count. There is no second writable trophies.json requiring reconciliation. Settings, trophy receipts and VMU data are independent.
 
 The standalone Builder can use its prepared portable recompdata folder or a separate local profile. Easy Setup supplies its own data directory. Both paths use the same settings-relative store. To retain awards on a manual transfer, close the game, back up both profiles and include the entire Local trophies directory, **including empty directories**. Copy only within one intended profile. A VMU-only copy does not carry receipts. The shipped launcher manifest lists the VMU only. Cloud transfer and conflict resolution remain unqualified. No external account or launcher service is needed for local awards.
