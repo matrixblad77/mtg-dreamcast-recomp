@@ -237,6 +237,9 @@ int main(int argc, char** argv) {
         CHECK(opposing_decks(rematch) == 2 && read(rematch)[ReadyForRematch]);
         CHECK(read(receipts(fs::path(argv[1]) / "reply/settings.ini"))[TheRightReply]);
         CHECK(read(receipts(fs::path(argv[1]) / "platinum/settings.ini")).all());
+        const auto lessons = receipts(fs::path(argv[1]) / "lessons/settings.ini");
+        CHECK(read_lessons(lessons).all());
+        CHECK(read(lessons) == mask({ADuelistsFirstDay, ColorScholar}));
         CHECK(read(profile) == mask({PracticePaysOff, ATrialAnswered, PaperAndPlans, ADeckOfYourOwn,
                                      ThreeWaysToWin, MoreThanOneColor, OutsideTheGates}));
         std::cout << "PASS independent restart with saved deck and travel progress\n";
@@ -896,7 +899,16 @@ int main(int argc, char** argv) {
         CHECK(tutorial.poll(m,caller,false).none());
         load_movie(0,3);
         CHECK(tutorial.poll(m,caller,true).none());
-        for (unsigned lesson = 0; lesson < Lessons{}.size(); ++lesson) {
+        tutorial.reset();
+        load_movie(1,2);
+        CHECK(tutorial.poll(m,caller,true).none());
+        CHECK(tutorial.poll(m,caller,false).none());
+        load_movie(1,3);
+        CHECK(tutorial.poll(m,caller,true).none());
+
+        // Finish the last menu entry early, then replay a completed video.
+        Lessons expected;
+        for (unsigned lesson : {1u,0u,1u,4u,2u,3u}) {
             tutorial.reset();
             load_movie(lesson,2);
             CHECK(tutorial.poll(m,caller,true).none());
@@ -905,9 +917,10 @@ int main(int argc, char** argv) {
             CHECK(seen == Lessons{}.set(lesson));
             CHECK(tutorial.poll(m,caller,true).none());
             const auto result = commit_progress(lessons_root, {}, seen);
-            CHECK(result.lessons.count() == lesson + 1);
-            CHECK(result.created[ADuelistsFirstDay] == (lesson == 0));
-            CHECK(result.created[ColorScholar] == (lesson == 4));
+            expected.set(lesson);
+            CHECK(result.lessons == expected);
+            CHECK(result.created[ADuelistsFirstDay] == (expected.count() == 1));
+            CHECK(result.created[ColorScholar] == expected.all());
             CHECK(commit_progress(lessons_root, {}, seen).created.none());
         }
         CHECK(read_lessons(lessons_root).all());

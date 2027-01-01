@@ -2,6 +2,8 @@
 
 ## Unreleased · offline trophies
 
+- Verified Color Scholar across restarts with out-of-order lessons and a repeated video. Added regression checks for disabling trophies mid-video and reloading the saved results.
+
 - Verified the first combat damage popup and standalone travel to Murg. Added regression checks for all five destination codes and for interrupted travel during the title demo.
 
 - Fixed a missed combat hit when the opponent lost life before the game cleared its damage queue. This affects First Strike of the Journey and the flying damage tracked for Over Their Heads.
