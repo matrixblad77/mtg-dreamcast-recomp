@@ -2,6 +2,7 @@
 
 ## Unreleased · offline trophies
 
+- Verified the first lesson and deck edit unlocks through standalone game controls. Saving the changed White deck showed the Paper and Plans bronze badge once.
 - Connected 24 of 24 native trophies in development. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
 - The Right Reply now tracks opposing creature removal through spell resolution and a subsequent win. A Journey's End checks activation of the ending after the final Tower battle. Platinum checks the other 23 award receipts.
 - Mapped all 23 campaign encounters and 15 Mana Stone rewards. The first stage of a regional boss cannot award its stone. Follow delayed rewards through the same result, including long dialogue. Adjusted mid-duel notifications to leave the bottom help text visible.
