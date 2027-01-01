@@ -18,7 +18,9 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.19-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.19-beta/Magic-The-Gathering-Recomp-v0.9.19-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta) · [Previous beta (v0.9.18-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.18-beta)
+[**Download v0.9.20-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta) · [Previous beta (v0.9.19-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta)
+
+**New in v0.9.20-beta** · [All five About Magic lessons now have English narration](#tutorial-videos). Included with the standalone Builder and RecompLauncher.
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -35,7 +37,7 @@ For a crash, look for `last-failed-play-report.log`. Check that the UTC start ti
 
 Review the file, then drag it into the issue description to attach it. GitHub issues are public. Please leave out saves, disc files and personal information. [What the reports contain](docs/INSTALL-WINDOWS.md#reporting-problems)
 
-[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial video enhancement](#tutorial-video-project) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
+[Install and play](#install-and-play) · [Beta features](#beta-features) · [Tutorial videos](#tutorial-videos) · [Mouse and controller settings](#mouse-and-controller-settings) · [Current milestones](#current-milestones) · [Gameplay and settings previews](#gameplay-and-settings-previews) · [What still needs work](#what-still-needs-work)
 
 ## Install and play
 
@@ -49,7 +51,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## HD Texture Packs
 
-Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.19-beta/Magic-The-Gathering-Recomp-v0.9.19-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.19-beta/Magic-The-Gathering-Recomp-v0.9.19-beta-Corresponding-Source.zip) contains the packs.
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
 | --- | --- | ---: | --- |
@@ -79,6 +81,7 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 - **Rendering optimization** · Instruction decode caching reduces repeated interpreter decode work. Testing measured 17.1% less interpreter time across 16 expensive calls; this is not a guaranteed 17.1% increase in overall FPS or game speed.
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
+- **Tutorial Videos** · Switch between English narration and the original Japanese voice-over under **General**.
 - **Offline trophies** · Open **Settings → Trophies** to see **Practice Pays Off** and control trophy popups and sound. Win in Training and reach the reward screen to earn it. VMU saves in the same game profile share the trophy.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or install the game from the RecompLauncher catalog.
 
@@ -86,15 +89,21 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 
 **Play title-screen demo.** Find it under **Settings → General**. It defaults to Off. Set it to **On** and choose **Apply** if you want the demo to start while the title screen waits at **Press Start**. Left-click exits the demo.
 
-**Looking for the tutorials?** Choose **About Magic** from the title menu after Press Start. The original name opens the video lessons, starting with **What is Magic?**.
+## Tutorial videos
 
-## Tutorial video project
+Open **About Magic** from the title menu to watch the five lessons. **Enhanced English** is the default. Prefer the original Japanese voice-over? Press **Esc → General → Tutorial Videos → Original Dreamcast**, choose **Apply**, then restart the game. Both options keep the English subtitles.
 
-An optional project is exploring higher-resolution versions of all five tutorial videos and AI-assisted English narration. The beta uses the current English-patched videos. A future replacement would first need localization review and playback testing. [Tutorial video project](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
+**A note from me**
+
+I upscaled all five videos, then scaled them back down to 320×240 to fit the Dreamcast video format. I did my best to keep the picture clear, but some details may still look a little blurry.
+
+I translated the original Japanese voice-over into English and used text-to-speech for the new narration. The English subtitles are baked into the picture and come from a separate translation, so what you hear may differ from what you read. Pick whichever version you enjoy most.
+
+[Installation and fallback](docs/TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Mouse and controller settings
 
-**New in v0.9.19-beta.** Deck registration and Rename support keyboard entry alongside mouse and controller input. The experimental **Point at deck actions** option has been removed. Use the wheel or directional controls to choose Edit, Rename or Delete. The free blue cursor remains available. On Windows, switching from the blue mouse cursor to a physical controller on Port A / Socket 1 opened the load confirmation and loaded a disposable save into town.
+**Added in v0.9.19-beta.** Deck registration and Rename support keyboard entry alongside mouse and controller input. The experimental **Point at deck actions** option has been removed. Use the wheel or directional controls to choose Edit, Rename or Delete. The free blue cursor remains available. On Windows, switching from the blue mouse cursor to a physical controller on Port A / Socket 1 opened the load confirmation and loaded a disposable save into town.
 
 Open **Esc → Controls → Mouse & Cursor**. **In-game mouse controls** is On for fresh profiles and after a settings reset. It enables clicks, wheel navigation, the original animated blue cursor and town pointing on supported screens. The cursor and town pointing are not separate settings. Existing profiles keep their choices. To enable the combined setting on an older profile, turn it On, choose **Apply** and restart.
 

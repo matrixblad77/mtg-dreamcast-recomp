@@ -29,3 +29,7 @@ Design references: [JFG format](https://github.com/VibinToast/JetForceGemini-Rec
 The release's Corresponding Source ZIP includes the complete build tree and rebuild instructions. The files in `windows-port/` mirror its handwritten `port/src/` headers and C++ sources. The root CMake project targets a different framework revision.
 
 For comparison with v0.9.18-beta, `deck-input.patch` records the changes relative to the previous source archive's `dreamcomp/` directory. These changes are already applied in the v0.9.19-beta archive.
+
+## Tutorial Videos in v0.9.20-beta
+
+Run this checkout's Rebuild.py with the verified v0.9.20-beta Corresponding Source and the SDK and include paths above. Keep tutorial_videos.h, tutorial-videos.json and TutorialVideos/TUTOR/A1.SFD through A5.SFD beside the script. The script applies the menu and runtime changes to build copies, verifies the five hashes and adds the files to the Windows inventory beside mtg.toml. Use an empty output location. Finish ZIP verification before starting a local import or link. Both launch modes resolve the same installation config. Keep masters and original movies outside the package.

@@ -2,6 +2,12 @@
 
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
+## v0.9.20-beta
+
+- All five About Magic lessons now default to English text-to-speech narration translated from the Japanese voice-over. The embedded English subtitles may use different wording.
+- Choose Original Dreamcast under Esc → General → Tutorial Videos and restart to hear the original Japanese audio.
+- The standalone Builder and RecompLauncher include the same five replacements. Missing files trigger fallback to the imported originals.
+
 ## v0.9.19-beta
 
 - Give the single Port A card initial focus with the blue cursor enabled. Moving the mouse still points freely. Confirming a load remains a separate action.

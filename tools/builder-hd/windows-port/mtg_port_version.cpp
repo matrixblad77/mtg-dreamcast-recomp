@@ -6,7 +6,7 @@
 namespace {
 struct PortVersion {
     PortVersion() {
-        constexpr auto release = "0.9.19-beta";
+        constexpr auto release = "0.9.20-beta";
         dreamcomp::set_port_version(release);
         if (std::getenv("MTG_SUPPORT_REPORT")) {
             std::printf("mtg-support: version %s\n", release);

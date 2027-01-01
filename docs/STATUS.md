@@ -1,5 +1,11 @@
 # Development status
 
+## v0.9.20-beta · Tutorial Videos
+
+Added a choice of English or original narration for all five About Magic lessons. Both launch paths use the same Windows ZIP.
+
+The pre-release integration build showed picture and matching recorded audio for all five About Magic lessons in both modes. Enhanced A1 and A2 played through. The other eight checks sampled the opening of each movie. Applying Original Dreamcast in General and restarting restored disc playback. A separate startup check selected the originals with the enhanced folder missing.
+
 ## v0.9.19-beta checks
 
 A Windows development build restored deck labels in Training and a map encounter. The discard prompt was readable with Original and HD 4× Sharp. On a disposable save, the second deck retained its new name after a full restart. The empty deck remained incomplete. This checks name persistence only. A short Port A reload with the blue cursor enabled reached town without writing to the memory card. On Windows, switching from the blue mouse cursor to a physical controller on Port A / Socket 1 opened the load confirmation and loaded a disposable save into town. The VMU file hash was unchanged. The packaged player completed a 256-frame startup check. A disposable upgrade preserved the save, settings and bindings.
@@ -236,7 +242,7 @@ Each percentage is the number of verified passing items divided by the number of
 
 The freeze percentage applies to the three historical routes on the English v1.2 source Alpha. Save reload is tracked separately. Campaign completion, per-card behavior and broad hardware compatibility are still open.
 
-The beta uses the original tutorial videos from the English v1.2 patch. [Tutorial video research](TUTORIAL-VIDEO-ENHANCEMENT.md)
+**Tutorial Videos** · In builds with this feature, press **Esc → General → Tutorial Videos**. Choose **Enhanced English** (default, English AI narration) or **Original Dreamcast** (Japanese audio), select **Apply**, then restart the game. [Details](TUTORIAL-VIDEO-ENHANCEMENT.md)
 
 ## Historical verification and open work
 
