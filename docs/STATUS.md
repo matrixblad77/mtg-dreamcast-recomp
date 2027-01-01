@@ -1,5 +1,9 @@
 # Development status
 
+## Native trophies in development
+
+The [verification matrix](TROPHY-VERIFICATION.md) tracks 24 draft conditions. Five development rules read English v1.2 reward state. The other 19 have isolated logic tests and no active game trigger. The milestone remains open. The current download still has one trophy.
+
 ## v0.9.20-beta · Tutorial Videos
 
 Added a choice of English or original narration for all five About Magic lessons. Both launch paths use the same Windows ZIP.

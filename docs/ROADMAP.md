@@ -1,5 +1,9 @@
 # Development roadmap
 
+## Native trophies in progress
+
+Connect the remaining [draft objectives](TROPHY-VERIFICATION.md) to verified guest events. Check additional opponents and late rewards, offline profile transfers, and both launch paths before release. Preserve the existing Training trophy.
+
 ## Ongoing — Community Beta Testing & Stabilization
 
 [v0.9.20-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.

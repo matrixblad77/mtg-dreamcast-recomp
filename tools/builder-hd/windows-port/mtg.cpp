@@ -978,7 +978,7 @@ void highlight_guest_menu(dream::System& system, float x, float y) {
         highlight_town_command(system, static_cast<int>(x), static_cast<int>(y));
 }
 
-mtg::PracticePaysOff trophy;
+mtg::LocalTrophies trophy;
 dream::host::Register register_trophy(trophy);
 
 mtg::ButtonPrompts button_prompts;

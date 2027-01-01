@@ -69,6 +69,12 @@ traces/
 # The Builder sources and only the approved tutorial package inputs.
 !/tools/builder-hd/
 /tools/builder-hd/*
+!/tools/builder-hd/windows-port/
+/tools/builder-hd/windows-port/*
+!/tools/builder-hd/windows-port/mtg_trophy_catalog.h
+!/tools/builder-hd/windows-port/mtg_trophy_rules.h
+*.ram
+Local trophies/
 !/tools/builder-hd/tutorial_videos.h
 !/tools/builder-hd/tutorial-videos.json
 !/tools/builder-hd/TutorialVideos/

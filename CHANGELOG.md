@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · offline trophies
+
+- Added [native trophy checks](docs/TROPHY-VERIFICATION.md) for five reward conditions and isolated logic tests for the 24-entry draft. Kept existing Training receipts. No new release.
+
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
 ## v0.9.20-beta

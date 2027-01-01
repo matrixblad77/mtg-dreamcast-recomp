@@ -1,5 +1,6 @@
 #pragma once
 
+#include "mtg_trophy_rules.h"
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -23,7 +24,7 @@
 
 namespace mtg {
 
-class PracticePaysOff final : public dream::host::Extension {
+class LocalTrophies final : public dream::host::Extension {
 public:
     const char* name() const override { return "Local trophies"; }
 
@@ -42,67 +43,31 @@ public:
         const auto& settings = dreamcomp::settings();
         if (!eligible_ || !dream::host::host_controls().quit || settings.file().empty())
             return;
-        receipt_ = settings.file().parent_path() / "Local trophies" / "v1" / "practice-pays-off";
-        std::error_code error;
-        earned_ = std::filesystem::is_directory(receipt_, error);
-        if (earned_)
-            std::puts("trophy: Practice Pays Off already earned");
+        root_ = trophies::receipts(settings.file());
+        earned_ = trophies::read(root_);
+        observer_ = {};
+        notifications_.reset();
+        toast_until_ = {};
     }
 
     void on_vblank(dream::System& system) override {
+        if (root_.empty()) return;
         update_pending();
-        if (earned_ || receipt_.empty() || pending_.valid())
-            return;
+        if (!pending_.valid() && Clock::now() >= toast_until_ && notifications_.any())
+            notify_next();
+        if (trophies::publishable(~earned_).none()) return;
+        queued_ |= trophies::publishable(observer_.sample(system.memory)) & ~earned_;
+        if (queued_.any() && !pending_.valid()) start_write();
+    }
 
-        auto& ram = system.memory;
-        const auto selector = ram.read16(0x8C273E60);
-        if (selector == 0x24) {
-            // Title-screen attract mode reuses DUEL but never represents a player's match.
-            saw_live_training_ = false;
-            return;
-        }
-
-        // The English v1.2 QUEST reward chooser uses these two fields for
-        // Yagoche Training. Campaign and Training share the human duel selector.
-        const bool trainer = ram.read8(0x8C273631) == 0 && ram.read8(0x8C273632) == 0x12;
-        if (selector == 0x21 && trainer &&
-            ram.read32(0x8C2811F0) == 0x8C27B4D0 &&
-            ram.read32(0x8C27B600) == 0x8C2774F8) {
-            if (ram.read8(0x8C273A5E) == 0)
-                saw_live_training_ = true;
-            return;
-        }
-        if (selector != 0x42 || !trainer) {
-            saw_live_training_ = false;
-            return;
-        }
-        // A transient DUEL result isn't final. Wait for the QUEST win reward
-        // overlay to load, and exclude any additional result or resignation bits.
-        if (ram.read32(0x8C27CA44) != 0x8C017D7A ||
-            ram.read32(0x8C2870D4) != 0x8C273E60)
-            return;
-
-        const bool award = saw_live_training_ && ram.read8(0x8C273A5E) == 2;
-        saw_live_training_ = false;
-        if (!award)
-            return;
-
+    void start_write() {
         try {
-            pending_ = std::async(std::launch::async, [receipt = receipt_] {
-                std::error_code error;
-                std::filesystem::create_directories(receipt.parent_path(), error);
-                if (error)
-                    return WriteResult::Failed;
-                // The empty versioned receipt directory is the entire record.
-                // Its atomic creation prevents partial records and duplicate notices
-                // when two processes happen to use the same profile.
-                if (std::filesystem::create_directory(receipt, error))
-                    return WriteResult::Created;
-                return !error && std::filesystem::is_directory(receipt, error)
-                           ? WriteResult::AlreadyEarned : WriteResult::Failed;
-            });
+            pending_ = std::async(std::launch::async, trophies::commit, root_, queued_);
+            writing_ = queued_;
+            queued_.reset();
         } catch (const std::system_error&) {
-            std::fputs("trophy: could not start the local receipt writer\n", stderr);
+            std::fputs("trophy: could not start receipt writer\n", stderr);
+            queued_.reset();
         }
     }
 
@@ -110,6 +75,11 @@ public:
         // The guest has stopped. Finish a queued local write before process exit.
         if (pending_.valid())
             complete_write(false);
+        if (queued_.any()) {
+            start_write();
+            if (pending_.valid()) complete_write(false);
+        }
+        root_.clear();
 #ifdef DREAM_WITH_AUDIO
         if (stream_) {
             SDL_DestroyAudioStream(stream_);
@@ -121,7 +91,7 @@ public:
     void on_frame(dream::render::Frame& frame) override {
         if (Clock::now() >= toast_until_)
             return;
-        const auto& rects = badge();
+        const auto& rects = artwork_;
         auto& list = frame.lists[static_cast<unsigned>(dream::render::ListType::Translucent)];
         list.reserve(list.size() + rects.size());
         frame.vertices.reserve(frame.vertices.size() + rects.size() * 4);
@@ -148,7 +118,6 @@ public:
 
 private:
     using Clock = std::chrono::steady_clock;
-    enum class WriteResult { Created, AlreadyEarned, Failed };
     struct Rect { int x, y, width, height; std::uint32_t argb; };
 
     void update_pending() {
@@ -164,25 +133,29 @@ private:
     }
 
     void complete_write(bool notify) {
-        WriteResult result;
         try {
-            result = pending_.get();
+            const auto result = pending_.get();
+            earned_ |= result.saved;
+            queued_ &= ~earned_;
+            if (result.saved != writing_)
+                std::fputs("trophy: could not save all local receipts\n", stderr);
+            for (std::size_t i = 0; i < trophies::Count; ++i)
+                if (result.created[i])
+                    std::printf("trophy: unlocked %s\n", trophies::catalog[i].name);
+            if (notify) notifications_ |= result.created;
         } catch (const std::exception&) {
-            result = WriteResult::Failed;
+            std::fputs("trophy: receipt write failed\n", stderr);
         }
-        if (result == WriteResult::Failed) {
-            std::fputs("trophy: could not save Practice Pays Off in the local profile\n", stderr);
-            return;
-        }
-        earned_ = true;
-        if (result != WriteResult::Created)
-            return;
-        std::puts("trophy: unlocked Practice Pays Off");
-        if (!notify)
-            return;
+    }
+
+    void notify_next() {
+        std::size_t index = 0;
+        while (!notifications_[index]) ++index;
+        notifications_.reset(index);
         const auto& settings = dreamcomp::settings();
-        if (settings.get_bool("trophy_popups", true))
-            toast_until_ = Clock::now() + std::chrono::seconds(5);
+        const bool popup = settings.get_bool("trophy_popups", true);
+        artwork_ = popup ? badge(trophies::catalog[index]) : std::vector<Rect>{};
+        toast_until_ = Clock::now() + std::chrono::seconds(popup ? 5 : 1);
 #ifdef DREAM_WITH_AUDIO
         if (audio_allowed_ && settings.get_bool("trophy_chime", true))
             play_chime(std::clamp(settings.get_int("volume", 100), 0, 100));
@@ -225,60 +198,61 @@ private:
     }
 #endif
 
-    static const std::vector<Rect>& badge() {
-        static const auto artwork = [] {
-            constexpr int width = 272, height = 50;
-            constexpr std::uint32_t gold = 0xFF61BCF1u;
-            std::array<std::uint32_t, width * height> image{};
-            const auto box = [&](int x, int y, int w, int h, std::uint32_t color) {
-                dream::render::fill_rect(image.data(), width, width, height, x, y, w, h, color);
-            };
-            box(0, 0, width, height, gold);
-            box(1, 1, width - 2, height - 2, 0xFF301F18u);
-            box(4, 4, 37, 42, 0xFF4A3025u);
-            // Original pixel-art badge, drawn from solid shapes in the port.
-            box(10, 12, 27, 10, 0xFF3C76B6u);
-            box(12, 14, 23, 6, 0xFF4A3025u);
-            box(15, 9, 17, 15, gold);
-            box(18, 24, 11, 4, gold);
-            box(22, 28, 3, 6, gold);
-            box(16, 34, 15, 3, 0xFF3C76B6u);
-            box(16, 10, 15, 2, 0xFFB2E6FFu);
-            dream::render::draw_text(image.data(), width, width, height, 48, 8,
-                                     "BRONZE TROPHY", {gold, 0, 1});
-            dream::render::draw_text(image.data(), width, width, height, 48, 24,
-                                     "Practice Pays Off", {0xFFF5F4FFu, 0, 2});
-            std::vector<Rect> rows;
-            for (int y = 0; y < height; ++y) {
-                for (int x = 0; x < width;) {
-                    const auto color = image[static_cast<std::size_t>(y * width + x)];
-                    int end = x + 1;
-                    while (end < width && image[static_cast<std::size_t>(y * width + end)] == color)
-                        ++end;
-                    const auto argb = (color & 0xFF00FF00u) |
-                                      ((color & 0xFFu) << 16) | ((color >> 16) & 0xFFu);
-                    const auto previous = std::find_if(rows.rbegin(), rows.rend(), [&](const Rect& rect) {
-                        return rect.x == x && rect.width == end - x && rect.argb == argb &&
-                               rect.y + rect.height == y;
-                    });
-                    if (previous == rows.rend())
-                        rows.push_back({x, y, end - x, 1, argb});
-                    else
-                        ++previous->height;
-                    x = end;
-                }
+    static std::vector<Rect> badge(const trophies::Definition& trophy) {
+        constexpr int width = 272, height = 50;
+        const std::uint32_t gold = trophy.tier == trophies::Tier::Silver ? 0xFFE8DCD3u :
+                                   trophy.tier == trophies::Tier::Platinum ? 0xFFFFF394u :
+                                   trophy.tier == trophies::Tier::Gold ? 0xFF4CDEFFu : 0xFF61BCF1u;
+        std::array<std::uint32_t, width * height> image{};
+        const auto box = [&](int x, int y, int w, int h, std::uint32_t color) {
+            dream::render::fill_rect(image.data(), width, width, height, x, y, w, h, color);
+        };
+        box(0, 0, width, height, gold);
+        box(1, 1, width - 2, height - 2, 0xFF301F18u);
+        box(4, 4, 37, 42, 0xFF4A3025u);
+        // Original pixel-art badge, drawn from solid shapes in the port.
+        box(10, 12, 27, 10, 0xFF3C76B6u);
+        box(12, 14, 23, 6, 0xFF4A3025u);
+        box(15, 9, 17, 15, gold);
+        box(18, 24, 11, 4, gold);
+        box(22, 28, 3, 6, gold);
+        box(16, 34, 15, 3, 0xFF3C76B6u);
+        box(16, 10, 15, 2, 0xFFB2E6FFu);
+        dream::render::draw_text(image.data(), width, width, height, 48, 8,
+                                 (std::string(trophies::tier_name(trophy.tier)) + " TROPHY").c_str(), {gold, 0, 1});
+        dream::render::draw_text(image.data(), width, width, height, 48, 24,
+                                 trophy.name, {0xFFF5F4FFu, 0,
+                                 dream::render::text_width(trophy.name, 2) <= width - 52 ? 2u : 1u});
+        std::vector<Rect> rows;
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width;) {
+                const auto color = image[static_cast<std::size_t>(y * width + x)];
+                int end = x + 1;
+                while (end < width && image[static_cast<std::size_t>(y * width + end)] == color)
+                    ++end;
+                const auto argb = (color & 0xFF00FF00u) |
+                                  ((color & 0xFFu) << 16) | ((color >> 16) & 0xFFu);
+                const auto previous = std::find_if(rows.rbegin(), rows.rend(), [&](const Rect& rect) {
+                    return rect.x == x && rect.width == end - x && rect.argb == argb &&
+                           rect.y + rect.height == y;
+                });
+                if (previous == rows.rend())
+                    rows.push_back({x, y, end - x, 1, argb});
+                else
+                    ++previous->height;
+                x = end;
             }
-            return rows;
-        }();
-        return artwork;
+        }
+        return rows;
     }
 
-    std::filesystem::path receipt_;
-    std::future<WriteResult> pending_;
+    std::filesystem::path root_;
+    trophies::Observer observer_;
+    trophies::Awards earned_, notifications_, queued_, writing_;
+    std::future<trophies::Written> pending_;
+    std::vector<Rect> artwork_;
     bool eligible_ = false;
     bool audio_allowed_ = false;
-    bool earned_ = false;
-    bool saw_live_training_ = false;
     Clock::time_point toast_until_{};
 #ifdef DREAM_WITH_AUDIO
     SDL_AudioStream* stream_ = nullptr;

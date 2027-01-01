@@ -70,6 +70,30 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
             }
         }''')
         else:
+            if (port / 'src/mtg_trophy_rules.h').is_file():
+                start = code.index('        // This is the same per-profile receipt')
+                end = code.index('        break;', start)
+                code = '#include "mtg_trophy_rules.h"\n' + code[:start] + r"""
+        using namespace mtg::trophies;
+        const auto earned = read(receipts(cfg_.settings->file()));
+        const auto total = publishable(~Awards{});
+        for (std::size_t i = 0; i < Count; ++i) {
+            if (!total[i]) continue;
+            const auto& d = catalog[i];
+            const std::string id = std::string("trophy-") + d.key;
+            const bool hidden = d.hidden && !earned[i];
+            const std::string title = hidden ? "Hidden trophy" : d.name;
+            const std::string grade = tier_name(d.tier);
+            descs_[id] = {title, hidden ? "Keep playing to reveal this trophy." :
+                esc(d.description) + "<br/><br/>" + grade + " trophy<br/>" +
+                std::to_string((earned & total).count()) + " of " +
+                std::to_string(total.count()) + " earned", true};
+            s += "<div class=\"prow\"><div class=\"plabel\">" + esc(title) +
+                 "</div><div class=\"pvalue\"><span id=\"" + id +
+                 "\" class=\"opt focusable\">" + grade + (earned[i] ? " / Earned" : " / Locked") +
+                 "</span></div><span class=\"pend\"></span></div>";
+        }
+""" + code[end:]
             start = code.index('        s += row_radio("tutorial_video_preview"')
             end = code.index('        s += row_onoff("attract_demo"', start)
             code = code[:start] + '''        s += row_radio("tutorial_videos", "Tutorial Videos",

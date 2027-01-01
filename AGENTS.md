@@ -1,5 +1,7 @@
 # Agent instructions
 
+Run `python scripts/Test-Trophies.py` for isolated rule checks. Keep developer scenarios outside the native kit. Preserve existing profile receipts and reject Attract Demo, including interrupted reward sequences.
+
 These instructions apply to all work in this repository.
 
 ## Read the project state before acting
@@ -47,7 +49,7 @@ The planned session has two separate parts:
 - Continue from the owner's latest usable campaign save/checkpoint; do not restart the campaign.
 - Use the requested controller-driven playthrough and normal game rules. Do not use cheats, save states, forced wins, memory edits or test-only reward injection for trophy observations.
 - The owner intends this run to reach the campaign ending and to record where candidate trophy conditions occur, so trophy implementation can be designed later with less repeated gameplay.
-- Treat this as evidence gathering, not trophy implementation. Only `Practice Pays Off` is currently implemented; do not claim draft trophies unlocked in-game.
+- Treat this as evidence gathering, not trophy implementation. The released beta has one trophy. See the [verification matrix](docs/TROPHY-VERIFICATION.md) for development coverage. Record gameplay unlocks separately from simulations.
 - Compare actual events against the draft list in `docs/TROPHY-IDEAS.md`. Record the exact event, location/opponent, relevant card/action, whether the win was normal or assisted, the reward/unlock, and what persisted after save/reload when those checks happen.
 - Record a timestamp, frame, screenshot or log reference when available. Keep notes brief during play so observation does not disrupt the run.
 - Mark each candidate as observed, already verified by existing evidence, not encountered, or requiring a separate replayable test. Do not force an event or replay a mission just to fill a checklist.

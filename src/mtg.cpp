@@ -792,7 +792,7 @@ dream::mouse::PointerStep highlight_guest_menu(
     return dream::mouse::PointerStep::None;
 }
 
-mtg::PracticePaysOff trophy;
+mtg::LocalTrophies trophy;
 dream::host::Register register_trophy(trophy);
 
 mtg::ButtonPrompts button_prompts;

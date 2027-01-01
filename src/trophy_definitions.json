@@ -1,0 +1,194 @@
+[
+  {
+    "id": "a-duelists-first-day",
+    "name": "A Duelist's First Day",
+    "tier": "Bronze",
+    "description": "Finish a tutorial lesson.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "pick-a-color",
+    "name": "Pick a Color",
+    "tier": "Bronze",
+    "description": "Choose a starter deck.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "mana-on-the-table",
+    "name": "Mana on the Table",
+    "tier": "Bronze",
+    "description": "Play your first land in a regular duel.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "the-spell-is-cast",
+    "name": "The Spell Is Cast",
+    "tier": "Bronze",
+    "description": "Resolve your first nonland spell.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "first-strike-of-the-journey",
+    "name": "First Strike of the Journey",
+    "tier": "Bronze",
+    "description": "Deal combat damage to the opponent.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "practice-pays-off",
+    "name": "Practice Pays Off",
+    "tier": "Bronze",
+    "description": "Win a Training duel.",
+    "hidden": false,
+    "live": true
+  },
+  {
+    "id": "paper-and-plans",
+    "name": "Paper and Plans",
+    "tier": "Bronze",
+    "description": "Save your first legal deck edit.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "room-in-the-binder",
+    "name": "Room in the Binder",
+    "tier": "Bronze",
+    "description": "Obtain your first new card from a duel.",
+    "hidden": false,
+    "live": true
+  },
+  {
+    "id": "outside-the-gates",
+    "name": "Outside the Gates",
+    "tier": "Bronze",
+    "description": "Reach the first campaign town after Magic Heart.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "a-trial-answered",
+    "name": "A Trial Answered",
+    "tier": "Bronze",
+    "description": "Win your first campaign duel.",
+    "hidden": false,
+    "live": true
+  },
+  {
+    "id": "a-stone-awakens",
+    "name": "A Stone Awakens",
+    "tier": "Silver",
+    "description": "Earn your first Mana Stone through ordinary play.",
+    "hidden": false,
+    "live": true
+  },
+  {
+    "id": "ready-for-rematch",
+    "name": "Ready for Rematch",
+    "tier": "Silver",
+    "description": "Win another Training duel against a different opponent, once replay is verified.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "a-deck-of-your-own",
+    "name": "A Deck of Your Own",
+    "tier": "Silver",
+    "description": "Win a duel using a deck you edited.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "more-than-one-color",
+    "name": "More Than One Color",
+    "tier": "Silver",
+    "description": "Win a duel with a legal deck containing spells of two colors.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "over-their-heads",
+    "name": "Over Their Heads",
+    "tier": "Silver",
+    "description": "Win a duel after dealing combat damage with a flying creature.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "the-right-reply",
+    "name": "The Right Reply",
+    "tier": "Silver",
+    "description": "Win a duel after one of your spells removes an opposing creature.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "safe-passage",
+    "name": "Safe Passage",
+    "tier": "Silver",
+    "description": "Win a duel after blocking at least once.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "the-harkoon-trial",
+    "name": "The Harkoon Trial",
+    "tier": "Silver",
+    "description": "Win the Yeluk campaign fight against Harkoon.",
+    "hidden": false,
+    "live": true
+  },
+  {
+    "id": "color-scholar",
+    "name": "Color Scholar",
+    "tier": "Silver",
+    "description": "Finish the available tutorial lessons.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "stones-along-the-way",
+    "name": "Stones Along the Way",
+    "tier": "Gold",
+    "description": "Complete all verified Mana Stone progression milestones.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "a-journeys-end",
+    "name": "A Journey's End",
+    "tier": "Gold",
+    "description": "Finish the main campaign.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "three-ways-to-win",
+    "name": "Three Ways to Win",
+    "tier": "Gold",
+    "description": "Win Training with three different single-color decks.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "held-the-line",
+    "name": "Held the Line",
+    "tier": "Gold",
+    "description": "Win a replayable duel after starting one of your turns at 5 life or less.",
+    "hidden": false,
+    "live": false
+  },
+  {
+    "id": "dreamcast-planeswalker",
+    "name": "Dreamcast Planeswalker",
+    "tier": "Platinum",
+    "description": "Earn the other 23 base trophies.",
+    "hidden": false,
+    "live": false
+  }
+]

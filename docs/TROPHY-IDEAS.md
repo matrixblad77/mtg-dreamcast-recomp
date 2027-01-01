@@ -1,5 +1,7 @@
 # Trophy ideas
 
+See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. The published beta has one trophy. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
+
 Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The first offline trophy passed a development test. The broader list and optional launcher unlocks remain planned.
 
 ## What the examples suggest
@@ -36,7 +38,7 @@ Draft target **24 trophies** across normal progression, approachable challenges,
 | Gold | A Journey's End | Finish the main campaign. |
 | Gold | Three Ways to Win | Win Training with three different single-color decks. |
 | Gold | Held the Line | Win a replayable duel after starting one of your turns at 5 life or less. |
-| Completion | Dreamcast Planeswalker | Earn the other 23 base trophies. |
+| Platinum | Dreamcast Planeswalker | Earn the other 23 base trophies. |
 
 Use ordinary game progress for most unlocks. Challenges must be retryable. A missed scene, cut-off quest, inaccessible opponent, or one-time reward must have a reachable path before its trophy can go into the base set. Avoid rare drop grinds, online requirements and forced repeat playthroughs. Where the launcher has no completion tier, the completion event can still be represented as a normal achievement after both implementations are verified.
 
