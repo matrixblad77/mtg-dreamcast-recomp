@@ -792,7 +792,7 @@ dream::mouse::PointerStep highlight_guest_menu(
     return dream::mouse::PointerStep::None;
 }
 
-mtg::PracticePaysOff trophy;
+mtg::LocalTrophies trophy(world_map_first_hit);
 dream::host::Register register_trophy(trophy);
 
 mtg::ButtonPrompts button_prompts;
@@ -886,10 +886,21 @@ dreamcomp::RegisterPort g_register(kInfo);
 
 }  // namespace
 
+DC_HOOK_ENTRY(deck_save) {
+    trophy.on_deck_save(m, c.pr, c.r[4]);
+    return false;
+}
+
+DC_HOOK_ENTRY(tutorial_poll) {
+    trophy.on_tutorial_poll(m, c.pr);
+    return false;
+}
+
 DC_HOOK_ENTRY(starter_deck_label) {
     // QUEST calls the shared BOOT text routine with a formatted label on its
     // stack. Other screens and other modules reuse these addresses.
     if ((c.pr & 0x1fffffffu) != 0x0c286c74u) return false;
+    trophy.on_starter_picker(m);
     const auto label = m.read32(c.r[15]);
     if (label != c.r[15] + 16 || m.read8(label) != '%' || m.read8(label + 1) != 'C' ||
         m.read8(label + 2) != 0x82 || m.read8(label + 4) != 0) return false;

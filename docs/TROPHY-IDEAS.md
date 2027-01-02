@@ -1,6 +1,10 @@
 # Trophy ideas
 
-Draft target **24 trophies** across normal progression, approachable challenges, and completion. The same game events are intended for offline in-game trophies and optional RecompLauncher achievements. Titles and requirements are proposals until the game events and replay paths pass testing. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. The first offline trophy passed a development test. The broader list and optional launcher unlocks remain planned.
+See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. v0.9.21-beta includes 24 local trophies. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
+
+The milestone covers **24 trophies** across normal progression, approachable challenges and completion. 24 of 24 have native event readers. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Full verification is still in progress.
+
+On January 1, 2027 the owner approved adapting Ready for Rematch. The original proposal required another Training win against a different opponent. Training always uses the same trainer and selects from multiple decks. The revised objective requires two distinct opposing main decks. Existing receipts and the trophy ID stay the same.
 
 ## What the examples suggest
 
@@ -24,7 +28,7 @@ Draft target **24 trophies** across normal progression, approachable challenges,
 | Bronze | Outside the Gates | Reach the first campaign town after Magic Heart. |
 | Bronze | A Trial Answered | Win your first campaign duel. |
 | Silver | A Stone Awakens | Earn your first Mana Stone through ordinary play. |
-| Silver | Ready for Rematch | Win another Training duel against a different opponent, once replay is verified. |
+| Silver | Ready for Rematch | Win Training against two different opposing decks. |
 | Silver | A Deck of Your Own | Win a duel using a deck you edited. |
 | Silver | More Than One Color | Win a duel with a legal deck containing spells of two colors. |
 | Silver | Over Their Heads | Win a duel after dealing combat damage with a flying creature. |
@@ -36,7 +40,7 @@ Draft target **24 trophies** across normal progression, approachable challenges,
 | Gold | A Journey's End | Finish the main campaign. |
 | Gold | Three Ways to Win | Win Training with three different single-color decks. |
 | Gold | Held the Line | Win a replayable duel after starting one of your turns at 5 life or less. |
-| Completion | Dreamcast Planeswalker | Earn the other 23 base trophies. |
+| Platinum | Dreamcast Planeswalker | Earn the other 23 base trophies. |
 
 Use ordinary game progress for most unlocks. Challenges must be retryable. A missed scene, cut-off quest, inaccessible opponent, or one-time reward must have a reachable path before its trophy can go into the base set. Avoid rare drop grinds, online requirements and forced repeat playthroughs. Where the launcher has no completion tier, the completion event can still be represented as a normal achievement after both implementations are verified.
 
@@ -91,6 +95,6 @@ Add rows as events are observed. Do not pre-fill results or assume all 24 candid
 
 ### Candidate conditions that may need separate tests
 
-A campaign completion run will not necessarily cover every proposal. In particular, three different single-color Training wins, a second Training opponent, a low-life victory and some specific deck/card challenges may require separate targeted tests. Mark these **Separate test needed** if they are not naturally encountered. Do not replay the campaign or force conditions solely to complete this table.
+A campaign completion run will not necessarily cover every proposal. In particular, three different single-color Training wins, a second opposing Training deck, a low-life victory and some specific deck/card challenges may require separate targeted tests. Mark these **Separate test needed** if they are not naturally encountered. Do not replay the campaign or force conditions solely to complete this table.
 
 The first offline trophy, **Practice Pays Off**, is already implemented and has its own verified Training-win test. Do not count other observed events as implemented trophies. After the playthrough, use the evidence to revise the 24-trophy draft and design the smallest possible targeted tests before implementation.

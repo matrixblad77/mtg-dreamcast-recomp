@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.9.21-beta · Offline trophies
+
+- Added 24 native trophies, including the existing Practice Pays Off. **Trophies are local only. No cloud sync.** Both launch methods use the same rules.
+- Adjusted long trophy rows to wrap on narrow windows.
+- Added a replay check for the original Harkoon reward sequence after a controlled duel ending.
+
+- Checked the complete trophy set from an empty test profile, including Platinum ordering, repeat prevention and manual transfer to the portable client. Some conditions used simulated game states.
+
+- Added a combined Training regression for five awards, interrupted play, both deck counters and restart. Verified delayed card and stone recognition against historical campaign saves with controlled timing.
+
+- Verified Color Scholar across restarts with out-of-order lessons and a repeated video. Added regression checks for disabling trophies mid-video and reloading the saved results.
+
+- Verified the first combat damage popup and standalone travel to Murg. Added regression checks for all five destination codes and for interrupted travel during the title demo.
+
+- Fixed a missed combat hit when the opponent lost life before the game cleared its damage queue. This affects First Strike of the Journey and the flying damage tracked for Over Their Heads.
+- Verified first land and spell popups at 2× through RecompLauncher and retained both awards on standalone restart.
+
+- Verified the first lesson and deck edit unlocks through standalone game controls. Saving the changed White deck showed the Paper and Plans bronze badge once.
+- Connected 24 of 24 native trophies. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
+- The Right Reply now tracks opposing creature removal through spell resolution and a subsequent win. A Journey's End checks activation of the ending after the final Tower battle. Platinum checks the other 23 award receipts.
+- Mapped all 23 campaign encounters and 15 Mana Stone rewards. The first stage of a regional boss cannot award its stone. Follow delayed rewards through the same result, including long dialogue. Adjusted mid-duel notifications to leave the bottom help text visible.
+- Earlier in this milestone, connected 11 additional readers for a total of 20. Three Ways to Win tracks different single-color main decks across sessions in the same profile. Its counter appears in the Trophies tab. New readers also cover deck edits, town travel, card plays, combat and turns. Full play verification is ongoing.
+- Added the default-on Trophies control in Settings → General. Disabling requires confirmation and preserves earned trophies.
+- Connected four more trophies to native game events. The additions track completed tutorial videos, a confirmed starter deck and the full Mana Stone collection. All 24 conditions pass isolated logic tests. Existing Training receipts still count. [Verification matrix](docs/TROPHY-VERIFICATION.md)
+
 Older mouse setting names describe their respective releases. The current animated blue cursor and town pointing are part of **In-game mouse controls**; see the [Windows guide](docs/INSTALL-WINDOWS.md#mouse-options).
 
 ## v0.9.20-beta

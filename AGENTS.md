@@ -1,5 +1,7 @@
 # Agent instructions
 
+Run `python scripts/Test-Trophies.py` for isolated rule checks. Keep developer scenarios outside the native kit. Preserve existing profile receipts and reject Attract Demo, including interrupted reward sequences. Follow the optional capture groups in [the verification matrix](docs/TROPHY-VERIFICATION.md) and distinguish recorded events from controlled results. Preserve main-deck identity across slot, order and name changes. Training has one trainer. Ready for Rematch counts different opposing deck lists while Three Ways to Win counts different player lists. Keep the two progress sets separate. Verify multi-stage opponents by encounter index and actual rewards.
+
 These instructions apply to all work in this repository.
 
 ## Read the project state before acting
@@ -47,7 +49,7 @@ The planned session has two separate parts:
 - Continue from the owner's latest usable campaign save/checkpoint; do not restart the campaign.
 - Use the requested controller-driven playthrough and normal game rules. Do not use cheats, save states, forced wins, memory edits or test-only reward injection for trophy observations.
 - The owner intends this run to reach the campaign ending and to record where candidate trophy conditions occur, so trophy implementation can be designed later with less repeated gameplay.
-- Treat this as evidence gathering, not trophy implementation. Only `Practice Pays Off` is currently implemented; do not claim draft trophies unlocked in-game.
+- Treat this as evidence gathering, not trophy implementation. The released beta has one trophy. See the [verification matrix](docs/TROPHY-VERIFICATION.md) for development coverage. Record gameplay unlocks separately from simulations.
 - Compare actual events against the draft list in `docs/TROPHY-IDEAS.md`. Record the exact event, location/opponent, relevant card/action, whether the win was normal or assisted, the reward/unlock, and what persisted after save/reload when those checks happen.
 - Record a timestamp, frame, screenshot or log reference when available. Keep notes brief during play so observation does not disrupt the run.
 - Mark each candidate as observed, already verified by existing evidence, not encountered, or requiring a separate replayable test. Do not force an event or replay a mission just to fill a checklist.
@@ -116,7 +118,8 @@ Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve 
 - Keep checklist percentages tied to their actual required items. Do not invent an overall project-completion percentage.
 - Distinguish verified, partially verified, planned, deferred, optional and not tested work.
 - Include the tested release/build, operating system, scenario, save type and relevant settings when known.
-- Do not infer a trophy unlock from a draft requirement or an observed gameplay event. Most proposed trophies are not implemented.
+- Do not infer a trophy unlock from a draft requirement or an observed gameplay event. All 24 have readers in v0.9.21-beta. Keep trophies local, preserve empty receipt directories and leave the launcher save list VMU-only.
+- Use the original tutorial decoder's natural completion and the committed starter deck to qualify the tutorial and starter awards. Keep development fixture inputs out of packages. Check the verification matrix for active entries and separate evidence for rule tests, scripted game events and unassisted play.
 - Report limitations and missing evidence plainly. Never present an owner-caused settings interruption as a confirmed product defect.
 - Do not change published version numbers, release assets or download links unless the task explicitly requires it.
 
@@ -126,3 +129,5 @@ Follow the [graphics plan](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md). Preserve 
 - Work on a separate branch and open a pull request; do not commit directly to `main`.
 - Do not merge a pull request unless the owner explicitly asks.
 - Before finishing, summarize files changed, tests actually run, tests not run and remaining uncertainty.
+
+For combat changes, replay both sides blocking and the interval between life loss and damage queue clearance. See docs/TROPHY-VERIFICATION.md for --block and --damage-timing.

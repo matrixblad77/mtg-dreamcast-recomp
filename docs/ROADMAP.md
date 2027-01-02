@@ -1,8 +1,12 @@
 # Development roadmap
 
+## Native trophies · v0.9.21-beta
+
+All 24 trophies use native events. **Trophies are local only. No cloud sync.** Further field checks cover additional removal spells, the final stone and three distinct Training wins. [Verification matrix](TROPHY-VERIFICATION.md)
+
 ## Ongoing — Community Beta Testing & Stabilization
 
-[v0.9.20-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
+[v0.9.21-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.21-beta) is the current published Windows Beta. Play normally and report problems using the project's existing reporting instructions and Support Reports. A short report from ordinary play is enough to start.
 
 Reproduce reported issues before choosing fixes. Prioritize verified crashes, freezes, gameplay bugs, save or load regressions, control issues, and compatibility failures. Community testing continues during planned development. Serious reproducible regressions take priority when reported. **Graphics & Presentation** shipped its scoped changes in v0.9.18-beta.
 
