@@ -20,7 +20,9 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 [**Download v0.9.21-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.21-beta) · [Previous beta (v0.9.20-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta)
 
-**New in v0.9.21-beta** · Earn 24 [native trophies](docs/TROPHY-VERIFICATION.md) offline. **Trophies are local only. No cloud sync.** Trophy cloud support may be added in the future.
+**New in v0.9.21-beta** · Earn 24 [native trophies](docs/TROPHIES.md) offline.
+
+**TROPHIES ARE LOCAL ONLY. NO CLOUD SYNC.** Trophy cloud support may be added in the future.
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
