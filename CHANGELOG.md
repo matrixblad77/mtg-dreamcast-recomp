@@ -2,6 +2,8 @@
 
 ## Unreleased · offline trophies
 
+- Checked the complete trophy set from an empty test profile, including Platinum ordering, repeat prevention and manual transfer to the portable client. Some conditions used simulated game states.
+
 - Added a combined Training regression for five awards, interrupted play, both deck counters and restart. Verified delayed card and stone recognition against historical campaign saves with controlled timing.
 
 - Verified Color Scholar across restarts with out-of-order lessons and a repeated video. Added regression checks for disabling trophies mid-video and reloading the saved results.
