@@ -5,7 +5,15 @@ The v0.9.21-beta includes **24 native trophies** for standalone and RecompLaunch
 > [!CAUTION]
 > **Trophies are local only. No cloud sync.** Trophy cloud support may be added in the future.
 
-To back up or move progress, close the game and copy the entire **Local trophies** folder beside your settings file, including empty folders. A VMU backup alone does not include trophy progress.
+### Where trophies are stored
+
+| How you play | Trophy folder |
+| --- | --- |
+| Standalone with the default Windows profile | Paste `%LOCALAPPDATA%\MTG Dreamcast Recomp\Local trophies` into File Explorer's address bar. |
+| Standalone with a prepared portable profile | Open the folder containing `MTG-Player.exe`, then open `recompdata\Local trophies`. |
+| RecompLauncher | Open this game's installed folder in your RecompLauncher library, then open `recompdata\Local trophies`. |
+
+If you use a custom profile, look for `Local trophies` beside that profile's active `settings.ini`. Close the game before copying or restoring the whole folder, including its empty subfolders. A VMU backup alone does not include trophy progress.
 
 [Bronze](#bronze) · [Silver](#silver) · [Gold](#gold) · [Platinum](#platinum) · [Progress tips](#progress-tips)
 
