@@ -20,7 +20,7 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 [**Download v0.9.21-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.21-beta) · [Previous beta (v0.9.20-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta)
 
-**New in v0.9.21-beta** · Earn 24 [native trophies](docs/TROPHY-VERIFICATION.md) offline. **Trophies are local only. No cloud sync.**
+**New in v0.9.21-beta** · Earn 24 [native trophies](docs/TROPHY-VERIFICATION.md) offline. **Trophies are local only. No cloud sync.** Trophy cloud support may be added in the future.
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -82,7 +82,7 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Tutorial Videos** · Switch between English narration and the original Japanese voice-over under **General**.
-- **Offline trophies** · Open **Settings → Trophies** for requirements, progress, popups and sound. Earning is on by default. Turn it off in **General** to pause progress and keep existing awards. Your Practice Pays Off unlock carries over.
+- **Offline trophies** · Open **Settings → Trophies** for requirements, progress, popups and sound. Earning is on by default. Turn it off in **General** to pause progress and keep existing awards. Your Practice Pays Off unlock carries over. [See all 24 trophy badges and unlock requirements](docs/TROPHIES.md).
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or install the game from the RecompLauncher catalog.
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
@@ -126,7 +126,9 @@ Use **Esc → General → Restore default settings** to reset game preferences i
 | **RecompLauncher catalog and Easy Setup** | The project is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Easy Setup has been available since v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
 | **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for all 24 trophies. Popup and sound switches sit above the list. |
 
-![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
+![Progress dashboard showing scoped milestones and verification status](docs/assets/progress.svg)
+
+**100% complete** means the listed milestone scope is delivered. Broader gameplay and compatibility testing continues.
 
 The dashboard percentages measure individual test checklists. Core startup, save and reload passed **3/3**. The original loading freeze checks passed **3/3**.
 

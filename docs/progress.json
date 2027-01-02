@@ -1,7 +1,7 @@
 {
   "title": "Magic: The Gathering",
   "subtitle": "Dreamcast recompilation · v0.9.21-beta",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "areas": [
     {
       "id": "core",
@@ -84,20 +84,26 @@
     {
       "id": "display",
       "label": "Graphics and presentation",
-      "status": "Beta scope complete",
-      "detail": "16:9 fix, decode cache, V-Sync, FXAA and SMAA."
+      "status": "Complete",
+      "detail": "16:9 fix, decode cache, V-Sync, FXAA and SMAA.",
+      "completion_percent": 100,
+      "scope": "Delivered v0.9.18-beta graphics scope. Wider compatibility checks and optional research continue."
     },
     {
       "id": "input",
       "label": "Input & Navigation Polish",
-      "status": "Verified beta scope complete",
-      "detail": "Deck typing and rename reload verified."
+      "status": "Complete",
+      "detail": "Deck typing and rename reload verified.",
+      "completion_percent": 100,
+      "scope": "Delivered beta navigation scope documented in the closure record."
     },
     {
       "id": "achievements",
       "label": "Trophies",
-      "status": "24 conditions tested",
-      "detail": "24 native trophies. Local profiles only."
+      "status": "Complete",
+      "detail": "24 of 24 native trophies shipped in v0.9.21-beta. Local profiles only.",
+      "completion_percent": 100,
+      "scope": "Released trophy implementation and automated verification. Unassisted campaign coverage is tracked separately."
     },
     {
       "id": "mods",
@@ -151,7 +157,9 @@
         "eight-x-pack-verified",
         "public-release-assets",
         "builder-public-download-install"
-      ]
+      ],
+      "completion_percent": 100
     }
-  ]
+  ],
+  "completion_note": "100% complete means the documented milestone scope is delivered. Broader testing is tracked separately."
 }
