@@ -1,8 +1,8 @@
 # Development roadmap
 
-## Native trophies · v0.9.21-beta
+## Completed — Native trophies · v0.9.21-beta
 
-All 24 trophies use native events. **Trophies are local only. No cloud sync.** Further field checks cover additional removal spells, the final stone and three distinct Training wins. [Verification matrix](TROPHY-VERIFICATION.md)
+All 24 trophies use native events. **Trophies are local only. No cloud sync.** Trophy cloud support may be added in the future. Further field checks cover additional removal spells, the final stone and three distinct Training wins. [Trophy guide](TROPHIES.md) · [Verification matrix](TROPHY-VERIFICATION.md)
 
 ## Ongoing — Community Beta Testing & Stabilization
 
