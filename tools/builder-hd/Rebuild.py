@@ -15,7 +15,7 @@ def add_trophy_setting(code):
     if (cfg_.port && cfg_.port->id && std::strcmp(cfg_.port->id, "mtg") == 0)
         s += row_onoff(mtg::trophies::enabled_setting, "Trophies",
                        cfg_.settings->get_bool(mtg::trophies::enabled_setting, true),
-                       "Earn new trophies during play. Your earned trophies can always be viewed in Trophies.",
+                       "Earn new trophies during play. Turning this off keeps earned trophies. Local only. No trophy cloud sync. Back up the Local trophies folder with your VMU.",
                        true);'''),
         ('void MenuUi::select(const std::string& key, const std::string& value) {',
          '''void MenuUi::select(const std::string& key, const std::string& value) {
@@ -109,6 +109,8 @@ out.mkdir()
 with zipfile.ZipFile(base) as z:
     for name in json.loads((src/'sdk-files.json').read_bytes()):
         z.extract(name,app)
+# Ship the current VMU-only manifest. Trophy profiles stay local.
+shutil.copyfile(port/'recomplauncher.json', app/'recomplauncher.json')
 for config in (app/'mtg.toml', kit/'mtg.toml'):
     shutil.copyfile(port/'game/mtg.toml', config)
 compiler=app/'Toolchain/bin/x86_64-w64-mingw32-clang++.exe'
@@ -168,10 +170,13 @@ for name,path in json.loads((src/'units.json').read_bytes()).items():
                 descs_[id].text += "<br/>" + std::to_string(training_decks(root)) + " of 3 different decks";
             if (i == ColorScholar && !hidden)
                 descs_[id].text += "<br/>" + std::to_string(read_lessons(root).count()) + " of 5 lessons finished";
-            s += "<div class=\"prow\"><div class=\"plabel\">" + esc(title) +
+            // Let the status wrap below the title on narrow windows. A fixed
+            // single-line height clips longer names when the window resizes.
+            s += "<div class=\"prow\" style=\"height:auto;min-height:54dp;flex-wrap:wrap;\">"
+                 "<div class=\"plabel\" style=\"flex:1 1 300dp;\">" + esc(title) +
                  "</div><div class=\"pvalue\"><span id=\"" + id +
                  "\" class=\"opt focusable\">" + grade + (earned[i] ? " / Earned" : " / Locked") +
-                 "</span></div><span class=\"pend\"></span></div>";
+                 "</span></div></div>";
         }
 """ + code[end:]
             start = code.index('        s += row_radio("tutorial_video_preview"')

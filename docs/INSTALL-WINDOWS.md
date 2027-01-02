@@ -1,12 +1,12 @@
 # Install the Windows player
 
-The current Windows x64 testing prerelease is **v0.9.20-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
+The current Windows x64 testing prerelease is **v0.9.21-beta**. The Windows ZIP excludes the two Microsoft runtime DLLs. Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed. Play requires a Vulkan-capable graphics driver. Use your own English-patched v1.2 GDI and keep all six tracks nearby for the first import. If you have the Japanese original, [prepare a separate English copy](INSTALL-ENGLISH-TRANSLATION.md).
 
 **Use GDI for this Setup.** Both the standalone Windows wizard and RecompLauncher Easy Setup require the English v1.2 `.gdi` descriptor and its six track files. CHD files are unsupported for import.
 
 ## File Explorer
 
-[Download Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
+[Download Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip). In File Explorer, right-click the ZIP and choose **Extract All**. Open `MTG-Player.exe` from the extracted folder.
 
 ## HD Texture Packs
 
@@ -20,7 +20,7 @@ The current Windows x64 testing prerelease is **v0.9.20-beta**. The Windows ZIP 
 
 Close the game and open `MTG-Player.exe` directly from the folder where you extracted the standalone Windows ZIP. Choose **HD textures…** after your initial import and build are complete. Standalone users can use this existing entry point for pack management.
 
-Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Corresponding-Source.zip) contains the packs.
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
 | --- | --- | ---: | --- |
@@ -44,24 +44,24 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 Run from a writable folder. These commands download the same ZIP and open the same graphical setup.
 
 ```powershell
-$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip'
-Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip'
-Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.20-beta'
-Start-Process -FilePath '.\MTG-Player-v0.9.20-beta\MTG-Player.exe'
+$url = 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip'
+Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile 'Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip'
+Expand-Archive -LiteralPath 'Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip' -DestinationPath 'MTG-Player-v0.9.21-beta'
+Start-Process -FilePath '.\MTG-Player-v0.9.21-beta\MTG-Player.exe'
 ```
 
 ## Command Prompt
 
 ```bat
-curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.20-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip" -C "MTG-Player-v0.9.20-beta" && start "" "MTG-Player-v0.9.20-beta\MTG-Player.exe"
+curl.exe -fL "https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip" -o "Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip" && mkdir "MTG-Player-v0.9.21-beta" && tar.exe -xf "Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip" -C "MTG-Player-v0.9.21-beta" && start "" "MTG-Player-v0.9.21-beta\MTG-Player.exe"
 ```
 
 ## Git Bash on Windows
 
 ```bash
-curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip' &&
-unzip -q 'Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.20-beta' &&
-./MTG-Player-v0.9.20-beta/MTG-Player.exe
+curl -fL 'https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip' -o 'Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip' &&
+unzip -q 'Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip' -d 'MTG-Player-v0.9.21-beta' &&
+./MTG-Player-v0.9.21-beta/MTG-Player.exe
 ```
 
 ## Finish setup
@@ -89,7 +89,7 @@ From **v0.9.4-beta**, press **Esc** inside the running game and choose **General
 3. Rename the current profile to a different name so you can roll back. Rename the finished copy to the original profile name. If that rename fails, put the original profile name back before starting the game.
 4. Launch the player and use **Continue** to check the restored VMU. Keep the backup and the previous profile until you confirm the restore. Keep the previous Beta ZIP available for recovery.
 
-Normal VMU saving is independent of trophy eligibility. Back up the whole profile to preserve locally earned trophies as well as VMU saves. Cheat eligibility and save states are planned. The project excludes rewind.
+**Trophies are local only. No cloud sync.** Close the player and copy the whole Local trophies folder beside settings.ini, including empty directories. RecompLauncher backs up the VMU separately. Normal VMU saving is independent of trophy eligibility. Back up the whole profile to preserve locally earned trophies as well as VMU saves. Cheat eligibility and save states are planned. The project excludes rewind.
 
 ## Reporting problems
 

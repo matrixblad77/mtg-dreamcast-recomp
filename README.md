@@ -18,9 +18,9 @@ An unofficial native Windows x64 port of the 2001 Dreamcast game, built with Dre
 
 **AstralLee (AstraleAmalthea)** created the English fan translation used as the baseline. [Translation project and v1.2 patch](https://github.com/AstraleAmalthea/MagicTheGatheringDreamcastENG)
 
-[**Download v0.9.20-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta) · [Previous beta (v0.9.19-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta)
+[**Download v0.9.21-beta for Windows x64**](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip) · [Release notes](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.21-beta) · [Previous beta (v0.9.20-beta)](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.20-beta)
 
-**New in v0.9.20-beta** · [All five About Magic lessons now have English narration](#tutorial-videos). Included with the standalone Builder and RecompLauncher.
+**New in v0.9.21-beta** · Earn 24 [native trophies](docs/TROPHY-VERIFICATION.md) offline. **Trophies are local only. No cloud sync.**
 
 **WINDOWS 10 X64 BETA.** Install the [Microsoft Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) separately if it is not already installed.
 
@@ -51,7 +51,7 @@ Play requires a Vulkan-capable graphics driver. Setup builds the native game on 
 
 ## HD Texture Packs
 
-Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.20-beta/Magic-The-Gathering-Recomp-v0.9.20-beta-Corresponding-Source.zip) contains the packs.
+Both optional packs include card illustrations, full Card Info faces, enhanced mana symbols and other game textures. The 2,701 verified replacements are counted across profiles. Neither the [Windows application](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Windows-x64.zip) nor the [Corresponding Source](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/download/v0.9.21-beta/Magic-The-Gathering-Recomp-v0.9.21-beta-Corresponding-Source.zip) contains the packs.
 
 | Profile | Recommended display | Replacements | Manual download |
 | --- | --- | ---: | --- |
@@ -82,7 +82,7 @@ To check a download yourself, open Command Prompt in the download folder, run `c
 - **Button prompts** · Deck Building Exit and Training Pass, Skip, Cancel, Read text and Back show the assigned keyboard, mouse or Xbox controls. Choose **Controls → Button prompts → Dreamcast** for the original artwork.
 - **Fast-forward** · Hold F8 or R3 by default. Choose 2×, 3× or 4× in Controls.
 - **Tutorial Videos** · Switch between English narration and the original Japanese voice-over under **General**.
-- **Offline trophies** · Open **Settings → Trophies** to see **Practice Pays Off** and control trophy popups and sound. Win in Training and reach the reward screen to earn it. VMU saves in the same game profile share the trophy.
+- **Offline trophies** · Open **Settings → Trophies** for requirements, progress, popups and sound. Earning is on by default. Turn it off in **General** to pause progress and keep existing awards. Your Practice Pays Off unlock carries over.
 - **Setup and launch** · Import once, then play or rebuild from your local copy. Use the standalone wizard or install the game from the RecompLauncher catalog.
 
 **Skip the opening logos and movies.** From v0.9.4-beta, press **Esc** in the game, open **General → Auto-skip startup**, switch it **On**, choose **Apply**, and restart. In v0.9.3-beta, the switch is under **Controls → Mouse options**, below **Free blue cursor**. RecompLauncher users change it inside the game window.
@@ -124,7 +124,7 @@ Use **Esc → General → Restore default settings** to reset game preferences i
 | **HD Texture Enhancement** | **Complete for the approved public pack scope.** 4× Sharp: 1,385 verified replacements; 8× Sharp: 1,316. Builder download and installation passed; total game-wide coverage remains unmeasured. |
 | **Graphics & Presentation** | **v0.9.18-beta scope complete.** Corrected the 16:9 Training coin-flip transition, added instruction decode caching, FIFO/Mailbox/Immediate presentation and experimental FXAA/SMAA with card-clarity protection. Targeted Windows 10 checks passed; broader performance and AMD qualification remain open. Earlier checks verified 16:9 framing in Training, the demo and Yeluk, the Digiplanet intro, English starter labels, FPS counter and experimental FSR 1. [Measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **RecompLauncher catalog and Easy Setup** | The project is now listed in the [public RecompLauncher catalog](https://recomplauncher.com/game/mtg-dreamcast-recomp). Easy Setup has been available since v0.4.0-beta. First import, local build and Play passed in the client. A test update rebuilt from the retained import and preserved the save and settings with the original disc files unavailable. |
-| **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for Practice Pays Off. Popup and sound switches sit above the list. |
+| **Offline trophy settings** | A dedicated Trophies tab shows Locked or Earned for all 24 trophies. Popup and sound switches sit above the list. |
 
 ![Progress dashboard showing verified milestones and checklist percentages](docs/assets/progress.svg)
 
@@ -156,7 +156,7 @@ Back up the player profile and VMU before updates. Normal VMU saving is supporte
 | **Recompiler** | Possible future translation of seven external `.BIN` modules that currently run through the interpreter fallback. It would require substantial additional AI-assisted engineering and verification, with costs in time, funding and development resources; whether it is undertaken depends on those resources being available. |
 | **Graphics** | Broader hardware and sustained frame-pacing checks, especially AMD; remaining scene coverage and optional further AA/upscaling research. v0.9.18-beta shipped the scoped graphics milestone. [Graphics settings and measurements](docs/GRAPHICS-QUALITY-AND-PRESENTATION.md) |
 | **Input & Navigation Polish** | Complete for the verified beta routes. Wider cursor and prompt coverage is deferred. Expanded Training Field hover reaches the widened sides. Use the original play area for clicks there. [Verification and limits](docs/STATUS.md#input--navigation-polish-closure) |
-| **Offline trophies** | Practice Pays Off is available now. 24 of 24 trophies are connected in development. [Verification matrix](docs/TROPHY-VERIFICATION.md) |
+| **Offline trophies** | Continue testing campaign timing and card effects in ordinary play. [Verification matrix](docs/TROPHY-VERIFICATION.md) |
 | **Text, mods and deck tools** | Review incomplete English labels, card text and embedded Japanese. Validate deck import and export before expanding to editable card, art and booster data. |
 
 [Next milestones](docs/ROADMAP.md#development-milestones) · [Verification history](docs/STATUS.md) · [Changelog](CHANGELOG.md)

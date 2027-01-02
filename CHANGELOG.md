@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased · offline trophies
+## v0.9.21-beta · Offline trophies
+
+- Added 24 native trophies, including the existing Practice Pays Off. **Trophies are local only. No cloud sync.** Both launch methods use the same rules.
+- Adjusted long trophy rows to wrap on narrow windows.
+- Added a replay check for the original Harkoon reward sequence after a controlled duel ending.
 
 - Checked the complete trophy set from an empty test profile, including Platinum ordering, repeat prevention and manual transfer to the portable client. Some conditions used simulated game states.
 
@@ -14,7 +18,7 @@
 - Verified first land and spell popups at 2× through RecompLauncher and retained both awards on standalone restart.
 
 - Verified the first lesson and deck edit unlocks through standalone game controls. Saving the changed White deck showed the Paper and Plans bronze badge once.
-- Connected 24 of 24 native trophies in development. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
+- Connected 24 of 24 native trophies. Ready for Rematch now requires Training wins against two different opposing decks. It uses a separate progress counter. The shared trophy profile survives ordinary VMU saves and restarts.
 - The Right Reply now tracks opposing creature removal through spell resolution and a subsequent win. A Journey's End checks activation of the ending after the final Tower battle. Platinum checks the other 23 award receipts.
 - Mapped all 23 campaign encounters and 15 Mana Stone rewards. The first stage of a regional boss cannot award its stone. Follow delayed rewards through the same result, including long dialogue. Adjusted mid-duel notifications to leave the bottom help text visible.
 - Earlier in this milestone, connected 11 additional readers for a total of 20. Three Ways to Win tracks different single-color main decks across sessions in the same profile. Its counter appears in the Trophies tab. New readers also cover deck edits, town travel, card plays, combat and turns. Full play verification is ongoing.

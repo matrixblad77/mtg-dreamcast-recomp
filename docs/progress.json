@@ -1,6 +1,6 @@
 {
   "title": "Magic: The Gathering",
-  "subtitle": "Dreamcast recompilation · v0.9.20-beta",
+  "subtitle": "Dreamcast recompilation · v0.9.21-beta",
   "updated": "2027-01-01",
   "areas": [
     {
@@ -97,7 +97,7 @@
       "id": "achievements",
       "label": "Trophies",
       "status": "24 conditions tested",
-      "detail": "24 of 24 trophies connected in development."
+      "detail": "24 native trophies. Local profiles only."
     },
     {
       "id": "mods",

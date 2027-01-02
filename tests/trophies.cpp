@@ -48,6 +48,34 @@ Awards mask(std::initializer_list<Id> ids) {
 }
 
 int main(int argc, char** argv) {
+    if (argc == 7 && std::string(argv[2]) == "--harkoon") {
+        // The lab controlled duel termination. QUEST performed the actual
+        // result and both rewards. Repeat snapshots across the measured gaps.
+        Memory game;
+        DuelEligibility duel, interrupted, late;
+        CampaignProgressObserver campaign;
+        for (int i = 3; i <= 6; ++i) {
+            game.load(argv[i]);
+            CHECK(game.read8(0x8C273631) == 4 && game.read8(0x8C273632) == 13 &&
+                  game.read8(0x8C273633) == 17);
+            CHECK(owned_stones(game) == (i < 5 ? 0u : 0x800u));
+            const int samples = i == 4 ? 2 : i == 5 ? 339 : 16;
+            for (int tick = 0; tick < samples; ++tick) {
+                Awards expected;
+                if (i == 4 && tick == 0) expected = mask({ATrialAnswered, TheHarkoonTrial});
+                if (i == 5 && tick == 0) expected.set(AStoneAwakens);
+                // Collection scans run every eight samples. Cards arrived
+                // 341 frames after settlement, so the next scan is at 344.
+                if (i == 6 && tick == 3) expected.set(RoomInTheBinder);
+                CHECK(duel.sample(game,true) == expected);
+                CHECK(campaign.sample(game,true).none());
+                CHECK(interrupted.sample(game,i != 4).none());
+                if (i > 3) CHECK(late.sample(game,true).none());
+            }
+        }
+        std::cout << "PASS captured Harkoon result, delayed stone and card, disabled and late entry\n";
+        return 0;
+    }
     if (argc == 10 && (std::string(argv[2]) == "--training-series" ||
                        std::string(argv[2]) == "--check-series")) {
         const fs::path path = argv[1];

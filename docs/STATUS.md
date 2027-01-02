@@ -1,10 +1,10 @@
 # Development status
 
-## Native trophies in development
+## v0.9.21-beta · Native trophies
 
-24 of 24 trophies are connected in development. Training now tracks opposing decks separately from your own decks. Campaign tests cover the three Tower entries and all four encounters in each of five regions. The 24 condition checks, gameplay-event tests and visual checks have different scopes. Standalone checks earned the first tutorial and legal deck edit trophies through game controls. RecompLauncher earned the first land and resolved spell at 2×. A direct restart retained both. A recorded Training replay verified the combat fix through the first damage popup. Standalone travel to Murg at 2× earned Outside the Gates, which remained visible after manual transfer to a portable client profile. Color Scholar unlocked after five distinct videos across three sessions. A repeat added no credit. One recorded Training win produced five notifications in a lab replay. All 24 awards passed a combined reader test from an empty profile with controlled conditions. Both launch paths displayed the completed test profile. The milestone remains open. The current download still has one trophy. [Verification matrix](TROPHY-VERIFICATION.md)
+24 of 24 trophies are connected. Training now tracks opposing decks separately from your own decks. Campaign tests cover the three Tower entries and all four encounters in each of five regions. The 24 condition checks, gameplay-event tests and visual checks have different scopes. Standalone checks earned the first tutorial and legal deck edit trophies through game controls. RecompLauncher earned the first land and resolved spell at 2×. A direct restart retained both. A recorded Training replay verified the combat fix through the first damage popup. Standalone travel to Murg at 2× earned Outside the Gates, which remained visible after manual transfer to a portable client profile. Color Scholar unlocked after five distinct videos across three sessions. A repeat added no credit. One recorded Training win produced five notifications in a lab replay. All 24 awards passed a combined reader test from an empty profile with controlled conditions. Both launch paths displayed the completed test profile. The original reward handler granted a stone and new cards after a controlled Harkoon result. **Trophies are local only. No cloud sync.** Preserve the entire trophy folder during manual transfers. [Verification matrix](TROPHY-VERIFICATION.md)
 
-The development Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
+The Settings menu includes a default-on master trophy switch with confirmation before disabling. The Trophies tab remains available while earning is disabled.
 
 ## v0.9.20-beta · Tutorial Videos
 
@@ -278,14 +278,14 @@ The freeze percentage applies to the three historical routes on the English v1.2
 | Planned | Implement and validate true 16:9 camera framing and menu layout. Verify remapping, upscaling, fast-forward and save states individually. |
 | Verified in development | A player-controlled Training duel showed **YOU WIN!** at 7–0 from imported data with all seven disc files locked. |
 | Verified on Windows 10 | Optional RecompLauncher Easy Setup passed first import and Play. A launcher update rebuilt from the retained import with the disc files unavailable and preserved the save and settings. |
-| Planned | Verify the game’s result signal and reward save for built-in trophies and optional RecompAchievements. See the [24-trophy draft](TROPHY-IDEAS.md). |
+| Beta | All 24 trophies are available locally. See the [verification matrix](TROPHY-VERIFICATION.md). |
 | Later | Human-reviewed translation polish, an existing-card deck format, and additional mod tools after the game formats are understood. |
 
 See the [changelog](../CHANGELOG.md) for completed work and the [Windows setup guide](INSTALL-WINDOWS.md) for the current Beta.
 
 ## Roadmap
 
-See the [Now, Next and Later plan](ROADMAP.md) for setup, controls, both trophy tracks, widescreen and modding.
+See the [Now, Next and Later plan](ROADMAP.md) for setup, controls, local trophies, widescreen and modding.
 
 The Beta includes **16:9 Expanded** for supported battlefields and a separate **Stretch** picture fit option. Original 4:3 remains the default.
 
@@ -295,7 +295,7 @@ The Beta includes **16:9 Expanded** for supported battlefields and a separate **
 
 ### Release versions
 
-The current public download is [v0.9.19-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.19-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows Practice Pays Off and places the popup and sound switches above the trophy list.
+The current public download is [v0.9.21-beta](https://github.com/matrixblad77/mtg-dreamcast-recomp/releases/tag/v0.9.21-beta). Earlier Beta and Alpha downloads remain available. The Trophies tab shows 24 trophies and places the popup and sound switches above the trophy list.
 
 ## Local English patch check
 

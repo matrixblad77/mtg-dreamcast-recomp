@@ -1,8 +1,8 @@
 # Trophy ideas
 
-See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. The published beta has one trophy. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
+See the [development matrix](TROPHY-VERIFICATION.md) for current implementation and test coverage. v0.9.21-beta includes 24 local trophies. The completion trophy uses the Platinum tier. No entries were marked hidden in the recovered plan.
 
-The milestone covers **24 trophies** across normal progression, approachable challenges and completion. 24 of 24 have native event readers in development. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Full verification is still in progress.
+The milestone covers **24 trophies** across normal progression, approachable challenges and completion. 24 of 24 have native event readers. Standalone and RecompLauncher use the same local trophy system. A locked-disc, imported-data test confirmed the Training victory for **Practice Pays Off**. Full verification is still in progress.
 
 On January 1, 2027 the owner approved adapting Ready for Rematch. The original proposal required another Training win against a different opponent. Training always uses the same trainer and selects from multiple decks. The revised objective requires two distinct opposing main decks. Existing receipts and the trophy ID stay the same.
 

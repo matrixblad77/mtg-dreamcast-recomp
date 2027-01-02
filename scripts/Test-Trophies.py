@@ -16,6 +16,7 @@ parser.add_argument("--turns", nargs=5, type=Path, metavar=("HAND", "LAND", "AI_
 parser.add_argument("--combat", nargs=2, type=Path, metavar=("ASSIGNED", "APPLIED"))
 parser.add_argument("--training-series", nargs=7, type=Path,
                     metavar=("LIVE", "BLOCK", "PROVISIONAL", "ASSIGNED", "HIT", "WIN", "POST"))
+parser.add_argument("--harkoon", nargs=4, type=Path, metavar=("LIVE", "RESULT", "STONE", "CARDS"))
 parser.add_argument("--block", nargs=4, type=Path, metavar=("LIVE", "AI_BLOCK", "PLAYER_BLOCK", "WIN"))
 parser.add_argument("--damage-timing", nargs=3, type=Path, action="append", default=[],
                     metavar=("PENDING", "RESOLVING", "CLEARED"))
@@ -51,6 +52,8 @@ with TemporaryDirectory(prefix="mtg-trophies-") as location:
         subprocess.run([binary, sandbox / test, *extra], check=True, env=env)
         if test == "trophies":
             subprocess.run([binary, sandbox / test, "--check-restart"], check=True, env=env)
+            if args.harkoon:
+                subprocess.run([binary, sandbox / "harkoon", "--harkoon", *args.harkoon], check=True, env=env)
             if args.training_series:
                 profile = sandbox / "training-series"
                 subprocess.run([binary, profile, "--training-series", *args.training_series], check=True, env=env)

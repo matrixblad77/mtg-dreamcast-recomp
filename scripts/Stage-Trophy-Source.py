@@ -67,6 +67,8 @@ def main():
     changes = set(json.loads((stage / "changes.json").read_bytes()))
     builder = repo / "tools/builder-hd"
     overlay = {"Rebuild.py": builder / "Rebuild.py",
+               "port/src/mtg_port_version.cpp": builder / "mtg_port_version.cpp",
+               "port/recomplauncher.json": repo / "recomplauncher.json",
                "port/game/mtg.toml": repo / "game/mtg.toml",
                "port/src/trophy_definitions.json": repo / "src/trophy_definitions.json"}
     for name in ("mtg.cpp", "mtg_trophies.h", "mtg_trophy_catalog.h", "mtg_trophy_rules.h"):
